@@ -82,9 +82,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-11-29T06:11:26.258Z",
+      "checkedAt": "2026-11-29T06:58:01.424Z",
       "status": "ok",
-      "attemptedAt": "2026-11-29T06:11:26.258Z"
+      "attemptedAt": "2026-11-29T06:58:01.424Z"
     },
     {
       "id": "lidl-verl-westring",
@@ -137,7 +137,7 @@
       ],
       "checkedAt": "2026-11-22T18:00:18.668Z",
       "status": "error",
-      "attemptedAt": "2026-11-29T06:11:25.422Z",
+      "attemptedAt": "2026-11-29T06:58:00.844Z",
       "error": "fetch failed"
     },
     {
@@ -189,9 +189,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-11-29T06:11:25.511Z",
+      "checkedAt": "2026-11-29T06:58:00.272Z",
       "status": "ok",
-      "attemptedAt": "2026-11-29T06:11:25.511Z"
+      "attemptedAt": "2026-11-29T06:58:00.272Z"
     },
     {
       "id": "rossmann-verl-westfalenweg",
@@ -234,17 +234,31 @@
           [
             "08:00",
             "19:00"
+          ],
+          [
+            "08:00",
+            "20:00"
           ]
         ],
         []
       ],
-      "specialHours": [],
+      "specialHours": [
+        {
+          "date": "2026-12-05",
+          "ranges": [
+            [
+              "08:00",
+              "20:00"
+            ]
+          ]
+        }
+      ],
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-11-29T06:11:25.631Z",
+      "checkedAt": "2026-11-29T06:58:00.739Z",
       "status": "ok",
-      "attemptedAt": "2026-11-29T06:11:25.631Z"
+      "attemptedAt": "2026-11-29T06:58:00.739Z"
     },
     {
       "id": "edeka-niederschulte-verl",
@@ -340,9 +354,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-11-29T06:11:25.874Z",
+      "checkedAt": "2026-11-29T06:58:00.531Z",
       "status": "ok",
-      "attemptedAt": "2026-11-29T06:11:25.874Z"
+      "attemptedAt": "2026-11-29T06:58:00.531Z"
     },
     {
       "id": "wertstoffhof-verl",
@@ -368,9 +382,9 @@
       "notes": [
         "Für Abfälle aus Verler Privathaushalten. Gültigen Personalausweis mitbringen. An gesetzlichen Feiertagen geschlossen. Annahmearten und mögliche Gebühren bitte im Original prüfen."
       ],
-      "checkedAt": "2026-11-29T06:11:26.216Z",
+      "checkedAt": "2026-11-29T06:58:01.015Z",
       "status": "ok",
-      "attemptedAt": "2026-11-29T06:11:26.216Z"
+      "attemptedAt": "2026-11-29T06:58:01.015Z"
     },
     {
       "id": "gartenabfallannahme-marienstrasse",
@@ -433,9 +447,9 @@
       "notes": [
         "Annahme für Verler Bürgerinnen und Bürger; gültigen Personalausweis mitbringen. Andere Gartenabfälle sind nicht pauschal kostenlos."
       ],
-      "checkedAt": "2026-11-29T06:11:26.185Z",
+      "checkedAt": "2026-11-29T06:58:00.970Z",
       "status": "ok",
-      "attemptedAt": "2026-11-29T06:11:26.185Z",
+      "attemptedAt": "2026-11-29T06:58:00.970Z",
       "extraSources": [
         {
           "kind": "specialHours",
@@ -483,7 +497,7 @@
           ],
           "checkedAt": "2026-11-27T10:02:25.561Z",
           "status": "error",
-          "attemptedAt": "2026-11-29T06:11:26.354Z",
+          "attemptedAt": "2026-11-29T06:58:01.243Z",
           "error": "Datierte Herbstsonderzeiten fehlen"
         },
         {
@@ -492,9 +506,9 @@
           "notes": [
             "Während der Marienstraßenarbeiten bleibt die Gartenabfallannahme laut Stadt zu den Öffnungszeiten über die gewohnten An- und Abfahrtswege erreichbar. Die Vollsperrung wird dafür jeweils aufgehoben."
           ],
-          "checkedAt": "2026-11-29T06:11:26.514Z",
+          "checkedAt": "2026-11-29T06:58:01.698Z",
           "status": "ok",
-          "attemptedAt": "2026-11-29T06:11:26.514Z"
+          "attemptedAt": "2026-11-29T06:58:01.698Z"
         }
       ]
     },
@@ -606,9 +620,9 @@
       "notes": [
         "Open Library: Zugang ohne Personal nur mit freigeschaltetem Open-Library-Ausweis für Erwachsene. Die Zustimmung zu den Nutzungsbedingungen ist erforderlich."
       ],
-      "checkedAt": "2026-11-29T06:11:26.547Z",
+      "checkedAt": "2026-11-29T06:58:01.252Z",
       "status": "ok",
-      "attemptedAt": "2026-11-29T06:11:26.547Z",
+      "attemptedAt": "2026-11-29T06:58:01.252Z",
       "extraSources": [
         {
           "kind": "openLibrarySpecialHours",
@@ -629,7 +643,7 @@
           ],
           "checkedAt": "2026-11-25T11:08:38.430Z",
           "status": "error",
-          "attemptedAt": "2026-11-29T06:11:27.083Z",
+          "attemptedAt": "2026-11-29T06:58:01.845Z",
           "error": "Quelle antwortet mit HTTP 404"
         }
       ],
@@ -646,6 +660,6 @@
       ]
     }
   ],
-  "checkedAt": "2026-11-29T06:11:26.547Z",
-  "attemptedAt": "2026-11-29T06:11:27.083Z"
+  "checkedAt": "2026-11-29T06:58:01.424Z",
+  "attemptedAt": "2026-11-29T06:58:01.845Z"
 }
