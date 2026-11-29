@@ -1,10 +1,45 @@
 {
   "items": [
     {
+      "id": "weihnachtskonzert-st-anna-2026-12-20",
+      "eventMatch": "Weihnachtskonzert St. Anna",
+      "sourceURL": "https://www.pr-am-oelbach.de/a_advent2026.html",
+      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "free": false,
+      "regular": {
+        "adultEUR": 12,
+        "childEUR": 6,
+        "childAgeMin": null,
+        "childAgeMax": null,
+        "familyEUR": null,
+        "familyAdults": null,
+        "familyChildren": null,
+        "note": "Der Tarif von 6 Euro gilt für Schülerinnen und Schüler. Die Ankündigung nennt dafür keine Altersgrenze."
+      },
+      "familyPass": {
+        "status": "not-confirmed",
+        "adultEUR": null,
+        "childEUR": null,
+        "familyEUR": null,
+        "note": "Ein Familienpass-Tarif ist für dieses Konzert nicht ausdrücklich bestätigt.",
+        "sourceURL": "https://www.pr-am-oelbach.de/a_advent2026.html",
+        "checkedAt": "2026-11-29T06:08:03.000Z"
+      },
+      "bookingFeeEUR": null,
+      "bookingFeeStatus": "unknown",
+      "note": "Karten sind im Vorverkauf bei der Buchhandlung Pegasus und den Mitwirkenden angekündigt. Buchungsgebühren, Platzarten und freie Plätze sind nicht bestätigt.",
+      "validFrom": "2026-12-20",
+      "validUntil": "2026-12-20",
+      "matchAllTokens": [
+        "weihnachtskonzert",
+        "anna"
+      ]
+    },
+    {
       "id": "ritter-rost-bibliothek-2026-12-02",
       "eventMatch": "Ritter Rost feiert Weihnachten",
       "sourceURL": "https://www.bibliothek.verl.de/de/veranstaltungen/termine/Ritter-Rost-2026-12-02.php",
-      "checkedAt": "2026-11-28T06:10:28Z",
+      "checkedAt": "2026-11-29T06:08:03.000Z",
       "free": false,
       "regular": {
         "adultEUR": null,
@@ -23,7 +58,7 @@
         "familyEUR": null,
         "note": "Ein Familienpass-Tarif ist für diese Aufführung nicht ausdrücklich bestätigt.",
         "sourceURL": "https://www.bibliothek.verl.de/de/veranstaltungen/termine/Ritter-Rost-2026-12-02.php",
-        "checkedAt": "2026-11-28T06:10:28Z"
+        "checkedAt": "2026-11-29T06:08:03.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -40,17 +75,17 @@
       "id": "hobbymarkt-kaunitz-2026-12-05",
       "eventMatch": "Hobbymarkt",
       "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungen/hobbymarkt.html",
-      "checkedAt": "2026-11-28T06:10:28Z",
+      "checkedAt": "2026-11-29T06:08:03.000Z",
       "free": false,
       "regular": {
         "adultEUR": 2.5,
         "childEUR": 0,
         "childAgeMin": null,
-        "childAgeMax": 17,
+        "childAgeMax": null,
         "familyEUR": null,
         "familyAdults": null,
         "familyChildren": null,
-        "note": "Die Stadt nennt 2,50 Euro für Erwachsene und freien Eintritt für Kinder und Jugendliche. Ob auch 18-Jährige freien Eintritt haben, geht aus der Formulierung der Stadt nicht eindeutig hervor."
+        "note": "Die Stadt nennt 2,50 Euro für Erwachsene und freien Eintritt für Kinder und Jugendliche. Eine genaue Altersgrenze ist nicht angegeben."
       },
       "familyPass": {
         "status": "not-confirmed",
@@ -59,7 +94,7 @@
         "familyEUR": null,
         "note": "Die Stadt nennt für diesen Termin keinen gesonderten Familienpass-Tarif.",
         "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungen/hobbymarkt.html",
-        "checkedAt": "2026-11-27T06:07:31Z"
+        "checkedAt": "2026-11-29T06:08:03.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -218,7 +253,7 @@
       "id": "verler-adventsmarkt-2026",
       "eventMatch": "Verler Adventsmarkt",
       "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/verler-adventsmarkt-04-12-2026.html",
-      "checkedAt": "2026-11-28T06:10:28Z",
+      "checkedAt": "2026-11-29T06:08:03.000Z",
       "free": null,
       "regular": {
         "adultEUR": null,
@@ -237,7 +272,7 @@
         "familyEUR": null,
         "note": "Ein konkreter Familienpass-Rabatt für Eintritt oder Einkäufe ist in der offiziellen Ankündigung nicht bestätigt.",
         "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/verler-adventsmarkt-04-12-2026.html",
-        "checkedAt": "2026-11-27T06:07:31Z"
+        "checkedAt": "2026-11-29T06:08:03.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -249,7 +284,7 @@
       "id": "verl-singt-weihnachtslieder-2026",
       "eventMatch": "Verl singt Weihnachtslieder",
       "sourceURL": "https://www.sportclub-verl.de/artikel/116573/weihnachtslieder-aus-mehr-als-3000-kehlen",
-      "checkedAt": "2026-11-28T06:10:28Z",
+      "checkedAt": "2026-11-29T06:08:03.000Z",
       "free": false,
       "regular": {
         "adultEUR": 5,
@@ -268,7 +303,7 @@
         "familyEUR": null,
         "note": "Kein konkreter Familienpass-Tarif für dieses Weihnachtssingen bestätigt. Die allgemeinen Kulturförderregeln belegen für sich keinen buchbaren Rabatt dieses Veranstalters.",
         "sourceURL": "https://www.sportclub-verl.de/weihnachtssingen",
-        "checkedAt": "2026-11-26T06:05:12.496Z"
+        "checkedAt": "2026-11-29T06:08:03.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -296,7 +331,7 @@
             "familyEUR": null,
             "note": "Kein konkreter Familienpass-Tarif für dieses Weihnachtssingen bestätigt. Die allgemeinen Kulturförderregeln belegen für sich keinen buchbaren Rabatt dieses Veranstalters.",
             "sourceURL": "https://www.sportclub-verl.de/weihnachtssingen",
-            "checkedAt": "2026-11-25T06:10:27.528Z"
+            "checkedAt": "2026-11-29T06:08:03.000Z"
           }
         },
         {
@@ -319,7 +354,7 @@
             "familyEUR": null,
             "note": "Kein konkreter Familienpass-Tarif für dieses Weihnachtssingen bestätigt. Die allgemeinen Kulturförderregeln belegen für sich keinen buchbaren Rabatt dieses Veranstalters.",
             "sourceURL": "https://www.sportclub-verl.de/weihnachtssingen",
-            "checkedAt": "2026-11-25T06:10:27.528Z"
+            "checkedAt": "2026-11-29T06:08:03.000Z"
           }
         }
       ],
@@ -331,7 +366,7 @@
       "id": "hallenbad-wasserparcours-2026",
       "eventMatch": "Spielenachmittag im Hallenbad",
       "sourceURL": "https://www.verl.de/freizeit-kultur/sport/hallenbad.html",
-      "checkedAt": "2026-11-28T06:10:28Z",
+      "checkedAt": "2026-11-29T06:08:03.000Z",
       "free": false,
       "regular": {
         "adultEUR": 4,
@@ -350,7 +385,7 @@
         "familyEUR": null,
         "note": "Für Einzelkarten ist kein gesonderter Familienpass-Rabatt bestätigt. Belegt ist ausschließlich die Kombi-Jahresfamilienkarte für 95 Euro statt 190 Euro; diese Jahreskarte ist kein Tagespreis für den Spielenachmittag.",
         "sourceURL": "https://www.verl.de/freizeit-kultur/sport/hallenbad.html",
-        "checkedAt": "2026-11-27T06:07:31Z"
+        "checkedAt": "2026-11-29T06:08:03.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -362,7 +397,7 @@
       "id": "droste-ferien-anmeldestart-2027",
       "eventMatch": "Droste-Haus: Buchungsstart für Ferienangebote 2027 angekündigt",
       "sourceURL": "https://www.droste-haus.de/de/angebote-buchen/",
-      "checkedAt": "2026-11-28T06:10:28Z",
+      "checkedAt": "2026-11-29T06:08:03.000Z",
       "free": null,
       "regular": {
         "adultEUR": null,
@@ -381,7 +416,7 @@
         "familyEUR": null,
         "note": "Auf den Buchungsstart selbst ist kein Eintrittsrabatt anwendbar. Ob ein später veröffentlichter Ferienkurs förderfähig ist, muss für das konkrete Angebot nach den Familienpass-Richtlinien geprüft werden.",
         "sourceURL": "https://www.verl.de/fileadmin/user_upload/Bilder_und_Dateien/02_Wohnen_und_Leben/03_Verl_fuer_Kinder_und_Familien/Angebote_fuer_Eltern/Richtlinien_fuer_den_Familienpass_ab_01.01.2024.pdf",
-        "checkedAt": "2026-11-27T06:07:31Z"
+        "checkedAt": "2026-11-29T06:08:03.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -393,7 +428,7 @@
       "id": "familienkino-rabe-socke-2027",
       "eventMatch": "Verler Familienkino mit Rabe Socke",
       "sourceURL": "https://www.verl.de/aktuelles/verler-familienkino-geht-im-neuen-jahr-weiter.html",
-      "checkedAt": "2026-11-28T06:10:28Z",
+      "checkedAt": "2026-11-29T06:08:03.000Z",
       "free": true,
       "regular": {
         "adultEUR": 0,
@@ -412,7 +447,7 @@
         "familyEUR": null,
         "note": "Der Eintritt ist bereits allgemein kostenlos. Ein Familienpass ist dafür nicht erforderlich; dies ist kein zusätzlicher Rabatt.",
         "sourceURL": "https://www.verl.de/aktuelles/verler-familienkino-geht-im-neuen-jahr-weiter.html",
-        "checkedAt": "2026-11-27T06:07:31Z"
+        "checkedAt": "2026-11-29T06:08:03.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -429,7 +464,7 @@
       "id": "familienkino-checker-tobi-2027",
       "eventMatch": "Verler Familienkino mit Checker Tobi",
       "sourceURL": "https://www.verl.de/aktuelles/verler-familienkino-geht-im-neuen-jahr-weiter.html",
-      "checkedAt": "2026-11-28T06:10:28Z",
+      "checkedAt": "2026-11-29T06:08:03.000Z",
       "free": true,
       "regular": {
         "adultEUR": 0,
@@ -448,7 +483,7 @@
         "familyEUR": null,
         "note": "Der Eintritt ist bereits allgemein kostenlos. Ein Familienpass ist dafür nicht erforderlich; dies ist kein zusätzlicher Rabatt.",
         "sourceURL": "https://www.verl.de/aktuelles/verler-familienkino-geht-im-neuen-jahr-weiter.html",
-        "checkedAt": "2026-11-27T06:07:31Z"
+        "checkedAt": "2026-11-29T06:08:03.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -465,7 +500,7 @@
       "id": "familienkino-bibi-blocksberg-2027",
       "eventMatch": "Verler Familienkino mit Bibi Blocksberg",
       "sourceURL": "https://www.verl.de/aktuelles/verler-familienkino-geht-im-neuen-jahr-weiter.html",
-      "checkedAt": "2026-11-28T06:10:28Z",
+      "checkedAt": "2026-11-29T06:08:03.000Z",
       "free": true,
       "regular": {
         "adultEUR": 0,
@@ -484,7 +519,7 @@
         "familyEUR": null,
         "note": "Der Eintritt ist bereits allgemein kostenlos. Ein Familienpass ist dafür nicht erforderlich; dies ist kein zusätzlicher Rabatt.",
         "sourceURL": "https://www.verl.de/aktuelles/verler-familienkino-geht-im-neuen-jahr-weiter.html",
-        "checkedAt": "2026-11-27T06:07:31Z"
+        "checkedAt": "2026-11-29T06:08:03.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -504,7 +539,7 @@
         "Flohmarkt in und an der Schützenhalle"
       ],
       "sourceURL": "https://www.marktcom.de/veranstaltung/verler-schuetzenhalle-drinnen-und-draussen-33415-verl?term_id=1172064",
-      "checkedAt": "2026-11-28T06:10:28Z",
+      "checkedAt": "2026-11-29T06:08:03.000Z",
       "free": true,
       "regular": {
         "adultEUR": 0,
@@ -523,7 +558,7 @@
         "familyEUR": null,
         "note": "Der Eintritt ist allgemein kostenlos. Ein zusätzlicher Familienpass-Tarif ist für diesen Besuch nicht erforderlich und nicht gesondert bestätigt.",
         "sourceURL": "https://www.marktcom.de/veranstaltung/verler-schuetzenhalle-drinnen-und-draussen-33415-verl?term_id=1172064",
-        "checkedAt": "2026-11-27T06:07:31Z"
+        "checkedAt": "2026-11-29T06:08:03.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -566,7 +601,7 @@
       "id": "familienkino-schule-magischen-tiere-4-2027",
       "eventMatch": "Verler Familienkino: Die Schule der magischen Tiere 4",
       "sourceURL": "https://www.verl.de/aktuelles/verler-familienkino-geht-im-neuen-jahr-weiter.html",
-      "checkedAt": "2026-11-28T06:10:28Z",
+      "checkedAt": "2026-11-29T06:08:03.000Z",
       "free": true,
       "regular": {
         "adultEUR": 0,
@@ -585,7 +620,7 @@
         "familyEUR": null,
         "note": "Der Eintritt ist bereits allgemein kostenlos. Ein Familienpass ist dafür nicht erforderlich; dies ist kein zusätzlicher Rabatt.",
         "sourceURL": "https://www.verl.de/aktuelles/verler-familienkino-geht-im-neuen-jahr-weiter.html",
-        "checkedAt": "2026-11-27T06:07:31Z"
+        "checkedAt": "2026-11-29T06:08:03.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -604,7 +639,7 @@
       "id": "adventskonzert-verl-harmoniker-2026-11-29",
       "eventMatch": "Adventskonzert der Verl Harmoniker",
       "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/adventskonzert-der-verl-harmoniker-29-11-2026.html",
-      "checkedAt": "2026-11-28T06:10:28Z",
+      "checkedAt": "2026-11-29T06:08:03.000Z",
       "free": true,
       "regular": {
         "adultEUR": 0,
@@ -623,7 +658,7 @@
         "familyEUR": null,
         "note": "Der Eintritt ist für alle frei. Ein Familienpass ist dafür nicht erforderlich.",
         "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/adventskonzert-der-verl-harmoniker-29-11-2026.html",
-        "checkedAt": "2026-11-27T06:07:31Z"
+        "checkedAt": "2026-11-29T06:08:03.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -635,7 +670,7 @@
       "id": "antikmarkt-ostwestfalenhalle-2026-11-28",
       "eventMatch": "Antikmarkt",
       "sourceURL": "https://www.eventtime-otto.de/antikmarkt-verl-kaunitz/",
-      "checkedAt": "2026-11-28T06:10:28Z",
+      "checkedAt": "2026-11-29T06:08:03.000Z",
       "free": false,
       "regular": {
         "adultEUR": 5,
@@ -654,18 +689,18 @@
         "familyEUR": null,
         "note": "Ein eigener Tarif für den Verler Familienpass ist beim Veranstalter nicht bestätigt.",
         "sourceURL": "https://www.eventtime-otto.de/antikmarkt-verl-kaunitz/",
-        "checkedAt": "2026-11-27T06:07:31Z"
+        "checkedAt": "2026-11-29T06:08:03.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
       "note": "Der Preis bezieht sich auf den Besuch. Standpreise und Zuschläge für Ausstellende gelten getrennt. Buchungsgebühren für den Besuch sind nicht bestätigt.",
       "validFrom": "2026-11-28",
-      "validUntil": "2026-11-28"
+      "validUntil": "2026-11-29"
     }
   ],
   "familyPassInfo": {
     "sourceURL": "https://www.verl.de/wohnen-leben/angebote-fuer-eltern/familienpass.html",
     "description": "Die Stadt verweist auf ihre Familienpass-Richtlinien ab 1. Januar 2024. Vergünstigungen gelten je nach Angebot und Berechtigung. Es gibt keinen pauschalen Rabatt auf sämtliche Veranstaltungen. Die Regeln nennen unter anderem Vereinsangebote für berechtigte Kinder, bestimmte Gruppen- und Musikkurse, ausgewählte Kulturveranstaltungen sowie Angebote der Bibliothek. Bedingungen, Fördergrenzen, vorrangige Leistungen und Fristen sind zu beachten. Ein Familienpass-Rabatt wird hier nur bei einem konkret belegten Tarif angezeigt; allgemein kostenloser Eintritt wird gesondert benannt.",
-    "checkedAt": "2026-11-28T06:12:52Z"
+    "checkedAt": "2026-11-29T06:08:03.000Z"
   }
 }
