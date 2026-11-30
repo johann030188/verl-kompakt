@@ -9,17 +9,23 @@ export function parseSchoolHolidays(html,checkedAt=new Date().toISOString()){
  if(items.length<10)throw Error('Ferienordnung nicht vollständig auswertbar');return {items:[...new Map(items.map(i=>[i.id,i])).values()].sort((a,b)=>a.date.localeCompare(b.date)),sourceURL:FAMILY_URLS.holidays,checkedAt};
 }
 export async function schoolHolidays(){return parseSchoolHolidays(await getText(FAMILY_URLS.holidays));}
-export async function familyRegistration(){
- const [offers,booking]=await Promise.all([getText(FAMILY_URLS.holidayOffers),getText(FAMILY_URLS.droste)]),text=txt(dom(offers)),b=txt(dom(booking));
- if(!/Ferienangebote|Ferienworkshops/.test(text)||!/(Kursprogramm|Kurse buchen)/.test(b))throw Error('Ferien-/Buchungsseite nicht eindeutig auswertbar');
- const checkedAt=new Date().toISOString(),items=[];const m=text.match(/Oster- und Sommerferien (20\d{2}).*?ab dem (\d{2})\.(\d{2})\.(\d{2,4}) buchbar/);
- const bookingNotice=/Online-Anmeldung.*?(?:nicht möglich|unmöglich)|Anmelden nur per E-Mail oder telefonisch/i.test(b)?'Anmeldung laut aktueller Programmseite derzeit nur per Telefon oder E-Mail. Teilnahme und Plätze direkt beim Droste-Haus prüfen.':'Anmeldeweg und verfügbare Plätze auf der aktuellen Programmseite prüfen.';
- if(m){const year=m[4].length===2?'20'+m[4]:m[4];items.push({id:'droste-ferien-anmeldestart-'+m[1],title:'Droste-Haus: angekündigter Anmeldestart für Oster- und Sommerferien '+m[1],date:`${year}-${m[3]}-${m[2]}`,endDate:`${year}-${m[3]}-${m[2]}`,type:'Anmeldung',source:'Droste-Haus',sourceURL:FAMILY_URLS.holidayOffers,note:bookingNotice,checkedAt});}
+export function parseDrosteRegistration(offers,booking,checkedAt=new Date().toISOString()){
+ const text=txt(dom(offers)),b=txt(dom(booking));
+ if(!/Ferienangebote|Ferienworkshops/i.test(text)||!/(Kursprogramm|Kurse buchen)/i.test(b))throw Error('Ferien-/Buchungsseite nicht eindeutig auswertbar');
+ const items=[],m=text.match(/Oster- und Sommerferien\s+(20\d{2})[^.!?]{0,120}?ab dem\s+(\d{1,2})\.(\d{1,2})\.(20\d{2}|\d{2})\s*(?:um\s+(\d{1,2})(?:[:.](\d{2}))?\s*Uhr\s*)?buchbar/i);
+ const bookingNotice='Den Anmeldeweg bitte im zum Angebot gehörenden Jahresprogramm prüfen. Freie Plätze bestätigt nur das Droste-Haus.';
+ if(m){const year=m[4].length===2?'20'+m[4]:m[4],date=year+'-'+m[3].padStart(2,'0')+'-'+m[2].padStart(2,'0'),time=m[5]?m[5].padStart(2,'0')+':'+(m[6]||'00'):undefined;
+  items.push({id:'droste-ferien-anmeldestart-'+m[1],title:'Droste-Haus: angekündigter Anmeldestart für Oster- und Sommerferien '+m[1],date,endDate:date,time,type:'Anmeldung',source:'Droste-Haus',sourceURL:FAMILY_URLS.holidayOffers,note:'Das Anmeldeformular steht laut Droste-Haus beim jeweiligen Angebot im Programm. Ein Platz ist erst nach Bestätigung durch den Anbieter sicher.',checkedAt});
+ }
  return {items,sourceURL:FAMILY_URLS.holidayOffers,checkedAt,bookingNotice,bookingURL:FAMILY_URLS.droste};
+}
+export async function familyRegistration(){
+ const [offers,booking]=await Promise.all([getText(FAMILY_URLS.holidayOffers),getText(FAMILY_URLS.droste)]);
+ return parseDrosteRegistration(offers,booking);
 }
 
 export async function drosteCheck(){
  const html=await getText(FAMILY_URLS.droste),text=txt(dom(html));if(!/Kursprogramm|Kurse buchen/.test(text))throw Error('Droste-Programmseite nicht auswertbar');
  const programLinks=all(dom(html),n=>n.tag==='a'&&/canva\.link|canva\.com\/design/.test(n.attrs.href||'')).map(n=>({title:txt(n),url:n.attrs.href}));
- return {checkedAt:new Date().toISOString(),sourceURL:FAMILY_URLS.droste,programLinks,bookingNotice:/Anmelden nur per E-Mail oder telefonisch|Online-Anmeldung.*?nicht möglich/i.test(text)?'Anmeldung derzeit nur per Telefon oder E-Mail.':'Anmeldeweg auf der aktuellen Programmseite prüfen.'};
+ return {checkedAt:new Date().toISOString(),sourceURL:FAMILY_URLS.droste,programLinks,bookingNotice:'Anmeldeweg im jeweiligen Jahresprogramm prüfen.'};
 }

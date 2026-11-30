@@ -1,9 +1,10 @@
 import React,{useEffect,useState} from 'react';
-import {ArrowUpRight,Car,Check,ClipboardList,Home,Info,RotateCcw} from 'lucide-react';
+import {ArrowUpRight,Car,Check,ClipboardList,Gift,Home,Info,RotateCcw} from 'lucide-react';
 import {MARKET_STORAGE_KEY,DEFAULT_RENT,DEFAULT_CAR,normalizeRent,normalizeCar,rentSearchLinks,carSearchLinks} from './market-utils.mjs';
+import {LIBRARY,LOCAL_MARKET,giftsSearch} from './discovery.mjs';
 const readProfile=()=>{try{const value=JSON.parse(localStorage.getItem(MARKET_STORAGE_KEY)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{}}catch{return {}}};
 export default function Market({query=''}:{query?:string}){
- const [initial]=useState(readProfile),[tab,setTab]=useState<'rent'|'car'>(/auto|wagen|fahrzeug/i.test(query)?'car':'rent');
+ const [initial]=useState(readProfile),[tab,setTab]=useState<'local'|'rent'|'car'>(/auto|wagen|fahrzeug/i.test(query)?'car':/miet|wohn|immobil/i.test(query)?'rent':'local'),[keyword,setKeyword]=useState('');
  const [rent,setRent]=useState(()=>normalizeRent(initial.rent)),[car,setCar]=useState(()=>normalizeCar(initial.car)),[storageOK,setStorageOK]=useState(true);
  useEffect(()=>{try{localStorage.setItem(MARKET_STORAGE_KEY,JSON.stringify({rent,car}));setStorageOK(true)}catch{setStorageOK(false)}},[rent,car]);
  useEffect(()=>{if(/auto|wagen|fahrzeug/i.test(query))setTab('car');else if(/miet|wohn|immobil/i.test(query))setTab('rent')},[query]);
@@ -11,8 +12,17 @@ export default function Market({query=''}:{query?:string}){
  const links=tab==='rent'?rentSearchLinks(rent):carSearchLinks(car);
  function reset(){if(tab==='rent')setRent({...DEFAULT_RENT});else setCar({...DEFAULT_CAR})}
  return <div className="market-section">
-  <div className="market-intro"><span className="eyebrow">Börse Verl</span><h2>Deine Suche. Direkt beim Anbieter.</h2><p>Kostenlose Suchweiterleitungen mit deinem Profil. Die aktuellen Angebote öffnen auf der jeweiligen Originalseite.</p><p className="source-note"><Info size={17}/>Keine zusammengeführte Livebörse. Die App zeigt keine unbestätigten Angebote oder Verfügbarkeiten.</p></div>
-  <div className="market-tabs" role="tablist" aria-label="Art der Suche"><button id="market-rent-tab" role="tab" aria-selected={tab==='rent'} aria-controls="market-panel" className={tab==='rent'?'active':''} onClick={()=>setTab('rent')}><Home size={20}/>Mieten</button><button id="market-car-tab" role="tab" aria-selected={tab==='car'} aria-controls="market-panel" className={tab==='car'?'active':''} onClick={()=>setTab('car')}><Car size={20}/>Autos</button></div>
+
+  <div className="market-tabs" role="tablist" aria-label="Art der Suche"><button id="market-local-tab" role="tab" aria-selected={tab==='local'} aria-controls="market-panel" className={tab==='local'?'active':''} onClick={()=>setTab('local')}><Gift size={20}/>Finden & Teilen</button><button id="market-rent-tab" role="tab" aria-selected={tab==='rent'} aria-controls="market-panel" className={tab==='rent'?'active':''} onClick={()=>setTab('rent')}><Home size={20}/>Mieten</button><button id="market-car-tab" role="tab" aria-selected={tab==='car'} aria-controls="market-panel" className={tab==='car'?'active':''} onClick={()=>setTab('car')}><Car size={20}/>Autos</button></div>
+  {tab==='local'?<section id="market-panel" role="tabpanel" aria-labelledby="market-local-tab" className="market-local">
+   <div className="market-provider-grid">
+    <article className="market-provider"><h3>Zu verschenken</h3><p>Kostenlose Dinge in Verl suchen, zum Beispiel Kinderbücher, Spiele oder Möbel.</p>
+     <form className="market-discovery-form" onSubmit={e=>{e.preventDefault();window.open(giftsSearch(keyword),'_blank','noopener,noreferrer')}}><label>Suchwort (optional)<input type="search" maxLength={80} value={keyword} onChange={e=>setKeyword(e.target.value)} placeholder="z. B. Kinderbücher"/></label><button className="primary-button" type="submit">Kostenlose Angebote suchen <ArrowUpRight size={17}/></button></form>
+    </article>
+    <article className="market-provider"><h3>Leihen & Tauschen</h3><p>Die Verler Bibliothek leiht mit gültigem Ausweis auch Alltagsgegenstände, Spiele und Geräte aus. Tauschinserate findest du bei Kleinanzeigen.</p><a className="text-button" href={LIBRARY.lending} target="_blank" rel="noreferrer">Bibliothek der Dinge <ArrowUpRight size={17}/></a><a className="text-button" href={LOCAL_MARKET.swap} target="_blank" rel="noreferrer">Tauschangebote in Verl <ArrowUpRight size={17}/></a><a className="text-button" href={LOCAL_MARKET.books} target="_blank" rel="noreferrer">Offener Bücherschrank am Bühlbusch <ArrowUpRight size={17}/></a></article>
+    <article className="market-provider"><h3>Günstig gebraucht</h3><p>Gebrauchtes Spielzeug bis 25 € in Verl entdecken. Zustand, Preis und Abholung prüfst du im Original.</p><a className="text-button" href={LOCAL_MARKET.used} target="_blank" rel="noreferrer">Spielzeug bis 25 € in Verl <ArrowUpRight size={17}/></a><a className="text-button" href={LOCAL_MARKET.secondhand} target="_blank" rel="noreferrer">Pro Arbeit · Secondhand in Verl <ArrowUpRight size={17}/></a></article>
+   </div><p className="source-note"><Info size={17}/>Die Links öffnen die Originalsuche. Verl kompakt speichert keine fremden Inserate und bestätigt keine Verfügbarkeit.</p>
+  </section>:<>
   <section className="market-profile" id="market-panel" role="tabpanel" aria-labelledby={tab==='rent'?'market-rent-tab':'market-car-tab'}>
    <div className="section-heading"><div><span className="eyebrow">Dein Suchprofil</span><h3>{tab==='rent'?'Wohnen in Verl':'Ein Familienauto finden'}</h3></div><button className="text-button" onClick={reset}><RotateCcw size={16}/>Profil zurücksetzen</button></div>
    {tab==='rent'?<>
@@ -32,5 +42,6 @@ export default function Market({query=''}:{query?:string}){
   <div className="section-heading"><div><span className="eyebrow">Originalquellen öffnen</span><h3>Beim Anbieter suchen</h3></div></div>
   <div className="market-provider-grid">{links.map((link:any)=><article className="market-provider" key={link.id}><h3 data-no-translate>{link.name}</h3><p>{link.coverage}</p><div className="market-manual"><strong>Noch im Original prüfen</strong><p>{link.manual}</p></div><a className="primary-button" href={link.url} target="_blank" rel="noreferrer">Beim Anbieter suchen <ArrowUpRight size={17}/></a></article>)}</div>
   <p className="source-note">Suchweiterleitungen geprüft am <span data-no-translate>17.11.2026</span>. Portale können ihre Suchfilter ändern, zusätzliche Angebote einblenden oder eine Anmeldung verlangen. Keine Anmeldung oder kostenpflichtige Leistung wird durch diese App ausgelöst.</p>
+  </>}
  </div>
 }

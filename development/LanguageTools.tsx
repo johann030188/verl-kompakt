@@ -1,13 +1,14 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {Languages,ArrowUpRight,X,Info} from 'lucide-react';
 import reviewed from './ui-ru.json';
+import discoveryTranslations from './discovery-ru.json';
 import {setLanguage,setTranslations,translateDocument,translatedSiteURL} from './language.mjs';
 export default function LanguageTools({language,onChange,onReady}:any){
  const [pack,setPack]=useState<any>(null),[loadState,setLoadState]=useState('idle'),[info,setInfo]=useState(false),[external,setExternal]=useState<any>(null);const translator=useRef<any>(null),modal=useRef<HTMLDialogElement>(null);
  useEffect(()=>{let alive=true;async function load(){try{const u=new URL('russian.json',location.href);u.searchParams.set('t',String(Date.now()));const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error();const d:any=await r.json();if(!d.translations||d.target!=='ru')throw Error();if(alive){setPack(d);setLoadState('ready');try{localStorage.setItem('verl-russian-cache',JSON.stringify(d))}catch{}}}catch{if(alive)setLoadState('error')}}
   if(language==='ru'){try{const saved=JSON.parse(localStorage.getItem('verl-russian-cache')||'null');if(saved?.target==='ru')setPack(saved)}catch{}setLoadState('loading');load();const t=setInterval(load,60000);return()=>{alive=false;clearInterval(t)}}return()=>{alive=false};
  },[language]);
- useEffect(()=>{setLanguage(language);setTranslations({...pack?.translations,...reviewed});if(!translator.current)translator.current=translateDocument();else translator.current.apply();onReady?.();},[language,pack]);
+ useEffect(()=>{setLanguage(language);setTranslations({...pack?.translations,...reviewed,...discoveryTranslations});if(!translator.current)translator.current=translateDocument();else translator.current.apply();onReady?.();},[language,pack]);
  useEffect(()=>()=>translator.current?.stop(),[]);
  useEffect(()=>{if((info||external)&&modal.current&&!modal.current.open)modal.current.showModal();if(!info&&!external&&modal.current?.open)modal.current.close()},[info,external]);
  useEffect(()=>{function intercept(e:any){if(language!=='ru'||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest?.('a[href]');if(!a||a.closest('[data-no-translate]')||a.hasAttribute('download'))return;let u;try{u=new URL(a.href)}catch{return}if(!/^https?:$/.test(u.protocol)||u.origin===location.origin||u.hostname==='translate.google.com')return;e.preventDefault();setExternal({url:u.href,title:a.textContent?.trim()||u.hostname,pdf:/\.(?:pdf|jpe?g|png|webp|gif|svg)(?:\?|$)/i.test(u.href)});}document.addEventListener('click',intercept,true);return()=>document.removeEventListener('click',intercept,true)},[language]);

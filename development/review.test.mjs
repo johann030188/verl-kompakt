@@ -1,0 +1,42 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {eventIdentity,eventSettingOf,featuredEvents,featuredEventKeys,matchesEventExtras,upcomingEvent} from './event-catalog.mjs';
+import {giftsSearch,LOCAL_MARKET} from './discovery.mjs';
+import {searchApp} from './app-search.mjs';
+import {rankTopics} from './city-search.mjs';
+import {parseDrosteRegistration} from '../family-sources.mjs';
+const read=name=>JSON.parse(readFileSync(new URL('../'+name+'.json',import.meta.url)));
+test('Anmeldestart mit oder ohne Uhrzeit, kein globaler Telefonhinweis',()=>{
+ for(const [suffix,expected] of [['',undefined],[' um 7 Uhr','07:00'],[' um 07:30 Uhr','07:30']]){
+  const parsed=parseDrosteRegistration('<p>Die Ferienangebote für die Oster- und Sommerferien 2027 sind ab dem 01.12.26'+suffix+' buchbar!</p>','<p>Kursprogramm: Für 2026: Anmelden nur per E-Mail oder telefonisch!</p>');
+  assert.equal(parsed.items[0].date,'2026-12-01');assert.equal(parsed.items[0].time,expected); assert.doesNotMatch(parsed.bookingNotice,/telefonisch/);
+ }
+});
+test('Stadt-Treffer zuerst, passende Bibliothekslinks und keine generischen Familienpass-Termine',()=>{
+ const data={...read('live'),eventTips:read('event-tips')};
+ assert.equal(rankTopics('Familienpass',data.citySearch.topics)[0].id,'service-75');
+ assert.ok(searchApp('Bibliothek Katalog',data,'2026-11-30').some(r=>r.id==='library-catalog'));
+ assert.ok(!searchApp('Familienpass',data,'2026-11-30').some(r=>r.section==='events'&&!/familienpass/i.test(r.title+r.aliases)));
+});
+test('Endzeit, eindeutige Orte und nur bestätigter Gratiseintritt',()=>{
+ assert.equal(upcomingEvent({date:'2026-11-30',endTime:'17:00'},'2026-11-30','17:00'),false);
+ assert.equal(upcomingEvent({date:'2026-11-30',time:'17:00'},'2026-11-30','18:00'),true);
+ assert.equal(eventSettingOf({location:'Bibliothek Verl'}),'indoor');
+ assert.equal(eventSettingOf({location:'Sportanlage'}),'');
+ const data={eventPrices:{items:[{id:'one',free:true},{id:'two',free:false}]}};
+ assert.equal(matchesEventExtras({id:'one'},data,true,''),true);
+ assert.equal(matchesEventExtras({id:'two'},data,true,''),false);
+ assert.equal(matchesEventExtras({id:'unknown'},data,true,''),false);
+});
+test('Mehrfachtermine werden bei identischer Quelle oder Titel abgeglichen',()=>{
+ const t={title:'Verler Adventsmarkt',sourceURL:'https://example.test/a',dates:[{date:'2026-12-05'},{date:'2026-12-06'}]};
+ const tips=featuredEvents({eventTips:{items:[t]}},'2026-12-05','11:00');
+ const keys=featuredEventKeys(tips);
+ assert.ok(eventIdentity({title:'VERLER ADVENTSMARKT',date:'2026-12-06'}).some(key=>keys.has(key)));
+ assert.ok(!eventIdentity({title:t.title,date:'2026-12-07'}).some(key=>keys.has(key)));
+});
+test('Angebotssuche bleibt auf der verifizierten Kleinanzeigen-Rubrik in Verl',()=>{
+ assert.equal(giftsSearch(''),LOCAL_MARKET.free);
+ assert.equal(giftsSearch('Kinderbücher'),LOCAL_MARKET.free.replace('/c192','/kinderb%C3%BCcher/k0c192'));
+});

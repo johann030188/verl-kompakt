@@ -1,3 +1,4 @@
+import {LIBRARY} from './discovery.mjs';
 import {combinedEvents} from './event-catalog.mjs';
 import {matchesSearch,citySearchTerm} from './language.mjs';
 import {relevantToAudience} from './local-guide-utils.mjs';
@@ -7,14 +8,18 @@ export function appSearchRecords(data={},today=''){
  for(const x of data.articles||[])add('Nachrichten','today',x,x.summary);
  for(const x of data.openingHours?.items||[])add('Öffnungszeiten','openings',x,x.address,'Öffnungszeiten geöffnet wann '+(x.category||'')+' '+(x.title.includes('Marienstraße')?'Abfallhof Müllhof Gartenabfälle Laub':'')+(x.title.includes('Wertstoffhof')?' Abfallhof Müllhof Recycling Sperrmüll':''));
  for(const x of data.restaurants?.items||[])add('Restaurants','restaurants',x,[x.cuisine,x.address].join(' · '),'Restaurant Essen Speisekarte Lieferung Lieferdienst Abholung '+(x.delivery?.available?'liefert':''));
- for(const x of combinedEvents(data))if(!today||x.date>=today)add('Veranstaltungen','events',x,[x.date,x.time,x.location].filter(Boolean).join(' · '),'Termine Eintritt Familienpass '+(x.provider||'')+' '+(x.ageLabel||'')+' '+(x.description||''));
- for(const x of data.eventTips?.items||[])if(!x.validUntil||!today||x.validUntil>=today)add('Veranstaltungen','events',x,x.description,'besondere Termine Eintritt Familienpass');
+ for(const x of combinedEvents(data))if(!today||x.date>=today)add('Veranstaltungen','events',x,[x.date,x.time,x.location].filter(Boolean).join(' · '),'Termine '+(x.provider||'')+' '+(x.ageLabel||'')+' '+(x.description||''));
+ for(const x of data.eventTips?.items||[])if(!x.validUntil||!today||x.validUntil>=today)add('Veranstaltungen','events',x,x.description,'besondere Termine');
  for(const x of data.droste?.offers||[])add('Kinderangebote','family',x,[x.ageLabel,x.category].filter(Boolean).join(' · '),'Droste Haus Kurse Kinder Familie');
  for(const group of [data.tvSports,data.tvCourses])for(const x of group?.offers||[])add('Kinderangebote','family',x,[x.ageLabel,x.category].filter(Boolean).join(' · '),'TV Verl Sport Kinder Familie');
  for(const [i,x] of (data.poolCourses?.courses||[]).entries())add('Schwimmkurse','pools',{...x,id:x.id||'pool-course-'+i,title:x.name||x.title},'Offizielle Schwimm- und Aquakurse.','Schwimmen Schwimmkurs Kurs Hallenbad Freibad Aqua');
  for(const x of data.familyGuide?.outings||[])add('Ausflüge','outings',x,x.description,'Ausflug Spielplatz Freizeit Familie '+x.setting);
  for(const x of data.familyGuide?.help||[])add('Hilfe','help',x,x.description,'Notdienst Bereitschaft Hilfe');
  add('Abfall','waste',{id:'waste',title:'Dein Abfallkalender'},'Straße, Tonnen und nächste Abholtermine.','Müll Müllabfuhr Restmüll Bio Kompost Papier Gelbe Tonne Bahnhofstraße');
+ add('Offizieller Link','services',{id:'library',title:'Bibliothek Verl',url:LIBRARY.home},'Website, Öffnungszeiten und Angebote','Bibliothek Bücherei Stadtbücherei');
+ add('Offizieller Link','services',{id:'library-catalog',title:'Bibliothekskatalog',url:LIBRARY.catalog},'Direkt im Bibliotheksbestand suchen','Bibliothek Katalog Bücherei OPAC Buch Medien');
+ add('Offizieller Link','services',{id:'library-lending',title:'Bibliothek der Dinge',url:LIBRARY.lending},'Offizielle VERLeihbar','Bibliothek leihen Werkzeug Spiele VERLeihbar');
+ add('Suchbereich','market',{id:'finding',title:'Finden & Teilen'},'Zu verschenken, leihen, tauschen und günstig gebraucht finden','Kostenlose Angebote gratis verschenk Kleinanzeigen Börse');
  add('Suchbereich','market',{id:'miete',title:'Mietwohnungen in Verl'},'Dein Mietprofil und vorbereitete Originalsuche.','Miete Wohnung Immobilien Haus Garten Warmmiete');
  add('Suchbereich','market',{id:'autos',title:'Autos in und um Verl'},'Dein Autoprofil mit Privat- und Händlerangeboten.','Auto Fahrzeug Gebrauchtwagen Börse');
  add('Suchbereich','saved-events',{id:'saved-events',title:'Gemerkte Veranstaltungen'},'Deine Termine und Kalenderexport.','Merkliste merken Termine Kalender');
