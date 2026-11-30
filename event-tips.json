@@ -1,6 +1,28 @@
 {
   "items": [
     {
+      "id": "nikolauskutschfahrt-verler-westen-2026-12-06",
+      "title": "Nikolauskutschfahrt durch den Verler Westen",
+      "eventTitle": "Nikolauskutschfahrt durch den Verler Westen",
+      "date": "2026-12-06",
+      "time": "16:30",
+      "dates": [
+        {
+          "date": "2026-12-06",
+          "time": "16:30",
+          "endTime": "18:00"
+        }
+      ],
+      "location": "Verler Westen",
+      "description": "Am Sonntag, 6. Dezember 2026, fährt der Nikolaus auf Einladung des Bürgervereins Verler Westen in einer Kutsche durch das Viertel. Die erste Runde ist ab etwa 16:30 Uhr angekündigt, die zweite ab etwa 17:15 Uhr. Die Stadt nennt 18:00 Uhr als Veranstaltungsende.",
+      "audience": "Familien und Interessierte im Verler Westen",
+      "assessment": "Unsere Einschätzung: Wer die Kutsche sehen möchte, kann sich anhand der veröffentlichten Strecken einen passenden Abschnitt aussuchen.",
+      "caution": "Die Startzeiten der Runden sind ungefähre Angaben. Die Ankündigung nennt keine Preise oder Mitfahrmöglichkeit.",
+      "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/nikolauskutschfahrt-durch-den-verler-westen-06-12-2026.html",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "validUntil": "2026-12-06"
+    },
+    {
       "id": "kaunitzer-weihnachtsmarkt-2026-12-12",
       "title": "Weihnachtsmarkt am Sportplatz in Kaunitz",
       "eventTitle": "Kaunitzer Weihnachtsmarkt",
@@ -20,7 +42,7 @@
       "assessment": "Unsere Einschätzung: Der Sonntag bietet sich für Familien an, die den Nikolaus und das Jugendorchester erleben möchten.",
       "caution": "Die Stadt nennt keine Schlusszeiten des Markts, Eintrittspreise oder Preise für die Kindereisenbahn.",
       "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/kaunitzer-weihnachtsmarkt-12-12-2026.html",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "validUntil": "2026-12-13"
     },
     {
@@ -35,7 +57,7 @@
       "assessment": "Unsere Einschätzung: Der Termin eignet sich für Familien, die ein kurzes Adventsprogramm im Freien suchen.",
       "caution": "Die Ankündigung nennt keine Schlusszeit, Preise oder Anmeldebedingungen.",
       "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/weihnachtssingen-mit-da-chor-kaunitz-06-12-2026.html",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "validUntil": "2026-12-06"
     },
     {
@@ -50,7 +72,7 @@
       "assessment": "Unsere Einschätzung: Das Konzert bietet sich für alle an, die am vierten Advent verschiedene Verler Musikgruppen an einem Abend hören möchten.",
       "caution": "Karten kosten 12 Euro für Erwachsene und 6 Euro für Schülerinnen und Schüler. Altersgrenzen für den Schülertarif, Schlusszeit und freie Plätze sind nicht bestätigt.",
       "sourceURL": "https://www.pr-am-oelbach.de/a_advent2026.html",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "validUntil": "2026-12-20"
     },
     {
@@ -66,7 +88,7 @@
       "assessment": "Unsere Einschätzung: Die Mischung aus Musik, Geschichte und Mitmachen kann für Kinder reizvoll sein, die Aufführungen gern aktiv verfolgen.",
       "caution": "Karten kosten 5 Euro und werden an der Servicetheke verkauft. Bei verbindlicher Reservierung sollen die Karten innerhalb einer Woche abgeholt werden. Freie Plätze sind nicht bestätigt.",
       "sourceURL": "https://www.bibliothek.verl.de/de/veranstaltungen/termine/Ritter-Rost-2026-12-02.php",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "validUntil": "2026-12-02",
       "additionalSourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/ritter-rost-feiert-weihnachten-02-12-2026.html"
     },
@@ -86,7 +108,7 @@
       "assessment": "Unsere Einschätzung: Für Familien interessant, die gemeinsam über einen Markt bummeln und Tiere sehen möchten.",
       "caution": "Welche Tiere und Waren am 5. Dezember angeboten werden, geht aus der städtischen Ankündigung nicht im Einzelnen hervor.",
       "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungen/hobbymarkt.html",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "validUntil": "2026-12-05"
     },
     {
@@ -135,7 +157,7 @@
       "assessment": "Unsere Einschätzung: Ein guter Einstieg für Kinder, die Englisch beim Zuhören kennenlernen möchten.",
       "caution": "Der städtische Kalendereintrag nennt keine Teilnahmegebühr, Anmeldepflicht oder verfügbaren Plätze.",
       "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/vorlesen-in-englischer-sprache-17-12-2026.html",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "validUntil": "2027-06-24"
     },
     {
@@ -164,7 +186,7 @@
       "assessment": "Lohnt sich für einen gemeinsamen Adventsbummel und zum Unterstützen örtlicher Vereine. Wer ein festes Kinderprogramm sucht, sollte vorher das aktuelle Programm prüfen.",
       "caution": "Die Stadt nennt keine Eintrittspreise. Laut SC Verl bekommen Personen mit einer Eintrittskarte für das Weihnachtssingen am 6. Dezember vor dem Singen 1 Euro Rabatt an einem Stand ihrer Wahl.",
       "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/verler-adventsmarkt-04-12-2026.html",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "validUntil": "2026-12-06",
       "priority": 10,
       "additionalSourceURL": "https://www.sportclub-verl.de/weihnachtssingen"
@@ -181,7 +203,7 @@
       "caution": "Am 19. November meldete der SC Verl ausverkaufte Sitzplätze und bot noch Stehplatzkarten an. Die Stadt und die Veranstaltungsseite nennen 16:45 Uhr als Einlass, die Vereinsmeldung vom 19. November nennt 16:30 Uhr. Den Einlass und freie Plätze bitte im offiziellen Ticketshop prüfen. Ein Familienpass-Tarif ist nicht bestätigt.",
       "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/verl-singt-weihnachtslieder-in-der-sportclub-arena-06-12-2026.html",
       "bookingURL": "https://www.sportclub-verl.de/ticketshop",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "validUntil": "2026-12-06",
       "endTime": "19:00"
     },
@@ -206,7 +228,7 @@
       "assessment": "Ein passender Freizeittipp für Kinder mit Freude an Bewegung im Wasser. Für ruhiges Bahnenschwimmen ist dieser Zeitraum weniger geeignet.",
       "caution": "Die Stadt weist auf eingeschränkten regulären Schwimmbetrieb hin. Eine feste Altersuntergrenze und ein gesonderter Parcourszuschlag sind nicht veröffentlicht.",
       "sourceURL": "https://www.verl.de/freizeit-kultur/sport/hallenbad.html",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "validUntil": "2026-12-19"
     },
     {
@@ -220,35 +242,8 @@
       "caution": "Laut Droste-Haus führt der Link beim jeweiligen Angebot zum Anmeldeformular. Ob ein Platz vergeben wird, teilt der Anbieter per E-Mail mit. Für restliche Angebote 2026 gilt weiterhin die Anmeldung per E-Mail oder Telefon.",
       "sourceURL": "https://www.droste-haus.de/de/angebote-buchen/",
       "bookingURL": "https://www.droste-haus.de/de/angebote-buchen/",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "validUntil": "2026-12-01"
-    },
-    {
-      "id": "antikmarkt-ostwestfalenhalle-2026-11-28",
-      "title": "Antikmarkt in der Ostwestfalenhalle",
-      "date": "2026-11-28",
-      "time": "10:00",
-      "dates": [
-        {
-          "date": "2026-11-28",
-          "time": "10:00",
-          "endTime": "17:00"
-        },
-        {
-          "date": "2026-11-29",
-          "time": "10:00",
-          "endTime": "16:30"
-        }
-      ],
-      "location": "Ostwestfalenhalle Kaunitz",
-      "description": "Der Antikmarkt in der Ostwestfalenhalle Kaunitz ist für Samstag, 28. November, und Sonntag, 29. November 2026, angekündigt. Für Samstag nennt die Stadt 10:00–17:00 Uhr, für Sonntag nennt der Veranstalter 10:00–16:30 Uhr.",
-      "audience": "Für Menschen mit Interesse an Antiquitäten und gebrauchten Fundstücken",
-      "assessment": "Unsere Einschätzung: Interessant zum Stöbern; ein bestimmtes Kinderprogramm ist dadurch nicht bestätigt.",
-      "caution": "Der Veranstalter nennt 5,00 Euro regulären Eintritt und freien Eintritt für Kinder unter 12 Jahren. Für 12- bis einschließlich 18-Jährige und Personen mit Schwerbehindertenausweis ist eine Ermäßigung genannt. Deren Höhe und ein Familienpass-Tarif sind nicht bestätigt.",
-      "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/antikmarkt-28-11-2026.html",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
-      "validUntil": "2026-11-29",
-      "additionalSourceURL": "https://www.marktcom.de/veranstaltung/antik-sammlermarkt-kaunitz-in-33415-verl-kaunitz?term_id=1152388"
     },
     {
       "id": "schuetzenhalle-flohmarkt-2026-12-06",
@@ -269,23 +264,8 @@
       "assessment": "Unsere Einschätzung: Eine Möglichkeit zum Stöbern nach gebrauchten Dingen, auch bei unbeständigem Wetter dank der Hallenplätze.",
       "caution": "Der Veranstalter nennt freien Eintritt und kostenloses Parken für Besucher. Standplätze und deren Gebühren sind davon getrennt; Uhrzeiten vor dem Besuch prüfen.",
       "sourceURL": "https://www.marktcom.de/veranstaltung/verler-schuetzenhalle-drinnen-und-draussen-33415-verl?term_id=1172064",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "validUntil": "2026-12-06"
-    },
-    {
-      "id": "adventskonzert-verl-harmoniker-2026-11-29",
-      "title": "Adventskonzert der Verl Harmoniker",
-      "date": "2026-11-29",
-      "time": "17:00",
-      "endTime": "18:15",
-      "location": "Evangelische Kirche Verl, Paul-Gerhardt-Straße 6",
-      "description": "Das Verler Streichorchester spielt am 29. November von 17:00 bis 18:15 Uhr in der Evangelischen Kirche. Auf dem Programm stehen Barock, Klassik und neu arrangierte Weihnachtsmusik. Bei einigen Stücken darf das Publikum mitsingen.",
-      "audience": "Für Menschen, die Streichmusik und Weihnachtslieder mögen",
-      "assessment": "Unsere Einschätzung: Das gemeinsame Mitsingen kann den Konzertbesuch auch für musikinteressierte Kinder abwechslungsreich machen.",
-      "caution": "Der Eintritt ist frei. Der städtische Kalender nennt keine Altersgrenze, Anmeldung oder freien Plätze.",
-      "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/adventskonzert-der-verl-harmoniker-29-11-2026.html",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
-      "validUntil": "2026-11-29"
     },
     {
       "id": "spielzeugmarkt-ostwestfalenhalle-2026-12-27",
@@ -305,7 +285,7 @@
       "assessment": "Unsere Einschätzung: Interessant zum gezielten Suchen und Vergleichen. Ein Mitmachprogramm oder bestimmte Altersgrenzen sind nicht bestätigt.",
       "caution": "Die Stadt nennt den 27. Dezember 2026 von 10:00 bis 16:00 Uhr. Die Terminliste des Veranstalters führt Kaunitz am 20. Dezember 2026 unter Vorbehalt. Für den 27. Dezember fehlt dort eine Ortsangabe. Termin vor der Anfahrt beim Veranstalter bestätigen lassen. Eintritt und Familienpass-Tarif sind nicht belegt.",
       "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/spielzeugmarkt-27-12-2026.html",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "validUntil": "2026-12-27",
       "additionalSourceURL": "https://www.jomosmodellbahnmaerkte.de/termine.html"
     },
@@ -320,7 +300,7 @@
       "assessment": "Unsere Einschätzung: Das Konzert lässt sich gut mit einem Besuch auf dem Adventsmarkt verbinden.",
       "caution": "Eintrittspreis, Ende des Konzerts und Anmeldebedingungen sind für den Termin im städtischen Kalender nicht angegeben.",
       "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/adventskonzert-s-w-inging-voices-04-12-2026.html",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "validUntil": "2026-12-04"
     },
     {
@@ -334,7 +314,7 @@
       "assessment": "Unsere Einschätzung: Ein gemeinsamer Kinonachmittag in Verl für Familien, die einen Kinderfilm vor Ort sehen möchten.",
       "caution": "Der städtischen Ankündigung sind keine Altersfreigabe, Anmeldebedingungen oder Angaben zu freien Plätzen zu entnehmen.",
       "sourceURL": "https://www.verl.de/aktuelles/verler-familienkino-geht-im-neuen-jahr-weiter.html",
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "validUntil": "2027-01-31",
       "additionalSourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltungsort/droste-haus-32.html"
     }

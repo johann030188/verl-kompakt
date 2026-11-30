@@ -57,7 +57,7 @@
         "available": null,
         "note": "Ein Lieferdienst ist auf der geprüften Restaurantseite nicht bestätigt.",
         "sourceURL": "https://www.xn--bttes-jua.de/",
-        "checkedAt": "2026-11-29T06:08:03.000Z",
+        "checkedAt": "2026-11-30T06:04:08.000Z",
         "minOrderEUR": null,
         "feeEUR": null,
         "area": null
@@ -66,13 +66,13 @@
         "available": true,
         "note": "Abholung ist im offiziellen städtischen Gastronomieverzeichnis aufgeführt.",
         "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/boettes-holzsteinofen.html",
-        "checkedAt": "2026-11-29T06:08:03.000Z"
+        "checkedAt": "2026-11-30T06:04:08.000Z"
       },
       "notes": [
         "Die aktuelle Restaurantwebsite nennt täglich 18:00–22:00 Uhr. Der städtische Eintrag enthält für Sonntag eine abweichende Anfangszeit.",
         "Eine Reservierungsanfrage wird erst nach Bestätigung des Restaurants verbindlich."
       ],
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "status": "ok"
     },
     {
@@ -146,7 +146,7 @@
         "available": false,
         "note": "Das Restaurant schließt einen Lieferdienst auf seiner Website ausdrücklich aus.",
         "sourceURL": "https://grillathen-verl.com/",
-        "checkedAt": "2026-11-28T06:12:52Z",
+        "checkedAt": "2026-11-30T06:04:08.000Z",
         "minOrderEUR": null,
         "feeEUR": null,
         "area": null
@@ -155,7 +155,7 @@
         "available": true,
         "note": "Telefonische Vorbestellung mit Abholung wird angeboten.",
         "sourceURL": "https://grillathen-verl.com/",
-        "checkedAt": "2026-11-28T06:12:52Z"
+        "checkedAt": "2026-11-30T06:04:08.000Z"
       },
       "notes": [
         "Die Restaurantwebsite nennt für Feiertage 17:00–22:00 Uhr.",
@@ -335,7 +335,7 @@
         "available": true,
         "note": "Lieferung wird angeboten. Liefergebiet, Mindestbestellwert und Gebühren sind ohne konkrete Bestelladresse nicht bestätigt.",
         "sourceURL": "https://bellinipizzeria.de/contact",
-        "checkedAt": "2026-11-29T06:08:03.000Z",
+        "checkedAt": "2026-11-30T06:04:08.000Z",
         "minOrderEUR": null,
         "feeEUR": null,
         "area": null
@@ -344,13 +344,13 @@
         "available": true,
         "note": "Abholung wird mit eigenen Bestellzeiten angeboten. Sonntags endet die Abholung um 20:50 Uhr.",
         "sourceURL": "https://bellinipizzeria.de/contact",
-        "checkedAt": "2026-11-29T06:08:03.000Z"
+        "checkedAt": "2026-11-30T06:04:08.000Z"
       },
       "notes": [
         "Die bestätigten Zeiten betreffen Lieferung und Abholung. Eine davon getrennte Restaurantöffnungszeit ist nicht veröffentlicht.",
         "Die auf der Bestellseite sichtbare Rabattaktion mit Ende 31.08.2026 ist abgelaufen und wird hier nicht als gültiges Angebot übernommen."
       ],
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "status": "ok"
     },
     {
@@ -375,7 +375,7 @@
         "available": null,
         "note": "Ein Lieferdienst ist auf den geprüften offiziellen Seiten nicht bestätigt.",
         "sourceURL": "https://kampwirth.de/",
-        "checkedAt": "2026-11-29T06:08:03.000Z",
+        "checkedAt": "2026-11-30T06:04:08.000Z",
         "minOrderEUR": null,
         "feeEUR": null,
         "area": null
@@ -384,15 +384,15 @@
         "available": null,
         "note": "Ein regelmäßiges Abholangebot ist auf den geprüften offiziellen Seiten nicht bestätigt.",
         "sourceURL": "https://kampwirth.de/",
-        "checkedAt": "2026-11-29T06:08:03.000Z"
+        "checkedAt": "2026-11-30T06:04:08.000Z"
       },
       "notes": [
         "Die Startseite nennt Restaurantbetrieb von Mittwoch bis Sonntag ab 17:00 Uhr sowie Montag und Dienstag als Ruhetage. Eine Schlusszeit ist nicht angegeben.",
         "Auf der Speisekartenseite steht zusätzlich eine abweichende Angabe ab Dienstag. Den Dienstagsbetrieb deshalb vor dem Besuch direkt prüfen.",
         "Reservierungsanfragen sind erst nach Bestätigung verbindlich. Für denselben Tag bittet das Restaurant um telefonische Reservierung.",
-        "Die Speisekartenseite kündigt eine zusätzliche Adventskarte vom 27. November bis 19. Dezember 2026 an. Eine ganze Gans wird ab vier Personen auf Vorbestellung angeboten."
+        "Die Adventskarte gilt laut Restaurant vom 27. November bis 19. Dezember 2026. Eine ganze Gans wird ab vier Personen auf Vorbestellung für 42,50 € pro Person angeboten."
       ],
-      "checkedAt": "2026-11-29T06:08:03.000Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "status": "ok"
     },
     {
@@ -417,7 +417,7 @@
         "available": null,
         "note": "Regelmäßige Essenslieferung ist nicht bestätigt. Das separat genannte Catering ist kein bestätigter Restaurant-Lieferdienst.",
         "sourceURL": "https://kochwerk-verl.de/",
-        "checkedAt": "2026-11-28T06:12:52Z",
+        "checkedAt": "2026-11-30T06:04:08.000Z",
         "minOrderEUR": null,
         "feeEUR": null,
         "area": null
@@ -426,15 +426,14 @@
         "available": null,
         "note": "Ein regelmäßiges Abholangebot ist auf der geprüften Restaurantseite nicht bestätigt.",
         "sourceURL": "https://kochwerk-verl.de/",
-        "checkedAt": "2026-11-28T06:12:52Z"
+        "checkedAt": "2026-11-30T06:04:08.000Z"
       },
       "notes": [
         "Veröffentlicht ist Restaurantbetrieb von Dienstag bis Samstag ab 18:00 Uhr. Eine Schlusszeit wird nicht genannt.",
-        "Die Website verlinkt derzeit die Speisekarte mit der Bezeichnung Oktober 2026. Preise und aktuelle Gerichte vor der Bestellung im Original prüfen.",
-        "Veranstaltungen und Catering außerhalb der regulären Zeiten sind nur nach Vereinbarung angekündigt.",
-        "Die verlinkte PDF-Speisekarte war beim Abruf nicht lesbar."
+        "Die verlinkte PDF-Speisekarte für Oktober 2026 war lesbar. Ob alle dort genannten Gerichte weiterhin angeboten werden, bitte direkt beim Restaurant prüfen.",
+        "Veranstaltungen und Catering außerhalb der regulären Zeiten sind nur nach Vereinbarung angekündigt."
       ],
-      "checkedAt": "2026-11-28T06:12:52Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "status": "ok"
     },
     {
@@ -458,7 +457,7 @@
         "available": null,
         "note": "Ein Lieferdienst ist auf der geprüften Restaurantwebsite nicht bestätigt.",
         "sourceURL": "https://fordkort.de/",
-        "checkedAt": "2026-11-28T06:12:52Z",
+        "checkedAt": "2026-11-30T06:04:08.000Z",
         "minOrderEUR": null,
         "feeEUR": null,
         "area": null
@@ -467,18 +466,17 @@
         "available": null,
         "note": "Ein regelmäßiges Abholangebot ist auf der geprüften Restaurantwebsite nicht bestätigt.",
         "sourceURL": "https://fordkort.de/",
-        "checkedAt": "2026-11-28T06:12:52Z"
+        "checkedAt": "2026-11-30T06:04:08.000Z"
       },
       "notes": [
         "Das Restaurant liegt im Verler Ortsteil Kaunitz.",
         "Die Website nennt Mittwoch bis Samstag ab 17:00 Uhr und veröffentlicht keine Schlusszeit. Montag ist Bürotag, Dienstag Vorbereitungstag und Sonntag frei.",
-        "Die Website zeigt eine Auswahl von Gerichten; eine vollständige verbindliche Tageskarte ist damit nicht bestätigt.",
-        "Reservierungen werden laut Website ausschließlich telefonisch angenommen.",
-        "Die verlinkte Speisenauswahl konnte beim Abruf nicht vollständig gelesen werden."
+        "Die Website zeigt eine Auswahl saisonaler Gerichte. Eine vollständige Tageskarte mit verbindlichen Preisen ist dort nicht ausgewiesen.",
+        "Reservierungen werden laut Website ausschließlich telefonisch angenommen."
       ],
-      "checkedAt": "2026-11-28T06:12:52Z",
+      "checkedAt": "2026-11-30T06:04:08.000Z",
       "status": "ok"
     }
   ],
-  "checkedAt": "2026-11-28T06:12:52Z"
+  "checkedAt": "2026-11-30T06:04:08.000Z"
 }
