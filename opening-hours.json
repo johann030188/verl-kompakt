@@ -82,9 +82,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-11-30T18:02:54.755Z",
+      "checkedAt": "2026-11-30T18:59:09.319Z",
       "status": "ok",
-      "attemptedAt": "2026-11-30T18:02:54.755Z"
+      "attemptedAt": "2026-11-30T18:59:09.319Z"
     },
     {
       "id": "lidl-verl-westring",
@@ -137,7 +137,7 @@
       ],
       "checkedAt": "2026-11-30T10:06:34.055Z",
       "status": "error",
-      "attemptedAt": "2026-11-30T18:02:54.946Z",
+      "attemptedAt": "2026-11-30T18:59:09.043Z",
       "error": "fetch failed"
     },
     {
@@ -189,9 +189,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-11-30T18:02:54.207Z",
+      "checkedAt": "2026-11-30T18:59:08.869Z",
       "status": "ok",
-      "attemptedAt": "2026-11-30T18:02:54.207Z"
+      "attemptedAt": "2026-11-30T18:59:08.869Z"
     },
     {
       "id": "rossmann-verl-westfalenweg",
@@ -256,9 +256,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-11-30T18:02:54.304Z",
+      "checkedAt": "2026-11-30T18:59:09.359Z",
       "status": "ok",
-      "attemptedAt": "2026-11-30T18:02:54.304Z"
+      "attemptedAt": "2026-11-30T18:59:09.359Z"
     },
     {
       "id": "edeka-niederschulte-verl",
@@ -354,9 +354,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-11-30T18:02:54.523Z",
+      "checkedAt": "2026-11-30T18:59:09.462Z",
       "status": "ok",
-      "attemptedAt": "2026-11-30T18:02:54.523Z"
+      "attemptedAt": "2026-11-30T18:59:09.462Z"
     },
     {
       "id": "wertstoffhof-verl",
@@ -382,9 +382,9 @@
       "notes": [
         "Für Abfälle aus Verler Privathaushalten. Gültigen Personalausweis mitbringen. An gesetzlichen Feiertagen geschlossen. Annahmearten und mögliche Gebühren bitte im Original prüfen."
       ],
-      "checkedAt": "2026-11-30T18:02:54.604Z",
+      "checkedAt": "2026-11-30T18:59:09.479Z",
       "status": "ok",
-      "attemptedAt": "2026-11-30T18:02:54.604Z"
+      "attemptedAt": "2026-11-30T18:59:09.479Z"
     },
     {
       "id": "gartenabfallannahme-marienstrasse",
@@ -447,9 +447,9 @@
       "notes": [
         "Annahme für Verler Bürgerinnen und Bürger; gültigen Personalausweis mitbringen. Andere Gartenabfälle sind nicht pauschal kostenlos."
       ],
-      "checkedAt": "2026-11-30T18:02:54.532Z",
+      "checkedAt": "2026-11-30T18:59:09.473Z",
       "status": "ok",
-      "attemptedAt": "2026-11-30T18:02:54.532Z",
+      "attemptedAt": "2026-11-30T18:59:09.473Z",
       "extraSources": [
         {
           "kind": "specialHours",
@@ -497,7 +497,7 @@
           ],
           "checkedAt": "2026-11-27T10:02:25.561Z",
           "status": "error",
-          "attemptedAt": "2026-11-30T18:02:54.701Z",
+          "attemptedAt": "2026-11-30T18:59:09.662Z",
           "error": "Datierte Herbstsonderzeiten fehlen"
         },
         {
@@ -506,9 +506,9 @@
           "notes": [
             "Während der Marienstraßenarbeiten bleibt die Gartenabfallannahme laut Stadt zu den Öffnungszeiten über die gewohnten An- und Abfahrtswege erreichbar. Die Vollsperrung wird dafür jeweils aufgehoben."
           ],
-          "checkedAt": "2026-11-30T18:02:54.876Z",
+          "checkedAt": "2026-11-30T18:59:09.857Z",
           "status": "ok",
-          "attemptedAt": "2026-11-30T18:02:54.876Z"
+          "attemptedAt": "2026-11-30T18:59:09.857Z"
         }
       ]
     },
@@ -620,9 +620,9 @@
       "notes": [
         "Open Library: Zugang ohne Personal nur mit freigeschaltetem Open-Library-Ausweis für Erwachsene. Die Zustimmung zu den Nutzungsbedingungen ist erforderlich."
       ],
-      "checkedAt": "2026-11-30T18:02:54.710Z",
+      "checkedAt": "2026-11-30T18:59:09.979Z",
       "status": "ok",
-      "attemptedAt": "2026-11-30T18:02:54.710Z",
+      "attemptedAt": "2026-11-30T18:59:09.979Z",
       "extraSources": [
         {
           "kind": "openLibrarySpecialHours",
@@ -643,7 +643,7 @@
           ],
           "checkedAt": "2026-11-25T11:08:38.430Z",
           "status": "error",
-          "attemptedAt": "2026-11-30T18:02:55.255Z",
+          "attemptedAt": "2026-11-30T18:59:10.427Z",
           "error": "Quelle antwortet mit HTTP 404"
         }
       ],
@@ -660,6 +660,6 @@
       ]
     }
   ],
-  "checkedAt": "2026-11-30T18:02:54.755Z",
-  "attemptedAt": "2026-11-30T18:02:55.255Z"
+  "checkedAt": "2026-11-30T18:59:09.979Z",
+  "attemptedAt": "2026-11-30T18:59:10.427Z"
 }
