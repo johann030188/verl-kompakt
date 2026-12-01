@@ -1,5 +1,35 @@
 [
   {
+    "id": "verkehr-guetersloh-verler-strasse-verlaengerung-20261201",
+    "title": "Verler Straße in Gütersloh bleibt stadteinwärts voraussichtlich bis 18. Dezember gesperrt",
+    "category": "Verkehr",
+    "paragraphs": [
+      "Radio Gütersloh meldete am 1. Dezember 2026, dass der Abschnitt ab der Kreuzung Alte Verler Straße/Kampstraße in Richtung Gütersloher Innenstadt voraussichtlich bis Freitag, 18. Dezember, voll gesperrt bleibt. Für diese Fahrtrichtung gilt weiter die Umleitung über Kampstraße und Carl-Bertelsmann-Straße.",
+      "Der Grund ist ein eingebrochener Regenwasserkanal an der Oststraße. Ursprünglich sollte die Sperrung nach Angaben der Stadt Gütersloh am 2. Dezember enden."
+    ],
+    "summary": "Für Fahrten von Verl in die Gütersloher Innenstadt bleibt die Umleitung über Kampstraße und Carl-Bertelsmann-Straße länger bestehen. Die Kanalreparatur ist aufwendiger als erwartet.",
+    "publishedAt": "2026-12-01",
+    "source": "Radio Gütersloh",
+    "sourceURL": "https://www.radioguetersloh.de/nachrichten/kreis-guetersloh/guetersloh-verzoegerung-bei-kanalreparatur-an-der-verler-strasse.html",
+    "kind": "Eigene Zusammenfassung",
+    "checkedAt": "2026-12-01T15:06:36.000Z"
+  },
+  {
+    "id": "sc-verl-ausbau-trainingsgelaende-poststrasse-20261201",
+    "title": "SC Verl plant Umbauten am Trainingsgelände an der Poststraße",
+    "category": "Sport",
+    "paragraphs": [
+      "Im Bericht zur Mitgliederversammlung vom 26. November 2026 bestätigt der Verein, dass er Umbauten an seinen Trainingsplätzen plant. In dem Bericht stellt der SC Verl 30 Jugendmannschaften und sein Inklusionsteam vor.",
+      "Die Glocke berichtet in ihrer frei zugänglichen Vorschau vom 1. Dezember 2026, dass Nachbarvereine wegen der vollen Plätze aushelfen. Die öffentlich zugänglichen Angaben nennen keinen Baubeginn und keine Kosten."
+    ],
+    "summary": "Der Sportclub Verl will seine Trainingsplätze weiterentwickeln. Laut öffentlicher Vorschau der Glocke geht es um das Gelände an der Poststraße, auf dem die vielen Jugendteams die Plätze stark auslasten.",
+    "publishedAt": "2026-12-01",
+    "source": "Sportclub Verl · Die Glocke (öffentliche Vorschau)",
+    "sourceURL": "https://www.die-glocke.de/lokalsport/kreis-guetersloh/artikel/sc-verl-plant-ausbau-des-trainingsgelaendes-an-der-poststrasse-1796133934",
+    "kind": "Eigene Zusammenfassung",
+    "checkedAt": "2026-12-01T15:06:36.000Z"
+  },
+  {
     "id": "sc-verl-ehrungen-mitgliederversammlung-2026-11-26",
     "title": "SC Verl ernennt Arno Beckhoff zum Ehrenmitglied",
     "category": "Sport",
