@@ -1,0 +1,10 @@
+.verl-photo-section{margin:1.35rem 0}
+.verl-photo-section h2,.verl-photo-section h3{margin:0 0 .65rem}
+.verl-photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem}
+.verl-photo{margin:0;min-width:0;overflow:hidden;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent);border-radius:1rem}
+.verl-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.verl-photo-teaser img{aspect-ratio:2/1;max-height:17rem}
+.verl-photo-caption{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;padding:.75rem 1rem}
+.verl-photo-credit{line-height:1.4;overflow-wrap:anywhere}
+.verl-photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:.16em}
+.verl-photo-caption .text-button{text-align:start}

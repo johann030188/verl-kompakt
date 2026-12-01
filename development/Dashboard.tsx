@@ -12,6 +12,7 @@ import {mergeEventFeed} from './event-feed.mjs';
 import {combinedEvents,matchesEventTopic,matchesEventPeriod,matchesEventAge,matchesEventExtras,upcomingEvent,featuredEvents,featuredEventKeys,eventIdentity} from './event-catalog.mjs';
 import {EventFilters,FlyPanel,EventSourceLinks} from './EventBrowser';
 import TodayOverview,{ChangeNotice} from './TodayOverview';
+import {LocalPhotoTeaser} from './LocalPhotos';
 import {Restaurants,FamilyGuide,HelpGuide} from './LocalPlaces';
 import EventTools from './EventTools';
 import {canonicalEvent,eventKey,eventICS} from './event-tools.mjs';
@@ -93,7 +94,7 @@ export default function Dashboard({initial}:any){
    <ChangeNotice data={calendarData} today={today} ready={dataReady} visible={tab==='today'&&newsMode==='all'&&!search} onNavigate={navigateTo}/>
    {tab==='openings'&&<><OpeningHours data={data.openingHours} query={search}/></>}
    {tab==='market'&&<Market query={search}/>}
-   {tab==='today'&&newsMode==='all'&&!search&&<><TodayOverview data={{...calendarData,events:relevantEvents}} today={today} district={district} rhythm={rhythm} favorites={favorites} savedEvents={currentSavedEvents} onToggleSaved={toggleSavedEvent} onNavigate={navigateTo}/></>}
+   {tab==='today'&&newsMode==='all'&&!search&&<><TodayOverview data={{...calendarData,events:relevantEvents}} today={today} district={district} rhythm={rhythm} favorites={favorites} savedEvents={currentSavedEvents} onToggleSaved={toggleSavedEvent} onNavigate={navigateTo}/><LocalPhotoTeaser onOpen={()=>navigate('outings')}/></>}
    {tab==='restaurants'&&<Restaurants data={data.restaurants} query={search} favorites={favorites} onToggleFavorite={toggleFavorite}/>}
    {tab==='outings'&&<FamilyGuide data={data.familyGuide} query={search} favorites={favorites} onToggleFavorite={toggleFavorite}/>}
    {tab==='help'&&<HelpGuide data={data.familyGuide}/>}
