@@ -1,5 +1,21 @@
 [
   {
+    "id": "bibliothek-verl-feiertagszeiten-2026-2027",
+    "title": "Bibliothek Verl bietet zwischen Weihnachten und Neujahr nur Selbstbedienung an",
+    "category": "Stadtleben",
+    "paragraphs": [
+      "Am 28., 29. und 30. Dezember 2026 sowie am 2. Januar 2027 ist die Bibliothek von 8 bis 20 Uhr für Personen mit Open-Library-Zugang geöffnet. An diesen Tagen gibt es vor Ort keinen Bibliotheksservice.",
+      "Vom 24. bis 27. Dezember sowie am 31. Dezember 2026 und am 1. Januar 2027 bleibt die Bibliothek auch für die Open Library geschlossen.",
+      "Am Sonntag, 3. Januar 2027, öffnet die Open Library von 10 bis 18 Uhr. Der reguläre Bibliotheksservice beginnt wieder am Montag, 4. Januar 2027, und ist an diesem Tag von 11 bis 18 Uhr verfügbar. Die Bibliothek hat die Feiertagsregelung am 21. November 2026 veröffentlicht."
+    ],
+    "summary": "Die Bibliothek Verl setzt ihren Service vom 24. Dezember 2026 bis einschließlich 2. Januar 2027 aus. An vier Tagen ist der Zugang von 8 bis 20 Uhr über die Open Library möglich.",
+    "publishedAt": "2026-11-21",
+    "source": "Bibliothek Verl",
+    "sourceURL": "https://www.bibliothek.verl.de/de/aktuelles/meldungen/weihnachts-schliesszeit.php",
+    "kind": "Eigene Zusammenfassung",
+    "checkedAt": "2026-12-01T00:04:21.000Z"
+  },
+  {
     "id": "bibliothek-verl-open-library-ritter-rost-20261202",
     "title": "Open Library in Verl bleibt am 2. Dezember nachmittags geschlossen",
     "category": "Stadtleben",
