@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-11-30T06:04:08.000Z",
+  "checkedAt": "2026-12-01T06:19:53.000Z",
   "provider": "Droste-Haus",
   "sourceURL": "https://www.droste-haus.de/de/angebote-buchen/",
   "programURL": "https://www.canva.com/design/DAHZ97IRMB8/fPLTyK4COe-uB4s31lJjjA/view?utm_content=DAHZ97IRMB8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h4855baf8b2",
   "programLabel": "Kinder und Jugendliche – Kurse und Workshops 01/2027",
   "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-  "bookingNotice": "Für die restlichen Angebote 2026 nimmt das Droste-Haus Anmeldungen per E-Mail oder telefonisch an. Die Anmeldeformulare für das Kursprogramm 2027 sollen am 1. Dezember 2026 um 07:00 Uhr freigeschaltet werden.",
+  "bookingNotice": "Für die restlichen Angebote 2026 nimmt das Droste-Haus Anmeldungen per E-Mail oder telefonisch an. Für das Kursprogramm 2027 nennt das Droste-Haus den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit.",
   "scheduleNotice": "Bei Kursreihen stehen die bestätigten Startdaten und Terminanzahlen. Enddaten erscheinen, wenn der Anbieter sie ausdrücklich nennt. Bei bereits gestarteten Reihen bitte beim Droste-Haus nachfragen. Zwei Sommerwochen sind im Programm mit widersprüchlichen Datumsangaben aufgeführt. Für diese Wochen bitte den Termin direkt beim Droste-Haus klären.",
   "offers": [
     {
@@ -84,7 +84,7 @@
       "programURL": "https://www.canva.com/design/DAHZ97IRMB8/fPLTyK4COe-uB4s31lJjjA/view?utm_content=DAHZ97IRMB8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h4855baf8b2",
       "programLabel": "Kinder und Jugendliche – Kurse und Workshops 01/2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": null,
       "bookingStatus": "provider-check",
       "location": null,
@@ -197,7 +197,7 @@
       "provider": "Droste-Haus",
       "sourceURL": "https://www.droste-haus.de/de/angebote-buchen/",
       "programURL": "https://www.canva.com/design/DAHbd_MFBiw/pRBJfLcMfS_UjOcx81kwpw/view?utm_content=DAHbd_MFBiw&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h1e3cb32b8a",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "programLabel": "Kursübersicht für den Rest des Jahres 2026",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
       "endDate": null,
@@ -214,13 +214,14 @@
       "sessions": 1,
       "schoolGroup": "primary",
       "feeLabel": "11,30 € einschließlich 2,50 € Lebensmittel",
-      "category": "Kochen & Backen"
+      "category": "Kochen & Backen",
+      "note": "Das Droste-Haus führt diesen Termin im aktuellen Programm mit Warteliste."
     },
     {
       "provider": "Droste-Haus",
       "sourceURL": "https://www.droste-haus.de/de/angebote-buchen/",
       "programURL": "https://www.canva.com/design/DAHbd_MFBiw/pRBJfLcMfS_UjOcx81kwpw/view?utm_content=DAHbd_MFBiw&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h1e3cb32b8a",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "programLabel": "Kursübersicht für den Rest des Jahres 2026",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
       "endDate": null,
@@ -237,7 +238,8 @@
       "sessions": 1,
       "schoolGroup": "primary",
       "feeLabel": "11,30 € einschließlich 2,50 € Lebensmittel",
-      "category": "Kochen & Backen"
+      "category": "Kochen & Backen",
+      "note": "Das Droste-Haus führt diesen Termin im aktuellen Programm mit Warteliste."
     },
     {
       "provider": "Droste-Haus",
@@ -266,12 +268,12 @@
       "provider": "Droste-Haus",
       "sourceURL": "https://www.droste-haus.de/de/angebote-buchen/",
       "programURL": "https://www.canva.com/design/DAHbd_MFBiw/pRBJfLcMfS_UjOcx81kwpw/view?utm_content=DAHbd_MFBiw&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h1e3cb32b8a",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "programLabel": "Kursübersicht für den Rest des Jahres 2026",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
       "endDate": null,
       "bookingStatus": "email-or-phone",
-      "location": null,
+      "location": "Schillingsweg 11, Verl",
       "id": "droste-949",
       "title": "Weihnachtsbäckerei für Kids",
       "minAge": 8,
@@ -282,13 +284,14 @@
       "time": "15:30–18:00",
       "sessions": 1,
       "feeLabel": "14,80 € einschließlich 2,00 € Lebensmittel",
-      "category": "Kochen & Backen"
+      "category": "Kochen & Backen",
+      "note": "Bei der Prüfung führte das Droste-Haus auf seiner Website noch Plätze für diesen Kurs auf. Der Buchungsstand kann sich ändern. Die Anmeldung für dieses Angebot läuft per E-Mail oder telefonisch."
     },
     {
       "provider": "Droste-Haus",
       "sourceURL": "https://www.droste-haus.de/de/angebote-buchen/",
       "programURL": "https://www.canva.com/design/DAHbd_MFBiw/pRBJfLcMfS_UjOcx81kwpw/view?utm_content=DAHbd_MFBiw&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h1e3cb32b8a",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "programLabel": "Kursübersicht für den Rest des Jahres 2026",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
       "endDate": null,
@@ -304,13 +307,14 @@
       "time": "15:30–18:00",
       "sessions": 1,
       "feeLabel": "14,80 € einschließlich 2,00 € Lebensmittel",
-      "category": "Kochen & Backen"
+      "category": "Kochen & Backen",
+      "note": "Das Droste-Haus führt diesen Termin im aktuellen Programm mit Warteliste."
     },
     {
       "provider": "Droste-Haus",
       "sourceURL": "https://www.droste-haus.de/de/angebote-buchen/",
       "programURL": "https://www.canva.com/design/DAHbd_MFBiw/pRBJfLcMfS_UjOcx81kwpw/view?utm_content=DAHbd_MFBiw&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h1e3cb32b8a",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "programLabel": "Kursübersicht für den Rest des Jahres 2026",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
       "endDate": null,
@@ -327,7 +331,8 @@
       "sessions": 2,
       "schoolGroup": "primary",
       "feeLabel": "20,90 € einschließlich 5,00 € Material",
-      "category": "Kreatives"
+      "category": "Kreatives",
+      "note": "Bei der Prüfung führte das Droste-Haus auf seiner Website noch Plätze für diesen Kurs auf. Der Buchungsstand kann sich ändern. Die Anmeldung für dieses Angebot läuft per E-Mail oder telefonisch."
     },
     {
       "provider": "Droste-Haus",
@@ -475,10 +480,10 @@
       "programURL": "https://www.canva.com/design/DAHbd_MFBiw/pRBJfLcMfS_UjOcx81kwpw/view?utm_content=DAHbd_MFBiw&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h1e3cb32b8a",
       "programLabel": "Kursübersicht für den Rest des Jahres 2026",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": null,
       "bookingStatus": "email-or-phone",
-      "location": null,
+      "location": "Schillingsweg 11, Verl",
       "id": "droste-955",
       "title": "Yoga für Mädchen",
       "minAge": 14,
@@ -489,7 +494,8 @@
       "time": "17:15–19:15",
       "sessions": 1,
       "feeLabel": "9,50 €",
-      "category": "Bewegung"
+      "category": "Bewegung",
+      "note": "Das Programmheft nennt 14 bis 17 Jahre, die aktuelle Angebotsseite 13 bis 17 Jahre. Für 13-Jährige bitte die Teilnahme direkt beim Droste-Haus klären."
     },
     {
       "provider": "Droste-Haus",
@@ -564,7 +570,7 @@
       "programURL": "https://www.canva.com/design/DAHZ92s3ZCs/ZaBadJXywvRA6aj6_fBpoQ/view?utm_content=DAHZ92s3ZCs&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h2155defeb5",
       "programLabel": "Kinder und Jugendliche – Fahrten und Touren 2027",
       "programUpdatedAt": "2026-11-29T06:02:46.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": "2027-03-25",
       "bookingStatus": "provider-check",
       "location": "Hardehausen",
@@ -587,7 +593,7 @@
       "programURL": "https://www.canva.com/design/DAHZ92s3ZCs/ZaBadJXywvRA6aj6_fBpoQ/view?utm_content=DAHZ92s3ZCs&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h2155defeb5",
       "programLabel": "Kinder und Jugendliche – Fahrten und Touren 2027",
       "programUpdatedAt": "2026-11-29T06:02:46.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": "2027-08-28",
       "bookingStatus": "provider-check",
       "location": "Leipziger Seenplatte",
@@ -610,7 +616,7 @@
       "programURL": "https://www.canva.com/design/DAHZ92s3ZCs/ZaBadJXywvRA6aj6_fBpoQ/view?utm_content=DAHZ92s3ZCs&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h2155defeb5",
       "programLabel": "Kinder und Jugendliche – Fahrten und Touren 2027",
       "programUpdatedAt": "2026-11-29T06:02:46.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": "2027-08-28",
       "bookingStatus": "provider-check",
       "location": "Salzburger Land, Österreich",
@@ -624,7 +630,8 @@
       "time": null,
       "sessions": null,
       "category": "Ferienfreizeit",
-      "note": "Das Droste-Haus nennt Hin- und Rückreisetag sowie Vollpension. Der Beitrag und das genaue Programm folgen. Für 13-Jährige sind Ausnahmen nach Rücksprache möglich. Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt."
+      "note": "Der Beitrag enthält die An- und Rückreise mit Zug und Bus, Vollpension und das Programm. Das Droste-Haus bittet bei einem Alter unter 14 oder über 16 Jahren um Rücksprache. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit.",
+      "feeLabel": "685,00 €"
     },
     {
       "provider": "Droste-Haus",
@@ -632,7 +639,7 @@
       "programURL": "https://www.canva.com/design/DAHZ97IRMB8/fPLTyK4COe-uB4s31lJjjA/view?utm_content=DAHZ97IRMB8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h4855baf8b2",
       "programLabel": "Kinder und Jugendliche – Kurse und Workshops 01/2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": null,
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
@@ -647,7 +654,7 @@
       "sessions": 8,
       "feeLabel": "52,80 €",
       "category": "Bewegung",
-      "note": "Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt."
+      "note": "Das Droste-Haus nennt den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit. Freie Plätze sind nicht bestätigt."
     },
     {
       "provider": "Droste-Haus",
@@ -655,7 +662,7 @@
       "programURL": "https://www.canva.com/design/DAHZ97IRMB8/fPLTyK4COe-uB4s31lJjjA/view?utm_content=DAHZ97IRMB8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h4855baf8b2",
       "programLabel": "Kinder und Jugendliche – Kurse und Workshops 01/2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": null,
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
@@ -670,7 +677,7 @@
       "sessions": 4,
       "feeLabel": "20,00 €",
       "category": "Bewegung",
-      "note": "Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt."
+      "note": "Das Droste-Haus nennt den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit. Freie Plätze sind nicht bestätigt."
     },
     {
       "provider": "Droste-Haus",
@@ -678,7 +685,7 @@
       "programURL": "https://www.canva.com/design/DAHZ97IRMB8/fPLTyK4COe-uB4s31lJjjA/view?utm_content=DAHZ97IRMB8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h4855baf8b2",
       "programLabel": "Kinder und Jugendliche – Kurse und Workshops 01/2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": null,
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
@@ -693,7 +700,7 @@
       "sessions": 6,
       "feeLabel": "48,00 €",
       "category": "Bewegung",
-      "note": "Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt."
+      "note": "Das Droste-Haus nennt den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit. Freie Plätze sind nicht bestätigt."
     },
     {
       "provider": "Droste-Haus",
@@ -793,7 +800,7 @@
       "programURL": "https://www.canva.com/design/DAHZ97IRMB8/fPLTyK4COe-uB4s31lJjjA/view?utm_content=DAHZ97IRMB8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h4855baf8b2",
       "programLabel": "Kinder und Jugendliche – Kurse und Workshops 01/2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": null,
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
@@ -809,7 +816,7 @@
       "schoolGroup": "primary",
       "feeLabel": "36,00 € + 8,00 € Lebensmittel",
       "category": "Kochen & Backen",
-      "note": "Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt."
+      "note": "Das Droste-Haus nennt den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit. Freie Plätze sind nicht bestätigt."
     },
     {
       "provider": "Droste-Haus",
@@ -909,7 +916,7 @@
       "programURL": "https://www.canva.com/design/DAHZ940dFU4/oaZOs8dkNfoYcVJCtwuw6Q/view?utm_content=DAHZ940dFU4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9c55d5a859",
       "programLabel": "Kinder und Jugendliche – Oster-, Pfingst- und Sommerferien 2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": "2027-03-25",
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
@@ -924,7 +931,7 @@
       "sessions": 4,
       "feeLabel": "67,20 €; Geschwisterbeitrag: 53,80 €",
       "category": "Ferienfreizeit",
-      "note": "Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt."
+      "note": "Das Droste-Haus nennt den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit. Freie Plätze sind nicht bestätigt."
     },
     {
       "provider": "Droste-Haus",
@@ -932,7 +939,7 @@
       "programURL": "https://www.canva.com/design/DAHZ940dFU4/oaZOs8dkNfoYcVJCtwuw6Q/view?utm_content=DAHZ940dFU4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9c55d5a859",
       "programLabel": "Kinder und Jugendliche – Oster-, Pfingst- und Sommerferien 2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": "2027-03-25",
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
@@ -947,7 +954,7 @@
       "sessions": 4,
       "feeLabel": "70,00 €; Geschwisterbeitrag: 57,00 €",
       "category": "Ferienfreizeit",
-      "note": "Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt."
+      "note": "Das Droste-Haus nennt den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit. Freie Plätze sind nicht bestätigt."
     },
     {
       "provider": "Droste-Haus",
@@ -955,7 +962,7 @@
       "programURL": "https://www.canva.com/design/DAHZ940dFU4/oaZOs8dkNfoYcVJCtwuw6Q/view?utm_content=DAHZ940dFU4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9c55d5a859",
       "programLabel": "Kinder und Jugendliche – Oster-, Pfingst- und Sommerferien 2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": "2027-03-25",
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
@@ -970,7 +977,7 @@
       "sessions": 4,
       "feeLabel": "87,80 €; Geschwisterbeitrag: 70,20 €",
       "category": "Ferienfreizeit",
-      "note": "Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt."
+      "note": "Das Droste-Haus nennt den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit. Freie Plätze sind nicht bestätigt."
     },
     {
       "provider": "Droste-Haus",
@@ -978,7 +985,7 @@
       "programURL": "https://www.canva.com/design/DAHZ940dFU4/oaZOs8dkNfoYcVJCtwuw6Q/view?utm_content=DAHZ940dFU4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9c55d5a859",
       "programLabel": "Kinder und Jugendliche – Oster-, Pfingst- und Sommerferien 2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": "2027-03-24",
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
@@ -993,7 +1000,7 @@
       "sessions": 3,
       "feeLabel": "70,80 €; Geschwisterbeitrag: 56,60 €",
       "category": "Kreativ",
-      "note": "Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt."
+      "note": "Das Droste-Haus nennt den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit. Freie Plätze sind nicht bestätigt."
     },
     {
       "provider": "Droste-Haus",
@@ -1001,7 +1008,7 @@
       "programURL": "https://www.canva.com/design/DAHZ940dFU4/oaZOs8dkNfoYcVJCtwuw6Q/view?utm_content=DAHZ940dFU4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9c55d5a859",
       "programLabel": "Kinder und Jugendliche – Oster-, Pfingst- und Sommerferien 2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": null,
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
@@ -1017,7 +1024,7 @@
       "schoolGroup": "primary",
       "feeLabel": "16,90 € + 4,00 € Lebensmittel; Geschwisterbeitrag: 13,50 € + 4,00 € Lebensmittel",
       "category": "Kochen & Backen",
-      "note": "Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt."
+      "note": "Das Droste-Haus nennt den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit. Freie Plätze sind nicht bestätigt."
     },
     {
       "provider": "Droste-Haus",
@@ -1025,7 +1032,7 @@
       "programURL": "https://www.canva.com/design/DAHZ940dFU4/oaZOs8dkNfoYcVJCtwuw6Q/view?utm_content=DAHZ940dFU4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9c55d5a859",
       "programLabel": "Kinder und Jugendliche – Oster-, Pfingst- und Sommerferien 2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": null,
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
@@ -1040,7 +1047,7 @@
       "sessions": 1,
       "feeLabel": "11,80 €; Geschwisterbeitrag: 9,40 €",
       "category": "Ferienfreizeit",
-      "note": "Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt."
+      "note": "Das Droste-Haus nennt den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit. Freie Plätze sind nicht bestätigt."
     },
     {
       "provider": "Droste-Haus",
@@ -1048,7 +1055,7 @@
       "programURL": "https://www.canva.com/design/DAHZ940dFU4/oaZOs8dkNfoYcVJCtwuw6Q/view?utm_content=DAHZ940dFU4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9c55d5a859",
       "programLabel": "Kinder und Jugendliche – Oster-, Pfingst- und Sommerferien 2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": null,
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
@@ -1063,7 +1070,7 @@
       "sessions": 1,
       "feeLabel": "11,80 € + 2,50 € Material; Geschwisterbeitrag: 9,40 € + 2,50 € Material",
       "category": "Kreativ",
-      "note": "Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt."
+      "note": "Das Droste-Haus nennt den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit. Freie Plätze sind nicht bestätigt."
     },
     {
       "provider": "Droste-Haus",
@@ -1071,7 +1078,7 @@
       "programURL": "https://www.canva.com/design/DAHZ940dFU4/oaZOs8dkNfoYcVJCtwuw6Q/view?utm_content=DAHZ940dFU4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9c55d5a859",
       "programLabel": "Kinder und Jugendliche – Oster-, Pfingst- und Sommerferien 2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": null,
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
@@ -1086,7 +1093,7 @@
       "sessions": 1,
       "feeLabel": "17,70 € + 1,00 € Material; Geschwisterbeitrag: 14,20 € + 1,00 € Material",
       "category": "Kreativ",
-      "note": "Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt."
+      "note": "Das Droste-Haus nennt den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit. Freie Plätze sind nicht bestätigt."
     },
     {
       "provider": "Droste-Haus",
@@ -1094,7 +1101,7 @@
       "programURL": "https://www.canva.com/design/DAHZ940dFU4/oaZOs8dkNfoYcVJCtwuw6Q/view?utm_content=DAHZ940dFU4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9c55d5a859",
       "programLabel": "Kinder und Jugendliche – Oster-, Pfingst- und Sommerferien 2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": null,
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
@@ -1109,7 +1116,7 @@
       "sessions": 1,
       "feeLabel": "17,70 € + 7,00 € Lebensmittel; Geschwisterbeitrag: 14,20 € + 7,00 € Lebensmittel",
       "category": "Kochen & Backen",
-      "note": "Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt."
+      "note": "Das Droste-Haus nennt den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit. Freie Plätze sind nicht bestätigt."
     },
     {
       "provider": "Droste-Haus",
@@ -1140,7 +1147,7 @@
       "programLabel": "Kinder und Jugendliche – Fahrten und Touren 2027",
       "programUpdatedAt": "2026-11-29T06:02:46.000Z",
       "sourceURL": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=ll7Qdvqf20K7eI96XFb2w44ahp9oUKNBpxIvxOnntmNURjA1RjJPNThKTDY5VENNMUJINUEzNUpGSy4u",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "endDate": "2027-06-27",
       "bookingStatus": "provider-check",
       "location": "Droste-Haus-Garten, Verl",
@@ -1164,7 +1171,7 @@
       "programURL": "https://www.canva.com/design/DAHZ97IRMB8/fPLTyK4COe-uB4s31lJjjA/view?utm_content=DAHZ97IRMB8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h4855baf8b2",
       "programLabel": "Kinder und Jugendliche – Kurse und Workshops 01/2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "title": "Kreativwerkstatt für Grundschulkinder",
       "minAge": null,
       "maxAge": null,
@@ -1178,7 +1185,7 @@
       "location": "Bonhoefferweg 4",
       "category": "Kreativ",
       "feeLabel": "40,50 € + 7,50 € Material",
-      "note": "Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt.",
+      "note": "Das Droste-Haus nennt den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit. Freie Plätze sind nicht bestätigt.",
       "schoolGroup": "primary"
     },
     {
@@ -1236,7 +1243,7 @@
       "programURL": "https://www.canva.com/design/DAHZ940dFU4/oaZOs8dkNfoYcVJCtwuw6Q/view?utm_content=DAHZ940dFU4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9c55d5a859",
       "programLabel": "Kinder und Jugendliche – Oster-, Pfingst- und Sommerferien 2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "title": "Ferienworkshop: Mein Fabelwesen-Windlicht",
       "minAge": null,
       "maxAge": null,
@@ -1250,7 +1257,7 @@
       "location": "Schillingsweg 11",
       "category": "Kreativ",
       "feeLabel": "64,00 € + 10,00 € Material; Geschwisterbeitrag: 51,20 € + 10,00 € Material",
-      "note": "Die Anmeldung soll am 1. Dezember 2026 um 07:00 Uhr starten. Freie Plätze sind nicht bestätigt.",
+      "note": "Das Droste-Haus nennt den 1. Dezember 2026 um 07:00 Uhr als Anmeldebeginn. Ob ein Platz vergeben wird, teilt der Anbieter nach der Anmeldung per E-Mail mit. Freie Plätze sind nicht bestätigt.",
       "schoolGroup": "primary"
     },
     {
@@ -1397,7 +1404,7 @@
       "programURL": "https://www.canva.com/design/DAHZ940dFU4/oaZOs8dkNfoYcVJCtwuw6Q/view?utm_content=DAHZ940dFU4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9c55d5a859",
       "programLabel": "Kinder und Jugendliche – Oster-, Pfingst- und Sommerferien 2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
       "id": "droste-2027-272-j035-pfingsten-windspiel",
@@ -1421,7 +1428,7 @@
       "programURL": "https://www.canva.com/design/DAHZ940dFU4/oaZOs8dkNfoYcVJCtwuw6Q/view?utm_content=DAHZ940dFU4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9c55d5a859",
       "programLabel": "Kinder und Jugendliche – Oster-, Pfingst- und Sommerferien 2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
       "id": "droste-sommerspiele-xl-2027-08-02",
@@ -1444,7 +1451,7 @@
       "programURL": "https://www.canva.com/design/DAHZ940dFU4/oaZOs8dkNfoYcVJCtwuw6Q/view?utm_content=DAHZ940dFU4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9c55d5a859",
       "programLabel": "Kinder und Jugendliche – Oster-, Pfingst- und Sommerferien 2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
       "id": "droste-sommerspiele-xl-2027-08-09",
@@ -1467,7 +1474,7 @@
       "programURL": "https://www.canva.com/design/DAHZ940dFU4/oaZOs8dkNfoYcVJCtwuw6Q/view?utm_content=DAHZ940dFU4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9c55d5a859",
       "programLabel": "Kinder und Jugendliche – Oster-, Pfingst- und Sommerferien 2027",
       "programUpdatedAt": "2026-11-29T06:02:47.000Z",
-      "checkedAt": "2026-11-30T06:04:08.000Z",
+      "checkedAt": "2026-12-01T06:19:53.000Z",
       "bookingStatus": "provider-check",
       "location": "Schillingsweg 11",
       "id": "droste-sommerspiele-xl-2027-08-16",
