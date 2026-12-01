@@ -1,5 +1,19 @@
 [
   {
+    "id": "verl-buergersprechstunde-2026-12-10",
+    "title": "Bürgermeister bietet am 10. Dezember eine Sprechstunde im Verler Rathaus an",
+    "category": "Rathaus",
+    "paragraphs": [
+      "Die Stadt Verl hat den Termin am 1. Dezember 2026 bekannt gegeben. Wer ein Anliegen oder einen Vorschlag besprechen möchte, kann während der Sprechstunde persönlich im Bürgermeisterbüro in Raum 105 vorbeikommen."
+    ],
+    "summary": "Am Donnerstag, 10. Dezember 2026, beantwortet Bürgermeister Robin Rieksneuwöhner von 16.30 bis 17.30 Uhr Fragen im Rathaus. Der Besuch ist ohne Anmeldung möglich.",
+    "publishedAt": "2026-12-01",
+    "checkedAt": "2026-12-01T16:02:43.000Z",
+    "source": "Stadt Verl",
+    "sourceURL": "https://www.verl.de/aktuelles/naechste-sprechstunde-des-buergermeisters-am-10-dezember.html",
+    "kind": "Eigene Zusammenfassung"
+  },
+  {
     "id": "verkehr-guetersloh-verler-strasse-verlaengerung-20261201",
     "title": "Verler Straße in Gütersloh bleibt stadteinwärts voraussichtlich bis 18. Dezember gesperrt",
     "category": "Verkehr",
