@@ -37,3 +37,55 @@
  .market-section .market-tabs button{min-width:0;padding:9px 8px;font-size:1rem}
  #market-local-tab{grid-column:1/-1}
 }
+
+/* Search is the first task in every section, with a direct route to News. */
+.compact-navigation .main-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+main>.city-search{margin:0 0 24px;scroll-margin-top:100px}
+main>.intro{margin-bottom:26px}
+.city-no-results{border:1px solid var(--line);border-radius:14px;background:white;padding:22px;margin-top:16px}
+.city-no-results p{margin:8px 0 14px}
+.language-inner label{display:flex;align-items:center;gap:8px;font-size:14px}
+.language-inner select{min-height:44px;padding-block:6px;max-width:180px;background:#fff}
+html[dir=rtl] body{text-align:right}
+html[dir=rtl] .brand-title{border-left:0;border-right:1px solid var(--line);padding-left:0;padding-right:18px}
+html[dir=rtl] .language-close{right:auto;left:12px}
+html[dir=rtl] .app-search-grid button,html[dir=rtl] .app-search-link{text-align:right}
+html[dir=rtl] .date-tile,html[dir=rtl] .departure-time{direction:ltr}
+html[dir=rtl] .month-control,html[dir=rtl] .month-grid{direction:ltr}
+html[dir=rtl] .event-info,html[dir=rtl] .news-body{min-width:0}
+@media(max-width:650px){
+ .header-actions .header-favorites{display:none}
+ .site-header .header-inner{padding:10px 16px;min-height:85px}
+ .site-header .brand img{width:50px;height:58px}
+ .site-header .brand-title{padding-inline-start:8px}
+ .site-header .brand-title strong{font-size:19px}
+ .site-header .brand-title small{display:none}
+ .site-header .header-actions{gap:2px}
+ .compact-navigation .nav-item{font-size:12px;white-space:normal;line-height:1.2;padding:10px 1px;min-height:54px}
+ main>.city-search{margin-bottom:20px}
+ .city-search-form{gap:8px}
+ .city-search-form .primary-button{min-width:48px;padding:12px}
+ .city-search-form .primary-button span{display:none}
+ .city-search-input input{font-size:16px}
+ .intro h1{font-size:30px}
+ .intro p{font-size:16px}
+ .russian-notice{font-size:13px}
+ .language-inner{padding:6px 16px}
+ .language-inner label{font-size:13px}
+ .language-inner select{max-width:150px}
+ .section-heading,.filter-row{flex-wrap:wrap}
+ .source-note,.small{overflow-wrap:anywhere}
+ html[lang=ar] .sub-nav button,html[lang=tr] .sub-nav button{white-space:normal}
+}
+
+main{padding-top:24px}
+main>.intro{padding-top:0;padding-bottom:0;margin-top:12px}
+.app-search-results{max-height:65vh;overflow:auto;padding:2px 2px 12px;overscroll-behavior:contain}
+.city-search-form input{min-width:0}
+.city-search-form .city-search-input{min-width:0}
+@media(max-width:650px){
+ .app .family-age-modes{display:flex;flex-wrap:wrap;overflow:visible}
+ .app .family-age-modes button{min-height:44px;white-space:normal;font-size:14px}
+ .app .family-filters{grid-template-columns:1fr}
+ .app .family-filters select{width:100%;font-size:16px}
+}

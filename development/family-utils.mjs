@@ -18,7 +18,7 @@ export function filterOffers(offers,{age1=7,age2=10,ageMode='either',provider='A
  (ageMode==='first'?fitsAge(o,age1):ageMode==='second'?fitsAge(o,age2):ageMode==='both'?fitsAge(o,age1)&&fitsAge(o,age2):fitsAge(o,age1)||fitsAge(o,age2))&&
  (provider==='Alle'||o.provider===provider)&&(category==='Alle'||o.category===category)&&(weekday==='Alle'||o.weekday===weekday||o.weekly?.some(w=>w.weekday===weekday))&&
  (availability==='Alle'||availability==='new'&&(o.kind==='regular-sport'||o.startDate&&o.startDate>=today)&&!['waitlist','full','canceled'].includes(o.bookingStatus))&&
- (gender==='all'||o.gender!==(gender==='girls'?'boys':'girls'))&&(!q||matchesSearch(query,o.title+' '+(o.category||'')+' '+(o.ageLabel||'')))
+ (gender==='all'||o.gender!==(gender==='girls'?'boys':'girls'))&&(!q||matchesSearch(query,o.title+' '+(o.provider||'')+' '+(o.category||'')+' '+(o.ageLabel||'')))
  ).sort((a,b)=>{const ongoingA=a.startDate&&a.startDate<today,ongoingB=b.startDate&&b.startDate<today;return Number(ongoingA)-Number(ongoingB)||(a.startDate||'9999').localeCompare(b.startDate||'9999')||a.title.localeCompare(b.title,'de')});
 }
 export function familyCalendar(data,today){

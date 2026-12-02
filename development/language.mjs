@@ -1,3 +1,4 @@
+import {searchScore} from './search-utils.mjs';
 let language='de';
 let dictionary={};
 const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
@@ -32,7 +33,7 @@ export function russianText(value){
  const parts=s.split(/( · | ·|· |\s+–\s+)/);if(parts.length>1){const result=parts.map(x=>dictionary[clean(x)]||x).join('');if(result!==s)return result;}
  return value;
 }
-export function matchesSearch(query,text){const q=clean(query).toLocaleLowerCase('ru');if(!q)return true;const original=String(text||'');if(original.toLocaleLowerCase('de').includes(q)||russianText(original).toLocaleLowerCase('ru').includes(q))return true;return Object.entries(dictionary).some(([de,ru])=>de.length>3&&original.includes(de)&&String(ru).toLocaleLowerCase('ru').includes(q));}
+export function matchesSearch(query,text){const q=clean(query).toLocaleLowerCase('ru');if(!q)return true;const original=String(text||'');if(searchScore(q,original)>0||searchScore(q,russianText(original))>0)return true;return Object.entries(dictionary).some(([de,ru])=>de.length>3&&original.includes(de)&&String(ru).toLocaleLowerCase('ru').includes(q));}
 const searchAliases=[[/удостоверен.*личност|персоналаусвайс/i,'Personalausweis'],[/загранпаспорт|паспорт/i,'Reisepass'],[/крупногабарит|стар.*мебел/i,'Sperrmüll'],[/вывоз.*мусор|мусор|отход/i,'Abfall'],[/детск.*сад|садик/i,'Kindergarten'],[/продл[её]нк/i,'Offener Ganztag'],[/библиотек/i,'Bibliothek'],[/пропаж|найден.*вещ|бюро.*наход/i,'Fundbüro'],[/регистрац.*адрес|пропис/i,'Anmeldung'],[/свидетельств.*рожден/i,'Geburtsurkunde'],[/запис.*при[её]м/i,'Terminvereinbarung'],[/лист|листв/i,'Gartenabfälle']];
 export function citySearchTerm(query){for(const [pattern,value] of searchAliases)if(pattern.test(query))return value;const q=clean(query).toLocaleLowerCase('ru');for(const [de,ru] of Object.entries(dictionary))if(clean(ru).toLocaleLowerCase('ru')===q&&de.length<100)return de;return query;}
 export function translatedSiteURL(url){const u=new URL('https://translate.google.com/translate');u.searchParams.set('sl','de');u.searchParams.set('tl','ru');u.searchParams.set('hl','ru');u.searchParams.set('u',url);return u.href;}
