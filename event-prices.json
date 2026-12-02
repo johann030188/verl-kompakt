@@ -16,15 +16,6 @@
         "familyChildren": null,
         "note": "Die Weberei bestätigt freien Eintritt für das gemeinsame Adventssingen."
       },
-      "familyPass": {
-        "status": "not-applicable",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Der Eintritt ist bereits allgemein kostenlos. Ein Familienpass ist dafür nicht erforderlich; dies ist kein zusätzlicher Rabatt.",
-        "sourceURL": "https://www.die-weberei.de/event/weihnachtssingen-rumaenisch-deutsch/",
-        "checkedAt": "2026-12-02T06:10:34.000Z"
-      },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "not-applicable",
       "note": "Für den Besuch ist kein kostenpflichtiges Ticket angekündigt.",
@@ -51,15 +42,6 @@
         "familyChildren": null,
         "note": "Der Tarif von 6 Euro gilt für Schülerinnen und Schüler. Die Ankündigung nennt dafür keine Altersgrenze."
       },
-      "familyPass": {
-        "status": "not-confirmed",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Ein Familienpass-Tarif ist für dieses Konzert nicht ausdrücklich bestätigt.",
-        "sourceURL": "https://www.pr-am-oelbach.de/a_advent2026.html",
-        "checkedAt": "2026-12-02T06:10:34.000Z"
-      },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
       "note": "Karten sind im Vorverkauf bei der Buchhandlung Pegasus und den Mitwirkenden angekündigt. Buchungsgebühren, Platzarten und freie Plätze sind nicht bestätigt.",
@@ -85,15 +67,6 @@
         "familyAdults": null,
         "familyChildren": null,
         "note": "Die Bibliothek nennt 5 Euro pro Karte und weist keine getrennten Kinder- oder Erwachsenentarife aus. Das Programm richtet sich an Kinder ab 5 Jahren und ihre Familien."
-      },
-      "familyPass": {
-        "status": "not-confirmed",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Ein Familienpass-Tarif ist für diese Aufführung nicht ausdrücklich bestätigt.",
-        "sourceURL": "https://www.bibliothek.verl.de/de/veranstaltungen/termine/Ritter-Rost-2026-12-02.php",
-        "checkedAt": "2026-12-02T06:10:34.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -122,15 +95,6 @@
         "familyChildren": null,
         "note": "Die Stadt nennt 2,50 Euro für Erwachsene und freien Eintritt für Kinder und Jugendliche „bis 18 Jahre“. Ob 18-Jährige eingeschlossen sind, erläutert die Stadt nicht ausdrücklich."
       },
-      "familyPass": {
-        "status": "not-confirmed",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Die Stadt nennt für diesen Termin keinen gesonderten Familienpass-Tarif.",
-        "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungen/hobbymarkt.html",
-        "checkedAt": "2026-12-02T06:10:34.000Z"
-      },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
       "note": "Der Preis gilt für den Besuch des Markts. Mögliche Gebühren für Verkaufsstände betreffen Ausstellende.",
@@ -152,15 +116,6 @@
         "familyAdults": null,
         "familyChildren": null,
         "note": "Der Eintritt zum Vortrag ist laut Stadt Verl frei."
-      },
-      "familyPass": {
-        "status": "not-applicable",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Der Vortrag ist allgemein kostenlos. Dafür ist kein Familienpass erforderlich.",
-        "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/karpaltunnelsyndrom-und-co-25-11-2026.html",
-        "checkedAt": "2026-11-25T06:10:27.528Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -187,18 +142,9 @@
         "familyChildren": null,
         "note": "Vorverkauf in der Pegasus Buchhandlung: 10 Euro; Abendkasse: 12 Euro. Keine gesonderten Kinder- oder Familientarife bestätigt."
       },
-      "familyPass": {
-        "status": "not-confirmed",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Ein konkreter Familienpass-Tarif für diese Theateraufführungen ist nicht bestätigt.",
-        "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/furcht-und-elend-des-dritten-reiches-19-11-2026.html",
-        "checkedAt": "2026-11-19T06:31:56.087Z"
-      },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
-      "note": "Die Premiere am 19. November ist laut Stadt ausverkauft. Für den 21. und 22. November nennt die Ankündigung Restkarten; eine aktuelle Platzverfügbarkeit ist damit nicht garantiert. Keine Altersfreigabe oder Familienpass-Ermäßigung bestätigt.",
+      "note": "Die Premiere am 19. November ist laut Stadt ausverkauft. Für den 21. und 22. November nennt die Ankündigung Restkarten; eine aktuelle Platzverfügbarkeit ist damit nicht garantiert. Eine Altersfreigabe ist nicht bestätigt.",
       "validFrom": "2026-11-19",
       "validUntil": "2026-11-22",
       "variants": [
@@ -214,15 +160,6 @@
             "familyAdults": null,
             "familyChildren": null,
             "note": "Vorverkauf in der Pegasus Buchhandlung: 10 Euro; Abendkasse: 12 Euro. Keine gesonderten Kinder- oder Familientarife bestätigt."
-          },
-          "familyPass": {
-            "status": "not-confirmed",
-            "adultEUR": null,
-            "childEUR": null,
-            "familyEUR": null,
-            "note": "Ein konkreter Familienpass-Tarif für diese Theateraufführungen ist nicht bestätigt.",
-            "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/furcht-und-elend-des-dritten-reiches-19-11-2026.html",
-            "checkedAt": "2026-11-19T06:31:56.087Z"
           }
         },
         {
@@ -237,15 +174,6 @@
             "familyAdults": null,
             "familyChildren": null,
             "note": "Vorverkauf in der Pegasus Buchhandlung: 10 Euro; Abendkasse: 12 Euro. Keine gesonderten Kinder- oder Familientarife bestätigt."
-          },
-          "familyPass": {
-            "status": "not-confirmed",
-            "adultEUR": null,
-            "childEUR": null,
-            "familyEUR": null,
-            "note": "Ein konkreter Familienpass-Tarif für diese Theateraufführungen ist nicht bestätigt.",
-            "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/furcht-und-elend-des-dritten-reiches-19-11-2026.html",
-            "checkedAt": "2026-11-19T06:31:56.087Z"
           }
         }
       ]
@@ -267,16 +195,7 @@
         "familyEUR": null,
         "familyAdults": null,
         "familyChildren": null,
-        "note": "Eintritt laut Stadt Verl kostenlos. Ein Familienpass ist nicht erforderlich."
-      },
-      "familyPass": {
-        "status": "confirmed",
-        "adultEUR": 0,
-        "childEUR": 0,
-        "familyEUR": null,
-        "note": "Kostenloser Eintritt, kein zusätzlicher Familienpass-Rabatt erforderlich.",
-        "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/lesung-der-tag-der-mein-leben-veraenderte-18-11-2026.html",
-        "checkedAt": "2026-11-18T06:50:18.764Z"
+        "note": "Eintritt laut Stadt Verl kostenlos."
       },
       "bookingFeeEUR": 0,
       "bookingFeeStatus": "included",
@@ -300,15 +219,6 @@
         "familyChildren": null,
         "note": "Die offizielle Ankündigung nennt keine Eintrittspreise und bestätigt keinen freien Eintritt. Essen, Getränke und Waren werden separat angeboten."
       },
-      "familyPass": {
-        "status": "not-confirmed",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Ein konkreter Familienpass-Rabatt für Eintritt oder Einkäufe ist in der offiziellen Ankündigung nicht bestätigt.",
-        "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/verler-adventsmarkt-04-12-2026.html",
-        "checkedAt": "2026-12-02T06:10:34.000Z"
-      },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
       "note": "Die Stadt veröffentlicht keine Eintrittspreise. Laut SC Verl gibt es für Personen mit einer Eintrittskarte für das Weihnachtssingen am 6. Dezember vor dem Singen 1 Euro Rabatt an einem Stand nach Wahl.",
@@ -331,18 +241,9 @@
         "familyChildren": null,
         "note": "Stehplatz: Erwachsene 5 Euro, Kinder 2 Euro. Sitzplatz: Erwachsene 11 Euro, Kinder 6 Euro. Die Kindertarif-Altersgrenze ist auf der Veranstaltungsseite nicht genannt; kein bestätigter Familientarif."
       },
-      "familyPass": {
-        "status": "not-confirmed",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Kein konkreter Familienpass-Tarif für dieses Weihnachtssingen bestätigt. Die allgemeinen Kulturförderregeln belegen für sich keinen buchbaren Rabatt dieses Veranstalters.",
-        "sourceURL": "https://www.sportclub-verl.de/weihnachtssingen",
-        "checkedAt": "2026-12-02T06:10:34.000Z"
-      },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
-      "note": "Sitzplatzkarten waren am 19. November ausverkauft. Stehplätze wurden zu 5 Euro für Erwachsene und 2 Euro für Kinder noch angeboten; die aktuelle Verfügbarkeit muss im offiziellen Ticketshop geprüft werden. Altersgrenze für Kinder, mögliche Buchungsgebühren und ein Familienpass-Tarif sind nicht bestätigt.",
+      "note": "Sitzplatzkarten waren am 19. November ausverkauft. Stehplätze wurden zu 5 Euro für Erwachsene und 2 Euro für Kinder noch angeboten; die aktuelle Verfügbarkeit muss im offiziellen Ticketshop geprüft werden. Altersgrenze für Kinder und mögliche Buchungsgebühren sind nicht bestätigt.",
       "validFrom": "2026-12-06",
       "validUntil": "2026-12-06",
       "variants": [
@@ -358,15 +259,6 @@
             "familyAdults": null,
             "familyChildren": null,
             "note": "Stehplatz: Erwachsene 5 Euro, Kinder 2 Euro. Die Kindertarif-Altersgrenze ist nicht bestätigt; kein bestätigter Familientarif."
-          },
-          "familyPass": {
-            "status": "not-confirmed",
-            "adultEUR": null,
-            "childEUR": null,
-            "familyEUR": null,
-            "note": "Kein konkreter Familienpass-Tarif für dieses Weihnachtssingen bestätigt. Die allgemeinen Kulturförderregeln belegen für sich keinen buchbaren Rabatt dieses Veranstalters.",
-            "sourceURL": "https://www.sportclub-verl.de/weihnachtssingen",
-            "checkedAt": "2026-12-02T06:10:34.000Z"
           }
         },
         {
@@ -381,15 +273,6 @@
             "familyAdults": null,
             "familyChildren": null,
             "note": "Sitzplatz: Erwachsene 11 Euro, Kinder 6 Euro. Die Kindertarif-Altersgrenze ist nicht bestätigt; kein bestätigter Familientarif."
-          },
-          "familyPass": {
-            "status": "not-confirmed",
-            "adultEUR": null,
-            "childEUR": null,
-            "familyEUR": null,
-            "note": "Kein konkreter Familienpass-Tarif für dieses Weihnachtssingen bestätigt. Die allgemeinen Kulturförderregeln belegen für sich keinen buchbaren Rabatt dieses Veranstalters.",
-            "sourceURL": "https://www.sportclub-verl.de/weihnachtssingen",
-            "checkedAt": "2026-12-02T06:10:34.000Z"
           }
         }
       ],
@@ -413,15 +296,6 @@
         "familyChildren": null,
         "note": "Bestätigter regulärer Badeintritt: Erwachsene 4 Euro; ermäßigungsberechtigte Schülerinnen und Schüler sowie weitere benannte Gruppen bis zum 25. Lebensjahr 2 Euro. Kinder unter 5 Jahren erhalten in Begleitung einer erwachsenen Aufsichtsperson freien Eintritt. Der Kindertarif richtet sich nach der Berechtigung, nicht ausschließlich nach dem Alter."
       },
-      "familyPass": {
-        "status": "not-confirmed",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Für Einzelkarten ist kein gesonderter Familienpass-Rabatt bestätigt. Belegt ist ausschließlich die Kombi-Jahresfamilienkarte für 95 Euro statt 190 Euro; diese Jahreskarte ist kein Tagespreis für den Spielenachmittag.",
-        "sourceURL": "https://www.verl.de/freizeit-kultur/sport/hallenbad.html",
-        "checkedAt": "2026-12-02T06:10:34.000Z"
-      },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
       "note": "Die Badseite bestätigt die Wasserparcours-Termine und den regulären Badeintritt. Ein gesonderter Parcourszuschlag wird nicht genannt; seine Gebührenfreiheit ist damit nicht ausdrücklich bestätigt.",
@@ -444,15 +318,6 @@
         "familyChildren": null,
         "note": "Die Freischaltung der Anmeldeformulare ist eine Buchungsankündigung. Die Beiträge für einzelne Ferienangebote stehen in den jeweiligen Programmheften."
       },
-      "familyPass": {
-        "status": "not-applicable",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Auf den Buchungsstart selbst ist kein Eintrittsrabatt anwendbar. Ob ein später veröffentlichter Ferienkurs förderfähig ist, muss für das konkrete Angebot nach den Familienpass-Richtlinien geprüft werden.",
-        "sourceURL": "https://www.verl.de/fileadmin/user_upload/Bilder_und_Dateien/02_Wohnen_und_Leben/03_Verl_fuer_Kinder_und_Familien/Angebote_fuer_Eltern/Richtlinien_fuer_den_Familienpass_ab_01.01.2024.pdf",
-        "checkedAt": "2026-12-01T06:19:53.000Z"
-      },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
       "note": "Die Anmeldeformulare sollen am 1. Dezember 2026 um 07:00 Uhr freigeschaltet werden. Ob die Anmeldung zum konkreten Angebot gelingt, bestätigt das Droste-Haus per E-Mail. Eine allgemeine Buchungsgebühr ist nicht veröffentlicht.",
@@ -474,15 +339,6 @@
         "familyAdults": null,
         "familyChildren": null,
         "note": "Die Stadt bestätigt freien Eintritt für das Familienkino. Kein kostenpflichtiger Kindertarif und keine Familienkarte erforderlich."
-      },
-      "familyPass": {
-        "status": "not-applicable",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Der Eintritt ist bereits allgemein kostenlos. Ein Familienpass ist dafür nicht erforderlich; dies ist kein zusätzlicher Rabatt.",
-        "sourceURL": "https://www.verl.de/aktuelles/verler-familienkino-geht-im-neuen-jahr-weiter.html",
-        "checkedAt": "2026-12-02T06:10:34.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -511,15 +367,6 @@
         "familyChildren": null,
         "note": "Die Stadt bestätigt freien Eintritt für das Familienkino. Kein kostenpflichtiger Kindertarif und keine Familienkarte erforderlich."
       },
-      "familyPass": {
-        "status": "not-applicable",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Der Eintritt ist bereits allgemein kostenlos. Ein Familienpass ist dafür nicht erforderlich; dies ist kein zusätzlicher Rabatt.",
-        "sourceURL": "https://www.verl.de/aktuelles/verler-familienkino-geht-im-neuen-jahr-weiter.html",
-        "checkedAt": "2026-12-02T06:10:34.000Z"
-      },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
       "note": "Offiziell angekündigter Termin: 14. Februar 2027 im Bürgerhaus Hühnerstall. Zusätzliche Ausgaben etwa für Verpflegung sind nicht als Eintritt enthalten.",
@@ -546,15 +393,6 @@
         "familyAdults": null,
         "familyChildren": null,
         "note": "Die Stadt bestätigt freien Eintritt für das Familienkino. Kein kostenpflichtiger Kindertarif und keine Familienkarte erforderlich."
-      },
-      "familyPass": {
-        "status": "not-applicable",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Der Eintritt ist bereits allgemein kostenlos. Ein Familienpass ist dafür nicht erforderlich; dies ist kein zusätzlicher Rabatt.",
-        "sourceURL": "https://www.verl.de/aktuelles/verler-familienkino-geht-im-neuen-jahr-weiter.html",
-        "checkedAt": "2026-12-02T06:10:34.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -586,15 +424,6 @@
         "familyChildren": null,
         "note": "Bestätigt sind freier Eintritt und kostenloses Parken für Besucher. Verkaufsstände können kostenpflichtig sein."
       },
-      "familyPass": {
-        "status": "not-applicable",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Der Eintritt ist allgemein kostenlos. Ein zusätzlicher Familienpass-Tarif ist für diesen Besuch nicht erforderlich und nicht gesondert bestätigt.",
-        "sourceURL": "https://www.marktcom.de/veranstaltung/verler-schuetzenhalle-drinnen-und-draussen-33415-verl?term_id=1172064",
-        "checkedAt": "2026-12-02T06:10:34.000Z"
-      },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
       "note": "Keine bestätigten Buchungsgebühren oder Platzverfügbarkeiten; Standgebühren nicht mit Besuchereintritt verwechseln.",
@@ -617,18 +446,9 @@
         "familyChildren": null,
         "note": "Die offizielle Veranstaltungsseite nennt keine Eintrittspreise. Daraus lässt sich kein kostenloser Eintritt ableiten."
       },
-      "familyPass": {
-        "status": "not-confirmed",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Ein konkreter Familienpass-Tarif für den Basar ist nicht bestätigt.",
-        "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/basar-november-lichter-in-kaunitz-21-11-2026.html",
-        "checkedAt": "2026-11-20T07:06:38.754Z"
-      },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
-      "note": "Keine Eintrittspreise, Buchungsgebühren oder Familienpass-Ermäßigung veröffentlicht. Speisen, Getränke und Waren werden angeboten; deren Preise sind nicht genannt.",
+      "note": "Eintrittspreise und Buchungsgebühren sind nicht veröffentlicht. Speisen, Getränke und Waren werden angeboten; deren Preise sind nicht genannt.",
       "validFrom": "2026-11-21",
       "validUntil": "2026-11-22"
     },
@@ -647,15 +467,6 @@
         "familyAdults": null,
         "familyChildren": null,
         "note": "Die Stadt bestätigt freien Eintritt für das Familienkino. Kein kostenpflichtiger Kindertarif und keine Familienkarte erforderlich."
-      },
-      "familyPass": {
-        "status": "not-applicable",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Der Eintritt ist bereits allgemein kostenlos. Ein Familienpass ist dafür nicht erforderlich; dies ist kein zusätzlicher Rabatt.",
-        "sourceURL": "https://www.verl.de/aktuelles/verler-familienkino-geht-im-neuen-jahr-weiter.html",
-        "checkedAt": "2026-12-02T06:10:34.000Z"
       },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
@@ -686,15 +497,6 @@
         "familyChildren": null,
         "note": "Die Stadt bestätigt freien Eintritt zum Adventskonzert."
       },
-      "familyPass": {
-        "status": "not-applicable",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Der Eintritt ist für alle frei. Ein Familienpass ist dafür nicht erforderlich.",
-        "sourceURL": "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/adventskonzert-der-verl-harmoniker-29-11-2026.html",
-        "checkedAt": "2026-11-29T06:08:03.000Z"
-      },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
       "note": "Der Eintritt ist frei. Der städtische Kalender nennt keine Altersgrenze, Anmeldung oder freien Plätze.",
@@ -717,25 +519,11 @@
         "familyChildren": null,
         "note": "Regulär 5,00 Euro. Kinder unter 12 Jahren haben freien Eintritt. Die Höhe der Ermäßigung für 12- bis einschließlich 18-Jährige und Personen mit Schwerbehindertenausweis ist nicht angegeben."
       },
-      "familyPass": {
-        "status": "not-confirmed",
-        "adultEUR": null,
-        "childEUR": null,
-        "familyEUR": null,
-        "note": "Ein eigener Tarif für den Verler Familienpass ist beim Veranstalter nicht bestätigt.",
-        "sourceURL": "https://www.eventtime-otto.de/antikmarkt-verl-kaunitz/",
-        "checkedAt": "2026-11-29T06:08:03.000Z"
-      },
       "bookingFeeEUR": null,
       "bookingFeeStatus": "unknown",
       "note": "Der Preis bezieht sich auf den Besuch. Standpreise und Zuschläge für Ausstellende gelten getrennt. Buchungsgebühren für den Besuch sind nicht bestätigt.",
       "validFrom": "2026-11-28",
       "validUntil": "2026-11-29"
     }
-  ],
-  "familyPassInfo": {
-    "sourceURL": "https://www.verl.de/wohnen-leben/angebote-fuer-eltern/familienpass.html",
-    "description": "Die Stadt verweist auf ihre Familienpass-Richtlinien ab 1. Januar 2024. Vergünstigungen gelten je nach Angebot und Berechtigung. Es gibt keinen pauschalen Rabatt auf sämtliche Veranstaltungen. Die Regeln nennen unter anderem Vereinsangebote für berechtigte Kinder, bestimmte Gruppen- und Musikkurse, ausgewählte Kulturveranstaltungen sowie Angebote der Bibliothek. Bedingungen, Fördergrenzen, vorrangige Leistungen und Fristen sind zu beachten. Ein Familienpass-Rabatt wird hier nur bei einem konkret belegten Tarif angezeigt; allgemein kostenloser Eintritt wird gesondert benannt.",
-    "checkedAt": "2026-12-02T06:10:34.000Z"
-  }
+  ]
 }

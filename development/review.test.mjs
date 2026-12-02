@@ -4,7 +4,8 @@ import {readFileSync} from 'node:fs';
 import {eventIdentity,eventSettingOf,featuredEvents,featuredEventKeys,matchesEventExtras,upcomingEvent} from './event-catalog.mjs';
 import {giftsSearch,LOCAL_MARKET} from './discovery.mjs';
 import {searchApp} from './app-search.mjs';
-import {rankTopics} from './city-search.mjs';
+import {rankTopics,serviceRows,publicCityTopic} from './city-search.mjs';
+import {calculateEventTotal} from './event-tools.mjs';
 import {parseDrosteRegistration} from '../family-sources.mjs';
 const read=name=>JSON.parse(readFileSync(new URL('../'+name+'.json',import.meta.url)));
 test('Anmeldestart mit oder ohne Uhrzeit, kein globaler Telefonhinweis',()=>{
@@ -13,11 +14,10 @@ test('Anmeldestart mit oder ohne Uhrzeit, kein globaler Telefonhinweis',()=>{
   assert.equal(parsed.items[0].date,'2026-12-01');assert.equal(parsed.items[0].time,expected); assert.doesNotMatch(parsed.bookingNotice,/telefonisch/);
  }
 });
-test('Stadt-Treffer zuerst, passende Bibliothekslinks und keine generischen Familienpass-Termine',()=>{
+test('Stadt-Treffer und passende Bibliothekslinks bleiben verfügbar',()=>{
  const data={...read('live'),eventTips:read('event-tips')};
- assert.equal(rankTopics('Familienpass',data.citySearch.topics)[0].id,'service-75');
  assert.ok(searchApp('Bibliothek Katalog',data,'2026-11-30').some(r=>r.id==='library-catalog'));
- assert.ok(!searchApp('Familienpass',data,'2026-11-30').some(r=>r.section==='events'&&!/familienpass/i.test(r.title+r.aliases)));
+ assert.ok(rankTopics('Personalausweis',data.citySearch.topics).length);
 });
 test('Endzeit, eindeutige Orte und nur bestätigter Gratiseintritt',()=>{
  assert.equal(upcomingEvent({date:'2026-11-30',endTime:'17:00'},'2026-11-30','17:00'),false);
@@ -39,4 +39,24 @@ test('Mehrfachtermine werden bei identischer Quelle oder Titel abgeglichen',()=>
 test('Angebotssuche bleibt auf der verifizierten Kleinanzeigen-Rubrik in Verl',()=>{
  assert.equal(giftsSearch(''),LOCAL_MARKET.free);
  assert.equal(giftsSearch('Kinderbücher'),LOCAL_MARKET.free.replace('/c192','/kinderb%C3%BCcher/k0c192'));
+});
+
+test('Entfernte Themen bleiben in App-Suche, Live-Verzeichnis und alten Favoriten ausgeblendet',()=>{
+ const data=read('live');
+ const rows=serviceRows({data:{dienstleistungen:[{id:75,leistungsname:'Familienpass'},{id:80,leistungsname:'Wohngeld'},{id:6,leistungsname:'Pflegewohngeld'},{id:28,leistungsname:'Beistandschaften'}]}});
+ assert.deepEqual(rows.map(r=>r.id),['service-28']);
+ assert(!publicCityTopic({title:'Alter Favorit',url:'https://www.verl.de/serviceportal?eintrag=75&ansicht=dienstleistung'}));
+ assert(data.citySearch.topics.every(publicCityTopic));
+ for (const q of ['Familienpass','Familien-Pass','Wohngeld','Wohn-Geld','Mietzuschuss','Жилищное пособие','семейная карта','семейный пропуск']){
+   assert.deepEqual(rankTopics(q,data.citySearch.topics),[],q);
+   assert.deepEqual(searchApp(q,data,'2026-12-02'),[],q);
+ }
+});
+test('Reguläre Eintrittspreise, freier Eintritt und normale Familienkarten funktionieren',()=>{
+ assert.equal(calculateEventTotal({free:true,bookingFeeStatus:'included'},1,0,[]).totalEUR,0);
+ const prices={regular:{adultEUR:6,childEUR:3,childAgeMin:2,childAgeMax:12,familyEUR:13,familyAdults:2,familyChildren:2},bookingFeeStatus:'included'};
+ const result=calculateEventTotal(prices,2,2,[7,10]);
+ assert.equal(result.totalEUR,13);assert.equal(result.usedFamilyTicket,true);
+ assert.equal(calculateEventTotal({regular:{adultEUR:6}},1,0,[]).entryEUR,6);
+ assert.equal(calculateEventTotal(prices,2,2,[7,13]).totalEUR,null);
 });

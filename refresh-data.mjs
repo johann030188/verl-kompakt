@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {publicCityTopic} from './city-search.mjs';
 import {collect,URLS} from './sources.mjs';
 const file=new URL('./live.json',import.meta.url);
 const old=JSON.parse(fs.readFileSync(file));
@@ -6,6 +7,7 @@ const fresh=await collect();
 delete fresh.material;
 const statuses=fresh.statuses.map(s=>{const previous=old.statuses?.find(x=>x.id===s.id);return s.status==='error'?{...s,label:previous?.label||s.label,checkedAt:previous?.checkedAt}:s;});
 const merged={...old,...fresh,statuses,urls:URLS};
+if(merged.citySearch?.topics)merged.citySearch.topics=merged.citySearch.topics.filter(publicCityTopic);
 const program=new URL('./droste-program.json',import.meta.url);if(fs.existsSync(program)){merged.droste=JSON.parse(fs.readFileSync(program,'utf8'));if(merged.drosteCheck&&merged.droste.programSourceLink)merged.drosteCheck.programChanged=!merged.drosteCheck.programLinks?.some(p=>(typeof p==='string'?p:p.url)===merged.droste.programSourceLink);}
 if(merged.police){const items=[...(old.police?.items||[]),...(fresh.police?.items||[])];merged.police={...merged.police,items:[...new Map(items.map(x=>[x.id,x])).values()].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,250)};}
 if(merged.flyProgram?.news?.status==='error'&&old.flyProgram?.news)merged.flyProgram.news={...old.flyProgram.news,...merged.flyProgram.news,checkedAt:old.flyProgram.news.checkedAt};
