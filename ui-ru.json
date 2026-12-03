@@ -2728,5 +2728,17 @@
   "Regulär ohne Ausweis (Servicezeiten): Mo/Di/Fr 11:00–18:00; Do 10:00–19:00; Sa 10:00–14:00 Uhr.": "Без читательского билета, в часы работы с персоналом: пн/вт/пт 11:00–18:00; чт 10:00–19:00; сб 10:00–14:00.",
   "Regulär mit Open-Library-Ausweis: Mo/Di/Fr 08:00–11:00 und 18:00–20:00; Mi/So 08:00–20:00; Do 08:00–10:00 und 19:00–20:00; Sa 08:00–10:00 und 14:00–20:00 Uhr.": "С билетом Open Library: пн/вт/пт 08:00–11:00 и 18:00–20:00; ср/вс 08:00–20:00; чт 08:00–10:00 и 19:00–20:00; сб 08:00–10:00 и 14:00–20:00.",
   "Freie Termine und abweichende Zeiten stehen im offiziellen Buchungskalender.": "Свободные даты и особые часы указаны в официальном календаре бронирования.",
-  "Laub kann bis einschließlich 18. Dezember 2026 kostenlos abgegeben werden. Das ist der letzte Öffnungstag des Jahres.": "Листья можно сдать бесплатно до 18 декабря 2026 года включительно. Это последний рабочий день пункта в этом году."
+  "Laub kann bis einschließlich 18. Dezember 2026 kostenlos abgegeben werden. Das ist der letzte Öffnungstag des Jahres.": "Листья можно сдать бесплатно до 18 декабря 2026 года включительно. Это последний рабочий день пункта в этом году.",
+  "In Kalender eintragen": "Добавить в календарь",
+  "Welcher Termin?": "Какую дату выбрать?",
+  "Kalenderdatei laden": "Скачать файл календаря",
+  "In Google Kalender öffnen": "Открыть в Google Календаре",
+  "Die Kalenderdatei enthält eine Erinnerung am Vortag um 18 Uhr (Verler Zeit).": "Файл календаря включает напоминание накануне в 18:00 по времени Верля.",
+  "Der Zeitpunkt für die Erinnerung am Vortag ist bereits vorbei.": "Время напоминания накануне уже прошло.",
+  "Öffne die Datei in deiner Kalender-App und prüfe vor dem Speichern die Erinnerung. Beim Google-Link werden Termindaten an Google übergeben. Wähle dort die Benachrichtigung für den Vortag; der Link setzt sie nicht automatisch.": "Откройте файл в своём календаре и проверьте напоминание перед сохранением. По ссылке Google получит сведения о событии. Напоминание накануне в Google Календаре нужно выбрать вручную.",
+  "Kalenderdatei erstellt. Wenn dein Handy keinen Import anbietet, nutze den Google-Link oder importiere die Datei am Computer.": "Файл календаря создан. Если телефон не предлагает импорт, воспользуйтесь ссылкой Google или импортируйте файл на компьютере.",
+  "Abfuhrtermine mit Vortagserinnerung übernehmen": "Добавить даты вывоза с напоминанием накануне",
+  "Bei der Stadt Bezirk und Tonnenart wählen. Dann „Tag vorher“ und z. B. 18 Uhr einstellen und alle passenden Termine herunterladen.": "На сайте города выберите район и тип контейнера, затем напоминание накануне (например, в 18:00) и скачайте нужные даты.",
+  "Für Google Kalender: Die Kalenderdatei bei Bedarf am Computer importieren. Die Termine werden dann mit dem Android-Handy synchronisiert. Prüfe danach, ob die Erinnerung übernommen wurde.": "Для Google Календаря при необходимости импортируйте файл на компьютере. События появятся на телефоне Android при синхронизации. Затем проверьте напоминания.",
+  "Merken & Eintritt": "Избранное и цены"
 }

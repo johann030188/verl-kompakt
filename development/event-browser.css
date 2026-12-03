@@ -2,3 +2,7 @@
 @media(max-width:750px){.event-extra-filters{grid-template-columns:1fr}.event-browser-filters{padding:14px}.event-period{display:grid;grid-template-columns:1fr 1fr}.event-topic{display:grid;grid-template-columns:1fr 1fr}.event-topic button{padding:10px 8px;font-size:14px}.fly-panel{padding:19px}.fly-panel h2{font-size:23px}.fly-links>a,.fly-trips .outline-button{width:100%;justify-content:center;white-space:normal}.event-highlights .highlight-grid{grid-template-columns:1fr}.event-highlights .highlight-card{width:100%;flex:initial}.event-highlights h3{overflow-wrap:anywhere}.events-family-shortcut .outline-button{width:100%;justify-content:center}.event-card .event-description,.event-card .event-booking-note{font-size:13px}}
 
 .event-content-checked{display:block;font-size:12px;color:#607265;margin:8px 0;line-height:1.6}
+.calendar-actions>summary{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;font-weight:700;color:#315f4e}
+.calendar-actions .event-tools-actions{display:flex;flex-wrap:wrap;gap:8px}
+.calendar-actions label{display:grid;gap:5px;width:min(240px,100%)}
+.calendar-actions select{padding:6px;border:1px solid #82918a;border-radius:6px}
