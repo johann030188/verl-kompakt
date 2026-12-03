@@ -1,4 +1,4 @@
-export const NEWS_REFRESH_MS=60000;
+export const NEWS_REFRESH_MS=3*60*60*1000;
 export function newestArticles(rows=[]){return [...rows].sort((a,b)=>String(b.publishedAt||'').localeCompare(String(a.publishedAt||'')));}
 export async function fetchNewsFeed(base,{signal,fetcher=fetch}={}){
  const nonce=Date.now(),read=async name=>{const r=await fetcher(base+name+'.json?t='+nonce,{cache:'no-store',credentials:'omit',signal});if(!r.ok)throw Error('Nachrichtenabruf fehlgeschlagen');return r.json();};

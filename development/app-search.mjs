@@ -17,6 +17,7 @@ export function appSearchRecords(data={},today=''){
  for(const [i,x] of (data.poolCourses?.courses||[]).entries())add('Schwimmkurse','pools',{...x,id:x.id||'pool-course-'+i,title:x.name||x.title},'Offizielle Schwimm- und Aquakurse.','Schwimmen Schwimmkurs Kurs Hallenbad Freibad Aqua');
  for(const x of data.familyGuide?.outings||[])add('Ausflüge','outings',x,x.description,'Ausflug Spielplatz Freizeit Familie '+x.setting);
  for(const x of data.familyGuide?.help||[])add('Hilfe','help',x,x.description,'Notdienst Bereitschaft Hilfe');
+ add('Verkehr','mobility',{id:'mobility',title:'Bus & Verkehr'},'Busabfahrten, Fahrpläne und Umleitungen in Verl.','Bus Haltestelle Abfahrt S18 Verkehr');
  add('Kinderangebote','family',{id:'droste-house',title:'Droste-Haus'},'Kinderangebote und Kurse im Droste-Haus.','Drostehaus Droste Haus Kinder Familie');
  add('Abfall','waste',{id:'waste',title:'Dein Abfallkalender'},'Straße, Tonnen und nächste Abholtermine.','Müll Müllabfuhr Restmüll Bio Kompost Papier Gelbe Tonne Bahnhofstraße');
  add('Offizieller Link','services',{id:'library',title:'Bibliothek Verl',url:LIBRARY.home},'Website, Öffnungszeiten und Angebote','Bibliothek Bücherei Stadtbücherei');
@@ -32,11 +33,11 @@ export function appSearchRecords(data={},today=''){
 }
 export function searchApp(query,data,today){
  const q=String(query||'').trim();if(q.length<2||excludedService(q))return [];
- const term=citySearchTerm(q);
+ const term=citySearchTerm(q);const intent=clean(term).trim().replace(/[^a-z]/g,'');const primary=['mull','abfall','mullabfuhr','abfallkalender','restmull'].includes(intent)?'waste':['bibliothek','bucherei','stadtbucherei'].includes(intent)?'bibliothek-verl':['bus','busabfahrten','haltestelle'].includes(intent)?'mobility':'';
  return appSearchRecords(data,today).map(r=>{
   const heading=searchScore(term,r.title),context=searchScore(term,[r.title,r.description,r.kind,r.aliases].join(' '));
   const translated=matchesSearch(q,[r.title,r.description,r.aliases].join(' '));
-  return {...r,score:heading*3+context+(translated?10:0)+(context&&r.kind!=='Nachrichten'?150:0),approximate:context>0&&context<50};
+  return {...r,score:(r.id===primary?1200:0)+heading*3+context+(translated?10:0)+(context&&r.kind!=='Nachrichten'?150:0),approximate:context>0&&context<50};
  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score)
  .filter((x,i,all)=>all.findIndex(y=>y.section===x.section&&y.title===x.title)===i).slice(0,30);
 }

@@ -37,3 +37,11 @@ test('existing Russian search terms still match',()=>{
  assert.ok(searchApp('библиотека',{},'2026-12-02').some(r=>r.title==='Bibliothek Verl'));
  setTranslations({});
 });
+
+test('everyday searches prioritize a direct place or app section',async()=>{
+ const {searchApp}=await import('./app-search.mjs');
+ const data={articles:[{id:'one',title:'Müll',summary:'Restmüll und Müllabfuhr'},{id:'two',title:'Bus',summary:'Fahrten'}],openingHours:{items:[{id:'bibliothek-verl',title:'Bibliothek Verl',category:'Bibliothek'}]}};
+ assert.equal(searchApp('Müll',data)[0].id,'waste');
+ assert.equal(searchApp('Bibliothek',data)[0].id,'bibliothek-verl');
+ assert.equal(searchApp('Bus',data)[0].section,'mobility');
+});

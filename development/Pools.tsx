@@ -58,7 +58,7 @@ export default function Pools({data,offline=false}:any){
      </>:<><div className="pool-fact"><strong>{seasonClosed?'Aktuell kein Badebetrieb':'Saisonmeldung zuerst prüfen'}</strong><p>In der Saison sind die öffentlichen Badezeiten mit einer gültigen Freibad- oder Kombikarte nutzbar. Ein eigener Kurs ist dafür nicht erforderlich.</p></div><div className="pool-fact"><strong>Hallenbad als Alternative</strong><p>Die reine Freibad-Saisonkarte gilt dort nicht. Prüfe oben die genaue Kartenbezeichnung.</p><button className="text-button" onClick={()=>setWhich('indoor')}>Zum Hallenbad <ArrowUpRight size={17}/></button></div></>}
     </section>
    </div>
-   <p className={'source-note '+(stale?'warn':'')}><ShieldCheck size={16}/>Stadt Verl · geprüft am {checked(pool.checkedAt)} · stündlicher automatischer Abruf</p>
+   <p className={'source-note '+(stale?'warn':'')}><ShieldCheck size={16}/>Stadt Verl · geprüft am {checked(pool.checkedAt)} · automatischer Abruf alle drei Stunden</p>
   </>}
   <section className="pool-course-section">
    <div className="section-heading"><div><span className="eyebrow">Offizielles Bäder-Kursportal</span><h2>Kurse & Schwimmen lernen</h2></div>{link('https://baeder.verl.de/de/courses/','Kursportal öffnen')}</div>

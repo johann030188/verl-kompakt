@@ -1,6 +1,6 @@
 import {mergePublishedEventSources} from './event-catalog.mjs';
 import {relevantToAudience} from './local-guide-utils.mjs';
-export const EVENT_REFRESH_MS=60000;
+export const EVENT_REFRESH_MS=3*60*60*1000;
 export const eventIdentity=e=>String(e?.id||[e?.url||e?.sourceURL,e?.date,e?.time,e?.title].join('|'));
 export function streamEvents(rows,today){const seen=new Set();return (Array.isArray(rows)?rows:[]).filter(e=>e&&typeof e.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&e.date>=today&&relevantToAudience(e)).filter(e=>{const id=eventIdentity(e);if(seen.has(id))return false;seen.add(id);return true}).sort((a,b)=>(a.date+'|'+(a.time||'23:59')).localeCompare(b.date+'|'+(b.time||'23:59'))||a.title.localeCompare(b.title,'de'));}
 export function nextEventId(events,currentId,step=1){if(!events.length)return '';const found=events.findIndex(e=>eventIdentity(e)===currentId),index=found<0?0:found;return eventIdentity(events[((index+step)%events.length+events.length)%events.length]);}
