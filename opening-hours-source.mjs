@@ -30,7 +30,8 @@ export const OPENING_SOURCES=[
 ];
 export const GARDEN_SPECIAL_URL='https://www.verl.de/aktuelles/gartenabfallannahme-zusaetzliche-zeiten-und-kostenlose-laubabgabe.html';
 export const ACCESS_URL='https://www.verl.de/aktuelles/uebersicht-ueber-aktuelle-baustellen-im-stadtgebiet.html';
-export const LIBRARY_NOTICE_URL='https://www.bibliothek.verl.de/de/aktuelles/meldungen/vormittags_keine_open-library_2026-11-25.php';
+export const LIBRARY_NOTICE_URL='https://www.bibliothek.verl.de/de/aktuelles/meldungen/vormittags_keine_open-library_2026-11-25-Kopie.php';
+export const LIBRARY_HOLIDAY_URL='https://www.bibliothek.verl.de/de/aktuelles/meldungen/weihnachts-schliesszeit.php';
 
 export function timeRanges(value=''){
  const out=[];
@@ -203,10 +204,31 @@ export function parseGardenAccess(html){
 }
 export function parseLibraryNotice(html,openLibraryWeek){
  const root=dom(html),text=txt(root),title=all(root,n=>n.tag==='h1').map(txt).join(' ');
- if(!/Schulveranstaltung.*Open Library.*25\. November.*12:30/i.test(title)||!/05\. November 2026/.test(text)||!/Mittwoch,?\s*25\.\s*Nov(?:ember|emer).*12:30/.test(text))throw Error('Datierter Bibliothekshinweis nicht eindeutig bestätigt');
+ if(!/Technischer Arbeiten.*Open Library.*16\. Dezember.*11 Uhr/i.test(title)||!/01\. Dezember 2026/.test(text))throw Error('Datierter Bibliothekshinweis nicht eindeutig bestätigt');
  const regular=openLibraryWeek?.[2];
  if(!Array.isArray(regular)||regular.length!==1||regular[0][0]!=='08:00'||regular[0][1]!=='20:00')throw Error('Mittwochs-Endzeit für die Open Library nicht bestätigt');
- return {openLibrarySpecialHours:[{date:'2026-11-25',ranges:[['12:30','20:00']]}],notes:['Am 25. November 2026 öffnet die Open Library wegen einer Schulveranstaltung erst um 12:30 Uhr. Der reguläre Mittwochsplan endet um 20:00 Uhr.']};
+ return {openLibrarySpecialHours:[{date:'2026-12-16',ranges:[['11:00','20:00']]}],notes:['Am 16. Dezember 2026 öffnet die Open Library wegen technischer Arbeiten erst um 11 Uhr. Einzelne Selbstbedienungsfunktionen können vorübergehend eingeschränkt sein.']};
+}
+
+export function parseLibraryHoliday(html){
+ const root=dom(html),text=txt(root);
+ const pictures=all(root,n=>n.tag==='img').map(n=>n.attrs['data-src']||'');
+ // The schedule is published as two graphics. Keep the manually verified transcription
+ // only while these exact artwork revisions are still referenced by the official notice.
+ if(!/Vom 24\. Dezember bis 2\. Januar.*Heiligabend und Silvester ist geschlossen/.test(text.replace(/\s+/g,' '))||
+    !['cd76fa24-6e4e3d30','cc3fd719-6e4e3d30'].every(id=>pictures.some(p=>p.endsWith('/'+id+'@ll.png'))))
+   throw Error('Bibliotheks-Aushang geändert oder nicht eindeutig bestätigt');
+ const days=Array.from({length:11},(_,i)=>new Date(Date.UTC(2026,11,24+i)).toISOString().slice(0,10));
+ return {
+   title:'Weihnachtsöffnungszeiten der Bibliothek',
+   specialHours:days.map(date=>({date,ranges:[]})),
+   openLibrarySpecialHours:days.map(date=>({date,ranges:['2026-12-24','2026-12-31'].includes(date)?[]:[['08:00','20:00']]})),
+   notes:[
+    'Vom 24. Dezember 2026 bis 3. Januar 2027 gibt es keinen Service mit Personal. Ab 4. Januar gelten wieder die üblichen Zeiten.',
+    'Vom 25. bis 30. Dezember und vom 1. bis 3. Januar: Open Library von 8 bis 20 Uhr, nur mit freigeschaltetem Ausweis. Am 24. und 31. Dezember geschlossen.',
+    'Der Rückgabekasten ist am 31. Dezember und 1. Januar geschlossen.'
+   ]
+ };
 }
 
 export async function refreshOpeningHours(previous={},fetchText=getText){
@@ -232,15 +254,22 @@ export async function refreshOpeningHours(previous={},fetchText=getText){
     // Notes from extra sources retain their own source timestamps and status.
    }
    if(parser==='library'){
-    const oldExtra=old?.extraSources?.find(x=>x.kind==='openLibrarySpecialHours'&&x.sourceURL===LIBRARY_NOTICE_URL);
-    try{
-     const extra=parseLibraryNotice(await fetchText(LIBRARY_NOTICE_URL),item.openLibraryWeek),at=new Date().toISOString();
-     item.extraSources=[{kind:'openLibrarySpecialHours',sourceURL:LIBRARY_NOTICE_URL,...extra,checkedAt:at,status:'ok',attemptedAt:at}];
-     item.openLibrarySpecialHours=extra.openLibrarySpecialHours;
-    }catch(e){
-     item.extraSources=[{...oldExtra,kind:'openLibrarySpecialHours',sourceURL:LIBRARY_NOTICE_URL,status:'error',error:String(e.message),attemptedAt:new Date().toISOString(),checkedAt:oldExtra?.checkedAt||null}];
-     if(oldExtra?.openLibrarySpecialHours)item.openLibrarySpecialHours=oldExtra.openLibrarySpecialHours;
-    }
+    const asOf=new Date().toISOString().slice(0,10);
+    const notices=[
+      [LIBRARY_NOTICE_URL,'2026-12-16',html=>parseLibraryNotice(html,item.openLibraryWeek)],
+      [LIBRARY_HOLIDAY_URL,'2027-01-03',parseLibraryHoliday]
+    ].filter(([,until])=>asOf<=until);
+    item.extraSources=await Promise.all(notices.map(async ([sourceURL,,parse])=>{
+      const kind='openLibrarySpecialHours',oldExtra=old?.extraSources?.find(x=>x.kind===kind&&x.sourceURL===sourceURL);
+      try{
+        const extra=parse(await get(sourceURL)),at=new Date().toISOString();
+        return {kind,sourceURL,...extra,checkedAt:at,status:'ok',attemptedAt:at};
+      }catch(e){
+        return {...oldExtra,kind,sourceURL,status:'error',error:String(e.message),attemptedAt:new Date().toISOString(),checkedAt:oldExtra?.checkedAt||null};
+      }
+    }));
+    item.specialHours.push(...item.extraSources.flatMap(s=>s.specialHours||[]));
+    item.openLibrarySpecialHours=item.extraSources.flatMap(s=>s.openLibrarySpecialHours||[]).sort((a,b)=>a.date.localeCompare(b.date));
    }
    return item;
   }catch(e){return {...(old||{...identity,week:blankWeek(),specialHours:[],notes:[]}),status:'error',error:String(e.message),checkedAt:old?.checkedAt||null,attemptedAt:new Date().toISOString()};}

@@ -1502,7 +1502,52 @@
           ]
         ]
       ],
-      "specialHours": [],
+      "specialHours": [
+        {
+          "date": "2026-12-24",
+          "ranges": []
+        },
+        {
+          "date": "2026-12-25",
+          "ranges": []
+        },
+        {
+          "date": "2026-12-26",
+          "ranges": []
+        },
+        {
+          "date": "2026-12-27",
+          "ranges": []
+        },
+        {
+          "date": "2026-12-28",
+          "ranges": []
+        },
+        {
+          "date": "2026-12-29",
+          "ranges": []
+        },
+        {
+          "date": "2026-12-30",
+          "ranges": []
+        },
+        {
+          "date": "2026-12-31",
+          "ranges": []
+        },
+        {
+          "date": "2027-01-01",
+          "ranges": []
+        },
+        {
+          "date": "2027-01-02",
+          "ranges": []
+        },
+        {
+          "date": "2027-01-03",
+          "ranges": []
+        }
+      ],
       "notes": [
         "Open Library: Zugang ohne Personal nur mit freigeschaltetem Open-Library-Ausweis für Erwachsene. Die Zustimmung zu den Nutzungsbedingungen ist erforderlich."
       ],
@@ -1512,33 +1557,271 @@
       "extraSources": [
         {
           "kind": "openLibrarySpecialHours",
-          "sourceURL": "https://www.bibliothek.verl.de/de/aktuelles/meldungen/vormittags_keine_open-library_2026-11-25.php",
+          "sourceURL": "https://www.bibliothek.verl.de/de/aktuelles/meldungen/vormittags_keine_open-library_2026-11-25-Kopie.php",
           "openLibrarySpecialHours": [
             {
-              "date": "2026-11-25",
+              "date": "2026-12-16",
               "ranges": [
                 [
-                  "12:30",
+                  "11:00",
                   "20:00"
                 ]
               ]
             }
           ],
           "notes": [
-            "Am 25. November 2026 öffnet die Open Library wegen einer Schulveranstaltung erst um 12:30 Uhr. Der reguläre Mittwochsplan endet um 20:00 Uhr."
+            "Am 16. Dezember 2026 öffnet die Open Library wegen technischer Arbeiten erst um 11 Uhr. Einzelne Selbstbedienungsfunktionen können vorübergehend eingeschränkt sein."
           ],
-          "checkedAt": "2026-11-25T11:08:38.430Z",
-          "status": "error",
-          "attemptedAt": "2026-12-03T15:30:48.401Z",
-          "error": "Quelle antwortet mit HTTP 404"
+          "checkedAt": "2026-12-03T16:14:50.312Z",
+          "status": "ok",
+          "attemptedAt": "2026-12-03T16:14:50.312Z"
+        },
+        {
+          "kind": "openLibrarySpecialHours",
+          "sourceURL": "https://www.bibliothek.verl.de/de/aktuelles/meldungen/weihnachts-schliesszeit.php",
+          "title": "Weihnachtsöffnungszeiten der Bibliothek",
+          "specialHours": [
+            {
+              "date": "2026-12-24",
+              "ranges": []
+            },
+            {
+              "date": "2026-12-25",
+              "ranges": []
+            },
+            {
+              "date": "2026-12-26",
+              "ranges": []
+            },
+            {
+              "date": "2026-12-27",
+              "ranges": []
+            },
+            {
+              "date": "2026-12-28",
+              "ranges": []
+            },
+            {
+              "date": "2026-12-29",
+              "ranges": []
+            },
+            {
+              "date": "2026-12-30",
+              "ranges": []
+            },
+            {
+              "date": "2026-12-31",
+              "ranges": []
+            },
+            {
+              "date": "2027-01-01",
+              "ranges": []
+            },
+            {
+              "date": "2027-01-02",
+              "ranges": []
+            },
+            {
+              "date": "2027-01-03",
+              "ranges": []
+            }
+          ],
+          "openLibrarySpecialHours": [
+            {
+              "date": "2026-12-24",
+              "ranges": []
+            },
+            {
+              "date": "2026-12-25",
+              "ranges": [
+                [
+                  "08:00",
+                  "20:00"
+                ]
+              ]
+            },
+            {
+              "date": "2026-12-26",
+              "ranges": [
+                [
+                  "08:00",
+                  "20:00"
+                ]
+              ]
+            },
+            {
+              "date": "2026-12-27",
+              "ranges": [
+                [
+                  "08:00",
+                  "20:00"
+                ]
+              ]
+            },
+            {
+              "date": "2026-12-28",
+              "ranges": [
+                [
+                  "08:00",
+                  "20:00"
+                ]
+              ]
+            },
+            {
+              "date": "2026-12-29",
+              "ranges": [
+                [
+                  "08:00",
+                  "20:00"
+                ]
+              ]
+            },
+            {
+              "date": "2026-12-30",
+              "ranges": [
+                [
+                  "08:00",
+                  "20:00"
+                ]
+              ]
+            },
+            {
+              "date": "2026-12-31",
+              "ranges": []
+            },
+            {
+              "date": "2027-01-01",
+              "ranges": [
+                [
+                  "08:00",
+                  "20:00"
+                ]
+              ]
+            },
+            {
+              "date": "2027-01-02",
+              "ranges": [
+                [
+                  "08:00",
+                  "20:00"
+                ]
+              ]
+            },
+            {
+              "date": "2027-01-03",
+              "ranges": [
+                [
+                  "08:00",
+                  "20:00"
+                ]
+              ]
+            }
+          ],
+          "notes": [
+            "Vom 24. Dezember 2026 bis 3. Januar 2027 gibt es keinen Service mit Personal. Ab 4. Januar gelten wieder die üblichen Zeiten.",
+            "Vom 25. bis 30. Dezember und vom 1. bis 3. Januar: Open Library von 8 bis 20 Uhr, nur mit freigeschaltetem Ausweis. Am 24. und 31. Dezember geschlossen.",
+            "Der Rückgabekasten ist am 31. Dezember und 1. Januar geschlossen."
+          ],
+          "checkedAt": "2026-12-03T16:14:50.312Z",
+          "status": "ok",
+          "attemptedAt": "2026-12-03T16:14:50.312Z"
         }
       ],
       "openLibrarySpecialHours": [
         {
-          "date": "2026-11-25",
+          "date": "2026-12-16",
           "ranges": [
             [
-              "12:30",
+              "11:00",
+              "20:00"
+            ]
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "ranges": []
+        },
+        {
+          "date": "2026-12-25",
+          "ranges": [
+            [
+              "08:00",
+              "20:00"
+            ]
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "ranges": [
+            [
+              "08:00",
+              "20:00"
+            ]
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "ranges": [
+            [
+              "08:00",
+              "20:00"
+            ]
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "ranges": [
+            [
+              "08:00",
+              "20:00"
+            ]
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "ranges": [
+            [
+              "08:00",
+              "20:00"
+            ]
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "ranges": [
+            [
+              "08:00",
+              "20:00"
+            ]
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "ranges": []
+        },
+        {
+          "date": "2027-01-01",
+          "ranges": [
+            [
+              "08:00",
+              "20:00"
+            ]
+          ]
+        },
+        {
+          "date": "2027-01-02",
+          "ranges": [
+            [
+              "08:00",
+              "20:00"
+            ]
+          ]
+        },
+        {
+          "date": "2027-01-03",
+          "ranges": [
+            [
+              "08:00",
               "20:00"
             ]
           ]

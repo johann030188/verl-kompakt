@@ -25,3 +25,14 @@ test('Saturday public service, registry by appointment and holiday exceptions do
  assert.deepEqual(hoursForDate(item('brotstube-verl'),'2026-12-28'),[]);
  assert.equal(hoursForDate(item('baeren-apotheke-verl'),'2026-12-06'),null);
 });
+test('Bibliothek uses its official published holiday schedules before the normal week',()=>{
+ const item=openingDirectory(store['opening-hours'],store.restaurants).find(x=>x.id==='bibliothek-verl');
+ for(const d of ['2026-12-24','2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03']){
+  assert.deepEqual(hoursForDate(item,d),[],d);
+  assert.deepEqual(hoursForDate(item,d,true),['2026-12-24','2026-12-31'].includes(d)?[]:[['08:00','20:00']],d);
+ }
+ assert.deepEqual(hoursForDate(item,'2026-12-16',true),[['11:00','20:00']]);
+ assert.deepEqual(hoursForDate(item,'2027-01-04'),[['11:00','18:00']]);
+ const result=searchApp('Bibliothek',{openingHours:store['opening-hours']}).find(x=>x.id===item.id);
+ assert.ok(result);
+});
