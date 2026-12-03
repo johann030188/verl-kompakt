@@ -5,11 +5,21 @@ const ENGLISH=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Su
 const SHORT=['Mo','Tu','We','Th','Fr','Sa','Su'];
 const blankWeek=()=>Array.from({length:7},()=>null);
 export const OPENING_SOURCES=[
- {id:'aldi-verl-westfalenweg',title:'ALDI Nord',address:'Westfalenweg 8, 33415 Verl',category:'Einkaufen',sourceURL:'https://www.aldi-nord.de/filialen-und-oeffnungszeiten/verl/westfalenweg-8/3181758.html',parser:'aldi'},
- {id:'lidl-verl-westring',title:'Lidl',address:'Westring 11, 33415 Verl',category:'Einkaufen',sourceURL:'https://www.lidl.de/s/de-DE/filialen/verl/westring-11/',parser:'lidl'},
- {id:'sb-luening-verl',title:'sb LÜNING',address:'Österwieher Str. 16, 33415 Verl',category:'Einkaufen',sourceURL:'https://www.sb-luening.de/standorte/verl',parser:'luening'},
- {id:'rossmann-verl-westfalenweg',title:'ROSSMANN',address:'Westfalenweg 16, 33415 Verl',category:'Einkaufen',sourceURL:'https://www.rossmann.de/de/filialen/nordrhein-westfalen/verl/westfalenweg-16.html',parser:'rossmann'},
- {id:'edeka-niederschulte-verl',title:'EDEKA Niederschulte',address:'Oesterwieher Straße 20, 33415 Verl',category:'Einkaufen',sourceURL:'https://www.edeka.de/maerkte/071796/',parser:'edeka'},
+ {id:'rathaus-verl',title:'Rathaus Verl · Stadtverwaltung',address:'Paderborner Straße 5, 33415 Verl',category:'Ämter',aliases:'Verwaltung Rathaus Stadtverwaltung Stadt',sourceURL:'https://www.verl.de/service/oeffnungszeiten.html',parser:'city-administration'},
+ {id:'buergerservice-verl',title:'Bürgerbüro Verl · Bürgerservice',address:'Paderborner Straße 5, 33415 Verl',category:'Ämter',aliases:'Bürgeramt Bürgerservice Bürgerbüro Personalausweis',sourceURL:'https://www.verl.de/service/oeffnungszeiten.html',parser:'city-citizens'},
+ {id:'standesamt-verl',title:'Standesamt Verl · vor Ort',address:'Paderborner Straße 5, 33415 Verl',category:'Ämter',aliases:'Standesamt Rathaus Heiraten Urkunden',sourceURL:'https://www.verl.de/service/oeffnungszeiten.html',parser:'city-registry'},
+ {id:'edeka-luening-suerenheide',title:'EDEKA LÜNING Sürenheide',address:'Thaddäusstraße 80, 33415 Verl',category:'Lebensmittel',sourceURL:'https://www.edeka.de/maerkte/802171/',parser:'edeka',streetPattern:'Thaddäusstr.*80'},
+ {id:'proarbeit-secondhand-verl',title:'Pro Arbeit Secondhand Verl',address:'Paderborner Straße 10, 33415 Verl',category:'Non-Food',aliases:'Secondhand Gebraucht Möbel Kleidung Spielzeug Bücher Waren',sourceURL:'https://www.proarbeit.info/secondhand/verl/',parser:'proarbeit'},
+ {id:'brotstube-verl',title:'Die Brotstube',address:'Wilhelmstraße 1, 33415 Verl',category:'Bäckereien & Cafés',aliases:'Bäckerei Brot Kuchen Gebäck Cafe',sourceURL:'https://die-brotstube.de/',parser:'brotstube'},
+ {id:'baeren-apotheke-verl',title:'Bären-Apotheke',address:'Gütersloher Straße 35, 33415 Verl',category:'Drogerie & Gesundheit',aliases:'Apotheke Medikamente Bärenapotheke',sourceURL:'https://www.baeren-apotheke-verl.de/',parser:'pharmacy-json'},
+ {id:'fuerst-wenzel-apotheke',title:'Fürst-Wenzel-Apotheke',address:'Paderborner Straße 442, 33415 Verl-Kaunitz',category:'Drogerie & Gesundheit',aliases:'Apotheke Medikamente Kaunitz',sourceURL:'https://www.fuerst-wenzel-apotheke.de/kontakt/',parser:'pharmacy-week'},
+ {id:'wittkemper-verl',title:'Wittkemper',address:'Gütersloher Straße 53, 33415 Verl',category:'Non-Food',aliases:'Haushalt Spielwaren Geschenke Shop',sourceURL:'https://www.wittkemper-verl.de/',parser:'wittkemper'},
+ {id:'modehaus-starp',title:'Modehaus Starp',address:'Fürstenstraße 4–8, 33415 Verl-Kaunitz',category:'Non-Food',aliases:'Mode Kleidung Brautmode Kaunitz',sourceURL:'https://www.starp.org/kontakt/',parser:'starp'},
+ {id:'aldi-verl-westfalenweg',title:'ALDI Nord',address:'Westfalenweg 8, 33415 Verl',category:'Lebensmittel',sourceURL:'https://www.aldi-nord.de/filialen-und-oeffnungszeiten/verl/westfalenweg-8/3181758.html',parser:'aldi'},
+ {id:'lidl-verl-westring',title:'Lidl',address:'Westring 11, 33415 Verl',category:'Lebensmittel',sourceURL:'https://www.lidl.de/s/de-DE/filialen/verl/westring-11/',parser:'lidl'},
+ {id:'sb-luening-verl',title:'sb LÜNING',address:'Österwieher Str. 16, 33415 Verl',category:'Lebensmittel',sourceURL:'https://www.sb-luening.de/standorte/verl',parser:'luening'},
+ {id:'rossmann-verl-westfalenweg',title:'ROSSMANN',address:'Westfalenweg 16, 33415 Verl',category:'Drogerie & Gesundheit',sourceURL:'https://www.rossmann.de/de/filialen/nordrhein-westfalen/verl/westfalenweg-16.html',parser:'rossmann'},
+ {id:'edeka-niederschulte-verl',title:'EDEKA Niederschulte',address:'Oesterwieher Straße 20, 33415 Verl',category:'Lebensmittel',sourceURL:'https://www.edeka.de/maerkte/071796/',parser:'edeka'},
  {id:'wertstoffhof-verl',title:'Wertstoffhof Verl',address:'Ewersweg 5, Verl',category:'Entsorgung',sourceURL:'https://www.verl.de/service/abfallentsorgung/haeufige-fragen-zur-abfallentsorgung.html',parser:'waste'},
  {id:'gartenabfallannahme-marienstrasse',title:'Gartenabfallannahme Marienstraße',address:'Marienstraße, Kaunitz',category:'Entsorgung',sourceURL:'https://www.verl.de/service/abfallentsorgung/gartenabfaelle.html',parser:'garden'},
  {id:'bibliothek-verl',title:'Bibliothek Verl',address:'Hauptstraße 15, 33415 Verl',category:'Bibliothek',sourceURL:'https://www.bibliothek.verl.de/de/ueber-uns/oeffnungszeiten.php',parser:'library'}
@@ -55,7 +65,7 @@ export function jsonLDObjects(html){
 export function jsonLDWeek(object){
  const week=blankWeek();
  if(object.openingHoursSpecification){for(const row of [].concat(object.openingHoursSpecification)){
-  const ranges=timeRanges(`${row.opens||''}-${row.closes||''}`);
+  const ranges=timeRanges(`${String(row.opens||'').slice(0,5)}-${String(row.closes||'').slice(0,5)}`);
   if(!ranges.length)continue;
   for(const day of [].concat(row.dayOfWeek||[])){const i=ENGLISH.indexOf(String(day).split('/').at(-1));if(i>=0)week[i]=[...(week[i]||[]),...ranges];}
  }}
@@ -74,15 +84,56 @@ const ownNotes={
  shops:['Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen.']
 };
 export function parseOpeningHours(html,definition){
- const p=typeof definition==='string'?definition:definition.parser,root=dom(html),text=txt(root);
+ const p=typeof definition==='string'?definition:definition.parser,root=dom(html),text=txt(root).replace(/&(?:ndash|mdash);/g,'–');
  let week=blankWeek(),openLibraryWeek,specialHours=[],notes=[...(ownNotes[p]||ownNotes.shops)];
  if(p==='lidl'||p==='edeka'||p==='rossmann'){
   const object=jsonLDObjects(html).find(x=>/^(GroceryStore|Store)$/.test(x['@type']||'')&&(/Verl/i.test(x.name||'')||/Verl/i.test(x.address?.addressLocality||'')));
   if(!object)throw Error('Offizielle Filialdaten fehlen');
   const street=String(object.address?.streetAddress||'');
-  if((p==='lidl'&&!/Westring\s*11/i.test(street))||(p==='edeka'&&!/Oesterwieher.*20/i.test(street))||(p==='rossmann'&&!/Westfalenweg\s*16/i.test(street)))throw Error('Filialadresse nicht bestätigt');
+  if((p==='lidl'&&!/Westring\s*11/i.test(street))||(p==='edeka'&&!(definition.streetPattern?new RegExp(definition.streetPattern,'i'):/Oesterwieher.*20/i).test(street))||(p==='rossmann'&&!/Westfalenweg\s*16/i.test(street)))throw Error('Filialadresse nicht bestätigt');
   week=jsonLDWeek(object);specialHours=specialLD(object);
   if(/(?:Sonntag|So)\s*:?\s*Geschlossen/i.test(text))week[6]=[];
+ }else if(p?.startsWith('city-')){
+  const bounds=p==='city-citizens'?['Bürgerservice Öffnungszeiten Tag Uhrzeit','Verwaltung Öffnungszeiten Tag Uhrzeit']:p==='city-administration'?['Verwaltung Öffnungszeiten Tag Uhrzeit','Standesamt Öffnungszeiten Tag Uhrzeit']:['Standesamt Öffnungszeiten Tag Uhrzeit','Hallenbad Öffnungszeiten Tag Uhrzeit'];
+  const start=text.lastIndexOf(bounds[0]),end=text.indexOf(bounds[1],start+bounds[0].length);
+  if(start<0||end<0)throw Error('Städtischer Bereich nicht eindeutig gefunden');
+  const relevant=text.slice(start+bounds[0].length,end).split(new RegExp('('+DAYS.join('|')+')','g'));
+  for(let i=1;i<relevant.length;i+=2){const n=DAYS.indexOf(relevant[i]),v=relevant[i+1]||'';if(n<0)continue;const ranges=timeRanges(v);if(/nur telefonisch/i.test(v)){if(p==='city-registry')week[n]=[];continue;}if(ranges.length)week[n]=ranges;else if(/geschlossen/i.test(v))week[n]=[];}
+  validateWeek(week,7);
+  notes=p==='city-registry'?['Montag, Dienstag, Mittwoch und Freitag nennt die Stadt nur telefonische Erreichbarkeit. Die Anzeige zeigt den Besuch vor Ort.']:p==='city-citizens'?['Außerhalb der veröffentlichten Zeiten sind laut Stadt Terminvereinbarungen möglich.']:[];
+ }else if(p==='proarbeit'){
+  if(!/Paderborner (?:Straße|Str\.)\s*10/i.test(text))throw Error('Verler Filiale nicht eindeutig');
+  const m=text.match(/Dienstag\s*(?:bis|–|-)\s*Freitag:?\s*([\d.:]+\s*(?:bis|–|-)\s*[\d.:]+)\s*Uhr\s*Samstag:?\s*([\d.:]+\s*(?:bis|–|-)\s*[\d.:]+)\s*Uhr/i);
+  if(!m)throw Error('Zeiten bei Pro Arbeit nicht eindeutig gefunden');
+  for(let i=1;i<=4;i++)week[i]=timeRanges(m[1]);week[5]=timeRanges(m[2]);validateWeek(week,5);
+ }else if(p==='pharmacy-json'){
+  const obj=jsonLDObjects(html).find(x=>/Bären-Apotheke/.test(x.name||'')&&/Gütersloher.*35/.test(x.address?.streetAddress||'')&&x.address?.addressLocality==='Verl');
+  if(!obj)throw Error('Apotheke nicht eindeutig');week=jsonLDWeek(obj);
+  notes=['Reguläre Öffnungszeiten; Apotheken-Notdienst separat prüfen.'];
+ }else if(p==='pharmacy-week'||p==='brotstube'){
+  const start=p==='pharmacy-week'?text.lastIndexOf('Öffnungszeiten Montag'):text.indexOf('Mo: geschlossen');
+  const end=p==='pharmacy-week'?text.indexOf('©',start):text.indexOf('Standorte',start);
+  if(start<0||end<0||!(p==='pharmacy-week'?/Paderborner.{0,30}442/i:/Wilhelmstraße\s*1\b/i).test(text))throw Error('Öffnungszeiten oder Adresse nicht eindeutig');
+  const labels=p==='pharmacy-week'?DAYS:['Mo','Di','Mi','Do','Fr','Sa','So'];
+  const section=text.slice(start,end);const weekly=p==='brotstube'?section.split(/Weihnachtszeit|Betriebsferien|Sonderöffnungszeiten/i)[0]:section;
+  const pieces=weekly.split(new RegExp('\\b('+labels.join('|')+')(?:\\b|:)','g'));
+  for(let i=1;i<pieces.length;i+=2){const n=labels.indexOf(pieces[i]),v=pieces[i+1]||'',h=timeRanges(v);if(/^\s*:?\s*geschlossen\b/i.test(v))week[n]=[];else if(h.length)week[n]=h;}
+  validateWeek(week,p==='pharmacy-week'?6:7);
+  notes=p==='pharmacy-week'?['Reguläre Öffnungszeiten; Apotheken-Notdienst separat prüfen.']:['Die Zeiten gelten für das Ladengeschäft, nicht für den Verkaufsautomaten.'];
+  if(p==='brotstube'&&/Heiligabend 8\.00\s*–\s*12\.00Uhr Betriebsferien von 25\.12\.\s*–\s*2\.01\./i.test(section)){
+   specialHours.push({date:'2026-12-24',ranges:[['08:00','12:00']]});
+   for(let i=0;i<9;i++)specialHours.push({date:new Date(Date.UTC(2026,11,25+i)).toISOString().slice(0,10),ranges:[]});
+  }
+ }else if(p==='wittkemper'){
+  const m=text.match(/Montag bis Freitag:\s*(.*?)\s*Samstag:\s*([\d.:]+ Uhr\s*[-–]\s*[\d.:]+ Uhr)/i);
+  if(!m||!/Gütersloher Str\.\s*53/i.test(text))throw Error('Zeiten bei Wittkemper nicht eindeutig');
+  const day=timeRanges(m[1].replace(/ Uhr/g,'')),sat=timeRanges(m[2].replace(/ Uhr/g,''));
+  if(day.length!==2||sat.length!==1)throw Error('Geteilte Ladenzeiten nicht eindeutig');
+  for(let i=0;i<5;i++)week[i]=day;week[5]=sat;
+ }else if(p==='starp'){
+  const m=text.match(/Mo, Mi, Do, Fr:\s*([^:]*?Uhr)\s*Di:\s*geschlossen\s*Sa:\s*([^:]*?Uhr)/i);
+  if(!m||!/Fürstenstraße\s*4[-–]8/i.test(text))throw Error('Modehaus oder Zeiten nicht eindeutig');
+  for(const i of [0,2,3,4])week[i]=timeRanges(m[1]);week[1]=[];week[5]=timeRanges(m[2]);validateWeek(week,6);
  }else if(p==='aldi'){
   if(!/Westfalenweg\s*8/i.test(text))throw Error('ALDI-Filiale nicht bestätigt');
   const tables=all(root,n=>n.tag==='table');
@@ -143,10 +194,11 @@ export function parseLibraryNotice(html,openLibraryWeek){
 
 export async function refreshOpeningHours(previous={},fetchText=getText){
  const oldItems=previous.items||[];
+ const cached=new Map();const get=url=>{if(!cached.has(url))cached.set(url,Promise.resolve().then(()=>fetchText(url)));return cached.get(url);};
  const items=await Promise.all(OPENING_SOURCES.map(async definition=>{
   const old=oldItems.find(x=>x.id===definition.id),{parser,...identity}=definition;
   try{
-   const result=parseOpeningHours(await fetchText(definition.sourceURL),definition);
+   const result=parseOpeningHours(await get(definition.sourceURL),definition);
    const checkedAt=new Date().toISOString();
    const item={...identity,...result,checkedAt,status:'ok',attemptedAt:checkedAt};
    if(parser==='garden'){

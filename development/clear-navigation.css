@@ -38,3 +38,16 @@
  .app .home-direct,.app.font-large .home-direct{grid-template-columns:repeat(2,minmax(0,1fr))}
  .app .home-direct button,.app.font-large .home-direct button{flex-direction:row;min-height:44px;font-size:.9rem}
 }
+.home-local-news{padding:10px 12px 9px;margin:6px 0 15px;border:1px solid #dce5df;border-radius:12px;background:white}
+.home-news-title{display:flex;justify-content:space-between;align-items:center;gap:8px}.home-news-title h2{margin:0;line-height:1.15;font-size:clamp(1.13rem,2.4vw,1.55rem)}.home-news-title button{min-height:44px;flex-shrink:0}
+.home-news-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:3px 0 6px}
+.home-news-doors button{display:flex;justify-content:center;align-items:center;gap:4px;padding:4px 3px;white-space:normal;min-height:44px;border:1px solid #d4dfd8;border-radius:8px;background:#eef4f0;color:#25382e;font:inherit;font-weight:650;line-height:1.15}.home-news-doors svg{flex:none}
+.home-local-headlines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.home-local-headlines>*{display:grid;grid-template-columns:1fr auto;align-content:start;column-gap:5px;text-align:left;background:#fff;border:0;border-top:1px solid #dde5e0;color:#25382e;text-decoration:none;padding:7px 3px;min-height:44px;line-height:1.2}.home-local-headlines small{grid-column:1/-1;color:#465b51;margin-bottom:4px}.home-local-headlines strong{overflow-wrap:anywhere}
+@media(max-width:720px){.app .mobile-main-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.home-local-headlines{grid-template-columns:1fr;gap:0}.home-local-headlines>*{font-size:.87rem}.home-news-doors button{font-size:.77rem}.app.font-large .home-news-doors button{font-size:.85rem}}
+@media(max-width:365px){.app .mobile-main-nav .nav-item{font-size:.68rem}.app.font-large .mobile-main-nav .nav-item{font-size:.73rem}}
+@media(max-width:720px){
+ #scroll-to-top{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+ .app{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+ .app .mobile-main-nav .nav-item{gap:1px}
+ .home-local-headlines strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+}

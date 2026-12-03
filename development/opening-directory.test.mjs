@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {findDirectoryPlaces,openingDirectory} from './opening-directory.mjs';
+import {searchApp} from './app-search.mjs';
+import {hoursForDate} from './local-guide-utils.mjs';
+const store=Object.fromEntries(['opening-hours','restaurants'].map(name=>[name,JSON.parse(fs.readFileSync(new URL('../'+name+'.json',import.meta.url)))]));
+test('opening directory separates public offices, food, non-food and confirmed restaurants',()=>{
+ const rows=openingDirectory(store['opening-hours'],store.restaurants);
+ assert.equal(rows.length,25);
+ assert.equal(findDirectoryPlaces(rows,{group:'Ämter'}).length,3);
+ assert.equal(findDirectoryPlaces(rows,{group:'Restaurants'}).length,7);
+ assert.equal(findDirectoryPlaces(rows,{query:'wittkemper'})[0].id,'wittkemper-verl');
+ assert.equal(findDirectoryPlaces(rows,{query:'ewims'})[0].id,'evims-verl');
+ assert.equal(searchApp('Bürgerbüro',{openingHours:store['opening-hours']})[0].id,'buergerservice-verl');
+});
+test('Saturday public service, registry by appointment and holiday exceptions do not leak across places',()=>{
+ const rows=openingDirectory(store['opening-hours'],store.restaurants), item=id=>rows.find(x=>x.id===id);
+ assert.deepEqual(hoursForDate(item('rathaus-verl'),'2026-12-05'),[]);
+ assert.deepEqual(hoursForDate(item('buergerservice-verl'),'2026-12-05'),[['09:30','12:00']]);
+ assert.deepEqual(hoursForDate(item('standesamt-verl'),'2026-12-04'),[]);
+ assert.deepEqual(hoursForDate(item('brotstube-verl'),'2026-12-24'),[['08:00','12:00']]);
+ assert.deepEqual(hoursForDate(item('brotstube-verl'),'2026-12-28'),[]);
+ assert.equal(hoursForDate(item('baeren-apotheke-verl'),'2026-12-06'),null);
+});

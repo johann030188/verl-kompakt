@@ -40,7 +40,7 @@ test('existing Russian search terms still match',()=>{
 
 test('everyday searches prioritize a direct place or app section',async()=>{
  const {searchApp}=await import('./app-search.mjs');
- const data={articles:[{id:'one',title:'Müll',summary:'Restmüll und Müllabfuhr'},{id:'two',title:'Bus',summary:'Fahrten'}],openingHours:{items:[{id:'bibliothek-verl',title:'Bibliothek Verl',category:'Bibliothek'}]}};
+ const data={articles:[{id:'one',title:'Müll',summary:'Restmüll und Müllabfuhr'},{id:'two',title:'Bus',summary:'Fahrten'}],openingHours:{items:[{id:'bibliothek-verl',title:'Bibliothek Verl',category:'Bibliothek',sourceURL:'https://www.bibliothek.verl.de/'}]}};
  assert.equal(searchApp('Müll',data)[0].id,'waste');
  assert.equal(searchApp('Bibliothek',data)[0].id,'bibliothek-verl');
  assert.equal(searchApp('Bus',data)[0].section,'mobility');
