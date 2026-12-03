@@ -15,3 +15,14 @@
 .own-waste-calendar .waste-remember{display:flex;align-items:center;gap:8px}
 .waste-local-row{padding:10px 0;border-bottom:1px solid #dfe7df}
 .waste-local-row>div{display:flex;align-items:center;gap:12px}
+.waste-street-picker{display:grid;gap:8px;margin-bottom:12px}
+.waste-street-picker>label{font-weight:750}
+.waste-select-wrap{position:relative;width:100%;max-width:390px}
+.waste-select-wrap select{width:100%;padding:10px 43px 10px 12px;min-height:50px;appearance:none;background:#fff;border:1px solid #87988d;border-radius:12px;color:#25382e;font-weight:650}
+.waste-select-wrap>svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);pointer-events:none;color:#315f4e}
+.waste-district{margin:0;color:#315f4e}
+.waste-next{display:grid;gap:12px;margin:12px 0}
+.waste-next h2{margin:3px 0;font-size:clamp(20px,5vw,25px)}
+.waste-next-bins{display:flex;flex-wrap:wrap;gap:8px}
+.waste-next-bins span{display:inline-flex;align-items:center;gap:7px;background:#fff;padding:6px 9px;border-radius:10px;border:1px solid #dfe7df}
+.waste-options summary{cursor:pointer;color:#315f4e;padding:5px 0}
