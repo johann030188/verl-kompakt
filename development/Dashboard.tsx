@@ -18,7 +18,7 @@ import {openingState} from './local-guide-utils.mjs';
 import {LocalPhotoTeaser} from './LocalPhotos';
 import {Restaurants,FamilyGuide,HelpGuide} from './LocalPlaces';
 import EventTools,{EventCalendarActions} from './EventTools';
-import LocalWasteCalendar from './LocalWasteCalendar';
+import PrivateWasteLookup from './PrivateWasteLookup';
 import {canonicalEvent,eventKey,eventICS} from './event-tools.mjs';
 import './daily-guide.css';
 import {relevantToAudience} from './local-guide-utils.mjs';
@@ -181,7 +181,7 @@ export default function Dashboard({initial}:any){
     {selectedTips.length>0&&<EventHighlights data={calendarData} tips={selectedTips} savedEvents={currentSavedEvents} onToggleSaved={toggleSavedEvent}/>}
     <div className="filter-row"><a className="outline-button" href={data.urls.events} target="_blank" rel="noreferrer">Städtischer Kalender <ExternalLink size={16}/></a></div>
    </>}
-   {tab==='waste'&&<LocalWasteCalendar wasteURL={data.urls.waste} streetsURL={data.urls.streets}/>}
+   {tab==='waste'&&<PrivateWasteLookup wasteURL={data.urls.waste} streetsURL={data.urls.streets}/>}
    {tab==='sc'&&<>
     <div className="sport-top"><div className="club-identity"><span className="circle-icon green" aria-hidden="true"><Trophy size={30}/></span><div><span className="eyebrow">Sportclub Verl von 1924</span><h2>SC Verl in der 3. Liga</h2><p>{scStanding?'Platz '+scStanding.rank+' · '+scStanding.points+' Punkte · '+scStanding.played+' Spiele':'3. Liga'}</p></div></div><a className="primary-button" href={data.urls.tickets} target="_blank" rel="noreferrer"><Ticket size={20}/>Zum offiziellen Ticketshop <ArrowUpRight size={18}/></a></div>
     <div className="section-heading"><div><span className="eyebrow">Heim & auswärts</span><h2>Die kommenden Spiele</h2></div></div><div className="fixture-grid">{upcoming.slice(0,6).map((m:any)=><article className="fixture-card" key={m.id}><span className={'tag '+(m.home==='SC Verl'?'tag-green':'tag-blue')}>{m.home==='SC Verl'?'Heimspiel':'Auswärtsspiel'}</span><p className="fixture-date">{fmt(m.date,{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})} · {m.time?m.time+' Uhr':'Zeit noch offen'}</p><h3>{m.home}<span>gegen</span>{m.away}</h3>{!m.confirmed&&<p className="small muted">Vorläufiger Spieltag · genaue Ansetzung offen</p>}<a href={m.home==='SC Verl'?data.urls.tickets:m.url} target="_blank" rel="noreferrer" className="text-button">{m.home==='SC Verl'?'Tickets & Vorverkauf':'Spielinformationen'}<ArrowUpRight size={16}/></a></article>)}</div>
