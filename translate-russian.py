@@ -82,10 +82,12 @@ def main():
     for file in ['live.json','articles.json','droste-program.json','opening-hours.json','event-tips.json','restaurants.json','family-guide.json','event-prices.json']:
         value=load(root/file,{});collect(value,wanted)
     wanted.update(clean(s) for s in load(root/'translation-ui-strings.json',[]) if clean(s) and not re.search(r'Johann|hotmail|Diana|Lina',s,re.I))
+    stale=set(translations)-wanted-set(reviewed)
+    for key in stale: del translations[key]
     missing=sorted(s for s in wanted if s not in translations)
     if a.check:
         changed=any(old.get('translations',{}).get(k)!=v for k,v in reviewed.items())
-        needed=bool(missing or changed)
+        needed=bool(missing or changed or stale)
         print(json.dumps({'missing':len(missing),'cached':len(translations),'needed':needed},ensure_ascii=False))
         if os.environ.get('GITHUB_OUTPUT'):
             with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('needed='+str(needed).lower()+'\n')

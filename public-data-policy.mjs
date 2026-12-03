@@ -1,0 +1,57 @@
+const POLICE_ORIGIN='https://www.presseportal.de';
+const SAFE_POLICE_PATH=/^\/blaulicht\/pm\/23127\/\d+$/;
+const PERSONAL_POLICE=/vermisst|fahndung|\bfoto|\blichtbild|\bidenti[tf]|minderjährig|\bkind(?:er|es)?\b|\bjugendlich|\d+[- ]jährig/i;
+const EDITORIAL_SENSITIVE=/\bvermisst|fahndung|\bverletz|\bunfall|\bfestnahm|\bdurchsuch|\bverdächtig|\bmissbrauch|\bgestorb|\bgetötet|\btödlich/i;
+const TOPIC_BY_ID=Object.freeze({
+ 'verl-haferkamp-regenwasserkanal-fertig-20261201': 'Der Regenwasserkanal ist fertig. Für den Bereich zwischen Hausnummer 11 und 15 sind Asphaltarbeiten in Kalenderwoche 51 vorgesehen.',
+});
+const TOPICS=[
+ [/kaunitz.*gartenabfall/i,'Kaunitz hat am 7. Dezember zusätzlich von 14 bis 17 Uhr geöffnet. Kostenloses Laub kann dort noch bis einschließlich 18. Dezember abgegeben werden.'],
+ [/bibliothek.*weihnachten/i,'Das Bibliotheksteam pausiert vom 24. Dezember bis 3. Januar. Mit freigeschaltetem Ausweis ist Selbstbedienung vom 25. bis 30. Dezember und 1. bis 3. Januar jeweils von 8 bis 20 Uhr möglich.'],
+ [/hobbymarkt in kaunitz/i,'Der Hobbymarkt ist am 5. Dezember in Kaunitz angekündigt. Die Stadt verlinkt weitere Angaben.'],
+ [/mit.*stellungnahmen|stellungnahmen zu neuen gewerbeflächen/i,'Für das Verler Vorhaben zur Flächenplanung in Sürenheide sind Stellungnahmen bis zum 18. Dezember möglich.'],
+];
+const validDate=value=>/^\d{4}-\d{2}-\d{2}/.test(String(value||''))&&Number.isFinite(Date.parse(value));
+export function publicArticles(input=[]){
+ return input.flatMap(a=>{
+  if(!a?.id||!a.title||!a.source||!validDate(a.publishedAt))return [];
+  let url;try{url=new URL(a.sourceURL)}catch{return []}
+  if(url.protocol!=='https:'||url.username||url.password||url.origin===POLICE_ORIGIN||/polizei|staatsanwaltschaft/i.test(a.source)||EDITORIAL_SENSITIVE.test(a.title))return [];
+  const original=TOPIC_BY_ID[a.id]||(a.source==='Stadt Verl'||a.source==='Bibliothek Verl'?TOPICS.find(([match])=>match.test(a.title))?.[1]:undefined);
+  const summary=typeof original==='string'?original:'Weitere Informationen stehen beim verlinkten Anbieter.';
+  const {id,title,category,source,publishedAt,checkedAt}=a;
+  return [{id,title,category,source,sourceURL:url.href,publishedAt,checkedAt,kind:original?'editorial-fact':'source-link',summary,paragraphs:[summary]}];
+ });
+}
+export function policeTopic(title){
+ const value=String(title||'');if(PERSONAL_POLICE.test(value))return null;
+ if(/\beinbruch|\beinbrüche/i.test(value))return 'Einbruch in Verl';
+ if(/\bunfall|\bverkehrsunfall|\bunfallflucht/i.test(value))return 'Verkehrsmeldung aus Verl';
+ if(/\bdiebstahl/i.test(value))return 'Diebstahl in Verl';
+ if(/\bfahrradprüfung|\bradfahrprüfung/i.test(value))return 'Verkehrsprävention in Verl';
+ return /^Polizeimeldung aus Verl$/.test(value)?value:null;
+}
+export function publicPoliceRows(input=[],now=Date.now()){
+ const min=now-14*86400000, items=new Map();
+ for(const a of input){
+  let u;try{u=new URL(a?.sourceURL)}catch{continue}
+  if(u.origin!==POLICE_ORIGIN||!SAFE_POLICE_PATH.test(u.pathname)||!validDate(a.publishedAt)||Date.parse(a.publishedAt)<min)continue;
+  const title=policeTopic(a.title)||(['Verkehrsmeldung aus Verl','Verkehrsprävention in Verl'].includes(a.title)?a.title:null);if(!title)continue;
+  const id='police-'+u.pathname.split('/').at(-1);
+  items.set(id,{id,title,source:'Polizei Gütersloh / Presseportal',sourceURL:u.origin+u.pathname,publishedAt:a.publishedAt,checkedAt:a.checkedAt,place:'Verl',kind:'source-note',paragraphs:[]});
+ }
+ return [...items.values()].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,20);
+}
+const CORE_SERVICE=/terminvereinbarung|bücher|bibliothek|bürger(?:büro|service)|personalausweis|reisepass|anmeldung einer wohnung|ummeldung|sperrmüll|abfuhr|mängel|fundbüro|abfall|wertstoffhof|rathaus|hallenbad|freibad|öffnungszeiten|schulen|kindertageseinrichtung/i;
+export function publicLive(data,now=Date.now()){
+ const d={...data};delete d.material;
+ d.history=[];d.streets=[];d.waste=[];
+ if(Array.isArray(d.events))d.events=d.events.filter(e=>Date.parse(e.date)>=now-86400000).slice(0,24);
+ if(d.sports)d.sports={...d.sports,standings:(d.sports.standings||[]).filter(s=>s.team==='SC Verl'),matches:(d.sports.matches||[]).filter(m=>Date.parse(m.date)>=now-10*86400000).slice(0,6)};
+ if(d.citySearch){
+  const {sourceURL,searchURL,checkedAt}=d.citySearch;
+  d.citySearch={sourceURL,searchURL,checkedAt,topics:(d.citySearch.topics||[]).filter(t=>CORE_SERVICE.test(t.title)).slice(0,50)};
+ }
+ if(d.police){const {sourceURL,checkedAt,partial}=d.police;d.police={sourceURL,checkedAt,partial,items:publicPoliceRows(d.police.items,now)};}
+ return d;
+}

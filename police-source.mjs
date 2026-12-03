@@ -1,3 +1,4 @@
+import {policeTopic} from './public-data-policy.mjs';
 export const POLICE_RSS='https://www.presseportal.de/rss/dienststelle_23127.rss2';
 export const POLICE_LIST='https://www.presseportal.de/blaulicht/nr/23127?search=Verl';
 const ALLOWED=/^https:\/\/www\.presseportal\.de\/blaulicht\/pm\/23127\/\d+$/;
@@ -6,14 +7,7 @@ export function actualPlace(text){
  const lead=String(text||'').split(/\(ots\)\s*[-–]?\s*/i)[1];
  if(!lead)return null;const m=lead.trim().match(LOCATION);return m?m[1]:null;
 }
-const ownNotes={
- '6390197':{title:'Einbruch am Rebhuhnweg: Polizei sucht Hinweise',paragraphs:['Am 12. November 2026 wurde zwischen 9.45 und 18.45 Uhr in ein Wohnhaus am Rebhuhnweg eingebrochen. Nach der Mitteilung der Polizei Gütersloh vom 13. November wurde eine Scheibe eingeschlagen; die Täter durchsuchten das Haus und nahmen Bargeld mit.','Die Ermittler bitten um Hinweise zu verdächtigen Beobachtungen am Tatort. Der offizielle Zeugenaufruf und die Kontaktmöglichkeit stehen in der verlinkten Polizeimitteilung.']},
- '6382181':{title:'Drei Wohnhauseinbrüche zwischen dem 28. und 31. Oktober',paragraphs:['Die Polizei Gütersloh berichtete am 2. November 2026 von Einbrüchen an der Bürmannstraße, Cheruskerstraße und Reuterstraße in Verl. Die erfassten Tatzeiten lagen zwischen dem 28. und 31. Oktober. In zwei der Fälle wurden Bargeld beziehungsweise Schmuck entwendet.','Die Polizei prüfte zum Zeitpunkt der Veröffentlichung einen möglichen Zusammenhang zwischen den Taten und bat um Zeugenhinweise. Die Originalquelle nennt die einzelnen Tatzeiträume.']},
- '6380982':{title:'Tödlicher Unfall an der Paderborner Straße',paragraphs:['Am 30. Oktober 2026 kam es gegen 6.10 Uhr an der Einmündung Veilchenweg zu einem Zusammenstoß zwischen einem elektrischen Leichtkraftrad und einem Auto. Der Zweiradfahrer starb noch an der Unfallstelle; der Autofahrer blieb laut Polizeimitteilung unverletzt.','Die Unfallaufnahme wurde von einem spezialisierten Team der Polizei Paderborn unterstützt. Die Zusammenfassung gibt den veröffentlichten Ermittlungsstand vom 30. Oktober wieder.']},
- '6377775':{title:'Polizei ermittelt nach Diesel-Diebstahl an einer Baustelle',paragraphs:['Nach einem Zeugenhinweis traf die Polizei in der Nacht zum 25. Oktober 2026 auf einen Tatverdächtigen an einer Baustelle im Bereich Bielefelder Straße und Sender Straße. Dort war ein Tank eines Baustellenfahrzeugs betroffen.','Zwei weitere Verdächtige wurden im Verlauf der Fahndung in der Umgebung angetroffen. Gegen alle drei Personen wurden laut Mitteilung vom 26. Oktober Ermittlungen eingeleitet.']}
-};
-function ownSummary(title){const topic=/einbruch|einbrüche/i.test(title)?'einem Einbruch':/unfall/i.test(title)?'einem Verkehrsunfall':/diebstahl|dieb/i.test(title)?'einem Diebstahl':/fahrradprüfung/i.test(title)?'einer Fahrradprüfung':'einem Ereignis';return `Die Polizei Gütersloh hat eine Meldung zu ${topic} im Stadtgebiet Verl veröffentlicht. Einzelheiten und gegebenenfalls Zeugenhinweise stehen in der offiziellen Quelle.`;}
-function output({title,url,publishedAt,place},checkedAt){if(!place||!ALLOWED.test(url)||!title||!publishedAt)return null;const sourceId=url.split('/').at(-1),editorial=ownNotes[sourceId];return {id:'police-'+sourceId,title:editorial?.title||title.replace(/^POL-GT:\s*/,''),source:'Polizei Gütersloh / Presseportal',sourceURL:url,publishedAt,checkedAt,place,kind:editorial?'summary':'source-note',paragraphs:editorial?.paragraphs||[ownSummary(title)],summary:editorial?.paragraphs[0]||ownSummary(title)};}
+function output({title,url,publishedAt,place},checkedAt){const topic=policeTopic(title);if(!topic||!place||!ALLOWED.test(url)||!publishedAt)return null;return {id:'police-'+url.split('/').at(-1),title:topic,source:'Polizei Gütersloh / Presseportal',sourceURL:url,publishedAt,checkedAt,place:'Verl',kind:'source-note',paragraphs:[]};}
 export function createPoliceSource({dom,all,txt,decode,getText}){
  const clean=s=>txt(dom(decode(String(s||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1'))));
  function parseRSS(xml,checkedAt=new Date().toISOString()){
