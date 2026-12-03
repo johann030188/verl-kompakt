@@ -1309,6 +1309,241 @@
           ]
         }
       ]
+    },
+    {
+      "id": "schumacher-cafe-verl",
+      "title": "Bäckerei Schumacher · Café Verl",
+      "address": "Paderborner Straße 41, 33415 Verl",
+      "category": "Bäckereien & Cafés",
+      "aliases": "Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen",
+      "sourceURL": "https://www.schumachers-backstube.de/filialen/cafe-verl",
+      "slug": "cafe-verl",
+      "week": [
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "16:00"
+          ]
+        ],
+        [
+          [
+            "07:00",
+            "16:00"
+          ]
+        ]
+      ],
+      "specialHours": [],
+      "notes": [
+        "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
+      ],
+      "checkedAt": "2026-12-03T15:17:44.251Z",
+      "attemptedAt": "2026-12-03T15:17:44.251Z",
+      "status": "ok"
+    },
+    {
+      "id": "schumacher-cafe-kaunitz",
+      "title": "Bäckerei Schumacher · Café Kaunitz",
+      "address": "Fürst-Wenzel-Platz 8, 33415 Verl-Kaunitz",
+      "category": "Bäckereien & Cafés",
+      "aliases": "Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen",
+      "sourceURL": "https://www.schumachers-backstube.de/filialen/cafe-kaunitz",
+      "slug": "cafe-kaunitz",
+      "week": [
+        [
+          [
+            "05:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "13:00"
+          ]
+        ],
+        [
+          [
+            "07:00",
+            "11:00"
+          ]
+        ]
+      ],
+      "specialHours": [],
+      "notes": [
+        "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
+      ],
+      "checkedAt": "2026-12-03T15:17:44.251Z",
+      "attemptedAt": "2026-12-03T15:17:44.251Z",
+      "status": "ok"
+    },
+    {
+      "id": "schumacher-backerei-am-netto",
+      "title": "Bäckerei Schumacher · am Netto",
+      "address": "Gütersloher Straße 71, 33415 Verl",
+      "category": "Bäckereien & Cafés",
+      "aliases": "Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen",
+      "sourceURL": "https://www.schumachers-backstube.de/filialen/backerei-am-netto",
+      "slug": "backerei-am-netto",
+      "week": [
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "13:00"
+          ]
+        ],
+        [
+          [
+            "07:00",
+            "10:30"
+          ]
+        ]
+      ],
+      "specialHours": [],
+      "notes": [
+        "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
+      ],
+      "checkedAt": "2026-12-03T15:17:44.251Z",
+      "attemptedAt": "2026-12-03T15:17:44.251Z",
+      "status": "ok"
+    },
+    {
+      "id": "schumacher-backerei-gutersloher-strasse",
+      "title": "Bäckerei Schumacher · Gütersloher Straße",
+      "address": "Gütersloher Straße 299, 33415 Verl",
+      "category": "Bäckereien & Cafés",
+      "aliases": "Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen",
+      "sourceURL": "https://www.schumachers-backstube.de/filialen/backerei-gutersloher-strasse",
+      "slug": "backerei-gutersloher-strasse",
+      "week": [
+        [
+          [
+            "05:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "12:00"
+          ]
+        ],
+        []
+      ],
+      "specialHours": [],
+      "notes": [
+        "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
+      ],
+      "checkedAt": "2026-12-03T15:17:44.251Z",
+      "attemptedAt": "2026-12-03T15:17:44.251Z",
+      "status": "ok"
     }
   ],
   "checkedAt": "2026-12-03T15:01:30.975Z",

@@ -1,6 +1,6 @@
 import {searchScore} from './search-utils.mjs';
 import {excludedService} from './city-search.mjs';
-import {openingDirectory} from './opening-directory.mjs';
+import {openingDirectory,directoryTerm} from './opening-directory.mjs';
 import {LIBRARY} from './discovery.mjs';
 import {combinedEvents} from './event-catalog.mjs';
 import {matchesSearch,citySearchTerm} from './language.mjs';
@@ -35,7 +35,7 @@ export function appSearchRecords(data={},today=''){
 }
 export function searchApp(query,data,today){
  const q=String(query||'').trim();if(q.length<2||excludedService(q))return [];
- const term=citySearchTerm(q);const intent=clean(term).trim().replace(/[^a-z]/g,'');const primary=['mull','abfall','mullabfuhr','abfallkalender','restmull'].includes(intent)?'waste':['bibliothek','bucherei','stadtbucherei'].includes(intent)?'bibliothek-verl':['bus','busabfahrten','haltestelle'].includes(intent)?'mobility':['rathaus','stadtverwaltung'].includes(intent)?'rathaus-verl':['burgerburo','burgerservice','burgeramt'].includes(intent)?'buergerservice-verl':intent==='standesamt'?'standesamt-verl':intent==='offnungszeiten'?'hours-directory':'';
+ const term=directoryTerm(q);const intent=clean(term).trim().replace(/[^a-z]/g,'');const primary=['mull','abfall','mullabfuhr','abfallkalender','restmull'].includes(intent)?'waste':['bibliothek','bucherei','stadtbucherei'].includes(intent)?'bibliothek-verl':['bus','busabfahrten','haltestelle'].includes(intent)?'mobility':['rathaus','stadtverwaltung'].includes(intent)?'rathaus-verl':['burgerburo','burgerservice','burgeramt'].includes(intent)?'buergerservice-verl':intent==='standesamt'?'standesamt-verl':intent==='offnungszeiten'?'hours-directory':'';
  return appSearchRecords(data,today).map(r=>{
   const heading=searchScore(term,r.title),context=searchScore(term,[r.title,r.description,r.kind,r.aliases].join(' '));
   const translated=matchesSearch(q,[r.title,r.description,r.aliases].join(' '));

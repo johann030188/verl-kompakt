@@ -5,6 +5,10 @@ const ENGLISH=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Su
 const SHORT=['Mo','Tu','We','Th','Fr','Sa','Su'];
 const blankWeek=()=>Array.from({length:7},()=>null);
 export const OPENING_SOURCES=[
+ {id:'schumacher-cafe-verl',title:'Bäckerei Schumacher · Café Verl',address:'Paderborner Straße 41, 33415 Verl',category:'Bäckereien & Cafés',aliases:'Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen',sourceURL:'https://www.schumachers-backstube.de/filialen/cafe-verl',parser:'schumacher',slug:'cafe-verl'},
+ {id:'schumacher-cafe-kaunitz',title:'Bäckerei Schumacher · Café Kaunitz',address:'Fürst-Wenzel-Platz 8, 33415 Verl-Kaunitz',category:'Bäckereien & Cafés',aliases:'Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen',sourceURL:'https://www.schumachers-backstube.de/filialen/cafe-kaunitz',parser:'schumacher',slug:'cafe-kaunitz'},
+ {id:'schumacher-backerei-am-netto',title:'Bäckerei Schumacher · am Netto',address:'Gütersloher Straße 71, 33415 Verl',category:'Bäckereien & Cafés',aliases:'Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen',sourceURL:'https://www.schumachers-backstube.de/filialen/backerei-am-netto',parser:'schumacher',slug:'backerei-am-netto'},
+ {id:'schumacher-backerei-gutersloher-strasse',title:'Bäckerei Schumacher · Gütersloher Straße',address:'Gütersloher Straße 299, 33415 Verl',category:'Bäckereien & Cafés',aliases:'Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen',sourceURL:'https://www.schumachers-backstube.de/filialen/backerei-gutersloher-strasse',parser:'schumacher',slug:'backerei-gutersloher-strasse'},
  {id:'rathaus-verl',title:'Rathaus Verl · Stadtverwaltung',address:'Paderborner Straße 5, 33415 Verl',category:'Ämter',aliases:'Verwaltung Rathaus Stadtverwaltung Stadt',sourceURL:'https://www.verl.de/service/oeffnungszeiten.html',parser:'city-administration'},
  {id:'buergerservice-verl',title:'Bürgerbüro Verl · Bürgerservice',address:'Paderborner Straße 5, 33415 Verl',category:'Ämter',aliases:'Bürgeramt Bürgerservice Bürgerbüro Personalausweis',sourceURL:'https://www.verl.de/service/oeffnungszeiten.html',parser:'city-citizens'},
  {id:'standesamt-verl',title:'Standesamt Verl · vor Ort',address:'Paderborner Straße 5, 33415 Verl',category:'Ämter',aliases:'Standesamt Rathaus Heiraten Urkunden',sourceURL:'https://www.verl.de/service/oeffnungszeiten.html',parser:'city-registry'},
@@ -134,6 +138,19 @@ export function parseOpeningHours(html,definition){
   const m=text.match(/Mo, Mi, Do, Fr:\s*([^:]*?Uhr)\s*Di:\s*geschlossen\s*Sa:\s*([^:]*?Uhr)/i);
   if(!m||!/Fürstenstraße\s*4[-–]8/i.test(text))throw Error('Modehaus oder Zeiten nicht eindeutig');
   for(const i of [0,2,3,4])week[i]=timeRanges(m[1]);week[1]=[];week[5]=timeRanges(m[2]);validateWeek(week,6);
+ }else if(p==='schumacher'){
+  const cls=(node,key)=>(node.attrs?.class||'').split(/\s+/).includes(key);
+  const tables=all(root,n=>cls(n,'opening-hours-table')&&cls(n,'unterseite'));
+  if(tables.length!==1||!definition.slug)throw Error('Die konkrete Schumacher-Filiale war nicht eindeutig');
+  for(const [i,d] of ENGLISH.entries()){
+   const matches=all(tables[0],n=>cls(n,d.toLowerCase()+definition.slug)&&!cls(n,'w-condition-invisible'));
+   if(matches.length!==1)throw Error('Tageszeiten der Filiale nicht eindeutig: '+d);
+   const from=txt(all(matches[0],n=>cls(n,'opens'))[0]),to=txt(all(matches[0],n=>cls(n,'closes'))[0]);
+   if(/^geschlossen$/i.test(from)){week[i]=[];continue;}
+   if(!/^\d{2}:\d{2}$/.test(from)||!/^\d{2}:\d{2}$/.test(to))throw Error('Filialzeiten nicht bestätigt: '+d);
+   const values=timeRanges(from+'–'+to);if(values.length!==1)throw Error('Unplausible Filialzeit: '+d);week[i]=values;
+  }
+  validateWeek(week,7);
  }else if(p==='aldi'){
   if(!/Westfalenweg\s*8/i.test(text))throw Error('ALDI-Filiale nicht bestätigt');
   const tables=all(root,n=>n.tag==='table');

@@ -1,0 +1,476 @@
+[
+  {
+    "id": "coworking-verl-hauptstrasse",
+    "title": "Coworking Verl · Hauptstraße",
+    "address": "Hauptstraße 22, 33415 Verl",
+    "category": "Coworking",
+    "aliases": "Büro Arbeitsplatz Schreibtisch Coworking",
+    "sourceURL": "https://coworking-verl.de/",
+    "checkedAt": "2026-12-03T15:19:29Z",
+    "status": "ok",
+    "notes": [
+      "Zugang für Mitglieder rund um die Uhr. Sprechzeiten laut Anbieter: Montag bis Freitag 08:00–18:00 Uhr. Für Besuche und Probearbeit vorher beim Anbieter nachfragen."
+    ],
+    "availabilityLabel": "Zugang nach Vereinbarung"
+  },
+  {
+    "id": "coworking-verl-paderborner",
+    "title": "Coworking Verl · Paderborner Straße",
+    "address": "Paderborner Straße 13, 33415 Verl",
+    "category": "Coworking",
+    "aliases": "Büro Arbeitsplatz Schreibtisch Coworking",
+    "sourceURL": "https://coworking-verl.de/",
+    "checkedAt": "2026-12-03T15:19:29Z",
+    "status": "ok",
+    "notes": [
+      "Zugang für Mitglieder rund um die Uhr. Sprechzeiten laut Anbieter: Montag bis Freitag 08:00–18:00 Uhr. Für Besuche und Probearbeit vorher beim Anbieter nachfragen."
+    ],
+    "availabilityLabel": "Zugang nach Vereinbarung"
+  },
+  {
+    "id": "la-luna-verl",
+    "title": "Gelateria La Luna",
+    "address": "Wilhelmstraße 31, 33415 Verl",
+    "category": "Eisdielen",
+    "aliases": "Eiscafé Eis Eisbecher Gelateria",
+    "sourceURL": "https://gelateria-laluna.de/filialen/verl/",
+    "checkedAt": "2026-12-03T15:19:29Z",
+    "status": "ok",
+    "notes": [
+      "Der Betreiber nennt eine Winterpause ab 1. Dezember. Ein Datum für die Wiedereröffnung ist nicht bestätigt."
+    ],
+    "availabilityLabel": "Winterpause · Wiedereröffnung nicht bestätigt"
+  },
+  {
+    "id": "volksbank-verl",
+    "title": "Volksbank in Ostwestfalen · Verl",
+    "address": "Wilhelmstraße 25, 33415 Verl",
+    "category": "Banken",
+    "aliases": "Volksbank Bank Geldautomat Schalter Filiale",
+    "sourceURL": "https://www.volksbankinostwestfalen.de/meine-bank/filialen/geschaeftsstellen-und-ansprechpartner/geschaeftsstelle-verl.html",
+    "checkedAt": "2026-12-03T15:19:29Z",
+    "status": "ok",
+    "notes": [
+      "Die Wochenzeiten gelten für den Service am Schalter. Der Anbieter nennt für den SB-Bereich täglich 05:00–23:00 Uhr."
+    ],
+    "week": [
+      [
+        [
+          "09:00",
+          "12:30"
+        ],
+        [
+          "14:00",
+          "17:00"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "12:30"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "12:30"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "12:30"
+        ],
+        [
+          "14:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "12:30"
+        ]
+      ],
+      [],
+      []
+    ]
+  },
+  {
+    "id": "lvm-brockbals-kaunitz",
+    "title": "LVM Frank Brockbals · Kaunitz",
+    "address": "Fürst-Wenzel-Platz 6, 33415 Verl",
+    "category": "Versicherungen",
+    "aliases": "LVM Versicherung Versicherungsagentur Kaunitz",
+    "sourceURL": "https://agentur.lvm.de/brockbals/1",
+    "checkedAt": "2026-12-03T15:19:29Z",
+    "status": "ok",
+    "notes": [
+      "Termine sind zusätzlich nach Vereinbarung möglich."
+    ],
+    "week": [
+      [
+        [
+          "09:00",
+          "13:00"
+        ],
+        [
+          "14:30",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "13:00"
+        ],
+        [
+          "14:30",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "13:00"
+        ],
+        [
+          "14:30",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "13:00"
+        ],
+        [
+          "14:30",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "13:00"
+        ]
+      ],
+      null,
+      null
+    ]
+  },
+  {
+    "id": "hairdesign-johanna",
+    "title": "Hairdesign Johanna",
+    "address": "Bergstraße 22, 33415 Verl",
+    "category": "Friseure",
+    "aliases": "Friseur Frisör Salon Haarschnitt Haare",
+    "sourceURL": "https://www.hairdesignjohanna.com/",
+    "checkedAt": "2026-12-03T15:19:29Z",
+    "status": "ok",
+    "notes": [],
+    "week": [
+      [],
+      [
+        [
+          "09:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "14:00"
+        ]
+      ],
+      []
+    ]
+  },
+  {
+    "id": "sparkasse-verl",
+    "title": "Sparkasse · BeratungsCenter Verl",
+    "address": "Österwieher Straße 5, 33415 Verl",
+    "category": "Banken",
+    "aliases": "Sparkasse Bank Geldautomat Schalter Filiale",
+    "sourceURL": "https://www.sparkasse.de/standorte/filialen/kreissparkasse-halle-wiedenbrueck-beratungs-center-verl-16611",
+    "checkedAt": "2026-12-03T15:19:29Z",
+    "status": "ok",
+    "notes": [
+      "Die Wochenzeiten gelten für den Service am Schalter. Der Anbieter nennt für den Geldautomaten täglich 06:00–23:00 Uhr."
+    ],
+    "week": [
+      [
+        [
+          "09:00",
+          "12:30"
+        ],
+        [
+          "14:00",
+          "17:00"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "12:30"
+        ],
+        [
+          "14:00",
+          "17:00"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "12:30"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "12:30"
+        ],
+        [
+          "14:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "12:30"
+        ],
+        [
+          "14:00",
+          "16:00"
+        ]
+      ],
+      [],
+      []
+    ]
+  },
+  {
+    "id": "lvm-bischoff-verl",
+    "title": "LVM H. Bischoff · Verl",
+    "address": "Gütersloher Straße 36, 33415 Verl",
+    "category": "Versicherungen",
+    "aliases": "LVM Versicherung Versicherungsagentur Bischoff",
+    "sourceURL": "https://agentur.lvm.de/bischoff/1",
+    "checkedAt": "2026-12-03T15:19:29Z",
+    "status": "ok",
+    "notes": [
+      "Termine sind zusätzlich nach Vereinbarung möglich."
+    ],
+    "week": [
+      [
+        [
+          "08:30",
+          "12:30"
+        ],
+        [
+          "14:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:30",
+          "12:30"
+        ],
+        [
+          "14:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:30",
+          "12:30"
+        ],
+        [
+          "14:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:30",
+          "12:30"
+        ],
+        [
+          "14:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:30",
+          "12:30"
+        ],
+        [
+          "14:00",
+          "16:00"
+        ]
+      ],
+      null,
+      null
+    ]
+  },
+  {
+    "id": "salon-pollmeier",
+    "title": "Salon Pollmeier",
+    "address": "Wilhelmstraße 11, 33415 Verl",
+    "category": "Friseure",
+    "aliases": "Friseur Frisör Salon Haarschnitt Haare",
+    "sourceURL": "https://www.salonpollmeier.de/",
+    "checkedAt": "2026-12-03T15:19:29Z",
+    "status": "ok",
+    "notes": [],
+    "week": [
+      [],
+      [
+        [
+          "08:00",
+          "13:00"
+        ],
+        [
+          "14:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "13:00"
+        ],
+        [
+          "14:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "13:00"
+        ],
+        [
+          "14:00",
+          "19:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "13:00"
+        ],
+        [
+          "14:00",
+          "18:00"
+        ]
+      ],
+      [],
+      []
+    ]
+  },
+  {
+    "id": "frau-beckhoff-verl",
+    "title": "Frau Beckhoff",
+    "address": "Hauptstraße 31, 33415 Verl",
+    "category": "Bekleidung",
+    "aliases": "Mode Boutique Bekleidung Textilien Kleidung",
+    "sourceURL": "https://www.fraubeckhoff.de/",
+    "checkedAt": "2026-12-03T15:19:29Z",
+    "status": "ok",
+    "notes": [],
+    "week": [
+      [
+        [
+          "09:30",
+          "13:00"
+        ],
+        [
+          "14:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:30",
+          "13:00"
+        ],
+        [
+          "14:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:30",
+          "13:00"
+        ],
+        [
+          "14:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:30",
+          "13:00"
+        ],
+        [
+          "14:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:30",
+          "13:00"
+        ],
+        [
+          "14:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "10:00",
+          "16:00"
+        ]
+      ],
+      null
+    ]
+  },
+  {
+    "id": "venezia-verl",
+    "title": "Eiscafé Venezia",
+    "address": "Hauptstraße 24, 33415 Verl",
+    "category": "Eisdielen",
+    "aliases": "Eis Eiscafé Eisbecher Venezia",
+    "sourceURL": "https://www.sportclub-verl.de/artikel/93270/eiscafe-venezia-neu-im-partner-netzwerk",
+    "sourceLabel": "Quelle: Sportclub Verl",
+    "notes": [
+      "Die aktuellen Öffnungszeiten sind beim Anbieter nicht bestätigt."
+    ],
+    "status": "ok"
+  }
+]
