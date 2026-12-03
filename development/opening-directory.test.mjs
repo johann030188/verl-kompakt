@@ -36,3 +36,25 @@ test('Bibliothek uses its official published holiday schedules before the normal
  const result=searchApp('Bibliothek',{openingHours:store['opening-hours']}).find(x=>x.id===item.id);
  assert.ok(result);
 });
+test('bookable library rooms are discoverable without a misleading open-now status',()=>{
+ const rows=openingDirectory(store['opening-hours'],store.restaurants);
+ const id='besprechungsraeume-bibliothek-verl';
+ const room=findDirectoryPlaces(rows,{group:'Coworking',query:'Lernraum'}).find(x=>x.id===id);
+ assert.ok(room);
+ assert.equal(room.sourceURL,'https://www.bibliothek.verl.de/de/service/raumbuchung.php');
+ assert.equal(hoursForDate(room,'2026-12-07'),null);
+ assert.ok(searchApp('Besprechungsraum',{openingHours:store['opening-hours']}).some(x=>x.id===id));
+});
+test('Coworking shows confirmed access and consultation hours rather than public walk-in hours',()=>{
+ const rows=openingDirectory(store['opening-hours'],store.restaurants);
+ const coworking=findDirectoryPlaces(rows,{group:'Coworking'});
+ assert.equal(coworking.length,3);
+ for(const room of coworking.filter(x=>x.id.startsWith('coworking-verl-'))){
+  assert.match(room.availabilityLabel,/24\/7/);
+  assert.match(room.notes.join(' '),/Mo–Fr 08:00–18:00/);
+  assert.equal(hoursForDate(room,'2026-12-07'),null);
+ }
+ const library=coworking.find(x=>x.id.startsWith('besprechungsraeume'));
+ assert.match(library.notes.join(' '),/ohne Ausweis.*Sa 10:00–14:00/);
+ assert.match(library.notes.join(' '),/mit Open-Library-Ausweis:.*Mi\/So 08:00–20:00/);
+});

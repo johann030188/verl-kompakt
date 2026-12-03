@@ -26,6 +26,9 @@ export const OPENING_SOURCES=[
  {id:'edeka-niederschulte-verl',title:'EDEKA Niederschulte',address:'Oesterwieher Straße 20, 33415 Verl',category:'Lebensmittel',sourceURL:'https://www.edeka.de/maerkte/071796/',parser:'edeka'},
  {id:'wertstoffhof-verl',title:'Wertstoffhof Verl',address:'Ewersweg 5, Verl',category:'Entsorgung',sourceURL:'https://www.verl.de/service/abfallentsorgung/haeufige-fragen-zur-abfallentsorgung.html',parser:'waste'},
  {id:'gartenabfallannahme-marienstrasse',title:'Gartenabfallannahme Marienstraße',address:'Marienstraße, Kaunitz',category:'Entsorgung',sourceURL:'https://www.verl.de/service/abfallentsorgung/gartenabfaelle.html',parser:'garden'},
+ {id:'coworking-verl-hauptstrasse',title:'Coworking Verl · Hauptstraße',address:'Hauptstraße 22, 33415 Verl',category:'Coworking',aliases:'Büro Arbeitsplatz Schreibtisch Coworking',sourceURL:'https://coworking-verl.de/',sourceLabel:'Offizielle Zugangs- und Sprechzeiten',parser:'coworking-verl',addressPattern:'Hauptstraße 22'},
+ {id:'coworking-verl-paderborner',title:'Coworking Verl · Paderborner Straße',address:'Paderborner Straße 13, 33415 Verl',category:'Coworking',aliases:'Büro Arbeitsplatz Schreibtisch Coworking',sourceURL:'https://coworking-verl.de/',sourceLabel:'Offizielle Zugangs- und Sprechzeiten',parser:'coworking-verl',addressPattern:'Paderborner Straße 13'},
+ {id:'besprechungsraeume-bibliothek-verl',title:'Besprechungsräume · Bibliothek Verl',address:'Hauptstraße 15, 33415 Verl',category:'Coworking',aliases:'Coworking Lernraum Besprechungsraum Seminarraum Gruppenraum Arbeitsplatz Meeting Raum Raumbuchung',sourceURL:'https://www.bibliothek.verl.de/de/service/raumbuchung.php',sourceLabel:'Räume und Buchung ansehen',availabilityLabel:'Mit Reservierung · 4 oder 8 Plätze',parser:'library-rooms'},
  {id:'bibliothek-verl',title:'Bibliothek Verl',address:'Hauptstraße 15, 33415 Verl',category:'Bibliothek',sourceURL:'https://www.bibliothek.verl.de/de/ueber-uns/oeffnungszeiten.php',parser:'library'}
 ];
 export const GARDEN_SPECIAL_URL='https://www.verl.de/aktuelles/gartenabfallannahme-zusaetzliche-zeiten-und-kostenlose-laubabgabe.html';
@@ -90,6 +93,26 @@ const ownNotes={
 };
 export function parseOpeningHours(html,definition){
  const p=typeof definition==='string'?definition:definition.parser,root=dom(html),text=txt(root).replace(/&(?:ndash|mdash);/g,'–');
+ if(p==='coworking-verl'){
+  const contact=text.match(/Büro-Öffnungszeiten\s+24\s*\/\s*7 mit eigenem Zugang\s+Sprechzeiten\s+Montag bis Freitag\s+(.{1,35}?)\s+Am Wochenende/i);
+  const ranges=contact?timeRanges(contact[1].replace(/\s*Uhr\b/gi,'')):[];
+  if(!text.includes(definition.addressPattern)||ranges.length!==1)throw Error('Standort oder Zugangszeiten nicht eindeutig bestätigt');
+  return {week:blankWeek(),specialHours:[],availabilityLabel:'Eigener Zugang: 24/7',notes:[
+   'Mit eigenem Zugang täglich rund um die Uhr. Das sind keine öffentlichen Besuchszeiten.',
+   'Sprechzeiten: Mo–Fr '+ranges[0].join('–')+' Uhr. Für Besuche und Probearbeit vorher beim Anbieter nachfragen.'
+  ]};
+ }
+ if(p==='library-rooms'){
+  const paths=all(root,n=>n.tag==='a').map(n=>n.attrs.href||'');
+  if(!/Raum 01 buchen[\s\S]{0,160}bis zu 4 Personen/.test(text)||!/Raum 02 buchen[\s\S]{0,160}bis zu 8 Personen/.test(text)||
+     !/30 Minuten bis zu 2 Stunden/.test(text)||!/Display[\s\S]{0,100}Whiteboard/.test(text)||
+     !/Servicezeiten stehen die Räume allen Interessierten/.test(text)||!/Open-Library-Ausweis/.test(text)||
+     !['bibliothek-raum01','bibliothek-raum02'].every(slug=>paths.includes('https://booking.locaboo.com/de/stadtverwaltung-verl/'+slug)))throw Error('Raumangebot oder Buchungslinks nicht eindeutig bestätigt');
+  return {week:blankWeek(),specialHours:[],notes:[
+   'Zwei Räume für bis zu 4 bzw. 8 Personen, jeweils mit Display und Whiteboard. Pro Buchung 30 Minuten bis 2 Stunden.',
+   'Während der Servicezeiten auch ohne Bibliotheksausweis. Außerhalb dieser Zeiten nur mit freigeschaltetem Open-Library-Ausweis. Termine über die Buchungskalender der Bibliothek.'
+  ]};
+ }
  let week=blankWeek(),openLibraryWeek,specialHours=[],notes=[...(ownNotes[p]||ownNotes.shops)];
  if(p==='lidl'||p==='edeka'||p==='rossmann'){
   const object=jsonLDObjects(html).find(x=>/^(GroceryStore|Store)$/.test(x['@type']||'')&&(/Verl/i.test(x.name||'')||/Verl/i.test(x.address?.addressLocality||'')));
@@ -231,6 +254,30 @@ export function parseLibraryHoliday(html){
  };
 }
 
+const SHORT_DE=['Mo','Di','Mi','Do','Fr','Sa','So'];
+function groupedWeek(week){
+ const groups=new Map();
+ for(const [i,ranges] of week.entries()){
+  if(!ranges?.length)continue;
+  const times=ranges.map(([a,b])=>a+'–'+b).join(' und ');
+  groups.set(times,[...(groups.get(times)||[]),SHORT_DE[i]]);
+ }
+ return [...groups].map(([times,days])=>days.join('/')+' '+times).join('; ');
+}
+export function attachLibraryRoomHours(items){
+ const rooms=items.find(x=>x.id==='besprechungsraeume-bibliothek-verl');
+ const library=items.find(x=>x.id==='bibliothek-verl');
+ if(!rooms||rooms.status!=='ok')return items;
+ const staffed=library?.status==='ok'&&Array.isArray(library.week)?groupedWeek(library.week):'';
+ const unstaffed=library?.status==='ok'&&Array.isArray(library.openLibraryWeek)?groupedWeek(library.openLibraryWeek):'';
+ if(staffed&&unstaffed){
+  rooms.notes.push('Regulär ohne Ausweis (Servicezeiten): '+staffed+' Uhr.');
+  rooms.notes.push('Regulär mit Open-Library-Ausweis: '+unstaffed+' Uhr.');
+ }
+ rooms.notes.push('Freie Termine und abweichende Zeiten stehen im offiziellen Buchungskalender.');
+ return items;
+}
+
 export async function refreshOpeningHours(previous={},fetchText=getText){
  const oldItems=previous.items||[];
  const cached=new Map();const get=url=>{if(!cached.has(url))cached.set(url,Promise.resolve().then(()=>fetchText(url)));return cached.get(url);};
@@ -275,6 +322,6 @@ export async function refreshOpeningHours(previous={},fetchText=getText){
   }catch(e){return {...(old||{...identity,week:blankWeek(),specialHours:[],notes:[]}),status:'error',error:String(e.message),checkedAt:old?.checkedAt||null,attemptedAt:new Date().toISOString()};}
  }));
  const success=items.filter(x=>x.status==='ok').map(x=>x.checkedAt).sort();
- return {items,checkedAt:success.at(-1)||previous.checkedAt||null,attemptedAt:new Date().toISOString()};
+ return {items:attachLibraryRoomHours(items),checkedAt:success.at(-1)||previous.checkedAt||null,attemptedAt:new Date().toISOString()};
 }
 

@@ -1399,6 +1399,90 @@
       ]
     },
     {
+      "id": "coworking-verl-hauptstrasse",
+      "title": "Coworking Verl · Hauptstraße",
+      "address": "Hauptstraße 22, 33415 Verl",
+      "category": "Coworking",
+      "aliases": "Büro Arbeitsplatz Schreibtisch Coworking",
+      "sourceURL": "https://coworking-verl.de/",
+      "sourceLabel": "Offizielle Zugangs- und Sprechzeiten",
+      "week": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "specialHours": [],
+      "availabilityLabel": "Eigener Zugang: 24/7",
+      "notes": [
+        "Mit eigenem Zugang täglich rund um die Uhr. Das sind keine öffentlichen Besuchszeiten.",
+        "Sprechzeiten: Mo–Fr 08:00–18:00 Uhr. Für Besuche und Probearbeit vorher beim Anbieter nachfragen."
+      ],
+      "checkedAt": "2026-12-03T18:52:55.488Z",
+      "status": "ok",
+      "attemptedAt": "2026-12-03T18:52:55.488Z"
+    },
+    {
+      "id": "coworking-verl-paderborner",
+      "title": "Coworking Verl · Paderborner Straße",
+      "address": "Paderborner Straße 13, 33415 Verl",
+      "category": "Coworking",
+      "aliases": "Büro Arbeitsplatz Schreibtisch Coworking",
+      "sourceURL": "https://coworking-verl.de/",
+      "sourceLabel": "Offizielle Zugangs- und Sprechzeiten",
+      "week": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "specialHours": [],
+      "availabilityLabel": "Eigener Zugang: 24/7",
+      "notes": [
+        "Mit eigenem Zugang täglich rund um die Uhr. Das sind keine öffentlichen Besuchszeiten.",
+        "Sprechzeiten: Mo–Fr 08:00–18:00 Uhr. Für Besuche und Probearbeit vorher beim Anbieter nachfragen."
+      ],
+      "checkedAt": "2026-12-03T18:52:55.488Z",
+      "status": "ok",
+      "attemptedAt": "2026-12-03T18:52:55.488Z"
+    },
+    {
+      "id": "besprechungsraeume-bibliothek-verl",
+      "title": "Besprechungsräume · Bibliothek Verl",
+      "address": "Hauptstraße 15, 33415 Verl",
+      "category": "Coworking",
+      "aliases": "Coworking Lernraum Besprechungsraum Seminarraum Gruppenraum Arbeitsplatz Meeting Raum Raumbuchung",
+      "sourceURL": "https://www.bibliothek.verl.de/de/service/raumbuchung.php",
+      "sourceLabel": "Räume und Buchung ansehen",
+      "availabilityLabel": "Mit Reservierung · 4 oder 8 Plätze",
+      "week": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "specialHours": [],
+      "notes": [
+        "Zwei Räume für bis zu 4 bzw. 8 Personen, jeweils mit Display und Whiteboard. Pro Buchung 30 Minuten bis 2 Stunden.",
+        "Während der Servicezeiten auch ohne Bibliotheksausweis. Außerhalb dieser Zeiten nur mit freigeschaltetem Open-Library-Ausweis. Termine über die Buchungskalender der Bibliothek.",
+        "Regulär ohne Ausweis (Servicezeiten): Mo/Di/Fr 11:00–18:00; Do 10:00–19:00; Sa 10:00–14:00 Uhr.",
+        "Regulär mit Open-Library-Ausweis: Mo/Di/Fr 08:00–11:00 und 18:00–20:00; Mi/So 08:00–20:00; Do 08:00–10:00 und 19:00–20:00; Sa 08:00–10:00 und 14:00–20:00 Uhr.",
+        "Freie Termine und abweichende Zeiten stehen im offiziellen Buchungskalender."
+      ],
+      "checkedAt": "2026-12-03T18:52:55.488Z",
+      "status": "ok",
+      "attemptedAt": "2026-12-03T18:52:55.488Z"
+    },
+    {
       "id": "bibliothek-verl",
       "title": "Bibliothek Verl",
       "address": "Hauptstraße 15, 33415 Verl",

@@ -2762,5 +2762,17 @@
   "Vorschlag gesendet. Danke für deine Rückmeldung!": "Предложение отправлено. Спасибо за отзыв!",
   "Bitte schreibe zwischen 12 und 1.000 Zeichen.": "Введите от 12 до 1000 знаков.",
   "Zu viele Vorschläge in kurzer Zeit. Bitte versuche es später erneut.": "Слишком много предложений за короткое время. Повторите попытку позже.",
-  "Der Vorschlag konnte nicht gesendet werden. Dein Text bleibt hier, damit du es erneut versuchen kannst.": "Не удалось отправить предложение. Текст сохранён в поле, можно повторить попытку."
+  "Der Vorschlag konnte nicht gesendet werden. Dein Text bleibt hier, damit du es erneut versuchen kannst.": "Не удалось отправить предложение. Текст сохранён в поле, можно повторить попытку.",
+  "Besprechungsräume · Bibliothek Verl": "Переговорные комнаты · библиотека Ферля",
+  "Mit Reservierung · 4 oder 8 Plätze": "По брони · 4 или 8 мест",
+  "Räume und Buchung ansehen": "Посмотреть комнаты и забронировать",
+  "Zwei Räume für bis zu 4 bzw. 8 Personen, jeweils mit Display und Whiteboard. Pro Buchung 30 Minuten bis 2 Stunden.": "Две комнаты на 4 и 8 человек с экраном и маркерной доской. Одно бронирование: от 30 минут до 2 часов.",
+  "Während der Servicezeiten auch ohne Bibliotheksausweis. Außerhalb dieser Zeiten nur mit freigeschaltetem Open-Library-Ausweis. Termine über die Buchungskalender der Bibliothek.": "В часы работы с персоналом читательский билет не нужен. В остальное время вход только с активированным билетом Open Library. Свободное время смотрите в календарях бронирования библиотеки.",
+  "Offizielle Zugangs- und Sprechzeiten": "Официальные часы доступа и консультаций",
+  "Eigener Zugang: 24/7": "С собственным доступом: круглосуточно",
+  "Mit eigenem Zugang täglich rund um die Uhr. Das sind keine öffentlichen Besuchszeiten.": "С собственным ключом вход круглосуточный. Это не часы посещения для всех.",
+  "Sprechzeiten: Mo–Fr 08:00–18:00 Uhr. Für Besuche und Probearbeit vorher beim Anbieter nachfragen.": "Часы консультаций: пн–пт 08:00–18:00. Визит или пробный день согласуйте заранее.",
+  "Regulär ohne Ausweis (Servicezeiten): Mo/Di/Fr 11:00–18:00; Do 10:00–19:00; Sa 10:00–14:00 Uhr.": "Без читательского билета, в часы работы с персоналом: пн/вт/пт 11:00–18:00; чт 10:00–19:00; сб 10:00–14:00.",
+  "Regulär mit Open-Library-Ausweis: Mo/Di/Fr 08:00–11:00 und 18:00–20:00; Mi/So 08:00–20:00; Do 08:00–10:00 und 19:00–20:00; Sa 08:00–10:00 und 14:00–20:00 Uhr.": "С билетом Open Library: пн/вт/пт 08:00–11:00 и 18:00–20:00; ср/вс 08:00–20:00; чт 08:00–10:00 и 19:00–20:00; сб 08:00–10:00 и 14:00–20:00.",
+  "Freie Termine und abweichende Zeiten stehen im offiziellen Buchungskalender.": "Свободные даты и особые часы указаны в официальном календаре бронирования."
 }
