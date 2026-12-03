@@ -207,6 +207,19 @@ export function parseOpeningHours(html,definition){
 }
 export function parseGardenSpecial(html){
  const text=txt(dom(html)),date=text.match(/(\d{2})\.(\d{2})\.(20\d{2})/),year=date?.[3];
+ const december=text.match(/am Montag,?\s*(\d{1,2})\. Dezember,?\s*von\s*([\d.:]+\s*bis\s*[\d.:]+)\s*Uhr[\s\S]{0,80}?Sonderöffnungstermin/i);
+ if(december){
+  const final=text.match(/Abgabe von Laub bleibt weiterhin kostenlos[\s\S]{0,85}?bis zum (\d{1,2})\. Dezember,?\s*dem letzten Öffnungstag der Annahmestelle in diesem Jahr/i);
+  const day=+december[1],last=+(final?.[1]||0),ranges=timeRanges(december[2]);
+  if(!year||!final||day<1||day>31||last<day||last>31||ranges.length!==1||
+     new Date(Date.UTC(+year,11,day)).getUTCDay()!==1||
+     new Date(Date.UTC(+year,11,last)).getUTCDay()!==5)
+   throw Error('Datierte Dezemberöffnung oder letzter Öffnungstag nicht eindeutig bestätigt');
+  const iso=n=>year+'-12-'+String(n).padStart(2,'0');
+  const closed=Array.from({length:Math.floor((31-last)/7)},(_,i)=>({date:iso(last+7*(i+1)),ranges:[]}));
+  return {specialHours:[{date:iso(day),ranges},...closed],notesValidUntil:iso(last),
+   notes:[`Laub kann bis einschließlich ${last}. Dezember ${year} kostenlos abgegeben werden. Das ist der letzte Öffnungstag des Jahres.`]};
+ }
  const passage=text.match(/an den Montagen\s+([\s\S]{1,180}?)\s+ebenfalls von\s*([\d.:]+\s*bis\s*[\d.:]+)\s*Uhr/i);
  if(!year||!passage)throw Error('Datierte Herbstsonderzeiten fehlen');
  const ranges=timeRanges(passage[2]);if(!ranges.length)throw Error('Herbstsonderzeiten nicht lesbar');
@@ -218,7 +231,7 @@ export function parseGardenSpecial(html){
  }
  if(specialHours.length!==4)throw Error('Herbstsondertermine unvollständig');
  const notes=/Im Oktober und November kann Laub kostenlos/.test(text)?[`Kostenlose Laubabgabe im Oktober und November ${year}.`]:[];
- return {specialHours,notes};
+ return {specialHours,notes,notesValidUntil:year+'-11-30'};
 }
 export function parseGardenAccess(html){
  const text=txt(dom(html)),i=text.indexOf('Marienstraße | ab 29. Juni'),part=i>=0?text.slice(i,i+1600):'';
@@ -321,6 +334,13 @@ export async function refreshOpeningHours(previous={},fetchText=getText){
    return item;
   }catch(e){return {...(old||{...identity,week:blankWeek(),specialHours:[],notes:[]}),status:'error',error:String(e.message),checkedAt:old?.checkedAt||null,attemptedAt:new Date().toISOString()};}
  }));
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date());
+ for(const item of items.filter(x=>x.id==='gartenabfallannahme-marienstrasse'))for(const source of item.extraSources||[]){
+  if(source.kind==='specialHours'&&source.notesValidUntil&&today>source.notesValidUntil){
+   // Avoid mutating an existing snapshot when the underlying source was unavailable.
+   item.extraSources=item.extraSources.map(x=>x===source?{...x,notes:[]}:x);
+  }
+ }
  const success=items.filter(x=>x.status==='ok').map(x=>x.checkedAt).sort();
  return {items:attachLibraryRoomHours(items),checkedAt:success.at(-1)||previous.checkedAt||null,attemptedAt:new Date().toISOString()};
 }

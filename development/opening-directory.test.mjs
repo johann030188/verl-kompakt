@@ -58,3 +58,16 @@ test('Coworking shows confirmed access and consultation hours rather than public
  assert.match(library.notes.join(' '),/ohne Ausweis.*Sa 10:00–14:00/);
  assert.match(library.notes.join(' '),/mit Open-Library-Ausweis:.*Mi\/So 08:00–20:00/);
 });
+test('Marienstraße December addendum supersedes the older autumn opening list',async()=>{
+ const {parseGardenSpecial}=await import('../opening-hours-source.mjs');
+ const notice='<h1>Gartenabfallannahme</h1><p>25.11.2026</p><p>NEU: Am Montag, 7. Dezember, von 14 bis 17 Uhr ein zusätzlicher Sonderöffnungstermin. Die Abgabe von Laub bleibt weiterhin kostenlos. Diese Regelung gilt noch bis zum 18. Dezember, dem letzten Öffnungstag der Annahmestelle in diesem Jahr.</p>';
+ const extracted=parseGardenSpecial(notice);
+ assert.equal(extracted.notesValidUntil,'2026-12-18');
+ assert.deepEqual(extracted.specialHours,[{date:'2026-12-07',ranges:[['14:00','17:00']]},{date:'2026-12-25',ranges:[]}]);
+ assert.throws(()=>parseGardenSpecial(notice.replace('7. Dezember','8. Dezember')));
+ const item=store['opening-hours'].items.find(x=>x.id==='gartenabfallannahme-marienstrasse');
+ assert.deepEqual(hoursForDate(item,'2026-12-07'),[['14:00','17:00']]);
+ assert.deepEqual(hoursForDate(item,'2026-12-18'),[['14:00','19:00']]);
+ assert.deepEqual(hoursForDate(item,'2026-12-25'),[]);
+ assert.ok(searchApp('Gartenabfall Marienstraße',{openingHours:store['opening-hours']}).some(x=>x.id===item.id));
+});

@@ -1294,40 +1294,17 @@
       ],
       "specialHours": [
         {
-          "date": "2026-10-12",
+          "date": "2026-12-07",
           "ranges": [
             [
               "14:00",
-              "19:00"
+              "17:00"
             ]
           ]
         },
         {
-          "date": "2026-10-26",
-          "ranges": [
-            [
-              "14:00",
-              "19:00"
-            ]
-          ]
-        },
-        {
-          "date": "2026-11-09",
-          "ranges": [
-            [
-              "14:00",
-              "19:00"
-            ]
-          ]
-        },
-        {
-          "date": "2026-11-23",
-          "ranges": [
-            [
-              "14:00",
-              "19:00"
-            ]
-          ]
+          "date": "2026-12-25",
+          "ranges": []
         }
       ],
       "notes": [
@@ -1342,49 +1319,26 @@
           "sourceURL": "https://www.verl.de/aktuelles/gartenabfallannahme-zusaetzliche-zeiten-und-kostenlose-laubabgabe.html",
           "specialHours": [
             {
-              "date": "2026-10-12",
+              "date": "2026-12-07",
               "ranges": [
                 [
                   "14:00",
-                  "19:00"
+                  "17:00"
                 ]
               ]
             },
             {
-              "date": "2026-10-26",
-              "ranges": [
-                [
-                  "14:00",
-                  "19:00"
-                ]
-              ]
-            },
-            {
-              "date": "2026-11-09",
-              "ranges": [
-                [
-                  "14:00",
-                  "19:00"
-                ]
-              ]
-            },
-            {
-              "date": "2026-11-23",
-              "ranges": [
-                [
-                  "14:00",
-                  "19:00"
-                ]
-              ]
+              "date": "2026-12-25",
+              "ranges": []
             }
           ],
+          "notesValidUntil": "2026-12-18",
           "notes": [
-            "Kostenlose Laubabgabe im Oktober und November 2026."
+            "Laub kann bis einschließlich 18. Dezember 2026 kostenlos abgegeben werden. Das ist der letzte Öffnungstag des Jahres."
           ],
-          "checkedAt": "2026-11-27T10:02:25.561Z",
-          "status": "error",
-          "attemptedAt": "2026-12-03T19:10:28.718Z",
-          "error": "Datierte Herbstsonderzeiten fehlen"
+          "status": "ok",
+          "checkedAt": "2026-12-03T19:20:50.526Z",
+          "attemptedAt": "2026-12-03T19:20:50.526Z"
         },
         {
           "kind": "access",
