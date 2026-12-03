@@ -63,3 +63,8 @@
 @media(max-width:720px){.app .news-source-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.app .news-source-tabs button{min-width:0;padding:4px 3px;font-size:.81rem;gap:3px;white-space:normal;line-height:1.13}.app.font-large .news-source-tabs button{font-size:.87rem}.app .news-source-tabs button svg{width:15px;flex-shrink:0}.app .police-intro .circle-icon{display:none}}
 .suggestion-open{margin:8px 0 15px;min-height:44px}
 .suggestion-dialog{width:min(94vw,540px);max-height:86dvh;overflow:auto;border:1px solid #d5e0d9;border-radius:13px;padding:15px 19px;color:#21362c}.suggestion-dialog::backdrop{background:#0d231fb3}.suggestion-dialog .section-heading{margin:0}.suggestion-dialog form label{display:grid;gap:4px;font-weight:650}.suggestion-dialog textarea{display:block;width:100%;margin-bottom:10px;padding:9px;min-height:115px;border:1px solid #b9c9bf;border-radius:8px;font:inherit}.suggestion-dialog h2{margin:0}
+
+.app-back-button{position:fixed;z-index:24;left:calc(25px + env(safe-area-inset-left, 0px));bottom:calc(80px + env(safe-area-inset-bottom, 0px));width:48px;height:48px;display:grid;place-items:center;padding:0;cursor:pointer;border:2px solid #fff;border-radius:50%;background:#25382e;color:#fff;box-shadow:0 3px 12px #17271f40}
+@media (hover:hover){.app-back-button:hover{background:#395444}}
+.app-back-button:focus-visible{outline:3px solid #25382e;outline-offset:2px}
+@media (max-width:760px){.app-back-button{left:calc(17px + env(safe-area-inset-left, 0px));bottom:calc(72px + env(safe-area-inset-bottom, 0px))}}
