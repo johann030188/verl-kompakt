@@ -59,9 +59,9 @@
       ],
       "specialHours": [],
       "notes": [],
-      "checkedAt": "2026-12-03T14:43:10.416Z",
+      "checkedAt": "2026-12-03T15:01:27.736Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:43:10.416Z"
+      "attemptedAt": "2026-12-03T15:01:27.736Z"
     },
     {
       "id": "buergerservice-verl",
@@ -129,9 +129,9 @@
       "notes": [
         "Außerhalb der veröffentlichten Zeiten sind laut Stadt Terminvereinbarungen möglich."
       ],
-      "checkedAt": "2026-12-03T14:43:10.429Z",
+      "checkedAt": "2026-12-03T15:01:27.749Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:43:10.429Z"
+      "attemptedAt": "2026-12-03T15:01:27.749Z"
     },
     {
       "id": "standesamt-verl",
@@ -162,9 +162,9 @@
       "notes": [
         "Montag, Dienstag, Mittwoch und Freitag nennt die Stadt nur telefonische Erreichbarkeit. Die Anzeige zeigt den Besuch vor Ort."
       ],
-      "checkedAt": "2026-12-03T14:43:10.436Z",
+      "checkedAt": "2026-12-03T15:01:27.756Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:43:10.436Z"
+      "attemptedAt": "2026-12-03T15:01:27.756Z"
     },
     {
       "id": "edeka-luening-suerenheide",
@@ -261,9 +261,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T14:43:10.486Z",
+      "checkedAt": "2026-12-03T15:01:27.954Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:43:10.486Z"
+      "attemptedAt": "2026-12-03T15:01:27.954Z"
     },
     {
       "id": "proarbeit-secondhand-verl",
@@ -310,9 +310,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T14:43:10.489Z",
+      "checkedAt": "2026-12-03T15:01:27.559Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:43:10.489Z"
+      "attemptedAt": "2026-12-03T15:01:27.559Z"
     },
     {
       "id": "brotstube-verl",
@@ -405,9 +405,9 @@
       "notes": [
         "Die Zeiten gelten für das Ladengeschäft, nicht für den Verkaufsautomaten."
       ],
-      "checkedAt": "2026-12-03T14:43:10.493Z",
+      "checkedAt": "2026-12-03T15:01:30.975Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:43:10.493Z"
+      "attemptedAt": "2026-12-03T15:01:30.975Z"
     },
     {
       "id": "baeren-apotheke-verl",
@@ -459,9 +459,9 @@
       "notes": [
         "Reguläre Öffnungszeiten; Apotheken-Notdienst separat prüfen."
       ],
-      "checkedAt": "2026-12-03T14:43:10.499Z",
+      "checkedAt": "2026-12-03T15:01:28.148Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:43:10.499Z"
+      "attemptedAt": "2026-12-03T15:01:28.148Z"
     },
     {
       "id": "fuerst-wenzel-apotheke",
@@ -524,9 +524,9 @@
       "notes": [
         "Reguläre Öffnungszeiten; Apotheken-Notdienst separat prüfen."
       ],
-      "checkedAt": "2026-12-03T14:43:10.499Z",
+      "checkedAt": "2026-12-03T15:01:28.254Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:43:10.499Z"
+      "attemptedAt": "2026-12-03T15:01:28.254Z"
     },
     {
       "id": "wittkemper-verl",
@@ -598,9 +598,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T14:43:10.500Z",
+      "checkedAt": "2026-12-03T15:01:28.571Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:43:10.500Z"
+      "attemptedAt": "2026-12-03T15:01:28.571Z"
     },
     {
       "id": "modehaus-starp",
@@ -647,9 +647,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T14:43:10.502Z",
+      "checkedAt": "2026-12-03T15:01:29.724Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:43:10.502Z"
+      "attemptedAt": "2026-12-03T15:01:29.724Z"
     },
     {
       "id": "aldi-verl-westfalenweg",
@@ -733,9 +733,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T14:17:12.644Z",
+      "checkedAt": "2026-12-03T15:01:29.120Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:17:12.644Z"
+      "attemptedAt": "2026-12-03T15:01:29.120Z"
     },
     {
       "id": "lidl-verl-westring",
@@ -788,7 +788,7 @@
       ],
       "checkedAt": "2026-11-30T10:06:34.055Z",
       "status": "error",
-      "attemptedAt": "2026-12-03T14:17:12.101Z",
+      "attemptedAt": "2026-12-03T15:01:30.758Z",
       "error": "fetch failed"
     },
     {
@@ -840,9 +840,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T14:17:12.197Z",
+      "checkedAt": "2026-12-03T15:01:28.408Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:17:12.197Z"
+      "attemptedAt": "2026-12-03T15:01:28.408Z"
     },
     {
       "id": "rossmann-verl-westfalenweg",
@@ -907,9 +907,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T14:17:12.464Z",
+      "checkedAt": "2026-12-03T15:01:28.580Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:17:12.464Z"
+      "attemptedAt": "2026-12-03T15:01:28.580Z"
     },
     {
       "id": "edeka-niederschulte-verl",
@@ -1005,9 +1005,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T14:17:12.778Z",
+      "checkedAt": "2026-12-03T15:01:28.454Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:17:12.778Z"
+      "attemptedAt": "2026-12-03T15:01:28.454Z"
     },
     {
       "id": "wertstoffhof-verl",
@@ -1033,9 +1033,9 @@
       "notes": [
         "Für Abfälle aus Verler Privathaushalten. Gültigen Personalausweis mitbringen. An gesetzlichen Feiertagen geschlossen. Annahmearten und mögliche Gebühren bitte im Original prüfen."
       ],
-      "checkedAt": "2026-12-03T14:17:12.605Z",
+      "checkedAt": "2026-12-03T15:01:28.798Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:17:12.605Z"
+      "attemptedAt": "2026-12-03T15:01:28.798Z"
     },
     {
       "id": "gartenabfallannahme-marienstrasse",
@@ -1098,9 +1098,9 @@
       "notes": [
         "Annahme für Verler Bürgerinnen und Bürger; gültigen Personalausweis mitbringen. Andere Gartenabfälle sind nicht pauschal kostenlos."
       ],
-      "checkedAt": "2026-12-03T14:17:12.553Z",
+      "checkedAt": "2026-12-03T15:01:28.965Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:17:12.553Z",
+      "attemptedAt": "2026-12-03T15:01:28.965Z",
       "extraSources": [
         {
           "kind": "specialHours",
@@ -1148,7 +1148,7 @@
           ],
           "checkedAt": "2026-11-27T10:02:25.561Z",
           "status": "error",
-          "attemptedAt": "2026-12-03T14:17:12.712Z",
+          "attemptedAt": "2026-12-03T15:01:29.271Z",
           "error": "Datierte Herbstsonderzeiten fehlen"
         },
         {
@@ -1157,9 +1157,9 @@
           "notes": [
             "Während der Marienstraßenarbeiten bleibt die Gartenabfallannahme laut Stadt zu den Öffnungszeiten über die gewohnten An- und Abfahrtswege erreichbar. Die Vollsperrung wird dafür jeweils aufgehoben."
           ],
-          "checkedAt": "2026-12-03T14:17:12.886Z",
+          "checkedAt": "2026-12-03T15:01:29.455Z",
           "status": "ok",
-          "attemptedAt": "2026-12-03T14:17:12.886Z"
+          "attemptedAt": "2026-12-03T15:01:29.455Z"
         }
       ]
     },
@@ -1271,9 +1271,9 @@
       "notes": [
         "Open Library: Zugang ohne Personal nur mit freigeschaltetem Open-Library-Ausweis für Erwachsene. Die Zustimmung zu den Nutzungsbedingungen ist erforderlich."
       ],
-      "checkedAt": "2026-12-03T14:17:13.940Z",
+      "checkedAt": "2026-12-03T15:01:29.315Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T14:17:13.940Z",
+      "attemptedAt": "2026-12-03T15:01:29.315Z",
       "extraSources": [
         {
           "kind": "openLibrarySpecialHours",
@@ -1294,7 +1294,7 @@
           ],
           "checkedAt": "2026-11-25T11:08:38.430Z",
           "status": "error",
-          "attemptedAt": "2026-12-03T14:17:14.444Z",
+          "attemptedAt": "2026-12-03T15:01:29.748Z",
           "error": "Quelle antwortet mit HTTP 404"
         }
       ],
@@ -1311,6 +1311,6 @@
       ]
     }
   ],
-  "checkedAt": "2026-12-03T14:43:10.502Z",
-  "attemptedAt": "2026-12-03T14:43:10.502Z"
+  "checkedAt": "2026-12-03T15:01:30.975Z",
+  "attemptedAt": "2026-12-03T15:01:30.975Z"
 }
