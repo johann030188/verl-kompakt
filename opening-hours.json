@@ -1,6 +1,241 @@
 {
   "items": [
     {
+      "id": "schumacher-cafe-verl",
+      "title": "Bäckerei Schumacher · Café Verl",
+      "address": "Paderborner Straße 41, 33415 Verl",
+      "category": "Bäckereien & Cafés",
+      "aliases": "Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen",
+      "sourceURL": "https://www.schumachers-backstube.de/filialen/cafe-verl",
+      "slug": "cafe-verl",
+      "week": [
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "16:00"
+          ]
+        ],
+        [
+          [
+            "07:00",
+            "16:00"
+          ]
+        ]
+      ],
+      "specialHours": [],
+      "notes": [
+        "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
+      ],
+      "checkedAt": "2026-12-03T15:30:44.904Z",
+      "status": "ok",
+      "attemptedAt": "2026-12-03T15:30:44.904Z"
+    },
+    {
+      "id": "schumacher-cafe-kaunitz",
+      "title": "Bäckerei Schumacher · Café Kaunitz",
+      "address": "Fürst-Wenzel-Platz 8, 33415 Verl-Kaunitz",
+      "category": "Bäckereien & Cafés",
+      "aliases": "Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen",
+      "sourceURL": "https://www.schumachers-backstube.de/filialen/cafe-kaunitz",
+      "slug": "cafe-kaunitz",
+      "week": [
+        [
+          [
+            "05:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "13:00"
+          ]
+        ],
+        [
+          [
+            "07:00",
+            "11:00"
+          ]
+        ]
+      ],
+      "specialHours": [],
+      "notes": [
+        "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
+      ],
+      "checkedAt": "2026-12-03T15:30:44.900Z",
+      "status": "ok",
+      "attemptedAt": "2026-12-03T15:30:44.900Z"
+    },
+    {
+      "id": "schumacher-backerei-am-netto",
+      "title": "Bäckerei Schumacher · am Netto",
+      "address": "Gütersloher Straße 71, 33415 Verl",
+      "category": "Bäckereien & Cafés",
+      "aliases": "Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen",
+      "sourceURL": "https://www.schumachers-backstube.de/filialen/backerei-am-netto",
+      "slug": "backerei-am-netto",
+      "week": [
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "18:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "13:00"
+          ]
+        ],
+        [
+          [
+            "07:00",
+            "10:30"
+          ]
+        ]
+      ],
+      "specialHours": [],
+      "notes": [
+        "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
+      ],
+      "checkedAt": "2026-12-03T15:30:44.894Z",
+      "status": "ok",
+      "attemptedAt": "2026-12-03T15:30:44.894Z"
+    },
+    {
+      "id": "schumacher-backerei-gutersloher-strasse",
+      "title": "Bäckerei Schumacher · Gütersloher Straße",
+      "address": "Gütersloher Straße 299, 33415 Verl",
+      "category": "Bäckereien & Cafés",
+      "aliases": "Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen",
+      "sourceURL": "https://www.schumachers-backstube.de/filialen/backerei-gutersloher-strasse",
+      "slug": "backerei-gutersloher-strasse",
+      "week": [
+        [
+          [
+            "05:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "05:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "06:00",
+            "12:00"
+          ]
+        ],
+        []
+      ],
+      "specialHours": [],
+      "notes": [
+        "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
+      ],
+      "checkedAt": "2026-12-03T15:30:44.888Z",
+      "status": "ok",
+      "attemptedAt": "2026-12-03T15:30:44.888Z"
+    },
+    {
       "id": "rathaus-verl",
       "title": "Rathaus Verl · Stadtverwaltung",
       "address": "Paderborner Straße 5, 33415 Verl",
@@ -59,9 +294,9 @@
       ],
       "specialHours": [],
       "notes": [],
-      "checkedAt": "2026-12-03T15:01:27.736Z",
+      "checkedAt": "2026-12-03T15:30:45.382Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:27.736Z"
+      "attemptedAt": "2026-12-03T15:30:45.382Z"
     },
     {
       "id": "buergerservice-verl",
@@ -129,9 +364,9 @@
       "notes": [
         "Außerhalb der veröffentlichten Zeiten sind laut Stadt Terminvereinbarungen möglich."
       ],
-      "checkedAt": "2026-12-03T15:01:27.749Z",
+      "checkedAt": "2026-12-03T15:30:45.390Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:27.749Z"
+      "attemptedAt": "2026-12-03T15:30:45.390Z"
     },
     {
       "id": "standesamt-verl",
@@ -162,9 +397,9 @@
       "notes": [
         "Montag, Dienstag, Mittwoch und Freitag nennt die Stadt nur telefonische Erreichbarkeit. Die Anzeige zeigt den Besuch vor Ort."
       ],
-      "checkedAt": "2026-12-03T15:01:27.756Z",
+      "checkedAt": "2026-12-03T15:30:45.397Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:27.756Z"
+      "attemptedAt": "2026-12-03T15:30:45.397Z"
     },
     {
       "id": "edeka-luening-suerenheide",
@@ -261,9 +496,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T15:01:27.954Z",
+      "checkedAt": "2026-12-03T15:30:45.619Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:27.954Z"
+      "attemptedAt": "2026-12-03T15:30:45.619Z"
     },
     {
       "id": "proarbeit-secondhand-verl",
@@ -310,9 +545,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T15:01:27.559Z",
+      "checkedAt": "2026-12-03T15:30:45.229Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:27.559Z"
+      "attemptedAt": "2026-12-03T15:30:45.229Z"
     },
     {
       "id": "brotstube-verl",
@@ -405,9 +640,9 @@
       "notes": [
         "Die Zeiten gelten für das Ladengeschäft, nicht für den Verkaufsautomaten."
       ],
-      "checkedAt": "2026-12-03T15:01:30.975Z",
+      "checkedAt": "2026-12-03T15:30:48.840Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:30.975Z"
+      "attemptedAt": "2026-12-03T15:30:48.840Z"
     },
     {
       "id": "baeren-apotheke-verl",
@@ -459,9 +694,9 @@
       "notes": [
         "Reguläre Öffnungszeiten; Apotheken-Notdienst separat prüfen."
       ],
-      "checkedAt": "2026-12-03T15:01:28.148Z",
+      "checkedAt": "2026-12-03T15:30:45.878Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:28.148Z"
+      "attemptedAt": "2026-12-03T15:30:45.878Z"
     },
     {
       "id": "fuerst-wenzel-apotheke",
@@ -524,9 +759,9 @@
       "notes": [
         "Reguläre Öffnungszeiten; Apotheken-Notdienst separat prüfen."
       ],
-      "checkedAt": "2026-12-03T15:01:28.254Z",
+      "checkedAt": "2026-12-03T15:30:47.036Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:28.254Z"
+      "attemptedAt": "2026-12-03T15:30:47.036Z"
     },
     {
       "id": "wittkemper-verl",
@@ -598,9 +833,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T15:01:28.571Z",
+      "checkedAt": "2026-12-03T15:30:47.039Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:28.571Z"
+      "attemptedAt": "2026-12-03T15:30:47.039Z"
     },
     {
       "id": "modehaus-starp",
@@ -647,9 +882,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T15:01:29.724Z",
+      "checkedAt": "2026-12-03T15:30:47.147Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:29.724Z"
+      "attemptedAt": "2026-12-03T15:30:47.147Z"
     },
     {
       "id": "aldi-verl-westfalenweg",
@@ -733,9 +968,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T15:01:29.120Z",
+      "checkedAt": "2026-12-03T15:30:46.697Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:29.120Z"
+      "attemptedAt": "2026-12-03T15:30:46.697Z"
     },
     {
       "id": "lidl-verl-westring",
@@ -788,7 +1023,7 @@
       ],
       "checkedAt": "2026-11-30T10:06:34.055Z",
       "status": "error",
-      "attemptedAt": "2026-12-03T15:01:30.758Z",
+      "attemptedAt": "2026-12-03T15:30:46.125Z",
       "error": "fetch failed"
     },
     {
@@ -840,9 +1075,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T15:01:28.408Z",
+      "checkedAt": "2026-12-03T15:30:45.871Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:28.408Z"
+      "attemptedAt": "2026-12-03T15:30:45.871Z"
     },
     {
       "id": "rossmann-verl-westfalenweg",
@@ -907,9 +1142,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T15:01:28.580Z",
+      "checkedAt": "2026-12-03T15:30:46.344Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:28.580Z"
+      "attemptedAt": "2026-12-03T15:30:46.344Z"
     },
     {
       "id": "edeka-niederschulte-verl",
@@ -1005,9 +1240,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-03T15:01:28.454Z",
+      "checkedAt": "2026-12-03T15:30:46.045Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:28.454Z"
+      "attemptedAt": "2026-12-03T15:30:46.045Z"
     },
     {
       "id": "wertstoffhof-verl",
@@ -1033,9 +1268,9 @@
       "notes": [
         "Für Abfälle aus Verler Privathaushalten. Gültigen Personalausweis mitbringen. An gesetzlichen Feiertagen geschlossen. Annahmearten und mögliche Gebühren bitte im Original prüfen."
       ],
-      "checkedAt": "2026-12-03T15:01:28.798Z",
+      "checkedAt": "2026-12-03T15:30:46.421Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:28.798Z"
+      "attemptedAt": "2026-12-03T15:30:46.421Z"
     },
     {
       "id": "gartenabfallannahme-marienstrasse",
@@ -1098,9 +1333,9 @@
       "notes": [
         "Annahme für Verler Bürgerinnen und Bürger; gültigen Personalausweis mitbringen. Andere Gartenabfälle sind nicht pauschal kostenlos."
       ],
-      "checkedAt": "2026-12-03T15:01:28.965Z",
+      "checkedAt": "2026-12-03T15:30:46.576Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:28.965Z",
+      "attemptedAt": "2026-12-03T15:30:46.576Z",
       "extraSources": [
         {
           "kind": "specialHours",
@@ -1148,7 +1383,7 @@
           ],
           "checkedAt": "2026-11-27T10:02:25.561Z",
           "status": "error",
-          "attemptedAt": "2026-12-03T15:01:29.271Z",
+          "attemptedAt": "2026-12-03T15:30:46.939Z",
           "error": "Datierte Herbstsonderzeiten fehlen"
         },
         {
@@ -1157,9 +1392,9 @@
           "notes": [
             "Während der Marienstraßenarbeiten bleibt die Gartenabfallannahme laut Stadt zu den Öffnungszeiten über die gewohnten An- und Abfahrtswege erreichbar. Die Vollsperrung wird dafür jeweils aufgehoben."
           ],
-          "checkedAt": "2026-12-03T15:01:29.455Z",
+          "checkedAt": "2026-12-03T15:30:47.154Z",
           "status": "ok",
-          "attemptedAt": "2026-12-03T15:01:29.455Z"
+          "attemptedAt": "2026-12-03T15:30:47.154Z"
         }
       ]
     },
@@ -1271,9 +1506,9 @@
       "notes": [
         "Open Library: Zugang ohne Personal nur mit freigeschaltetem Open-Library-Ausweis für Erwachsene. Die Zustimmung zu den Nutzungsbedingungen ist erforderlich."
       ],
-      "checkedAt": "2026-12-03T15:01:29.315Z",
+      "checkedAt": "2026-12-03T15:30:47.969Z",
       "status": "ok",
-      "attemptedAt": "2026-12-03T15:01:29.315Z",
+      "attemptedAt": "2026-12-03T15:30:47.969Z",
       "extraSources": [
         {
           "kind": "openLibrarySpecialHours",
@@ -1294,7 +1529,7 @@
           ],
           "checkedAt": "2026-11-25T11:08:38.430Z",
           "status": "error",
-          "attemptedAt": "2026-12-03T15:01:29.748Z",
+          "attemptedAt": "2026-12-03T15:30:48.401Z",
           "error": "Quelle antwortet mit HTTP 404"
         }
       ],
@@ -1309,243 +1544,8 @@
           ]
         }
       ]
-    },
-    {
-      "id": "schumacher-cafe-verl",
-      "title": "Bäckerei Schumacher · Café Verl",
-      "address": "Paderborner Straße 41, 33415 Verl",
-      "category": "Bäckereien & Cafés",
-      "aliases": "Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen",
-      "sourceURL": "https://www.schumachers-backstube.de/filialen/cafe-verl",
-      "slug": "cafe-verl",
-      "week": [
-        [
-          [
-            "06:00",
-            "18:00"
-          ]
-        ],
-        [
-          [
-            "06:00",
-            "18:00"
-          ]
-        ],
-        [
-          [
-            "06:00",
-            "18:00"
-          ]
-        ],
-        [
-          [
-            "06:00",
-            "18:00"
-          ]
-        ],
-        [
-          [
-            "06:00",
-            "18:00"
-          ]
-        ],
-        [
-          [
-            "06:00",
-            "16:00"
-          ]
-        ],
-        [
-          [
-            "07:00",
-            "16:00"
-          ]
-        ]
-      ],
-      "specialHours": [],
-      "notes": [
-        "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
-      ],
-      "checkedAt": "2026-12-03T15:17:44.251Z",
-      "attemptedAt": "2026-12-03T15:17:44.251Z",
-      "status": "ok"
-    },
-    {
-      "id": "schumacher-cafe-kaunitz",
-      "title": "Bäckerei Schumacher · Café Kaunitz",
-      "address": "Fürst-Wenzel-Platz 8, 33415 Verl-Kaunitz",
-      "category": "Bäckereien & Cafés",
-      "aliases": "Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen",
-      "sourceURL": "https://www.schumachers-backstube.de/filialen/cafe-kaunitz",
-      "slug": "cafe-kaunitz",
-      "week": [
-        [
-          [
-            "05:00",
-            "18:00"
-          ]
-        ],
-        [
-          [
-            "05:00",
-            "18:00"
-          ]
-        ],
-        [
-          [
-            "05:00",
-            "18:00"
-          ]
-        ],
-        [
-          [
-            "05:00",
-            "18:00"
-          ]
-        ],
-        [
-          [
-            "05:00",
-            "18:00"
-          ]
-        ],
-        [
-          [
-            "05:00",
-            "13:00"
-          ]
-        ],
-        [
-          [
-            "07:00",
-            "11:00"
-          ]
-        ]
-      ],
-      "specialHours": [],
-      "notes": [
-        "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
-      ],
-      "checkedAt": "2026-12-03T15:17:44.251Z",
-      "attemptedAt": "2026-12-03T15:17:44.251Z",
-      "status": "ok"
-    },
-    {
-      "id": "schumacher-backerei-am-netto",
-      "title": "Bäckerei Schumacher · am Netto",
-      "address": "Gütersloher Straße 71, 33415 Verl",
-      "category": "Bäckereien & Cafés",
-      "aliases": "Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen",
-      "sourceURL": "https://www.schumachers-backstube.de/filialen/backerei-am-netto",
-      "slug": "backerei-am-netto",
-      "week": [
-        [
-          [
-            "06:00",
-            "18:00"
-          ]
-        ],
-        [
-          [
-            "06:00",
-            "18:00"
-          ]
-        ],
-        [
-          [
-            "06:00",
-            "18:00"
-          ]
-        ],
-        [
-          [
-            "06:00",
-            "18:00"
-          ]
-        ],
-        [
-          [
-            "06:00",
-            "18:00"
-          ]
-        ],
-        [
-          [
-            "06:00",
-            "13:00"
-          ]
-        ],
-        [
-          [
-            "07:00",
-            "10:30"
-          ]
-        ]
-      ],
-      "specialHours": [],
-      "notes": [
-        "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
-      ],
-      "checkedAt": "2026-12-03T15:17:44.251Z",
-      "attemptedAt": "2026-12-03T15:17:44.251Z",
-      "status": "ok"
-    },
-    {
-      "id": "schumacher-backerei-gutersloher-strasse",
-      "title": "Bäckerei Schumacher · Gütersloher Straße",
-      "address": "Gütersloher Straße 299, 33415 Verl",
-      "category": "Bäckereien & Cafés",
-      "aliases": "Bäckerei Backstube Schumacher Schumachers Cafe Brot Brötchen",
-      "sourceURL": "https://www.schumachers-backstube.de/filialen/backerei-gutersloher-strasse",
-      "slug": "backerei-gutersloher-strasse",
-      "week": [
-        [
-          [
-            "05:00",
-            "17:00"
-          ]
-        ],
-        [
-          [
-            "05:00",
-            "17:00"
-          ]
-        ],
-        [
-          [
-            "05:00",
-            "17:00"
-          ]
-        ],
-        [
-          [
-            "05:00",
-            "17:00"
-          ]
-        ],
-        [
-          [
-            "05:00",
-            "17:00"
-          ]
-        ],
-        [
-          [
-            "06:00",
-            "12:00"
-          ]
-        ],
-        []
-      ],
-      "specialHours": [],
-      "notes": [
-        "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
-      ],
-      "checkedAt": "2026-12-03T15:17:44.251Z",
-      "attemptedAt": "2026-12-03T15:17:44.251Z",
-      "status": "ok"
     }
   ],
-  "checkedAt": "2026-12-03T15:01:30.975Z",
-  "attemptedAt": "2026-12-03T15:01:30.975Z"
+  "checkedAt": "2026-12-03T15:30:48.840Z",
+  "attemptedAt": "2026-12-03T15:30:48.840Z"
 }
