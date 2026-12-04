@@ -40,3 +40,5 @@
 .settings-panel .calendar-dialog select{margin-top:0}
 .settings-panel .calendar-dialog p{width:auto;color:#40584b}
 .calendar-dialog input[type=time]{max-width:100%;margin:0}
+
+.calendar-dialog .calendar-help[open] p{margin:8px 0}

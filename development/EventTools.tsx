@@ -23,6 +23,7 @@ export function CalendarPicker({events,fileName='Verl-Veranstaltung.ics',label='
  const alarms=open?allDates.map((d:any)=>eventAlarmInstant(d,choice,now)).filter(Boolean):[];
  const lost=actualMode!=='none'&&!invalid&&alarms.length<allDates.length;
  const google=single&&date?googleEventURL(exportEvents[0],now):'';
+ const android=/Android/i.test(navigator.userAgent);
  const mainTitle=single?canonical[0]?.title:title||label;
  const sameDay=!single&&allDates.length>0&&allDates.every((d:any)=>d.date===allDates[0].date);
  const alarmTime=alarms.length>0&&alarms.every(a=>+a===+alarms[0])?alarms[0]:null;
@@ -36,7 +37,7 @@ export function CalendarPicker({events,fileName='Verl-Veranstaltung.ics',label='
   if(actualMode!=='none'&&!pending.some((d:any)=>eventAlarmInstant(d,choice,stamp))){setStatus('Wähle eine Uhrzeit, die noch nicht vorbei ist, oder „Ohne Erinnerung“.');return;}
   const url=URL.createObjectURL(new Blob([eventICS(exportEvents,stamp,choice)],{type:'text/calendar'})),a=document.createElement('a');
   a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-  setStatus('Öffne die .ics-Datei und tippe im Kalender auf „Hinzufügen“ oder „Alle hinzufügen“. Prüfe dort die Erinnerung.');
+  setStatus(android?'Datei geladen? Folge den Android-Schritten unten und prüfe den Hinweis im Kalender.':'Öffne die .ics-Datei und tippe im Kalender auf „Hinzufügen“ oder „Alle hinzufügen“. Prüfe dort die Erinnerung.');
  }
  if(!allDates.length&&!open)return null;
  return <div className="calendar-picker">
@@ -53,10 +54,15 @@ export function CalendarPicker({events,fileName='Verl-Veranstaltung.ics',label='
    {alarmTime&&<p className="calendar-preview" aria-live="polite"><span>Erinnerung:</span> <strong data-no-translate>{calendarTime(alarmTime)}</strong></p>}
    {invalid&&<p className="small" role="status">Bitte 1 bis 30 Tage und eine Uhrzeit wählen.</p>}
    {lost&&<p className="small" role="status">{!alarms.length?'Diese Erinnerungszeit ist nicht verfügbar oder bereits vorbei. Wähle eine andere Zeit oder „Ohne Erinnerung“.':'Bei einzelnen Terminen ist die gewählte Erinnerungszeit bereits vorbei. Diese werden ohne Erinnerung eingetragen.'}</p>}
-   <button type="button" className="primary-button calendar-open" disabled={!allDates.length||invalid||lost&&!alarms.length} onClick={download}><CalendarPlus size={19} aria-hidden="true"/>Im Kalender öffnen</button>
-   <p className="small">Öffnet oder lädt eine Kalenderdatei (.ics). Bestätige das Hinzufügen in deinem Kalender.</p>
+   <button type="button" className="primary-button calendar-open" disabled={!allDates.length||invalid||lost&&!alarms.length} onClick={download}><CalendarPlus size={19} aria-hidden="true"/>{android?'Kalenderdatei laden (.ics)':'Im Kalender öffnen'}</button>
+   {!android&&<p className="small">Öffnet oder lädt eine Kalenderdatei (.ics). Bestätige das Hinzufügen in deinem Kalender.</p>}
    {status&&<p className="calendar-preview" role="status">{status}</p>}
-   {google&&<details className="calendar-help"><summary>Google Kalender (Android)</summary><a href={google} className="outline-button" target="_blank" rel="noreferrer" data-calendar-link>In Google Kalender öffnen <ArrowUpRight size={16}/></a><p className="small">Über diesen Link werden die Termindaten an Google übergeben. Stelle die Erinnerung dort ein. Falls Android die .ics-Datei nicht öffnet, kannst du sie in Google Kalender am Computer importieren.</p></details>}
+   <details className="calendar-help" open={android||undefined}><summary>Android: So speicherst du Termine</summary>
+    {google&&<><p className="small">Einzeltermin: Öffne den Termin in Google Kalender. Stelle dort die Benachrichtigung ein und tippe auf „Speichern“. Der Link übergibt die Termindaten an Google, aber nicht deine gewählte Erinnerung.</p><a href={google} className="outline-button" target="_blank" rel="noreferrer" data-calendar-link>In Google Kalender öffnen <ArrowUpRight size={16}/></a></>}
+    <p className="small">Samsung: Öffne die geladene .ics-Datei unter „Eigene Dateien → Downloads“. Wenn dir eine Kalender-App angeboten wird, öffne sie damit und prüfe nach dem Speichern den Hinweis.</p>
+    <p className="small">Für mehrere Termine oder wenn sich die Datei nicht öffnen lässt: Am Computer in Google Kalender auf „Einstellungen → Importieren & Exportieren“ gehen und die .ics-Datei importieren. Auf dem Handy dasselbe Google-Konto verwenden und die Benachrichtigungen im Kalender prüfen.</p>
+    <a className="text-button" href="https://support.google.com/calendar/answer/37118?hl=de" target="_blank" rel="noreferrer">Google-Anleitung zum Import <ArrowUpRight size={16}/></a>
+   </details>
   </div>}</dialog>
  </div>;
 }
