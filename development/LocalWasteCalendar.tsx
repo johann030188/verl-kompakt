@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {ArrowUpRight,CalendarDays,Info,Trash2} from 'lucide-react';
-import {EventCalendarActions,CalendarFileButton} from './EventTools';
+import {EventCalendarActions,CalendarPicker} from './EventTools';
 import {readWasteCalendar} from './waste-local.mjs';
 import {appLocale} from './language.mjs';
 
@@ -43,7 +43,7 @@ export default function LocalWasteCalendar({wasteURL,streetsURL}:{wasteURL:strin
   </div>}
   {error&&<p role="status" className="notice">{error}</p>}
   {saved&&(rows.length>0?<><div className="provider-note"><CalendarDays size={20}/><p>Die Termine stammen aus deiner Datei und aktualisieren sich nicht automatisch. Bei Änderungen bitte die neue Datei der Stadt öffnen.</p></div>
-   <div className="event-tools-actions"><CalendarFileButton events={calendarEvents} fileName="Verl-Abfuhrtermine.ics" label="Alle kommenden Abholungen in Kalender übernehmen"/><button className="text-button" type="button" onClick={clear}>Meine Abfuhrdaten löschen</button></div>
+   <div className="event-tools-actions"><CalendarPicker events={calendarEvents} fileName="Verl-Abfuhrtermine.ics" label="Alle Abholtermine in den Kalender"/><button className="text-button" type="button" onClick={clear}>Meine Abfuhrdaten löschen</button></div>
    <div className="waste-list">{rows.slice(0,showAll?rows.length:8).map((r:any,i:number)=><article className="waste-local-row" key={r.date+'|'+r.type}><div><Trash2 size={26} color={bin(r.type)}/><div><strong>{r.type}</strong><br/><time dateTime={r.date}>{fmt(r.date)}</time></div></div><EventCalendarActions event={calendarEvents[i]}/></article>)}</div>
    {rows.length>8&&<button type="button" className="outline-button" onClick={()=>setShowAll(!showAll)}>{showAll?'Weniger Termine':'Alle '+rows.length+' Abholungen anzeigen'}</button>}</>:<div className="notice"><Info size={20}/>In dieser Datei sind keine kommenden Abholungen mehr. Lade den aktuellen Kalender der Stadt.</div>)}
   <p className="small muted">Für Google Kalender auf Android kann ein Sammelimport am Computer nötig sein. Wenn ein Kalender die Erinnerungen nicht übernimmt, prüfe sie nach dem Import.</p>

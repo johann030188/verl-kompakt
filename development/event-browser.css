@@ -2,14 +2,23 @@
 @media(max-width:750px){.event-extra-filters{grid-template-columns:1fr}.event-browser-filters{padding:14px}.event-period{display:grid;grid-template-columns:1fr 1fr}.event-topic{display:grid;grid-template-columns:1fr 1fr}.event-topic button{padding:10px 8px;font-size:14px}.fly-panel{padding:19px}.fly-panel h2{font-size:23px}.fly-links>a,.fly-trips .outline-button{width:100%;justify-content:center;white-space:normal}.event-highlights .highlight-grid{grid-template-columns:1fr}.event-highlights .highlight-card{width:100%;flex:initial}.event-highlights h3{overflow-wrap:anywhere}.events-family-shortcut .outline-button{width:100%;justify-content:center}.event-card .event-description,.event-card .event-booking-note{font-size:13px}}
 
 .event-content-checked{display:block;font-size:12px;color:#607265;margin:8px 0;line-height:1.6}
-.calendar-actions>summary{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;font-weight:700;color:#315f4e}
-.calendar-actions .event-tools-actions{display:flex;flex-wrap:wrap;gap:8px}
-.calendar-actions label{display:grid;gap:5px;width:min(240px,100%)}
-.calendar-actions select{padding:6px;border:1px solid #82918a;border-radius:6px}
-.calendar-actions>summary.outline-button{gap:8px;display:inline-flex;font-weight:700;list-style:none;padding-inline:12px}
-.calendar-actions>summary::-webkit-details-marker{display:none}
-.calendar-file-actions{display:flex;flex-wrap:wrap;gap:8px}
-.calendar-file-actions>p{margin:0;flex-basis:100%}
+.calendar-picker{min-width:0;margin:8px 0}
+.calendar-trigger,.calendar-dialog .primary-button{min-height:44px;max-width:100%;text-align:left;white-space:normal;line-height:1.25}
+.calendar-trigger svg,.calendar-open svg{flex:none}
+.calendar-dialog{width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;color:#22382f;background:#fff;border:1px solid #dce5df;border-radius:20px;padding:clamp(14px,4vw,24px)}
+.calendar-dialog::backdrop{background:rgba(21,38,33,.52)}
+.calendar-dialog-body{display:grid;gap:12px}
+.calendar-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.calendar-dialog .calendar-dialog-head h2{margin:0;font-size:clamp(20px,5vw,25px);line-height:1.15}
+.calendar-dialog-head .icon-button{width:44px;height:44px;flex:none}
+.calendar-dialog label{display:grid;gap:5px;min-width:0;font-weight:650;font-size:14px}
+.calendar-dialog label input,.calendar-dialog label select{width:100%;min-width:0;min-height:44px;box-sizing:border-box;padding:8px;border:1px solid #82918a;border-radius:8px;font-size:16px;background:#fff;color:inherit}
+.calendar-reminder-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.calendar-dialog p.small,.calendar-dialog .calendar-preview{display:block;margin:0;font-size:14px;line-height:1.4}
+.calendar-preview{border-radius:8px;padding:9px 11px;background:#edf5ee}
+.calendar-dialog .calendar-open{justify-content:center;text-align:center;width:100%}
+.calendar-help summary{cursor:pointer;padding:7px 0;color:#315f4e}
+.calendar-help a{margin:6px 0;white-space:normal}
 .own-waste-calendar .waste-calendar-setup{display:grid;gap:14px;margin-bottom:16px}
 .waste-calendar-fields{display:flex;flex-wrap:wrap;gap:12px}
 .own-waste-calendar .waste-remember{display:flex;align-items:center;gap:8px}
@@ -26,3 +35,8 @@
 .waste-next-bins{display:flex;flex-wrap:wrap;gap:8px}
 .waste-next-bins span{display:inline-flex;align-items:center;gap:7px;background:#fff;padding:6px 9px;border-radius:10px;border:1px solid #dfe7df}
 .waste-options summary{cursor:pointer;color:#315f4e;padding:5px 0}
+/* The waste card's general form styles must not widen fields in the dialog. */
+.settings-panel .calendar-dialog label{min-width:0;font-size:14px}
+.settings-panel .calendar-dialog select{margin-top:0}
+.settings-panel .calendar-dialog p{width:auto;color:#40584b}
+.calendar-dialog input[type=time]{max-width:100%;margin:0}

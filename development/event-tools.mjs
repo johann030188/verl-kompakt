@@ -15,12 +15,33 @@ export function calculateEventTotal(price,adults=2,children=2,ages=[7,10]){const
 function berlin(now){const p=Object.fromEntries(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(x=>[x.type,x.value]));return {date:`${p.year}-${p.month}-${p.day}`,time:`${p.hour}:${p.minute}`};}
 const isoStamp=date=>date.toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
 function shiftDate(date,days){const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);}
-export function eventReminderAt(date,now=new Date()){
- if(!dateISO(date))return null;
- const previous=shiftDate(date,-1),probe=new Date(previous+'T18:00:00Z');
- const offset=Number(berlin(probe).time.slice(0,2))-18;
- const reminder=new Date(+probe-offset*3600000);
- return reminder>now?isoStamp(reminder):null;
+export const defaultReminder={mode:'days',days:1,time:'18:00'};
+const berlinFormatter=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function berlinInstant(date,time){
+ const target=Date.parse(date+'T'+time+':00Z');
+ // Europe/Berlin is UTC+1 or UTC+2 for the calendar's modern dates.
+ for(const offset of [2,1]){
+  const candidate=new Date(target-offset*3600000);
+  if(berlinFormatter.format(candidate)===date+' '+time)return candidate;
+ }
+ return null;
+}
+export function eventAlarmInstant(value,choice=defaultReminder,now=new Date()){
+ const d=typeof value==='string'?{date:value}:value;
+ if(!dateISO(d?.date)||choice?.mode==='none')return null;
+ let reminder;
+ if(choice?.mode==='minutes'){
+  if(!clock(d.time)||![30,60,120].includes(choice.minutes))return null;
+  const start=berlinInstant(d.date,d.time);
+  if(start)reminder=new Date(+start-choice.minutes*60000);
+ }else if(choice?.mode==='days'&&Number.isInteger(choice.days)&&choice.days>=1&&choice.days<=30&&clock(choice.time)){
+  reminder=berlinInstant(shiftDate(d.date,-choice.days),choice.time);
+ }
+ return reminder>now?reminder:null;
+}
+export function eventReminderAt(value,now=new Date(),choice=defaultReminder){
+ const reminder=eventAlarmInstant(value,choice,now);
+ return reminder?isoStamp(reminder):null;
 }
 export function upcomingCalendarDates(value,now=new Date()){
  const current=berlin(now);
@@ -39,4 +60,4 @@ export function googleEventURL(value, now=new Date()){
 }
 const escapeICS=value=>String(value??'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
 function fold(line){const encoder=new TextEncoder();let out='',part='',bytes=0;for(const char of line){const length=encoder.encode(char).length;if(bytes+length>73){out+=part+'\r\n ';part='';bytes=1;}part+=char;bytes+=length;}return out+part;}
-export function eventICS(events,now=new Date()){const current=berlin(now),stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z'),lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Verl kompakt//Veranstaltungen//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Verl kompakt – Merkliste','X-WR-TIMEZONE:Europe/Berlin','BEGIN:VTIMEZONE','TZID:Europe/Berlin','BEGIN:DAYLIGHT','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','TZNAME:CEST','END:DAYLIGHT','BEGIN:STANDARD','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','TZNAME:CET','END:STANDARD','END:VTIMEZONE'],seen=new Set();for(const raw of Array.isArray(events)?events:[]){const e=canonicalEvent(raw);for(const d of e.dates){if(d.date<current.date||d.date===current.date&&d.time&&d.time<current.time)continue;const key=[e.sourceURL,e.title,d.date,d.time||''].join('|');if(seen.has(key))continue;seen.add(key);lines.push('BEGIN:VEVENT','UID:'+hash([e.sourceURL||e.id,e.title,d.date,d.time||''].join('|'))+'@verl-kompakt','DTSTAMP:'+stamp);const day=d.date.replaceAll('-','');if(d.time){lines.push('DTSTART;TZID=Europe/Berlin:'+day+'T'+d.time.replace(':','')+'00');if(d.endTime)lines.push('DTEND;TZID=Europe/Berlin:'+day+'T'+d.endTime.replace(':','')+'00');}else lines.push('DTSTART;VALUE=DATE:'+day);lines.push('SUMMARY:'+escapeICS(e.title));if(e.location)lines.push('LOCATION:'+escapeICS(e.location));const description=[e.description,e.sourceURL?'Offizielle Quelle: '+e.sourceURL:'','Kalenderexport: gespeicherter Stand; spätere Änderungen beim Veranstalter prüfen.'].filter(Boolean).join('\n');lines.push('DESCRIPTION:'+escapeICS(description));if(e.sourceURL)lines.push('URL:'+e.sourceURL);const alarm=eventReminderAt(d.date,now);if(alarm)lines.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+escapeICS('Morgen: '+e.title),'TRIGGER;VALUE=DATE-TIME:'+alarm,'END:VALARM');lines.push('END:VEVENT');}}lines.push('END:VCALENDAR');return lines.map(fold).join('\r\n')+'\r\n';}
+export function eventICS(events,now=new Date(),choice=defaultReminder){const current=berlin(now),stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z'),lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Verl kompakt//Veranstaltungen//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Verl kompakt – Merkliste','X-WR-TIMEZONE:Europe/Berlin','BEGIN:VTIMEZONE','TZID:Europe/Berlin','BEGIN:DAYLIGHT','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','TZNAME:CEST','END:DAYLIGHT','BEGIN:STANDARD','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','TZNAME:CET','END:STANDARD','END:VTIMEZONE'],seen=new Set();for(const raw of Array.isArray(events)?events:[]){const e=canonicalEvent(raw);for(const d of e.dates){if(d.date<current.date||d.date===current.date&&d.time&&d.time<current.time)continue;const key=[e.sourceURL,e.title,d.date,d.time||''].join('|');if(seen.has(key))continue;seen.add(key);lines.push('BEGIN:VEVENT','UID:'+hash([e.sourceURL||e.id,e.title,d.date,d.time||''].join('|'))+'@verl-kompakt','DTSTAMP:'+stamp);const day=d.date.replaceAll('-','');if(d.time){lines.push('DTSTART;TZID=Europe/Berlin:'+day+'T'+d.time.replace(':','')+'00');if(d.endTime)lines.push('DTEND;TZID=Europe/Berlin:'+day+'T'+d.endTime.replace(':','')+'00');}else lines.push('DTSTART;VALUE=DATE:'+day);lines.push('SUMMARY:'+escapeICS(e.title));if(e.location)lines.push('LOCATION:'+escapeICS(e.location));const description=[e.description,e.sourceURL?'Offizielle Quelle: '+e.sourceURL:'','Kalenderexport: gespeicherter Stand; spätere Änderungen beim Veranstalter prüfen.'].filter(Boolean).join('\n');lines.push('DESCRIPTION:'+escapeICS(description));if(e.sourceURL)lines.push('URL:'+e.sourceURL);const alarm=eventReminderAt(d,now,choice);if(alarm)lines.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+escapeICS('Erinnerung: '+e.title),'TRIGGER;VALUE=DATE-TIME:'+alarm,'END:VALARM');lines.push('END:VEVENT');}}lines.push('END:VCALENDAR');return lines.map(fold).join('\r\n')+'\r\n';}

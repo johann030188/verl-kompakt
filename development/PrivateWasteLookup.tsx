@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {CalendarDays,ChevronDown,Trash2} from 'lucide-react';
-import {CalendarFileButton,EventCalendarActions} from './EventTools';
+import {CalendarPicker,EventCalendarActions} from './EventTools';
 import LocalWasteCalendar from './LocalWasteCalendar';
 import {appLocale} from './language.mjs';
 import {PACK_FORMAT,MAX_PRIVATE_WASTE_SIZE,normalizeStreet,parsePrivateWaste,futureWaste,readFastPrivateWaste,restorePrivateWaste,savePrivateWasteOnDevice,deletePrivateWasteOnDevice} from './private-waste.mjs';
@@ -65,8 +65,8 @@ export default function PrivateWasteLookup({wasteURL,streetsURL}:{wasteURL:strin
      <div className="waste-calendar-fields"><label>Straße suchen<input type="search" value={search} onChange={e=>setSearch(e.target.value)} autoComplete="off" placeholder="z. B. Bahnhofstraße"/></label><label>Graue Tonne<select value={profile.rhythm} onChange={e=>void persist({...profile,rhythm:e.target.value})}><option value="2">Alle 2 Wochen</option><option value="4">Alle 4 Wochen</option></select></label></div>
     </details>
    </div>
-   {street&&<>{next?<div className="settings-panel waste-next"><div><span className="eyebrow">Als Nächstes rausstellen</span><h2>{fmt(next)}</h2></div><div className="waste-next-bins">{firstBins.map(r=><span key={r.type}><Trash2 style={{color:bin(r.type)}} size={28}/><strong>{r.type}{r.extra?' · Zusatzleerung':''}</strong></span>)}</div></div>:<div className="notice"><CalendarDays size={20}/>In dieser Datei sind keine kommenden Termine für den Bezirk enthalten.</div>}
-    {rows.length>0&&<><details className="event-card-tools"><summary>Alle Abholtermine und Kalenderexport</summary><div className="event-tools-actions"><CalendarFileButton events={entries} fileName="Verl-Abfuhrtermine.ics" label="Alle kommenden Abholungen in Kalender übernehmen"/></div>
+   {street&&<>{next?<div className="settings-panel waste-next"><div><span className="eyebrow">Als Nächstes rausstellen</span><h2>{fmt(next)}</h2></div><div className="waste-next-bins">{firstBins.map(r=><span key={r.type}><Trash2 style={{color:bin(r.type)}} size={28}/><strong>{r.type}{r.extra?' · Zusatzleerung':''}</strong></span>)}</div><CalendarPicker events={entries.filter(e=>e.date===next)} fileName="Verl-Naechste-Abholung.ics" title="Nächste Abholung" /></div>:<div className="notice"><CalendarDays size={20}/>In dieser Datei sind keine kommenden Termine für den Bezirk enthalten.</div>}
+    {rows.length>0&&<><CalendarPicker events={entries} fileName="Verl-Abfuhrtermine.ics" label="Alle Abholtermine in den Kalender"/><details className="event-card-tools"><summary>Alle Abholtermine anzeigen</summary>
     <div className="waste-list">{rows.slice(0,shown?rows.length:8).map((r:any,i:number)=><article className="waste-local-row" key={r.date+'|'+r.type}><div><Trash2 size={26} color={bin(r.type)}/><div><strong>{r.type}{r.extra?' · Zusatzleerung':''}</strong><br/><time dateTime={r.date}>{fmt(r.date)}</time></div></div><EventCalendarActions event={entries[i]}/></article>)}</div>
     {rows.length>8&&<button type="button" className="outline-button" onClick={()=>setShown(!shown)}>{shown?'Weniger Termine':'Alle '+rows.length+' Abholungen anzeigen'}</button>}</details></>}</>}
    <details className="event-card-tools"><summary>Kalenderdatei verwalten</summary><p className="small muted">Quelle: Stadt Verl. Daten aus dieser Datei bis {fmt(profile.data.through)}. Änderungen der Stadt werden nicht automatisch übernommen.</p>

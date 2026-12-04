@@ -17,10 +17,10 @@ import LocalWeather from './LocalWeather';
 import {openingState} from './local-guide-utils.mjs';
 import {LocalPhotoTeaser} from './LocalPhotos';
 import {Restaurants,FamilyGuide,HelpGuide} from './LocalPlaces';
-import EventTools,{EventCalendarActions} from './EventTools';
+import EventTools,{CalendarPicker,EventCalendarActions} from './EventTools';
 import PrivateWasteLookup from './PrivateWasteLookup';
 import {deletePrivateWasteOnDevice} from './private-waste.mjs';
-import {canonicalEvent,eventKey,eventICS} from './event-tools.mjs';
+import {canonicalEvent,eventKey} from './event-tools.mjs';
 import './daily-guide.css';
 import {relevantToAudience} from './local-guide-utils.mjs';
 import './local-guide.css';
@@ -97,7 +97,6 @@ export default function Dashboard({initial}:any){
  const allEventRecords=[...(calendarData.events||[]),...(data.eventTips?.items||[]),...(data.familyRegistration?.items||[])];
  const currentSavedEvents=savedEvents.map((old:any)=>{const live=allEventRecords.find((e:any)=>e.id===old.id)||allEventRecords.find((e:any)=>(e.url||e.sourceURL)===old.sourceURL&&e.title===old.title);return live?canonicalEvent(live):old;});
  function toggleSavedEvent(value:any){const event=canonicalEvent(value),exists=savedEvents.some((s:any)=>s.id===event.id||eventKey(s)===eventKey(event));const next=exists?savedEvents.filter((s:any)=>s.id!==event.id&&eventKey(s)!==eventKey(event)):[event,...savedEvents];setSavedEvents(next);safeStore('verl-saved-events-v1',next);notify(exists?'Termin aus der Merkliste entfernt.':'Termin in deiner Merkliste gespeichert.');}
- function exportSavedEvents(){const blob=new Blob([eventICS(currentSavedEvents)],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Verl-gemerkte-Termine.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
  function saveWaste(s:string,d:number,r:number){setStreet(s);setDistrict(d);setRhythm(r);safeStore('verl-waste',{street:s,district:d,rhythm:r})}
  const today=dateKey();const articles=newestArticles(data.articles||[]).filter(relevantToAudience);
  const newestPublicPolice=(data.police?.items||[]).slice(0,1);
@@ -145,7 +144,7 @@ export default function Dashboard({initial}:any){
    {tab==='restaurants'&&<Restaurants data={data.restaurants} query={search} favorites={favorites} onToggleFavorite={toggleFavorite}/>}
    {tab==='outings'&&<FamilyGuide data={data.familyGuide} query={search} favorites={favorites} onToggleFavorite={toggleFavorite}/>}
    {tab==='help'&&<HelpGuide data={data.familyGuide}/>}
-   {tab==='saved-events'&&<><div className="section-heading"><h2>Deine Veranstaltungs-Merkliste</h2><button className="primary-button" disabled={!currentSavedEvents.length} onClick={exportSavedEvents}><Download size={18}/>Alle Termine in Kalender speichern</button></div><p className="small muted">Die Merkliste bleibt auf diesem Gerät. Der Kalenderexport enthält bevorstehende bestätigte Termine mit Erinnerung am Vortag um 18 Uhr, sofern diese Uhrzeit noch nicht vorbei ist; spätere Änderungen werden nicht automatisch in eine importierte Datei übernommen.</p><div className="events-grid">{currentSavedEvents.map((e:any)=>eventCard(e))}</div>{!currentSavedEvents.length&&<p className="empty-state">Noch keine Termine gemerkt. Nutze „Termin merken“ bei einer Veranstaltung.</p>}</>}
+   {tab==='saved-events'&&<><div className="section-heading"><h2>Deine Veranstaltungs-Merkliste</h2><CalendarPicker events={currentSavedEvents} fileName="Verl-gemerkte-Termine.ics" label="Alle Termine in Kalender speichern"/></div><p className="small muted">Die Merkliste bleibt auf diesem Gerät. Spätere Änderungen beim Veranstalter werden nicht automatisch in deinen Kalender übernommen.</p><div className="events-grid">{currentSavedEvents.map((e:any)=>eventCard(e))}</div>{!currentSavedEvents.length&&<p className="empty-state">Noch keine Termine gemerkt. Nutze „Termin merken“ bei einer Veranstaltung.</p>}</>}
    {tab==='family'&&<div className="events-family-shortcut"><p><strong>FLY · Donnerstag & Ausflüge</strong><br/>Kinderaktionen und offizielle Anmeldehinweise.</p><button className="outline-button" onClick={openFly}>FLY-Angebote öffnen <ArrowRight size={17}/></button></div>}{tab==='family'&&<><div className="home-utility"><button onClick={()=>navigate('outings')}><Users size={24}/>Familienausflüge</button><button onClick={()=>navigate('saved-events')}><Bookmark size={24}/>Gemerkte Termine</button><button onClick={()=>navigate('events')}><CalendarDays size={24}/>Veranstaltungen</button></div><Family data={data} today={today} query={search} favorites={favorites} onToggleFavorite={toggleFavorite}/></>}
    {tab==='mobility'&&<Mobility data={data} initialDepartures={initial.departures}/>}
    {tab==='news'&&<div className="news-source-tabs" role="group" aria-label="Nachrichtenquelle auswählen">

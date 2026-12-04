@@ -26,3 +26,21 @@ test('Google event link is a user-selected template with no false automatic remi
  assert.equal(u.searchParams.get('text'),e.title);assert.equal(u.searchParams.has('reminder'),false);
  assert.equal(new URL(googleEventURL({title:'Markt',date:'2026-12-31'},now)).searchParams.get('dates'),'20261231/20270101');
 });
+test('Custom days and time use Berlin local wall time, including midnight and DST',()=>{
+ const now=new Date('2026-03-01T22:00:00Z');
+ assert.equal(eventReminderAt('2026-04-01',now,{mode:'days',days:2,time:'19:45'}),'20260330T174500Z');
+ assert.equal(eventReminderAt('2026-03-30',now,{mode:'days',days:1,time:'00:15'}),'20260328T231500Z');
+ assert.equal(eventReminderAt('2026-03-30',now,{mode:'days',days:1,time:'02:15'}),null);
+ assert.equal(eventReminderAt('2026-04-01',now,{mode:'days',days:0,time:'19:45'}),null);
+});
+test('Same-day reminders use timed events only and disappear if elapsed; no-reminder opt-out',()=>{
+ const market={title:'Wochenmarkt',date:'2026-12-04',time:'09:00'};
+ const bin={title:'Restmüll',date:'2026-12-08'};
+ const now=new Date('2026-12-04T06:00:00Z');
+ const choice={mode:'minutes',minutes:30};
+ assert.match(eventICS([market],now,choice),/TRIGGER;VALUE=DATE-TIME:20261204T073000Z/);
+ assert.doesNotMatch(eventICS([market],new Date('2026-12-04T07:45:00Z'),choice),/VALARM/);
+ assert.doesNotMatch(eventICS([bin],now,choice),/VALARM/);
+ assert.doesNotMatch(eventICS([market,bin],now,{mode:'none'}),/VALARM/);
+ assert.match(eventICS([bin],now,{mode:'days',days:2,time:'20:15'}),/TRIGGER;VALUE=DATE-TIME:20261206T191500Z/);
+});
