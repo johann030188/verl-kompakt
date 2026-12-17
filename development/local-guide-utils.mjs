@@ -16,7 +16,7 @@ export function openingState(item,now=new Date(),library=false) {
  const specialSource=item.extraSources?.find(x=>x.kind===(library?'openLibrarySpecialHours':'specialHours')&&(library?x.openLibrarySpecialHours:x.specialHours)?.some(s=>s.date===date));
  const stale=!item.checkedAt||now-new Date(item.checkedAt)>72*3600000||specialSource&&(specialSource.status==='error'||!specialSource.checkedAt||now-new Date(specialSource.checkedAt)>72*3600000);
  let label=!ranges?'Sonderzeiten oder Öffnung nicht bestätigt':!ranges.length?'Heute regulär geschlossen':ranges.some(([a,b])=>b&&time>=a&&time<b)?'Laut Wochenplan jetzt geöffnet':partial?'Öffnungsbeginn bestätigt · Schlusszeit unbekannt':'Laut Wochenplan jetzt geschlossen';
- if(stale||item.status==='error')label='Aktuellen Stand bitte prüfen';
+ if(stale||item.status==='error'||item.status==='changed')label='Aktuellen Stand bitte prüfen';
  if(publishedClosure&&item.status!=='error')label='Laut veröffentlichtem Sonderplan geschlossen';
  let next=null;
  for(let n=0;n<8&&!next;n++){

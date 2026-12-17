@@ -578,5 +578,25 @@
     "checkedAt": "2026-12-04",
     "sourceURL": "https://www.zahnarztpraxis-esken.de/",
     "phone": "05246 2387"
+  },
+  "bistro-le-coq-kaunitz": {
+    "phone": "05207 3166",
+    "sourceURL": "https://bistro-lecoq.de/",
+    "checkedAt": "2026-12-17"
+  },
+  "buermanns-hof-verl": {
+    "phone": "05246 3447",
+    "sourceURL": "https://buermanns-hof.de/",
+    "checkedAt": "2026-12-17"
+  },
+  "haus-henkenjohann-verl": {
+    "phone": "05246 2785",
+    "sourceURL": "https://www.haus-henkenjohann.de/",
+    "checkedAt": "2026-12-17"
+  },
+  "haus-ohlmeyer-verl": {
+    "phone": "05246 2347",
+    "sourceURL": "https://www.haus-ohlmeyer.de/",
+    "checkedAt": "2026-12-17"
   }
 }

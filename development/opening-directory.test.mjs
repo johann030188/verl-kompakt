@@ -11,7 +11,7 @@ test('opening directory separates public offices, food, non-food and confirmed r
  assert.equal(findDirectoryPlaces(rows,{query:'Schumacher'}).filter(x=>x.id.startsWith('schumacher-')).length,4);
  assert.equal(hoursForDate(rows.find(x=>x.id==='schumacher-backerei-am-netto'),'2026-12-06')[0][1],'10:30');
  assert.equal(findDirectoryPlaces(rows,{group:'Ämter'}).length,3);
- assert.equal(findDirectoryPlaces(rows,{group:'Restaurants'}).length,7);
+ assert.equal(findDirectoryPlaces(rows,{group:'Restaurants'}).length,12);
  assert.equal(findDirectoryPlaces(rows,{query:'wittkemper'})[0].id,'wittkemper-verl');
  assert.equal(findDirectoryPlaces(rows,{query:'ewims'})[0].id,'evims-verl');
  assert.equal(searchApp('Bürgerbüro',{openingHours:store['opening-hours']})[0].id,'buergerservice-verl');
