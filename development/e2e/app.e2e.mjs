@@ -402,3 +402,34 @@ test('Startseite kompakt: Hinweis, acht Schnellzugriffe, „Heute in Verl“ vor
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
+
+test('Wetterkasten zeigt amtliche DWD-Warnungen für Verl und kennzeichnet einen unbestätigten Stand', async () => {
+  const profile = PROFILES[1];
+  const engine = browsers[profile.engine] ? profile.engine : 'chromium';
+  const {defaultBrowserType, ...device} = profile.device;
+  const context = await browsers[engine].newContext({...device, locale: 'de-DE', timezoneId: 'Europe/Berlin'});
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  const now = Date.now(), iso = t => new Date(t).toISOString();
+  let warnings = {status: 'ok', checkedAt: iso(now - 600000), page: 'https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl', items: [{id: 'test-1', event: 'STURMBÖEN', severity: 'Moderate', level: 2, headline: 'Amtliche WARNUNG vor STURMBÖEN', description: 'Es treten Sturmböen mit Geschwindigkeiten um 70 km/h auf.', instruction: 'Hinweis auf: herabstürzende Äste.', onset: iso(now - 3600000), expires: iso(now + 5 * 3600000)}]};
+  await page.route('**/weather.json*', route => route.fulfill({contentType: 'application/json', body: JSON.stringify({temperature: 5, code: 3, observedAt: iso(now - 900000), warnings})}));
+  try {
+    await page.goto(base, {waitUntil: 'networkidle'});
+    const warning = page.locator('.local-warning.level-2');
+    await warning.waitFor({timeout: 8000});
+    assert.match(await warning.innerText(), /Warnung vor markantem Wetter \(Stufe 2\)[\s\S]*Amtliche WARNUNG vor STURMBÖEN/);
+    await warning.locator('summary').click();
+    assert.ok(await warning.getByText('Warnungen für Verl beim DWD').isVisible(), 'Link zum DWD fehlt');
+    assert.ok(await overflowX(page) <= 1, 'Überlauf mit Warnung');
+    // A failed check must not read as "no warning".
+    warnings = {...warnings, status: 'error', items: []};
+    await page.reload({waitUntil: 'networkidle'});
+    await page.getByText('Warnstatus des DWD derzeit nicht bestätigt').waitFor({timeout: 8000});
+    assert.equal(await page.getByText('Keine amtliche Wetterwarnung für Verl').count(), 0);
+    warnings = {...warnings, status: 'ok', items: []};
+    await page.reload({waitUntil: 'networkidle'});
+    await page.getByText('Keine amtliche Wetterwarnung für Verl').waitFor({timeout: 8000});
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});

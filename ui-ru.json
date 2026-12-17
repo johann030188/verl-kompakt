@@ -2958,5 +2958,15 @@
   "Öffnungszeiten, Abfall, Bus & Verkehr und direkte Wege zur Stadt.": "Часы работы, вывоз отходов, автобусы и транспорт, прямые ссылки на сайт города.",
   "Vorher berichtet:": "Ранее сообщалось:",
   "Ältere Meldungen findest du im Archiv.": "Более ранние сообщения — в архиве.",
-  "Zum Nachrichtenarchiv": "В архив новостей"
+  "Zum Nachrichtenarchiv": "В архив новостей",
+  "Gültig ab": "Действует с",
+  "Gültig bis": "Действует до",
+  "Keine amtliche Wetterwarnung für Verl": "Нет официальных погодных предупреждений для Верля",
+  "Warnstatus des DWD derzeit nicht bestätigt": "Статус предупреждений DWD сейчас не подтверждён",
+  "Warnungen für Verl beim DWD": "Предупреждения для Верля на сайте DWD",
+  "Amtlicher Text des Deutschen Wetterdienstes (Deutsch).": "Официальный текст Немецкой метеослужбы (на немецком).",
+  "Wetterwarnung (Stufe 1)": "Погодное предупреждение (уровень 1)",
+  "Warnung vor markantem Wetter (Stufe 2)": "Предупреждение о значительных погодных явлениях (уровень 2)",
+  "Unwetterwarnung (Stufe 3)": "Штормовое предупреждение (уровень 3)",
+  "Warnung vor extremem Unwetter (Stufe 4)": "Предупреждение об экстремальной непогоде (уровень 4)"
 }
