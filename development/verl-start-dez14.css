@@ -26,3 +26,47 @@
 
 /* Search hits jump to a place card: keep it clear of the sticky header. */
 .app .directory-place{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 92px)}
+
+/* Etappe 6d: compact start page. One-line credit, eight shortcuts, "Heute in Verl" first. */
+.app .home-project-credit.home-project-credit-short {margin:.45rem 0 .35rem}
+.app .home-project-credit-short p {font-size:.8125rem;line-height:1.4;color:#40584c}
+.app .home-project-credit-short .home-project-independence {font-size:inherit;color:inherit}
+.app .home-intro {position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:0!important;padding:0!important}
+.app .home-direct.home-direct-eight {grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+.app .home-direct.home-direct-eight button {flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:64px;padding:.5rem .25rem;gap:.3rem;font-size:.8125rem;line-height:1.15;hyphens:manual}
+.app .home-direct.home-direct-eight button span {overflow-wrap:normal;word-break:normal}
+@media (max-width:359px) {
+  .app .home-direct.home-direct-eight {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .app .home-direct.home-direct-eight button {flex-direction:row;justify-content:flex-start;text-align:left;min-height:44px;padding:.4rem .55rem;font-size:.875rem}
+}
+.app.font-large .home-direct.home-direct-eight {grid-template-columns:repeat(2,minmax(0,1fr))}
+.app.font-large .home-direct.home-direct-eight button {flex-direction:row;justify-content:flex-start;text-align:left;min-height:48px;padding:.45rem .6rem}
+.app .home-direct-eight + .today-overview {margin-top:.35rem}
+@media (max-width:640px) {
+  .app .overview-grid h3 {font-size:1.05rem;margin:0 0 .45rem}
+  .app .overview-grid p {margin:.3rem 0;gap:2px}
+  .app .overview-event {padding:.4rem 0}
+  .app .overview-event .event-tools-save {margin-top:.3rem}
+  .app .today-overview .text-button {min-height:40px}
+}
+.app details.change-notice {padding:0}
+.app details.change-notice>summary {display:flex;align-items:center;gap:.6rem;min-height:48px;padding:.6rem 1rem;cursor:pointer;font-weight:700;list-style:none}
+.app details.change-notice>summary::-webkit-details-marker {display:none}
+.app details.change-notice>summary::after {content:'';margin-inline-start:auto;width:.55rem;height:.55rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);flex:none}
+.app details.change-notice[open]>summary::after {transform:rotate(225deg)}
+.app details.change-notice>:not(summary) {margin-inline:1rem}
+.app details.change-notice>small {margin-bottom:.9rem}
+.app .change-notice-count {min-width:1.6rem;padding:.05rem .45rem;border-radius:99px;background:#23735a;color:#fff;font-size:.8rem;text-align:center}
+/* Smaller language bar on phones */
+@media (max-width:650px) {
+  .language-tools .language-inner {padding:4px 10px;gap:6px}
+  .language-tools .language-choice {padding:2px;border-radius:9px}
+  .language-tools .language-choice button {min-height:32px;padding:4px 11px;font-size:13px}
+  .language-tools .language-more {min-height:32px;padding:4px 6px}
+}
+/* Etappe 6d: News – earlier report of the same topic, archive hint */
+.app .news-earlier {display:flex;flex-direction:column;gap:.3rem;margin:.55rem 0 .2rem;padding:.55rem .7rem;border-left:3px solid #c9dcd2;background:#f5f9f6;border-radius:.5rem;font-size:.85rem}
+.app .news-earlier>span {color:#50635a;font-weight:700}
+.app .news-earlier button {display:flex;gap:.5rem;align-items:baseline;text-align:start;background:none;border:0;padding:.2rem 0;min-height:32px;color:#214a3b;cursor:pointer}
+.app .news-earlier button strong {font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.app .news-archive-hint {display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;margin:1rem 0;color:#50635a}
