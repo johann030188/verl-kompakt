@@ -1,0 +1,36 @@
+name: Temporär – Übersetzungstest (RU, EN, TR, AR)
+# Einmaliger Hilfslauf auf einem Wegwerf-Branch; veröffentlicht nichts und wird danach mit dem Branch gelöscht.
+on:
+  push:
+    branches: [claude/tmp-uebersetzungstest]
+permissions:
+  contents: read
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-translation.txt
+      - run: python -m pip install -r requirements-translation.txt
+      - run: python3 translate-languages.py --check
+      - name: Alle Sprachen übersetzen (Zeitmessung)
+        run: time python translate-languages.py
+      - name: Stichproben
+        run: |
+          python3 - <<'PY'
+          import json,random
+          packs={l:json.load(open(f)) for l,f in [('en','english.json'),('tr','turkish.json'),('ar','arabic.json'),('ru','russian.json')]}
+          for l,p in packs.items(): print('PAKET',l,len(p['translations']),'pending',len(p.get('pending',[])),'engine',p.get('engine'))
+          reviewed=set(json.load(open('ui-en.json')))
+          keys=sorted(k for k in packs['en']['translations'] if k not in reviewed)
+          random.seed(17);sample=random.sample(keys,min(45,len(keys)))
+          for k in sample:
+              print('DE|'+k[:220])
+              for l in ['en','tr','ar']: print(l.upper()+'|'+packs[l]['translations'].get(k,'—')[:260])
+          PY
+      - run: git status --short
