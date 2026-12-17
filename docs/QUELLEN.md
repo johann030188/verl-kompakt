@@ -28,7 +28,8 @@ Für alle Quellen gilt:
 | Öffnungszeiten | Betreiberseiten (u. a. ALDI Nord, EDEKA, Lidl, sb Lüning, Rossmann, Apotheken, Bäckereien, Bibliothek, Pro Arbeit, Coworking Verl, Starp, Wittkemper) | reguläre und abweichende Öffnungszeiten, Link | stündlich | `refresh-opening-hours.mjs` / `opening-hours-source.mjs` |
 | Orte-Verzeichnis | einzeln geprüfte Betreiber- und Stadtseiten (`development/directory-extras.json`, `restaurants.json`) | Adresse, Öffnungszeiten, Kontakt laut Quelle; nur Einzeleinträge, kein Komplettverzeichnis | redaktionell; Erreichbarkeit täglich | `refresh-directory-links.mjs` |
 | Bus | VRR-Haltestellenmonitor (`haltestellenmonitor.vrr.de`) | Abfahrten an vier Verler Haltestellen | stündlich | `refresh-departures.mjs` / `departures-source.mjs` |
-| Verkehr | go.on Gütersloh (`www.go-on-gbs.de`), Stadt Verl | Fahrplan- und Umleitungshinweise, Link | stündlich | `mobility-source.mjs` |
+| Verkehr | go.on Gütersloh (`www.go-on-gbs.de`) | Linienmeldungen (Linie 73) und S18-Fahrplan, Link | stündlich | `mobility-source.mjs` |
+| Baustellen | Baustellenübersicht der Stadt Verl | Straße, Beginn, von der Stadt genanntes geplantes Ende, Link; eigene Kurztexte statt des städtischen Textes | stündlich | `mobility-source.mjs` (`parseCityWorks`) |
 | Wetter | Open-Meteo (`api.open-meteo.com`) | Vorhersage für Verl; Lizenz CC BY 4.0, Quelle in der App genannt | stündlich | `refresh-weather.mjs` |
 | Übersetzung | Argos-Translate-Modelle, lokal auf GitHub ausgeführt | maschinelle Übersetzung neuer Inhalte (Russisch, Englisch); keine Übermittlung an Übersetzungsdienste | stündlich, nur bei neuen Texten | `translate-languages.py` |
 

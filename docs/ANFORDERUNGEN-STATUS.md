@@ -33,7 +33,7 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 | 10–11 | Branchenverzeichnis, Essen & Trinken | 🔧 | Deutlich ausgebaut (`directory-extras.json`, `directory-contacts.json`), aber nicht vollständig. Seit Etappe 5 finden Alltagswörter je Branche die vorhandenen Einträge (z. B. Supermarkt, Bäcker, Arzt, Tankstelle). Ohne Treffer verweist die Suche auf das Branchenverzeichnis der Stadt. Die Quellenseiten werden täglich auf Erreichbarkeit geprüft (`refresh-directory-links.mjs`): Ist eine Seite seit drei Tagen gelöscht oder gestört, erhält der Eintrag einen Hinweis. Neue Einträge nur einzeln aus Originalquellen. |
 | 12 | Abfallkalender, Wertstoffhof, Gartenabfall Marienstraße, Laubbehälter | ✅ | Suchtests für Kompost/Grünschnitt/Rasenschnitt/Marienstraße bestehen. Folgejahr 2027 bei Veröffentlichung prüfen. |
 | 13 | ICS-Export, Erinnerungen, Favoriten | ✅ | Ganztägige Abfalltermine, `VALARM`, lokale Merkliste. Der Browsertest lädt eine echte .ics-Datei mit Erinnerung herunter und prüft sie. |
-| 14 | Bus & Verkehr | 🔧 | 4 Haltestellen über den VRR-Monitor; Baustellen und Sperrungen ausbaufähig. |
+| 14 | Bus & Verkehr | ✅ | Abfahrten an 4 Haltestellen über den VRR-Monitor. Seit Etappe 5b übernimmt der stündliche Ablauf alle Einträge der städtischen Baustellenübersicht: Straße, Beginn, das von der Stadt genannte geplante Ende und den Link, dazu eigene Kurztexte. Vorher war nur der Wachtelweg fest eingetragen. Dazu kommen die Linie-73-Meldung von go.on und der S18-Fahrplan. |
 | 15 | Notdienste | ✅ | Verweis auf die offizielle Notdienstsuche; Stand regelmäßig prüfen. |
 | 16 | Börse Verl | ✅ | Vorkonfigurierte Suchlinks, lokale Profile, keine Scraper. |
 | 17 | Verl früher | ✅ | Nur lizenzgeprüfte Bilder (`bilder/README.md`). |
@@ -43,7 +43,7 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 | 21 | Quellenregister | ✅ | `docs/QUELLEN.md` listet jede automatisch abgerufene Quelle: was übernommen wird, wie oft, durch welches Skript und, soweit veröffentlicht, mit welchen Nutzungsbedingungen. Den Status pro Quelle zeigen `live.json` und `digest.json`. |
 | 22 | Performance | 🔧 | Am 17.12. das geprüfte Russisch-Paket abgetrennt: Haupt-Bundle von 1,46 MB (379 kB gzip) auf 0,84 MB (200 kB gzip). Das Russisch-Paket lädt sofort bei Russisch, sonst nach 1,5 s im Hintergrund und steht dann auch offline bereit. Weitere Aufteilung nach Rubrik möglich. |
 | 22 | Impressum/Datenschutz | 🔑 | Offen; Entscheidung des Betreibers. Keine privaten Kontaktdaten ungefragt veröffentlichen. |
-| 23 | Abnahmetests | ✅ / 🔧 | 72 Unit-Tests und 21 Browsertests (`development/e2e/app.e2e.mjs`): iPhone 13, iPhone SE, Android Pixel 7, iPad hoch/quer, Desktop 1024/1440, große Schrift, Pflicht-Suchbegriffe, Russisch, Englisch/Türkisch/Arabisch (Richtung, Navigation ohne Überlauf, Speichern der Sprache), News-Zeitraumfilter, ICS-Export, Offline-Start. Der Workflow `.github/workflows/tests.yml` führt sie bei jedem Pull Request aus, dort auch mit WebKit (Safari-Engine). Emulation ersetzt keinen Test auf einem echten iPhone. |
+| 23 | Abnahmetests | ✅ / 🔧 | 75 Unit-Tests und 21 Browsertests (`development/e2e/app.e2e.mjs`): iPhone 13, iPhone SE, Android Pixel 7, iPad hoch/quer, Desktop 1024/1440, große Schrift, Pflicht-Suchbegriffe, Russisch, Englisch/Türkisch/Arabisch (Richtung, Navigation ohne Überlauf, Speichern der Sprache), News-Zeitraumfilter, ICS-Export, Offline-Start. Der Workflow `.github/workflows/tests.yml` führt sie bei jedem Pull Request aus, dort auch mit WebKit (Safari-Engine). Emulation ersetzt keinen Test auf einem echten iPhone. |
 
 ## Etappen
 
@@ -51,5 +51,6 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 2. ✅ Workflow und Pages wieder aktiv, Suchbegriffe für Gartenabfall gegen den stündlichen Abruf gesichert (PR #2). Nachweis eines zeitgesteuerten Laufs steht noch aus.
 3. ✅ Browsertests (Pflicht-Suchbegriffe, Navigation, große Schrift, WebKit) und schnelleres Laden (PR #3, #4).
 4. ✅ Englisch (mit maschineller Inhaltsübersetzung), Türkisch und Arabisch (Vorschau, nur Oberfläche, Arabisch von rechts nach links). Aramäisch zurückgestellt, bis eine muttersprachliche Prüfung möglich ist (PR #6).
-5. 🔧 Stündlicher Nachrichtenabruf aus offiziellen Quellen, News-Zeitraumfilter, Branchen-Suchwörter, tägliche Linkprüfung des Verzeichnisses, Quellenregister (dieser PR).
+5. ✅ Stündlicher Nachrichtenabruf aus offiziellen Quellen, News-Zeitraumfilter, Branchen-Suchwörter, tägliche Linkprüfung des Verzeichnisses, Quellenregister (PR #7). Erster Lauf am 17.12.: 3 neue Meldungen übernommen, 89 von 91 Quellenseiten erreichbar.
+5b. 🔧 Baustellen und Sperrungen automatisch aus der städtischen Baustellenübersicht (dieser PR).
 6. Feedback-Kanal nach Freigabe von Impressum und Datenschutz.
