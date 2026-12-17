@@ -1,7 +1,7 @@
 // Tägliche Erreichbarkeitsprüfung der Quellenseiten im Orte-Verzeichnis; schreibt directory-links.json.
 // Läuft im stündlichen Ablauf mit, fragt die Anbieter aber höchstens etwa einmal täglich an.
 import fs from 'node:fs';
-import {directoryLinkURLs,checkLink,nextLinkState,shouldRecheck} from './directory-links-source.mjs';
+import {directoryLinkURLs,checkLink,checkPhones,nextLinkState,shouldRecheck} from './directory-links-source.mjs';
 const file=new URL('./directory-links.json',import.meta.url);
 const read=u=>JSON.parse(fs.readFileSync(u,'utf8'));
 const previous=fs.existsSync(file)?read(file):{};
@@ -15,6 +15,9 @@ const urls=directoryLinkURLs([...read(new URL('./development/directory-extras.js
 const results={};
 // Höchstens acht Anfragen gleichzeitig; fast alle Quellen liegen auf verschiedenen Servern.
 for(let i=0;i<urls.length;i+=8)await Promise.all(urls.slice(i,i+8).map(async url=>{results[url]=await checkLink(url)}));
+// Notdienste: zusätzlich prüfen, ob die Telefonnummern noch auf der jeweiligen offiziellen Seite stehen.
+const phonesByURL={};for(const x of help){if(typeof x.phone!=='string')continue;try{const u=new URL(x.sourceURL).href;(phonesByURL[u]||=[]).push(x.phone)}catch{}}
+for(const [url,phones] of Object.entries(phonesByURL))if(results[url]&&results[url].status!=='gone'){const found=await checkPhones(url,phones);if(found)results[url].phones=found;}
 const state=nextLinkState(previous,results,now);
 fs.writeFileSync(file,JSON.stringify(state,null,1)+'\n');
 const counts={};for(const r of Object.values(results))counts[r.status]=(counts[r.status]||0)+1;
