@@ -15,11 +15,8 @@ concurrency:
   group: verl-pages
   cancel-in-progress: false
 jobs:
-  publish:
+  refresh:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -68,7 +65,25 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+  # Veröffentlichen in einem eigenen Schritt (wie in GitHubs Pages-Vorlage): Direkt nach dem Hochladen
+  # meldete GitHub das Paket am 17.12. zweimal als „nicht gefunden“. Bei diesem Fehler wird nach einer
+  # kurzen Pause ein zweites Mal veröffentlicht. Die gespeicherten Daten sind davon nicht betroffen.
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
       - name: Veröffentlichen
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Kurz warten
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - name: Veröffentlichen (zweiter Versuch)
+        id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
