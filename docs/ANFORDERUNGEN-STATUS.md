@@ -10,7 +10,7 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 | Punkt | Status | Befund / nächster Schritt |
 |---|---|---|
 | Stündlicher serverseitiger Abruf (Abschnitt 21) | 🔧 | Workflow `.github/workflows/pages.yml` ist seit dem 17.12. wieder aktiv, Zeitplan `20 * * * *`. Manuelle und Push-Läufe am 17.12. erfolgreich (Daten gespeichert, Seite veröffentlicht). **Noch offen:** Von 06:20 bis 09:20 UTC hat GitHub keinen zeitgesteuerten Lauf gestartet, obwohl der Workflow aktiv ist. Vermutlich liest GitHub den Zeitplan nach dem Wiedereinschalten erst nach einer Änderung der Workflow-Datei neu ein; diese Änderung kommt mit PR #3. Erst als erledigt melden, wenn ein Lauf mit Auslöser „schedule“ nachgewiesen ist. |
-| GitHub Pages `johann030188.github.io/verl-kompakt/` | ✅ | Seit dem 17.12. wieder erreichbar und auf dem Stand von `main`. |
+| GitHub Pages `johann030188.github.io/verl-kompakt/` | ✅ | Seit dem 17.12. wieder erreichbar. Zweimal meldete GitHub das hochgeladene Seitenpaket direkt danach als „nicht gefunden“; seit dem 17.12. läuft das Veröffentlichen deshalb als eigener Schritt mit automatischem zweitem Versuch. |
 | Abruf-Skripte | ✅ | Am 16.12.2026 lokal geprüft: alle 15 Quellen in `refresh-data.mjs` „ok“, Busabfahrten „ok“, echter Open-Meteo-Wert. Fehler einzelner Quellen blockieren die übrigen nicht. |
 | Nachladen in der offenen App | ✅ | News, Termine und Busabfahrten laden stündlich nach (vorher drei Stunden). |
 | ChatGPT-Site (`*.chatgpt.site`) | ℹ️ | Technisch getrennt und nicht an den stündlichen GitHub-Abruf angeschlossen. Ihr Datenstand ist vom 08.–14.12. |
