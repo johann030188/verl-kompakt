@@ -10,11 +10,20 @@ An diesem Repository arbeiten mehrere KI-Assistenten im Auftrag des Betreibers J
 ## Zusammenarbeit mehrerer Assistenten
 1. **Eigener Branch, nie direkt auf `main`.** Claude nutzt `claude/…`, ChatGPT/Codex `chatgpt/…` oder `codex/…`. Jede Änderung geht als Pull Request mit Beschreibung, Tests und offenen Punkten.
 2. **Vor dem Start nachsehen:** neuesten Stand von `main` holen und die offenen Pull Requests ansehen. Arbeitet ein anderer Assistent bereits am selben Thema oder an denselben Dateien, nicht parallel anfangen, sondern beim Betreiber nachfragen.
-3. **Fremde Branches und Pull Requests nicht ändern, schließen, zusammenführen oder per Force-Push überschreiben.** Hinweise zu fremden Änderungen gehören als Kommentar in den Pull Request oder an den Betreiber.
-4. **Übernahme nach `main` nur durch den Betreiber oder mit seiner ausdrücklichen Freigabe für den jeweiligen Assistenten.** Die Freigabe eines Assistenten gilt nicht für einen anderen.
+3. **Fremde Branches und Pull Requests nicht ändern, schließen, zusammenführen oder per Force-Push überschreiben.** Hinweise zu fremden Änderungen gehören als Kommentar in den Pull Request oder an den Betreiber. Einzige Ausnahme ist die Prüfung durch Claude (siehe unten).
+4. **Übernahme nach `main` nur durch den Betreiber oder mit seiner ausdrücklichen Freigabe für den jeweiligen Assistenten.** Die Freigabe eines Assistenten gilt nicht für einen anderen. ChatGPT/Codex übernimmt eigene Pull Requests nicht selbst nach `main`, sondern lässt sie offen für die Prüfung.
 5. **Der stündliche Workflow schreibt Datenstände nach `main`** (z. B. `live.json`, `opening-hours.json`, `restaurants.json`, `weather.json`). Diese Dateien nicht von Hand „aufräumen“. Vor dem Pull Request auf den aktuellen `main` rebasen. Bei Konflikten in `index.html` oder Bundles nicht von Hand mischen, sondern nach dem Rebase neu bauen.
 6. **Kleine, abgeschlossene Schritte.** Lieber mehrere kurze Pull Requests als einen großen, damit sich die Assistenten nicht gegenseitig blockieren.
 7. **Dokumentation mitführen:** Fortschritt in `docs/ANFORDERUNGEN-STATUS.md`, neue oder geänderte Quellen in `docs/QUELLEN.md`.
+
+## Prüfung der Pull Requests von ChatGPT/Codex
+Damit der Betreiber möglichst wenig Arbeit hat, prüft Claude offene Pull Requests von ChatGPT/Codex mehrmals täglich (Freigabe des Betreibers vom 17.12.2026):
+- Geprüft werden die Regeln dieser Datei, `CLAUDE.md` und `README.md` sowie die Tests (CI und lokal).
+- **In Ordnung:** Claude übernimmt den Pull Request nach `main` und prüft die Live-Seite.
+- **Kleine Mängel:** Claude übernimmt die Änderungen zusammen mit den Korrekturen in einem eigenen Pull Request auf Basis des ChatGPT-Branches. Der ursprüngliche Pull Request gilt danach auf GitHub als übernommen.
+- **Grundsätzliche Fragen** (neue Dienste, Kosten, Datenschutz, Entfernen von Funktionen): Claude schreibt einen Kommentar in den Pull Request und fragt den Betreiber.
+
+Für ChatGPT/Codex heißt das: Pull Request mit verständlicher Beschreibung öffnen, Tests nennen, offene Punkte aufschreiben, nicht selbst zusammenführen. Kommentare im Pull Request beachten.
 
 ## Bauen und Testen (Node.js 22 oder neuer, aus dem Repository-Stamm)
 1. `npm --prefix development install`
