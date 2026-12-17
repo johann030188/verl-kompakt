@@ -411,6 +411,36 @@ test('Abfallkalender: geteilte Straße fragt nach der Hausnummer und rät bei L�
   } finally { await context.close(); }
 });
 
+test('Abfallkalender: gespeicherte Einrichtungsdatei mit Straße wird in die Straßensuche übernommen', async () => {
+  // Alter Stand eines Geräts: private Einrichtungsdatei mit gewählter Straße, öffentliche Daten abgeschaltet.
+  const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin'}).format(new Date());
+  const f = wasteFixture(today);
+  const streets = f.streets.map((s, i) => ({id: i + 1, name: s.name, district: s.district}));
+  const pack = {format:'Verl kompakt – Private Abfuhrdaten 1', data:{streets, dates:f.dates, through:f.through, checkedAt:f.checkedAt}};
+  const saved = JSON.stringify({text:JSON.stringify(pack), streetId:String(streets.find(s => s.name === 'Bahnhofstraße').id), rhythm:'2', updatedAt:Date.now() - 86400000});
+  const profile = PROFILES[1], engine = browsers[profile.engine] ? profile.engine : 'chromium';
+  const {defaultBrowserType, ...device} = profile.device;
+  const context = await browsers[engine].newContext({...device, locale:'de-DE', timezoneId:'Europe/Berlin', serviceWorkers:'block'});
+  await context.route('**/abfall.json*', route => route.fulfill({status:404, body:''}));
+  await context.addInitScript(value => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('verl-private-waste-v1', value); sessionStorage.setItem('seeded', '1'); } }, saved);
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  try {
+    await page.goto(base + '?bereich=waste', {waitUntil:'networkidle'});
+    await page.locator('.waste-chosen-street').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
+    await page.locator('.waste-district').filter({hasText: '3'}).waitFor({timeout: 5000});
+    await page.locator('.waste-next h2').waitFor({timeout: 5000});
+    assert.equal(await page.getByLabel('Auswahl auf diesem Gerät merken').isChecked(), true, 'bisher gespeicherte Auswahl bleibt gemerkt');
+    await page.reload({waitUntil:'networkidle'});
+    await page.locator('.waste-chosen-street').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
+    await go(page, 'Start');
+    await page.locator('.today-overview').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
+    assert.doesNotMatch(await page.locator('.today-overview article').first().innerText(), /Wähle deine Straße/);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 test('Abfallkalender: unbekannte Straße und noch nicht freigeschaltete Daten', async () => {
   let {context, page, errors} = await openWaste(PROFILES[1]);
   try {
