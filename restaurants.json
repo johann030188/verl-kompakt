@@ -73,7 +73,16 @@
         "Eine Reservierungsanfrage wird erst nach Bestätigung des Restaurants verbindlich."
       ],
       "checkedAt": "2026-12-02T06:10:34.000Z",
-      "status": "ok"
+      "status": "ok",
+      "hoursCheck": {
+        "lastRunAt": "2026-12-17T19:31:03.768Z",
+        "status": "pending",
+        "candidate": {
+          "hash": "8ee81662a5ef5c087448",
+          "tokens": "18:00 22:00",
+          "seenAt": "2026-12-17T19:31:03.768Z"
+        }
+      }
     },
     {
       "id": "grill-athen-verl",
@@ -164,7 +173,16 @@
         "Die Außer-Haus-Karte enthält unter anderem Grillgerichte, Salate und Pizza."
       ],
       "checkedAt": "2026-12-02T06:10:34.000Z",
-      "status": "ok"
+      "status": "ok",
+      "hoursCheck": {
+        "lastRunAt": "2026-12-17T19:31:03.768Z",
+        "status": "pending",
+        "candidate": {
+          "hash": "0310a59f740cccdd4116",
+          "tokens": "dienstag donnerstag 12:00 14:30 17:00 22:00 freitag samstag 12:00 14:30 17:00 23:00 sonntag feiertag 17:00 22:00",
+          "seenAt": "2026-12-17T19:31:03.768Z"
+        }
+      }
     },
     {
       "id": "evims-verl",
@@ -234,7 +252,16 @@
         "Die bebilderte Speisekarte enthält unter anderem Holzkohlegrillgerichte, Pide, Lahmacun und Pizza."
       ],
       "checkedAt": "2026-12-02T06:10:34.000Z",
-      "status": "ok"
+      "status": "ok",
+      "hoursCheck": {
+        "lastRunAt": "2026-12-17T19:31:03.768Z",
+        "status": "pending",
+        "candidate": {
+          "hash": "c882cd64f8f8d600ed00",
+          "tokens": "montag dienstag mittwoch donnerstag freitag samstag sonntag 11:00 21:00 ruhetag 11:00 21:00 11:00 21:00 11:00 22:00 12:00 22:00 12:00 21:00 montag mittwoch donnerstag 11:00 21:00 dienstag ruhetag freitag 11:00 22:00 samstag 12:00 22:00 12:00 21:00",
+          "seenAt": "2026-12-17T19:31:03.768Z"
+        }
+      }
     },
     {
       "id": "pizzeria-bellini-verl",
@@ -351,7 +378,16 @@
         "Die auf der Bestellseite sichtbare Rabattaktion mit Ende 31.08.2026 ist abgelaufen und wird hier nicht als gültiges Angebot übernommen."
       ],
       "checkedAt": "2026-12-02T06:10:34.000Z",
-      "status": "ok"
+      "status": "ok",
+      "hoursCheck": {
+        "lastRunAt": "2026-12-17T19:31:03.768Z",
+        "status": "pending",
+        "candidate": {
+          "hash": "fc7ee4cea91ef3f78b18",
+          "tokens": "montag geschlossen dienstag 16:15 21:15 mittwoch 16:15 21:15 donnerstag 16:15 21:15 freitag 16:15 21:15 samstag 16:15 21:15 sonntag 16:15 20:50 montag geschlossen dienstag 16:15 21:15 mittwoch 16:15 21:15 donnerstag 16:15 21:15 freitag 16:15 21:15 samstag 16:15 21:15 sonntag 16:15 21:15",
+          "seenAt": "2026-12-17T19:31:03.768Z"
+        }
+      }
     },
     {
       "id": "kampwirth-verl",
@@ -481,7 +517,16 @@
           "ranges": [],
           "reason": "published-closure"
         }
-      ]
+      ],
+      "hoursCheck": {
+        "lastRunAt": "2026-12-17T19:31:03.768Z",
+        "status": "pending",
+        "candidate": {
+          "hash": "77031ecc9fc90e9d1a66",
+          "tokens": "mittwoch sonntag 17:00 09:00 12:00 15:00 mittwoch sonntag 17:00 09:00 12:00 15:00 mittwoch sonntag 17:00 09:00 12:00 15:00 mittwoch sonntag 17:00 montag dienstag ruhetag 23:12 03:01 mittwoch sonntag 15:00 montag dienstag",
+          "seenAt": "2026-12-17T19:31:03.768Z"
+        }
+      }
     },
     {
       "id": "kochwerk-verl",
@@ -548,7 +593,16 @@
         "Die Weihnachtskisten sind ein separates Angebot zur Vorbestellung. Die veröffentlichte Abholzeit ist Mittwoch, 23. Dezember 2026, von 18:00 bis 20:00 Uhr am Restaurant. Eine reguläre Abholzeit ergibt sich daraus nicht."
       ],
       "checkedAt": "2026-12-02T06:10:34.000Z",
-      "status": "ok"
+      "status": "ok",
+      "hoursCheck": {
+        "lastRunAt": "2026-12-17T19:31:03.768Z",
+        "status": "pending",
+        "candidate": {
+          "hash": "0fcc2d8574a39c15fafa",
+          "tokens": "dienstag samstag 18:00 dienstag",
+          "seenAt": "2026-12-17T19:31:03.768Z"
+        }
+      }
     },
     {
       "id": "fordkorts-kaunitz",
@@ -609,7 +663,16 @@
         "Reservierungen werden laut Website ausschließlich telefonisch angenommen."
       ],
       "checkedAt": "2026-12-08T14:21:15.000Z",
-      "status": "ok"
+      "status": "ok",
+      "hoursCheck": {
+        "lastRunAt": "2026-12-17T19:31:03.768Z",
+        "status": "pending",
+        "candidate": {
+          "hash": "60aba4c10319997abb3c",
+          "tokens": "mittwoch samstag 17:00 sonntag montag dienstag sonntag mittwoch samstag 17:00",
+          "seenAt": "2026-12-17T19:31:03.768Z"
+        }
+      }
     },
     {
       "id": "bistro-le-coq-kaunitz",
