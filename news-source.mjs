@@ -60,9 +60,12 @@ export function newsCategory(title,source){
 
 // Merge newly found rows into the existing article list. Never removes or rewrites existing articles
 // (the app rejects a news state that drops articles it already knows).
-const STOP=new Set(['verl','verler','kaunitz','sürenheide','bornholte','sende','stadt','club','sportclub','dezember','januar','november','jahre','jahres','neuer','neues','neue','zwei','drei','gegen','nach','beim','einen','einem','eine','der','die','das','und','für','mit','von','zum','zur','den','dem','des','ist','sind','wird','werden','bis','vom','auf','aus','ein','sich','noch','auch','über']);
+const STOP=new Set(['verl','verler','kaunitz','sürenheide','bornholte','sende','stadt','club','sportclub','dezember','januar','november','jahre','jahres','neuer','neues','neue','zwei','drei','gegen','nach','beim','einen','einem','eine','der','die','das','und','für','mit','von','zum','zur','den','dem','des','ist','sind','wird','werden','bis','vom','auf','aus','ein','sich','noch','auch','über',
+ 'holt','holen','punkt','punkte','berät','beraten','verliert','gewinnt','spielt','spielen','spiel','heimspiel','auswärtsspiel','läuft','live','sieg','niederlage','mannschaft','termin','termine','informiert','lädt','startet','heute','morgen','samstag','sonntag','montag','dienstag','mittwoch','donnerstag','freitag','ausschuss']);
 const stems=t=>new Set(clean(t).toLowerCase().normalize('NFC').split(/[^a-zäöüß0-9]+/).filter(w=>w.length>=4&&!STOP.has(w)).map(w=>w.slice(0,6)));
 // Two reports about the same thing: at least two distinctive word stems in common, at most three days apart.
+// mergeNews only compares reports of different sources: one source's own preview and result of a match
+// are separate posts (its exact repeats are caught by URL and title).
 export function sameTopic(a,b){
  if(Math.abs(Date.parse(a.publishedAt)-Date.parse(b.publishedAt))>3*86400000)return false;
  const x=stems(a.title),y=stems(b.title);let shared=0;for(const w of x)if(y.has(w))shared++;
@@ -79,7 +82,7 @@ export function mergeNews(existing=[],found=[],now=new Date(),since=''){
  for(const r of found){
   const key=r.url.replace(/\/$/,'');
   if(urls.has(key)||titles.has(r.source+'|'+r.title.toLowerCase())||!iso(r.publishedAt)||r.publishedAt<min||r.publishedAt>max||(since&&r.publishedAt<since))continue;
-  if(AUTO_SENSITIVE.test(r.title)||out.some(a=>sameTopic(a,{title:r.title,publishedAt:r.publishedAt})))continue;
+  if(AUTO_SENSITIVE.test(r.title)||out.some(a=>a.source!==r.source&&sameTopic(a,{title:r.title,publishedAt:r.publishedAt})))continue;
   const words=r.title.replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue');
   let id=`${r.prefix}-${slug(words).slice(0,64).replace(/-+$/,'')}-${r.publishedAt.replace(/-/g,'')}`;for(let i=2;ids.has(id);i++)id=id.replace(/(-\d+)?$/,'-'+i);
   // publicArticles applies the public content rules (no police, no sensitive topics, link-only summary).

@@ -52,10 +52,19 @@ test('merge: skips known links, the same topic from another source, sensitive to
  assert.deepEqual(added,[]);
 });
 
+test('merge: preview and result of the same match from one source are both kept',()=>{
+ const tv=[{id:'tv-vorbericht',title:'Handballerinnen des TV Verl spielen im Kreisduell bei Union Halle',category:'Sport',source:'TV Verl',sourceURL:'https://tv-verl.de/vorbericht/',publishedAt:'2026-12-13',checkedAt:'2026-12-13T10:00:00Z',kind:'source-link',summary:'s',paragraphs:['s']}];
+ const {added}=mergeNews(tv,[row('TV Verl verliert das Handball-Kreisduell bei Union 92 Halle','2026-12-14','https://tv-verl.de/bericht/','TV Verl','tv')],now,'2026-12-12');
+ assert.equal(added.length,1);
+ assert.equal(sameTopic(tv[0],{title:'TV Verl verliert das Handball-Kreisduell bei Union 92 Halle',publishedAt:'2026-12-14'}),true,'another source reporting this would be skipped');
+});
+
 test('topic matching and categories',()=>{
  assert.equal(sameTopic({title:'Feierstunde zur Überreichung der Ehrennadeln und Heimat-Preise',publishedAt:'2026-12-08'},existing[0]),true);
  assert.equal(sameTopic({title:'SC Verl gewinnt gegen Ingolstadt',publishedAt:'2026-12-08'},{title:'SC Verl verliert gegen Essen',publishedAt:'2026-12-08'}),false);
  assert.equal(sameTopic({title:'Ehrennadeln und Heimatpreise verliehen',publishedAt:'2026-12-20'},existing[0]),false,'more than three days apart');
+ assert.equal(sameTopic({title:'FC Kaunitz holt einen Punkt in Herford',publishedAt:'2026-11-29'},{title:'SC Verl holt in Münster einen Punkt',publishedAt:'2026-11-28'}),false,'generic match words do not count');
+ assert.equal(sameTopic({title:'Verkehrsausschuss berät über Lkw-Durchfahrt in der Hauptstraße',publishedAt:'2026-11-25'},{title:'Verkehrsausschuss berät über den Ausbau des Schnepfenwegs',publishedAt:'2026-11-25'}),false,'one committee, two topics');
  assert.equal(newsCategory('Neuer Geh- und Radweg an der K 42','Stadt Verl'),'Verkehr');
  assert.equal(newsCategory('Spielenachmittag im Hallenbad','Stadt Verl'),'Familie');
  assert.equal(newsCategory('Treffnix Verl – 2.Saisonsieg','TV Verl'),'Sport');
