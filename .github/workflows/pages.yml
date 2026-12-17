@@ -3,7 +3,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '20 */3 * * *'
+    # Stündlicher Quellenabruf (Vorgabe vom 14.12.2026); Minute 20 entlastet die volle Stunde.
+    - cron: '20 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
