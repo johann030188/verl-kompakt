@@ -216,6 +216,39 @@ test('Russisch: Oberfläche übersetzt, Sprache bleibt nach Neuladen erhalten', 
   } finally { await context.close(); }
 });
 
+// Englisch, Türkisch und Arabisch (Etappe 4). Türkisch und Arabisch sind als Vorschau gekennzeichnet und
+// übersetzen nur Menüs; Arabisch läuft von rechts nach links. Inhalte ohne Übersetzungspaket bleiben deutsch.
+const MORE_LANGUAGES = [
+  {code:'en', dir:'ltr', nav:['Home','News','Events','Family','Services','More'], notice:'Not an official service of the town of Verl.'},
+  {code:'tr', dir:'ltr', nav:['Ana sayfa','Haberler','Takvim','Aile','Hizmetler','Daha fazla'], notice:'Verl Belediyesi’nin resmî bir hizmeti değildir.', preview:'Önizleme: Menüler ve düğmeler Türkçe'},
+  {code:'ar', dir:'rtl', nav:['الرئيسية','الأخبار','الفعاليات','العائلة','الخدمات','المزيد'], notice:'ليس خدمة رسمية من مدينة فيرل.', preview:'نسخة تجريبية: القوائم والأزرار بالعربية'},
+];
+for (const lang of MORE_LANGUAGES) {
+  test(`Sprache ${lang.code}: Auswahl, Richtung, Navigation ohne Überlauf, bleibt nach Neuladen erhalten`, async () => {
+    const {context, page, errors, engine} = await open(PROFILES[1]);
+    try {
+      await page.locator('select.language-more').selectOption(lang.code);
+      await page.waitForFunction(code => document.documentElement.lang === code, lang.code, {timeout: 8000});
+      assert.equal(await page.evaluate(() => document.documentElement.dir), lang.dir);
+      await page.waitForFunction(t => document.body.innerText.includes(t), lang.notice, {timeout: 8000});
+      // Türkisch/Arabisch: Vorschau-Hinweis, Inhalte bleiben deutsch (kein maschinelles Inhaltspaket).
+      if (lang.preview) assert.ok((await page.locator('.translation-notice').innerText()).includes(lang.preview), `${lang.code}: Vorschau-Hinweis fehlt`);
+      for (const [i, label] of lang.nav.entries()) {
+        await go(page, label);
+        assert.ok((await mainText(page)).trim().length > 80, `${lang.code}/${SECTIONS[i]}: Inhalt fehlt (${engine})`);
+        assert.ok(await overflowX(page) <= 1, `${lang.code}/${SECTIONS[i]}: seitlicher Überlauf (${engine})`);
+      }
+      await page.reload({waitUntil:'networkidle'});
+      assert.equal(await page.evaluate(() => document.documentElement.lang), lang.code);
+      assert.equal(await page.evaluate(() => document.documentElement.dir), lang.dir);
+      await page.getByRole('button', {name: 'Deutsch'}).click();
+      await page.waitForFunction(() => document.documentElement.lang === 'de' && document.documentElement.dir === 'ltr', null, {timeout: 8000});
+      await page.waitForFunction(() => /Termine/.test(document.querySelector('nav.mobile-main-nav')?.innerText || ''), null, {timeout: 8000});
+      assert.deepEqual(errors, [], `JavaScript-Fehler (${engine})`);
+    } finally { await context.close(); }
+  });
+}
+
 test('Kalenderexport: ICS-Datei mit Termin, Zeitzone und Erinnerung', async () => {
   const {context, page} = await open(PROFILES[2], base + '?bereich=events');
   try {
