@@ -1,6 +1,7 @@
 // Erreichbarkeit der Quellenseiten im Orte-Verzeichnis (development/directory-extras.json, restaurants.json).
-// Geprüft wird nur, ob die verlinkte Seite noch antwortet. Inhalte wie Öffnungszeiten werden dabei weder gelesen
-// noch übernommen; sie bleiben redaktionell bzw. über die eigenen Quellabrufe geprüft.
+// Geprüft wird, ob die verlinkte Seite noch antwortet. Inhalte wie Öffnungszeiten werden dabei weder gelesen
+// noch übernommen; sie bleiben redaktionell bzw. über die eigenen Quellabrufe geprüft. Einzige Ausnahme:
+// Bei Notdiensten wird nachgesehen, ob die angegebene Telefonnummer noch auf der offiziellen Seite steht.
 export const RECHECK_HOURS=20; // höchstens etwa einmal täglich je Quelle anfragen
 
 // ok: Seite antwortet · gone: Seite gelöscht (404/410) · blocked: Anbieter lässt automatische Abrufe nicht zu
@@ -28,6 +29,24 @@ export async function checkLink(url,fetchImpl=fetch){
  }catch(e){return {status:'error',error:(e?.name==='TimeoutError'?'Zeitüberschreitung':String(e?.cause?.code||e?.message||e)).slice(0,120)}}
 }
 
+// Notdienste & Hilfe: Steht die angegebene Telefonnummer noch auf der offiziellen Seite? Gesucht wird nur die
+// Ziffernfolge (Leerzeichen, Schrägstrich, Klammern und Bindestriche dazwischen erlaubt); kein Text wird übernommen.
+export function phonePattern(phone){
+ const d=String(phone||'').replace(/\D/g,'');if(d.length<3)return null;
+ return new RegExp('(?<!\\d)'+[...d].join('[\\s/().–-]*')+'(?!\\d)');
+}
+export function confirmedPhones(html,phones=[]){
+ const text=String(html||'').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;|&#160;|\u00a0/g,' ');
+ return [...new Set(phones.map(p=>String(p||'').replace(/\D/g,'')).filter(d=>phonePattern(d)?.test(text)))].sort();
+}
+export async function checkPhones(url,phones,fetchImpl=fetch){
+ try{
+  const r=await fetchImpl(url,{method:'GET',redirect:'follow',headers:{'User-Agent':'VerlKompakt/1.0 (Linkpruefung)'},signal:AbortSignal.timeout(15000)});
+  if(r.status<200||r.status>=300)return null;
+  return confirmedPhones(await r.text(),phones);
+ }catch{return null}
+}
+
 const failing=l=>l?.status==='gone'||l?.status==='error';
 export function nextLinkState(previous={},results={},now=new Date()){
  const at=now.toISOString(),links={};
@@ -38,6 +57,9 @@ export function nextLinkState(previous={},results={},now=new Date()){
   const lastOkAt=r.status==='ok'?at:old?.lastOkAt;
   if(lastOkAt)row.lastOkAt=lastOkAt;
   if(failing(r))row.failingSince=failing(old)&&old.failingSince?old.failingSince:at;
+  // Bestätigte Telefonnummern: neu mit Prüfzeit, sonst die letzte Bestätigung mit ihrer alten Zeit.
+  if(Array.isArray(r.phones)){row.phones=r.phones;row.phonesAt=at;}
+  else if(Array.isArray(old?.phones)&&old.phonesAt){row.phones=old.phones;row.phonesAt=old.phonesAt;}
   links[url]=row;
  }
  return {checkedAt:at,links};

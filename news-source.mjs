@@ -48,7 +48,9 @@ export function parseRSS(xml){
 }
 
 const CATEGORY=[
- ['Verkehr',/straße|strasse|baustelle|sperr|radweg|gehweg|verkehr|\bbus|bahnhof|umleitung|kanal|asphalt|parkpl|\bk ?\d+\b|ampel|brücke/i],
+ // A street named in an address („Hauptstraße 15“) is no traffic topic: only „Straße“ as its own word or at the start
+ // of a compound (Straßensperrung) and road types (Kreisstraße) count.
+ ['Verkehr',/(?<![a-zäöüß])stra(?:ß|ss)e|(?:kreis|land|bundes)stra(?:ß|ss)e|baustelle|sperr|radweg|gehweg|verkehr|\bbus|bahnhof|umleitung|kanal|asphalt|parkpl|\bk ?\d+\b|ampel|brücke/i],
  ['Familie',/kind|familie|\bkita|schul|eltern|jugend|ferien|spielenachmittag|senior|pflege|angehörig|vorlese|baby/i],
  ['Sport',/sport|turnier|\bmeister|liga|\bspiel(?:tag|e)?\b|handball|fußball|fussball|aikido|lauf\b|schwimm/i],
  ['Rathaus',/rathaus|bürger|verwaltung|\brat\b|ausschuss|gebühr|haushalt|feuerwehr|bürgermeister|wahl|satzung|bebauungsplan|stellungnahme|antrag|steuer|zähler/i],

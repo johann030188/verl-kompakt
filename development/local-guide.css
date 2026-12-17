@@ -42,3 +42,9 @@
 .directory-food-filters>summary{cursor:pointer;min-height:44px;padding:.65rem 0;box-sizing:border-box}
 .directory-food-filters .directory-controls{display:flex;flex-wrap:wrap;gap:.5rem;padding-bottom:.55rem}
 .directory-food-filters .directory-controls label{flex:1 1 15rem}
+.opening-deviations{display:grid;gap:7px;background:#fff4db;border-radius:9px;padding:12px;margin:8px 0;font-size:14px}
+.opening-deviations-title{font-size:14px}
+.opening-deviations .opening-special{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;background:none;padding:0;border-radius:0}
+.opening-deviations .opening-special>strong{font-weight:650}
+.opening-deviations .opening-special.unconfirmed>span{color:#7a5200}
+.opening-deviations .small{margin:2px 0 0}

@@ -55,3 +55,12 @@ export function downloadFamilyCalendar(items){
  for(const e of items){const next=new Date((e.endDate||e.date)+'T12:00:00Z');next.setUTCDate(next.getUTCDate()+1);lines.push('BEGIN:VEVENT','UID:'+escape(e.id)+'@verl-kompakt','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z'),'DTSTART;VALUE=DATE:'+e.date.replaceAll('-',''),'DTEND;VALUE=DATE:'+next.toISOString().slice(0,10).replaceAll('-',''),'SUMMARY:'+escape(displayText(e.title)),'DESCRIPTION:'+escape([e.time?(appLocale()==='ru-RU'?'Время: ':'Uhrzeit: ')+e.time:'',displayText(e.note),(appLocale()==='ru-RU'?'Источник: ':'Quelle: ')+e.sourceURL].filter(Boolean).join('\n')),'URL:'+e.sourceURL,'END:VEVENT');}
  lines.push('END:VCALENDAR');const a=document.createElement('a'),u=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));a.href=u;a.download='Verl-Familienkalender.ics';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);
 }
+// A course with a published start date can go into the calendar as its first session. Later sessions are not
+// generated: holidays and breaks are not confirmed. The time is used only when the published weekly slot falls
+// on the start date's weekday.
+export function courseStartEvent(offer,today){
+ if(!offer||!/^\d{4}-\d{2}-\d{2}$/.test(offer.startDate||'')||offer.startDate<today||['canceled','full'].includes(offer.bookingStatus))return null;
+ const weekday=FAMILY_DAYS[(new Date(offer.startDate+'T12:00:00Z').getUTCDay()+6)%7],slots=Array.isArray(offer.weekly)?offer.weekly:[];
+ const slot=slots.length===1&&slots[0].weekday===weekday?slots[0]:(!slots.length&&offer.weekday===weekday&&offer.from?offer:null);
+ return {id:offer.id+'-start',title:offer.title+' – Kursstart',date:offer.startDate,time:slot?.from||'',endTime:slot?.to||'',location:slot?.location||offer.location||'',url:offer.sourceURL,sourceURL:offer.sourceURL,source:offer.provider};
+}

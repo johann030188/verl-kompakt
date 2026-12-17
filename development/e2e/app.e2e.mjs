@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium, webkit, devices} from 'playwright';
+import {wasteFixture} from '../waste-fixture.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const TYPES = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8'};
@@ -327,6 +328,260 @@ test('Kalenderexport: ICS-Datei mit Termin, Zeitzone und Erinnerung', async () =
     assert.match(ics, /^BEGIN:VALARM/m);
     assert.match(ics, /^TRIGGER;VALUE=DATE-TIME:\d{8}T\d{6}Z/m);
     assert.match(ics, /^END:VCALENDAR/m);
+  } finally { await context.close(); }
+});
+
+// Abfallkalender mit erfundenen Testdaten (die echten Stadtdaten liegen nicht im Repository).
+async function openWaste(profile, {large = false, available = true} = {}) {
+  const engine = browsers[profile.engine] ? profile.engine : 'chromium';
+  const {defaultBrowserType, ...device} = profile.device;
+  const context = await browsers[engine].newContext({...device, locale:'de-DE', timezoneId:'Europe/Berlin', acceptDownloads:true, serviceWorkers:'block'});
+  const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin'}).format(new Date());
+  const requests = [];
+  await context.route('**/abfall.json*', route => { requests.push(route.request().url()); return available ? route.fulfill({status:200, contentType:'application/json', body:JSON.stringify(wasteFixture(today))}) : route.fulfill({status:404, body:''}); });
+  if (large) await context.addInitScript(() => { try { localStorage.setItem('verl-large', 'true'); } catch {} });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  await page.goto(base + '?bereich=waste', {waitUntil:'networkidle'});
+  return {context, page, errors, requests};
+}
+const suggestion = (page, name) => page.locator('.waste-suggestion').filter({hasText: name}).first();
+
+test('Abfallkalender: Straße eintippen, Vorschlag antippen, Leerungen, Export mit Erinnerung, Auswahl gemerkt (schmal, große Schrift)', async () => {
+  const {context, page, errors, requests} = await openWaste(PROFILES[1], {large: true});
+  try {
+    assert.ok(await page.evaluate(() => document.querySelector('.app')?.classList.contains('font-large')), 'große Schrift nicht aktiv');
+    await page.locator('#waste-street-input').fill('bahnhofstr');
+    await suggestion(page, 'Bahnhofstraße').click();
+    await page.locator('.waste-district').filter({hasText: '3'}).waitFor({timeout: 5000});
+    assert.equal(await page.locator('#waste-house-input').count(), 0, 'eindeutige Straße fragt nicht nach der Hausnummer');
+    await page.locator('.waste-next h2').waitFor({timeout: 5000});
+    assert.ok((await page.locator('.waste-next-bins').innerText()).trim().length > 0);
+    assert.ok(await overflowX(page) <= 1, 'horizontaler Überlauf');
+    for (const url of requests) assert.doesNotMatch(url, /bahnhof/i, 'Eingabe darf nicht übertragen werden');
+
+    await page.locator('.waste-next').getByRole('button', {name: 'In Kalender eintragen'}).click();
+    const dialog = page.locator('dialog[open]');
+    await dialog.getByLabel('Wann möchtest du erinnert werden?').selectOption({label: 'An einem Tag vorher'});
+    const [download] = await Promise.all([
+      page.waitForEvent('download', {timeout: 8000}),
+      dialog.getByRole('button', {name: /Kalenderdatei/}).click(),
+    ]);
+    const ics = fs.readFileSync(await download.path(), 'utf8');
+    assert.match(ics, /^SUMMARY:(Restmüll|Biotonne|Papiertonne|Gelbe Tonne) rausstellen/m);
+    assert.match(ics, /^DTSTART;VALUE=DATE:\d{8}/m);
+    assert.match(ics, /^BEGIN:VALARM/m);
+    assert.match(ics, /^TRIGGER;VALUE=DATE-TIME:\d{8}T\d{6}Z/m);
+    await page.keyboard.press('Escape');
+
+    await page.getByLabel('Auswahl auf diesem Gerät merken').check();
+    await page.reload({waitUntil: 'networkidle'});
+    await page.locator('.waste-chosen-street').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
+    await page.locator('.waste-district').filter({hasText: '3'}).waitFor({timeout: 5000});
+    await go(page, 'Start');
+    await page.locator('.today-overview').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('Abfallkalender: geteilte Straße fragt nach der Hausnummer und rät bei Lücken nicht', async () => {
+  const {context, page, errors} = await openWaste(PROFILES[1], {large: true});
+  try {
+    await page.locator('#waste-street-input').fill('Sendweg');
+    await suggestion(page, 'Sendweg').click();
+    await page.locator('#waste-house-input').waitFor({timeout: 5000});
+    assert.equal(await page.locator('.waste-next').count(), 0, 'ohne Hausnummer keine Termine');
+    await page.locator('#waste-house-input').fill('120');
+    await page.getByRole('button', {name: 'Termine anzeigen'}).click();
+    await page.getByText('Kein eindeutiger Abfuhrbezirk.').waitFor({timeout: 5000});
+    assert.equal(await page.locator('.waste-next').count(), 0, 'unklare Zuordnung zeigt keine Termine');
+    await page.locator('#waste-house-input').fill('141');
+    await page.getByRole('button', {name: 'Termine anzeigen'}).click();
+    await page.locator('.waste-district').filter({hasText: '3'}).waitFor({timeout: 5000});
+    await page.locator('.waste-next h2').waitFor({timeout: 5000});
+    assert.equal(await page.getByLabel('Auswahl auf diesem Gerät merken').isChecked(), false, 'Merken ist freiwillig');
+    await page.reload({waitUntil: 'networkidle'});
+    assert.equal(await page.locator('.waste-chosen-street').count(), 0, 'ohne Merken bleibt nach dem Neuladen nichts gespeichert');
+    await page.locator('#waste-street-input').fill('Sendweg 300');
+    await suggestion(page, 'Sendweg').click();
+    await page.locator('.waste-district').filter({hasText: '4'}).waitFor({timeout: 5000});
+    assert.ok(await overflowX(page) <= 1, 'horizontaler Überlauf');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('Abfallkalender: gespeicherte Einrichtungsdatei mit Straße wird in die Straßensuche übernommen', async () => {
+  // Alter Stand eines Geräts: private Einrichtungsdatei mit gewählter Straße, öffentliche Daten abgeschaltet.
+  const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin'}).format(new Date());
+  const f = wasteFixture(today);
+  const streets = f.streets.map((s, i) => ({id: i + 1, name: s.name, district: s.district}));
+  const pack = {format:'Verl kompakt – Private Abfuhrdaten 1', data:{streets, dates:f.dates, through:f.through, checkedAt:f.checkedAt}};
+  const saved = JSON.stringify({text:JSON.stringify(pack), streetId:String(streets.find(s => s.name === 'Bahnhofstraße').id), rhythm:'2', updatedAt:Date.now() - 86400000});
+  const profile = PROFILES[1], engine = browsers[profile.engine] ? profile.engine : 'chromium';
+  const {defaultBrowserType, ...device} = profile.device;
+  const context = await browsers[engine].newContext({...device, locale:'de-DE', timezoneId:'Europe/Berlin', serviceWorkers:'block'});
+  await context.route('**/abfall.json*', route => route.fulfill({status:404, body:''}));
+  await context.addInitScript(value => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('verl-private-waste-v1', value); sessionStorage.setItem('seeded', '1'); } }, saved);
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  try {
+    await page.goto(base + '?bereich=waste', {waitUntil:'networkidle'});
+    await page.locator('.waste-chosen-street').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
+    await page.locator('.waste-district').filter({hasText: '3'}).waitFor({timeout: 5000});
+    await page.locator('.waste-next h2').waitFor({timeout: 5000});
+    assert.equal(await page.getByLabel('Auswahl auf diesem Gerät merken').isChecked(), true, 'bisher gespeicherte Auswahl bleibt gemerkt');
+    await page.reload({waitUntil:'networkidle'});
+    await page.locator('.waste-chosen-street').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
+    await go(page, 'Start');
+    await page.locator('.today-overview').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
+    assert.doesNotMatch(await page.locator('.today-overview article').first().innerText(), /Wähle deine Straße/);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('Abfallkalender: unbekannte Straße und noch nicht freigeschaltete Daten', async () => {
+  let {context, page, errors} = await openWaste(PROFILES[1]);
+  try {
+    await page.locator('#waste-street-input').fill('Zypressenpfad');
+    await page.getByText('Keine passende Straße gefunden.').waitFor({timeout: 5000});
+    assert.equal(await page.locator('.waste-suggestion').count(), 0);
+    assert.equal(await page.locator('.waste-next').count(), 0);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+  ({context, page, errors} = await openWaste(PROFILES[1], {available: false}));
+  try {
+    await page.getByText('Abfuhrtermine noch nicht in der App').waitFor({timeout: 5000});
+    assert.ok(await page.getByRole('link', {name: 'Abfallkalender der Stadt'}).count() >= 1);
+    assert.equal(await page.locator('#waste-street-input').count(), 0);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+// Ortskarte, Termin und Kurs mit erfundenen Testdaten (relativ zu heute), damit der Test nicht vom
+// stündlich wechselnden echten Datenstand abhängt.
+test('Auf einen Blick: Ortskarte mit Sonderzeiten, Termin mit Preis, Kurs mit Kalenderexport (schmal, große Schrift)', async () => {
+  const profile = PROFILES[1];
+  const engine = browsers[profile.engine] ? profile.engine : 'chromium';
+  const {defaultBrowserType, ...device} = profile.device;
+  const context = await browsers[engine].newContext({...device, locale:'de-DE', timezoneId:'Europe/Berlin', acceptDownloads:true, serviceWorkers:'block'});
+  const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin'}).format(new Date());
+  const plus = n => { const d = new Date(today + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const DAYS = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+  const weekday = s => DAYS[(new Date(s + 'T12:00:00Z').getUTCDay() + 6) % 7];
+  const ddmm = s => s.slice(8, 10) + '.' + s.slice(5, 7) + '.';
+  const now = new Date().toISOString(), start = plus(8);
+  const json = (route, data) => route.fulfill({status:200, contentType:'application/json', body:JSON.stringify(data)});
+  await context.route('**/live.json*', async route => {
+    const data = await (await route.fetch({url: base + 'live.json?t=' + Date.now()})).json();
+    data.events = [...(data.events || []), {id:'test-konzert', title:'Testkonzert Verl kompakt', date:plus(6), time:'18:00', location:'Testhalle Verl', organizer:'Testverein', url:'https://example.org/', category:'Kultur', source:'Stadt Verl', checkedAt:now}];
+    data.tvCourses = {...(data.tvCourses || {}), offers:[...(data.tvCourses?.offers || []), {id:'test-kurs', provider:'TV Verl', kind:'course', title:'Testkurs Verl kompakt', category:'Sportkurse', sourceURL:'https://example.org/', programURL:'https://example.org/', checkedAt:now, minAge:6, maxAge:10, ageLabel:'6-10 Jahre', startDate:start, endDate:plus(50), weekday:weekday(start), time:'16:00–17:00', weekly:[{weekday:weekday(start), from:'16:00', to:'17:00', location:'Testhalle Verl'}], sessions:6, location:'Testhalle Verl', bookingStatus:'available', scheduleStatus:'upcoming'}]};
+    return json(route, data);
+  });
+  await context.route('**/event-prices.json*', route => json(route, {items:[{id:'test-preis', eventMatch:'Testkonzert Verl kompakt', sourceURL:'https://example.org/', checkedAt:now, free:false, regular:{adultEUR:12, childEUR:0}, validFrom:plus(6), validUntil:plus(6)}]}));
+  await context.route('**/opening-hours.json*', async route => {
+    const data = await (await route.fetch({url: base + 'opening-hours.json?t=' + Date.now()})).json();
+    const day = [['08:00', '18:00']];
+    data.items = [...(data.items || []), {id:'testladen', title:'Testladen Verl kompakt', address:'Teststraße 1, 33415 Verl', category:'Lebensmittel', sourceURL:'https://example.org/', week:[day, day, day, day, day, [['08:00', '13:00']], []], specialHours:[{date:plus(3), ranges:[]}, {date:plus(4), ranges:[]}, {date:plus(10), ranges:[['10:00', '12:00']]}], checkedAt:now, status:'ok', attemptedAt:now}];
+    return json(route, data);
+  });
+  await context.addInitScript(() => { try { localStorage.setItem('verl-large', 'true'); } catch {} });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  try {
+    // Termin: Datum, Ort und bestätigter Preis direkt auf der Karte; Kalenderexport bleibt in der App.
+    await page.goto(base + '?bereich=events', {waitUntil:'networkidle'});
+    const event = page.locator('main .event-card').filter({hasText:'Testkonzert Verl kompakt'}).first();
+    await event.waitFor({timeout:8000});
+    const eventText = (await event.innerText()).replace(/\s+/g, ' ');
+    assert.match(eventText, /Testhalle Verl/);
+    assert.match(eventText, /Erwachsene 12 €/);
+    assert.match(eventText, /Kinder frei/);
+    assert.equal(await event.getByRole('button', {name:'In Kalender eintragen'}).count(), 1, 'Kalenderexport am Termin fehlt');
+    assert.ok(await overflowX(page) <= 1, 'Termine: seitlicher Überlauf');
+
+    // Kurs: Kursstart als Kalenderdatei mit Datum und Uhrzeit des ersten Termins.
+    await page.goto(base + '?bereich=family', {waitUntil:'networkidle'});
+    const course = page.locator('main .family-offer').filter({hasText:'Testkurs Verl kompakt'}).first();
+    await course.waitFor({timeout:8000});
+    await course.locator('.family-course-calendar').getByRole('button', {name:'In Kalender eintragen'}).click();
+    const dialog = page.locator('dialog[open]');
+    const [download] = await Promise.all([
+      page.waitForEvent('download', {timeout:8000}),
+      dialog.getByRole('button', {name:/Kalenderdatei/}).click(),
+    ]);
+    const ics = fs.readFileSync(await download.path(), 'utf8').replace(/\r\n[ \t]/g, '');
+    assert.match(ics, /^SUMMARY:Testkurs Verl kompakt – Kursstart/m);
+    assert.match(ics, new RegExp('^DTSTART;TZID=Europe/Berlin:' + start.replaceAll('-', '') + 'T160000', 'm'));
+    await page.keyboard.press('Escape');
+    assert.ok(await overflowX(page) <= 1, 'Familie: seitlicher Überlauf');
+
+    // Ortskarte: Schließtage werden zusammengefasst, Sonderzeiten stehen mit Datum auf der Karte.
+    await search(page, 'Testladen');
+    await page.locator('.app-search-results button').filter({hasText:'Testladen Verl kompakt'}).first().click();
+    await page.waitForTimeout(1200);
+    const place = page.locator('[data-place="testladen"]');
+    assert.ok(await place.locator('details.opening-entry').evaluate(d => d.open), 'Ortskarte nicht geöffnet');
+    const box = (await place.locator('.opening-deviations').innerText()).replace(/\s+/g, ' ');
+    assert.match(box, /Feiertage & Sonderzeiten/);
+    assert.ok(box.includes(ddmm(plus(3))) && box.includes(ddmm(plus(4))), `Schließtage fehlen: ${box}`);
+    assert.match(box, /Geschlossen/);
+    assert.ok(box.includes(ddmm(plus(10))) && box.includes('10:00–12:00'), `Sonderzeit fehlt: ${box}`);
+    assert.match((await place.innerText()).replace(/\s+/g, ' '), /Teststraße 1, 33415 Verl/);
+    assert.ok(await overflowX(page) <= 1, 'Ortskarte: seitlicher Überlauf');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+// Notdienste und Ausflugsfinder mit angepassten Prüfdaten (relativ zu heute).
+test('Notdienste: Angaben gelten 30 Tage, bestätigte Nummern zählen als frisch geprüft; Ausflugsfinder ohne feste Altersstufen', async () => {
+  const profile = PROFILES[1];
+  const engine = browsers[profile.engine] ? profile.engine : 'chromium';
+  const {defaultBrowserType, ...device} = profile.device;
+  const context = await browsers[engine].newContext({...device, locale:'de-DE', timezoneId:'Europe/Berlin', serviceWorkers:'block'});
+  const daysAgo = n => new Date(Date.now() - n * 864e5).toISOString();
+  let withAge = false;
+  await context.route('**/family-guide.json*', async route => {
+    const data = await (await route.fetch({url: base + 'family-guide.json?t=' + Date.now()})).json();
+    const age = {'notruf-112': 10, 'aerztlicher-bereitschaftsdienst': 40, 'apothekennotdienst': 40};
+    data.help = data.help.map(x => age[x.id] ? {...x, checkedAt: daysAgo(age[x.id])} : x);
+    data.outings = data.outings.map((x, i) => ({...x, minAge: withAge && i === 0 ? 6 : null, maxAge: null}));
+    return route.fulfill({status:200, contentType:'application/json', body:JSON.stringify(data)});
+  });
+  // Die tägliche Prüfung hat die Nummer 116117 heute auf der offiziellen Seite gefunden.
+  await context.route('**/directory-links.json*', route => route.fulfill({status:200, contentType:'application/json', body:JSON.stringify({checkedAt:daysAgo(0), links:{'https://www.116117.de/de/aerztlicher-bereitschaftsdienst.php': {status:'ok', code:200, lastOkAt:daysAgo(0), phones:['116117'], phonesAt:daysAgo(0)}}})}));
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  try {
+    await page.goto(base + '?bereich=help', {waitUntil:'networkidle'});
+    const card = title => page.locator('main .help-guide .local-place-card').filter({hasText: title}).first();
+    await card('112').waitFor({timeout:8000});
+    const note = async title => (await card(title).locator('.local-source-note').innerText()).replace(/\s+/g, ' ');
+    assert.match(await note('112: Lebensbedrohlicher Notfall'), /Offizielle Angaben geprüft/);
+    assert.equal(await card('112: Lebensbedrohlicher Notfall').locator('.local-source-note.warn').count(), 0, 'Vor 10 Tagen geprüfte Angabe als veraltet markiert');
+    assert.match(await note('116117'), /Nummer auf der offiziellen Seite bestätigt/);
+    assert.equal(await card('116117').locator('.local-source-note.warn').count(), 0, 'Heute bestätigte Nummer als veraltet markiert');
+    assert.match(await note('Apothekennotdienst'), /Älterer oder eingeschränkter Stand/);
+
+    // Ohne bestätigte Altersgrenzen gibt es keine Altersauswahl, und nie die festen Stufen „7“ und „10“.
+    await page.goto(base + '?bereich=outings', {waitUntil:'networkidle'});
+    const finder = page.locator('main .family-guide');
+    await finder.waitFor({timeout:8000});
+    const ageSelect = finder.locator('select:has(option:text-is("Alle Altersangaben"))');
+    assert.equal(await finder.locator('select').count(), 1, 'Nur die Auswahl „Wetter und Ort“ erwartet');
+    assert.equal(await ageSelect.count(), 0, 'Altersauswahl ohne bestätigte Altersgrenzen');
+    assert.ok(!/7 und 10 Jahre/.test(await finder.innerText()));
+    withAge = true;
+    await page.reload({waitUntil:'networkidle'});
+    await ageSelect.waitFor({timeout:8000});
+    const options = await ageSelect.locator('option').allInnerTexts();
+    assert.equal(options.length, 19, `Altersauswahl: ${options.join(', ')}`);
+    assert.ok(!options.some(o => /7 und 10/.test(o)));
+    assert.ok(await overflowX(page) <= 1, 'Ausflugsfinder: seitlicher Überlauf');
+    assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
 
