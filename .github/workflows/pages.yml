@@ -30,7 +30,7 @@ jobs:
         run: node refresh-opening-hours.mjs
       - name: Wetter für Verl abrufen
         run: node refresh-weather.mjs
-      - name: Neue Übersetzungen erkennen (RU, EN, TR, AR)
+      - name: Neue Übersetzungen erkennen (Russisch, Englisch)
         id: translation
         run: python3 translate-languages.py --check
       - uses: actions/setup-python@v5
@@ -43,11 +43,12 @@ jobs:
         if: steps.translation.outputs.needed == 'true'
         with:
           path: ~/.cache/verl-translation-models
-          key: verl-argos-v2-becc2b-591d74-2d553a-e2a6e8
+          key: verl-argos-de-en-ru-v1-becc2b-591d74
       - name: Lokale Übersetzung vorbereiten
         if: steps.translation.outputs.needed == 'true'
         run: python -m pip install -r requirements-translation.txt
-      # Fehlt ein Sprachpaket oder scheitert eine Sprache, bleiben die übrigen Daten aktuell:
+      # Türkisch und Arabisch haben nur geprüfte Menütexte; ihre Inhalte werden nicht maschinell übersetzt
+      # (siehe translate-languages.py). Scheitert eine Übersetzung, bleiben die übrigen Daten aktuell:
       # Die App zeigt dann die deutschen Inhalte mit übersetzten Menüs und einem Hinweis.
       - name: Neue Inhalte lokal übersetzen
         if: steps.translation.outputs.needed == 'true'
@@ -59,7 +60,7 @@ jobs:
           git config user.name 'Verl kompakt'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add live.json departures.json russian.json opening-hours.json
-          for f in english.json turkish.json arabic.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          if [ -f english.json ]; then git add english.json; fi
           if [ -f weather.json ]; then git add weather.json; fi
           if ! git diff --cached --quiet; then
             git commit -m 'Aktualisierte Verler Quellen und Busabfahrten'

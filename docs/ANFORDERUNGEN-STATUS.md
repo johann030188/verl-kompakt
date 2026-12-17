@@ -20,7 +20,7 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 | # | Bereich | Status | Befund |
 |---|---|---|---|
 | 2 | Repository, Branch-Arbeit, Rückrollbarkeit | ✅ | Arbeit in Branches mit Pull Request; `main` nur nach Freigabe. |
-| 3 | Name, Herzensprojekt-/Unabhängigkeitshinweis | ✅ | Seit dem ChatGPT-Stand vom 14.12. auf der Startseite. Noch in allen künftigen Sprachen nötig. |
+| 3 | Name, Herzensprojekt-/Unabhängigkeitshinweis | ✅ | Seit dem ChatGPT-Stand vom 14.12. auf der Startseite, seit Etappe 4 in allen fünf Sprachen (Browsertest prüft EN/TR/AR). |
 | 3 | Hauptnavigation Start · News · Termine · Familie · Service · Mehr | ✅ | Seit 14.12. vorhanden; alte `?bereich=`-Links bleiben gültig. |
 | 3 | Schriftgröße, Nach-oben-Knopf, Zurück | ✅ | Browsertests prüfen große Schrift (bleibt gespeichert, kein Überlauf), Nach-oben-Knopf und die Zurück-Funktion des Browsers. |
 | 3 | Mobile Kacheln | ✅ | Am 17.12. behoben: Auf dem Handy brachen Wörter mitten im Wort um. Jetzt zwei Spalten mit Symbol neben dem Text. |
@@ -38,18 +38,18 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 | 16 | Börse Verl | ✅ | Vorkonfigurierte Suchlinks, lokale Profile, keine Scraper. |
 | 17 | Verl früher | ✅ | Nur lizenzgeprüfte Bilder (`bilder/README.md`). |
 | 18 | Fehlertolerante globale Suche | ✅ | Alle Pflichtbegriffe sind als automatischer Browsertest hinterlegt. „ewims“ öffnet die Karte von Evim’s und scrollt sie ins Bild; Bereichsnamen (Hallenbad, Freibad, SC Verl, Abfallkalender) stehen vor Einzeltreffern; „Suche zurücksetzen“ leert das Feld. |
-| 19 | Sprachen | 🔧 / 🆕 | Deutsch und Russisch vorhanden. Am 17.12. 36 geprüfte russische Texte ergänzt (u. a. Herzensprojekt-Hinweis, Rechtliches, Altersangaben); maschinelle Fehler wie „6-10Year“ behoben. Englisch, Türkisch, Arabisch (RTL) und Aramäisch (Turoyo/Surayt) fehlen. Aramäisch nur als gekennzeichnete Vorschau, bis Muttersprachler es prüfen. |
+| 19 | Sprachen | ✅ / 🔧 | Deutsch und Russisch vollständig. Seit Etappe 4 auch **Englisch**, **Türkisch (Vorschau)** und **Arabisch (Vorschau, von rechts nach links)**. Die Sprachwahl bietet „Deutsch“ und „Русский“ als Knöpfe, die übrigen Sprachen unter „Mehr · More“. Menüs, Hinweise, Kalender, Suche und der Unabhängigkeitshinweis sind von Hand übersetzt (je 916 Texte in `ui-en/tr/ar.json`). Englische Inhalte (Nachrichten, Termine) übersetzt der stündliche Ablauf lokal und kostenlos (Argos), ungeprüft. Türkisch und Arabisch übersetzen nur die Oberfläche: Im Testlauf am 17.12. hat die Modellkette über Englisch Fakten verändert (z. B. Wochentag, Ortsname). Inhalte bleiben dort deshalb deutsch. Beide bleiben Vorschau, bis Muttersprachler sie geprüft haben. **Aramäisch (Turoyo/Surayt) ist bewusst nicht enthalten:** Es gibt keine verlässliche freie maschinelle Übersetzung, und eine selbst geschriebene Fassung wäre ohne muttersprachliche Prüfung nicht belastbar. Mit einer Person, die prüfen kann, lässt sich die Oberfläche (ca. 900 Texte) gezielt ergänzen. |
 | 20 | Feedback an den Betreiber | 🔑 | Bewusst deaktiviert, bis Impressum (§ 18 MStV), Datenschutzhinweise (Art. 13 DSGVO) und der Zielkanal freigegeben sind. Vorschlag: privates GitHub-Issue über einen kostenlosen, rate-limitierten Worker. |
 | 21 | Quellenregister | 🔧 | Status pro Quelle in `live.json`; ein zentrales Register mit Nutzungsbedingungen fehlt noch. |
 | 22 | Performance | 🔧 | Am 17.12. das geprüfte Russisch-Paket abgetrennt: Haupt-Bundle von 1,46 MB (379 kB gzip) auf 0,84 MB (200 kB gzip). Das Russisch-Paket lädt sofort bei Russisch, sonst nach 1,5 s im Hintergrund und steht dann auch offline bereit. Weitere Aufteilung nach Rubrik möglich. |
 | 22 | Impressum/Datenschutz | 🔑 | Offen; Entscheidung des Betreibers. Keine privaten Kontaktdaten ungefragt veröffentlichen. |
-| 23 | Abnahmetests | ✅ / 🔧 | 51 Unit-Tests und 17 Browsertests (`development/e2e/app.e2e.mjs`): iPhone 13, iPhone SE, Android Pixel 7, iPad hoch/quer, Desktop 1024/1440, große Schrift, Pflicht-Suchbegriffe, Russisch, ICS-Export, Offline-Start. Der Workflow `.github/workflows/tests.yml` führt sie bei jedem Pull Request aus, dort auch mit WebKit (Safari-Engine). Emulation ersetzt keinen Test auf einem echten iPhone. |
+| 23 | Abnahmetests | ✅ / 🔧 | 58 Unit-Tests und 20 Browsertests (`development/e2e/app.e2e.mjs`): iPhone 13, iPhone SE, Android Pixel 7, iPad hoch/quer, Desktop 1024/1440, große Schrift, Pflicht-Suchbegriffe, Russisch, Englisch/Türkisch/Arabisch (Richtung, Navigation ohne Überlauf, Speichern der Sprache), ICS-Export, Offline-Start. Der Workflow `.github/workflows/tests.yml` führt sie bei jedem Pull Request aus, dort auch mit WebKit (Safari-Engine). Emulation ersetzt keinen Test auf einem echten iPhone. |
 
 ## Etappen
 
 1. ✅ Stündlicher Abruf, Nachladen in der App, mobile Kacheln, keine Familiennamen im öffentlichen Code (PR #1).
 2. ✅ Workflow und Pages wieder aktiv, Suchbegriffe für Gartenabfall gegen den stündlichen Abruf gesichert (PR #2). Nachweis eines zeitgesteuerten Laufs steht noch aus.
-3. 🔧 Browsertests (Pflicht-Suchbegriffe, Navigation, große Schrift, WebKit) und schnelleres Laden (dieser PR).
-4. Englisch und Türkisch (lokale Argos-Modelle, kostenlos), Arabisch mit RTL, Aramäisch als Vorschau.
+3. ✅ Browsertests (Pflicht-Suchbegriffe, Navigation, große Schrift, WebKit) und schnelleres Laden (PR #3, #4).
+4. 🔧 Englisch (mit maschineller Inhaltsübersetzung), Türkisch und Arabisch (Vorschau, nur Oberfläche, Arabisch von rechts nach links). Aramäisch zurückgestellt, bis eine muttersprachliche Prüfung möglich ist (dieser PR).
 5. Ausbau des Branchenverzeichnisses und der News-Kurzfassungen.
 6. Feedback-Kanal nach Freigabe von Impressum und Datenschutz.

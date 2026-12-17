@@ -2,7 +2,13 @@
 
 Models are public Argos packages pinned by SHA-256; only CTranslate2 model data and SentencePiece
 tokenizers are read, never pickle/Python model code. Reviewed text (ui-<lang>.json) wins over MT.
-Usage: python translate-languages.py [--check] [--lang ru,en,tr,ar]
+Usage: python translate-languages.py [--check] [--lang ru,en]
+
+Turkish and Arabic content is NOT machine-translated by default (auto: False). A test run on
+17.12.2026 showed that the two-step chains de→en→tr and de→en→ar changed facts (e.g. weekday
+„Mittwoch“ became „Monday“, „Verl“ became „oven“) and left whole sentences in English. Their
+interfaces use the hand-written ui-tr.json/ui-ar.json; content stays German until a better model
+or a native-speaker review is available. They can still be tested explicitly with --lang tr,ar.
 """
 import argparse, collections, datetime, hashlib, json, os, pathlib, re, sys, tempfile, urllib.request, zipfile
 
@@ -17,8 +23,8 @@ MODELS = {
 LANGUAGES = {
     'ru': {'output': 'russian.json', 'reviewed': 'ui-ru.json', 'chain': ['translate-de_en-1_3', 'translate-en_ru-1_9']},
     'en': {'output': 'english.json', 'reviewed': 'ui-en.json', 'chain': ['translate-de_en-1_3']},
-    'tr': {'output': 'turkish.json', 'reviewed': 'ui-tr.json', 'chain': ['translate-de_en-1_3', 'translate-en_tr-1_5']},
-    'ar': {'output': 'arabic.json', 'reviewed': 'ui-ar.json', 'chain': ['translate-de_en-1_3', 'translate-en_ar-1_0']},
+    'tr': {'output': 'turkish.json', 'reviewed': 'ui-tr.json', 'chain': ['translate-de_en-1_3', 'translate-en_tr-1_5'], 'auto': False},
+    'ar': {'output': 'arabic.json', 'reviewed': 'ui-ar.json', 'chain': ['translate-de_en-1_3', 'translate-en_ar-1_0'], 'auto': False},
 }
 TEXT_KEYS = {'title','summary','paragraphs','imageCaption','category','credit','label','day','weekday','note','notice','bookingNotice','membershipInfo','seasonLabel','programLabel','scheduleNotice','ageLabel','feeLabel','period','description','sport','name','location','source','type','notes','audience','assessment','caution','cuisine','setting','sourceLabel','availabilityLabel','eventTitle'}
 SKIP_KEYS = {'streets','stops','urls','team','home','away','teamURL','address','stationName','direction','provider','place','organizer'}
@@ -129,6 +135,15 @@ class Engines:
             p=self.dir/name
             self.loaded[name]=(sentencepiece.SentencePieceProcessor(model_file=str(p/'sentencepiece.model')),ctranslate2.Translator(str(p/'model'),device='cpu',compute_type='int8',inter_threads=1,intra_threads=min(4,os.cpu_count() or 2)))
         return self.loaded[name]
+MONTHS_EN='January|February|March|April|May|June|July|August|September|October|November|December'
+def tidy(text, lang):
+    """Small, safe clean-ups of model output that do not change meaning."""
+    if lang=='en':
+        # „16. December“ → „16 December“, „1. to 3. January“ → „1 to 3 January“
+        text=re.sub(r'\b(\d{1,2})\.\s+(?=(?:'+MONTHS_EN+r')\b)',r'\1 ',text)
+        text=re.sub(r'\b(\d{1,2})\.\s+(to|and|or|until)\s+(?=\d{1,2} (?:'+MONTHS_EN+r')\b)',r'\1 \2 ',text)
+        text=re.sub(r'(\d)Euro\b',r'\1 euros',text)
+    return text
 def translate_missing(missing, chain, engines, lang):
     def infer(values):
         for name in chain:
@@ -155,11 +170,11 @@ def translate_missing(missing, chain, engines, lang):
             result=' '.join(values[offset:offset+len(parts)]);offset+=len(parts)
             # Never accept a blank/error response as a translation.
             if not result.strip(): errors.append(source);continue
-            done[source]=result
+            done[source]=tidy(result,lang)
         print(json.dumps({'lang':lang,'translated':min(start+24,len(entries)),'total':len(entries)}),flush=True)
     return done, errors
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--root',default='.');ap.add_argument('--check',action='store_true');ap.add_argument('--lang',default=','.join(LANGUAGES));ap.add_argument('--model-dir',default=os.environ.get('VERL_TRANSLATION_MODELS',str(pathlib.Path.home()/'.cache/verl-translation-models')));a=ap.parse_args();root=pathlib.Path(a.root)
+    ap=argparse.ArgumentParser();ap.add_argument('--root',default='.');ap.add_argument('--check',action='store_true');ap.add_argument('--lang',default=','.join(l for l,c in LANGUAGES.items() if c.get('auto',True)));ap.add_argument('--model-dir',default=os.environ.get('VERL_TRANSLATION_MODELS',str(pathlib.Path.home()/'.cache/verl-translation-models')));a=ap.parse_args();root=pathlib.Path(a.root)
     langs=[l.strip() for l in a.lang.split(',') if l.strip()]
     for l in langs:
         if l not in LANGUAGES: raise SystemExit('Unknown language: '+l)
