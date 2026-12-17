@@ -29,6 +29,8 @@ export function appSearchRecords(data={},today=''){
  add('Suchbereich','market',{id:'miete',title:'Mietwohnungen in Verl'},'Dein Mietprofil und vorbereitete Originalsuche.','Miete Wohnung Immobilien Haus Garten Warmmiete');
  add('Suchbereich','market',{id:'autos',title:'Autos in und um Verl'},'Dein Autoprofil mit Privat- und Händlerangeboten.','Auto Fahrzeug Gebrauchtwagen Börse');
  add('Suchbereich','saved-events',{id:'saved-events',title:'Gemerkte Veranstaltungen'},'Deine Termine und Kalenderexport.','Merkliste merken Termine Kalender');
+ // Stable entry for FLY: the program has no dated events during breaks, the area itself is always reachable.
+ add('Suchbereich','events',{id:'fly-program',title:'FLY Verl'},'Donnerstagstreff und Ausflüge für Kinder und Jugendliche.','FLY Fly Jugendtreff Donnerstag Ausflug Kinder Jugendliche');
  add('Suchbereich','sc',{id:'sc',title:'SC Verl'},'Tabelle, Spielplan und Ticketshop.','Fußball Sportclub Tickets');
  add('Suchbereich','pools',{id:'pools',title:'Hallenbad & Freibad'},'Badezeiten, Kurse und Kartengültigkeit.','Schwimmen Schwimmbad Freibadkarte');
  return out;

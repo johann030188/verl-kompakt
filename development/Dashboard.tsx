@@ -72,6 +72,7 @@ export default function Dashboard({initial}:any){
   applyRoute(id);setSearch(query);setArticle(null);
   if(id==='openings'&&options.ort==='bibliothek')setLibraryFocus(true);
   if(id==='waste')setShowWasteSettings(false);
+  if(id==='events'&&options.thema==='fly')setEventType('FLY');
   const url=routeURL(id);for(const [k,v] of Object.entries(options))url.searchParams.set(k,v);
   const current=new URL(location.href);
   if(!current.searchParams.has('bereich'))current.searchParams.set('bereich','today');
@@ -91,7 +92,7 @@ export default function Dashboard({initial}:any){
  function toggleFavorite(item:any){if(typeof item.url!=='string'||!item.url.startsWith('https://')||!publicCityTopic(item))return;const key=favoriteKey(item),exists=favorites.some(f=>favoriteKey(f)===key),entry={id:item.id,title:item.title,url:item.url,provider:item.provider||'',kind:item.kind||'page'};const next=exists?favorites.filter(f=>favoriteKey(f)!==key):[entry,...favorites];setFavorites(next);safeStore('verl-service-favorites',next);notify(exists?'Stadt-Favorit entfernt.':'In deinen Stadt-Favoriten gespeichert.')}
  async function share(a?:any){const target=new URL(location.href);target.search=a?'?artikel='+encodeURIComponent(a.id):'';if(language!=='de')target.searchParams.set('lang',language);const url=target.href;try{if(navigator.share){await navigator.share({title:displayText(a?.title||'Verl kompakt'),text:displayText(a?'Nachrichten aus Verl':'Alles Wichtige aus Verl an einem Ort.'),url});}else{await navigator.clipboard.writeText(url);notify('Link kopiert – jetzt überall teilbar.')}}catch(e:any){if(e.name!=='AbortError')notify('Den Link kannst du aus der Adresszeile kopieren.')}}
  function navigateTo(id:string,query=''){navigate(id,{},query);}
- function selectAppResult(r:any){setSearchResultsOpen(false);if(r.id==='hours-directory'||r.id==='rooms-directory'){navigate(r.section);return;}if(r.id==='bibliothek-verl'){navigate('openings',{ort:'bibliothek'});return;}if(r.article){const found=data.articles?.find((a:any)=>a.id===r.id);if(found)openArticle(found);}else if(r.section==='services'&&r.url)window.open(r.url,'_blank','noopener,noreferrer');else navigateTo(r.section,r.section==='market'?(r.id==='autos'?'Auto':r.id==='miete'?'Miete':''):['waste','sc','pools','saved-events','help','mobility'].includes(r.section)?'':r.title);}
+ function selectAppResult(r:any){setSearchResultsOpen(false);if(r.id==='hours-directory'||r.id==='rooms-directory'){navigate(r.section);return;}if(r.id==='bibliothek-verl'){navigate('openings',{ort:'bibliothek'});return;}if(r.id==='fly-program'){navigate('events',{thema:'fly'});return;}if(r.article){const found=data.articles?.find((a:any)=>a.id===r.id);if(found)openArticle(found);}else if(r.section==='services'&&r.url)window.open(r.url,'_blank','noopener,noreferrer');else navigateTo(r.section,r.section==='market'?(r.id==='autos'?'Auto':r.id==='miete'?'Miete':''):['waste','sc','pools','saved-events','help','mobility'].includes(r.section)?'':r.title);}
  const library=data.openingHours?.items?.find((x:any)=>x.id==='bibliothek-verl');
  const showLibrary=()=>navigate('openings',{ort:'bibliothek'});
  const openNews=(mode='all')=>{navigate('news',mode==='all'?{}:{quelle:mode==='police'?'polizei':'presse'});setNewsMode(mode);};
