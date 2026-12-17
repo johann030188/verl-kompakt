@@ -3031,5 +3031,22 @@
   "Bezirk auswählen": "Выбрать район",
   "Straße und Kalender auf diesem Gerät merken": "Запомнить улицу и календарь на этом устройстве",
   "Offizielle Kalenderdatei (.ics) öffnen": "Открыть официальный файл календаря (.ics)",
-  "Für Google Kalender auf Android kann ein Sammelimport am Computer nötig sein. Wenn ein Kalender die Erinnerungen nicht übernimmt, prüfe sie nach dem Import.": "Для Google Календаря на Android может понадобиться общий импорт на компьютере. Если календарь не перенимает напоминания, проверьте их после импорта."
+  "Für Google Kalender auf Android kann ein Sammelimport am Computer nötig sein. Wenn ein Kalender die Erinnerungen nicht übernimmt, prüfe sie nach dem Import.": "Для Google Календаря на Android может понадобиться общий импорт на компьютере. Если календарь не перенимает напоминания, проверьте их после импорта.",
+  "Feiertage & Sonderzeiten": "Праздники и особые часы",
+  "Heiligabend": "Сочельник",
+  "1. Weihnachtstag": "1-й день Рождества",
+  "2. Weihnachtstag": "2-й день Рождества",
+  "Silvester": "Канун Нового года",
+  "Neujahr": "Новый год",
+  "Karfreitag": "Страстная пятница",
+  "Ostermontag": "Пасхальный понедельник",
+  "Christi Himmelfahrt": "Вознесение",
+  "Pfingstmontag": "Духов день",
+  "Fronleichnam": "Праздник Тела Христова",
+  "Tag der Arbeit": "День труда",
+  "Tag der Deutschen Einheit": "День единства Германии",
+  "Allerheiligen": "День всех святых",
+  "Für Tage ohne Angabe des Anbieters zeigen wir keine Zeiten. Bitte vorher nachfragen.": "Для дней без данных от организации мы не показываем время. Пожалуйста, уточните заранее.",
+  "· nicht bestätigt": "· не подтверждено",
+  "frei": "бесплатно"
 }
