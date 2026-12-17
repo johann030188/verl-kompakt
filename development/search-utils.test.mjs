@@ -58,3 +58,9 @@ test('a match at the start of a word ranks above one inside a word', () => {
   assert.ok(searchScore('Laub', 'Laub und Rasenschnitt') > searchScore('Laub', 'Reisebüro Urlaub'));
   assert.equal(searchScore('Laub', 'Laub und Rasenschnitt'), 80);
 });
+
+test('FLY is found even when its program has no dated events (holiday break)', () => {
+  const results = searchApp('FLY', {articles: [], flyProgram: {events: []}}, '2026-12-18');
+  assert.equal(results[0]?.id, 'fly-program');
+  assert.equal(results[0]?.section, 'events');
+});
