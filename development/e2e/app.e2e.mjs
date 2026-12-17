@@ -434,3 +434,22 @@ test('Wetterkasten zeigt amtliche DWD-Warnungen für Verl und kennzeichnet einen
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
+
+test('Restaurants: neue Lokale über die Suche auffindbar, Karte mit Speisekarte und Wochenplan ohne Überlauf', async () => {
+  const {context, page, errors} = await open(PROFILES[1]);
+  try {
+    for (const [term, name] of [['koetterhaus', 'Kötterhaus Café'], ['lecoq', 'Bistro Le Coq'], ['Bürmanns Hof', 'Bürmann’s Hof'], ['Henkenjohann', 'Haus Henkenjohann']]) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await search(page, term);
+      // „Haus Henkenjohann · Feiern“ (Räume mieten) is a separate entry of the same house.
+      await page.locator('.app-search-results button').filter({hasText: name}).filter({hasNotText: 'Feiern'}).first().click();
+      await page.waitForTimeout(1200);
+      const card = page.locator('[data-place]').filter({hasText: name}).filter({hasNotText: 'Säle mieten'}).first();
+      assert.ok(await card.locator('details.opening-entry').evaluate(d => d.open), `${name}: Karte nicht geöffnet`);
+      const text = await card.innerText();
+      assert.match(text, /Speisekarte/, `${name}: Speisekarte fehlt`);
+      assert.ok(await overflowX(page) <= 1, `${name}: seitlicher Überlauf`);
+    }
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});

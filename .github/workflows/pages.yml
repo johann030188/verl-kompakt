@@ -38,6 +38,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: node refresh-directory-links.mjs
+      # Zeiten-Abschnitte der Restaurantseiten mit dem geprüften Stand abgleichen (je Seite höchstens alle 12 Stunden).
+      # Unverändert bestätigt den Prüfstand; eine Änderung markiert das Restaurant in der App als „bitte prüfen“.
+      - name: Restaurantzeiten abgleichen
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node refresh-restaurants.mjs
       - name: Wetter für Verl abrufen
         run: node refresh-weather.mjs
       - name: Neue Übersetzungen erkennen (Russisch, Englisch)
@@ -73,6 +79,7 @@ jobs:
           if [ -f english.json ]; then git add english.json; fi
           if [ -f weather.json ]; then git add weather.json; fi
           if [ -f directory-links.json ]; then git add directory-links.json; fi
+          git add restaurants.json
           if ! git diff --cached --quiet; then
             git commit -m 'Aktualisierte Verler Quellen und Busabfahrten'
             git pull --rebase origin main
