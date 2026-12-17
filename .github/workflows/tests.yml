@@ -1,0 +1,35 @@
+name: Tests
+# Prüft jeden Pull Request, bevor er nach main übernommen wird. Veröffentlicht nichts,
+# ändert keine Daten und hat nur Leserechte. Läuft nicht zeitgesteuert.
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: development/package-lock.json
+      - name: Abhängigkeiten installieren
+        run: npm --prefix development ci
+      - name: Unit-Tests
+        run: node --test development/*.test.mjs
+      - name: App bauen
+        run: npm --prefix development run build
+      - name: Browser installieren (Chromium und WebKit/Safari-Engine)
+        working-directory: development
+        run: npx playwright install --with-deps chromium webkit
+      - name: Browsertests auf Handy-, Tablet- und Desktopprofilen
+        env:
+          E2E_REQUIRE_WEBKIT: '1'
+        run: npm --prefix development run test:e2e

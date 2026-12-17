@@ -1,0 +1,252 @@
+// Browser acceptance tests for Verl kompakt (master prompt, section 23).
+// Runs the built app from the repository root under /verl-kompakt/ in real browser engines.
+//   npm --prefix development run test:e2e
+// Environment:
+//   E2E_BASE_URL      test a deployed site instead of the local build (e.g. the GitHub Pages URL)
+//   E2E_REQUIRE_WEBKIT=1  fail instead of skipping when WebKit (Safari engine) is not installed
+// These tests use emulated devices. They are no substitute for a check on a real iPhone or Android phone.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {chromium, webkit, devices} from 'playwright';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const TYPES = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8'};
+
+function serve() {
+  const server = http.createServer((req, res) => {
+    const url = new URL(req.url, 'http://localhost');
+    if (!url.pathname.startsWith('/verl-kompakt/')) { res.writeHead(404).end(); return; }
+    let rel = decodeURIComponent(url.pathname.slice('/verl-kompakt/'.length)) || 'index.html';
+    const file = path.resolve(root, rel);
+    if (!file.startsWith(root + path.sep) || rel.split('/').some(p => p.startsWith('.')) || rel.startsWith('development/')) { res.writeHead(404).end(); return; }
+    fs.readFile(file, (err, body) => {
+      if (err) { res.writeHead(404).end(); return; }
+      res.writeHead(200, {'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store'}).end(body);
+    });
+  });
+  return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+
+let server, base, browsers = {};
+const engines = [];
+test.before(async () => {
+  if (process.env.E2E_BASE_URL) base = process.env.E2E_BASE_URL.replace(/\/?$/, '/');
+  else { server = await serve(); base = `http://127.0.0.1:${server.address().port}/verl-kompakt/`; }
+  browsers.chromium = await chromium.launch();
+  engines.push('chromium');
+  try { browsers.webkit = await webkit.launch(); engines.push('webkit'); }
+  catch (e) { if (process.env.E2E_REQUIRE_WEBKIT === '1') throw e; console.log('# WebKit nicht installiert – Safari-Engine-Tests werden übersprungen'); }
+});
+test.after(async () => { for (const b of Object.values(browsers)) await b.close(); server?.close(); });
+
+// iPhone profiles run in WebKit when available (closest to Safari); Android/desktop in Chromium.
+const PROFILES = [
+  {name:'iPhone 13', device:devices['iPhone 13'], engine:'webkit'},
+  {name:'iPhone SE (klein)', device:devices['iPhone SE'], engine:'webkit'},
+  {name:'Android Pixel 7', device:devices['Pixel 7'], engine:'chromium'},
+  {name:'iPad hoch', device:devices['iPad (gen 7)'], engine:'webkit'},
+  {name:'iPad quer', device:devices['iPad (gen 7) landscape'], engine:'webkit'},
+  {name:'Desktop schmal', device:{viewport:{width:1024,height:768}}, engine:'chromium'},
+  {name:'Desktop breit', device:{viewport:{width:1440,height:900}}, engine:'chromium'},
+];
+
+async function open(profile, url = base, options = {}) {
+  const engine = browsers[profile.engine] ? profile.engine : 'chromium';
+  const {defaultBrowserType, ...device} = profile.device;
+  const context = await browsers[engine].newContext({...device, locale:'de-DE', timezoneId:'Europe/Berlin', acceptDownloads:true, ...options});
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  await page.goto(url, {waitUntil:'networkidle'});
+  return {context, page, errors, engine};
+}
+const mainText = page => page.evaluate(() => document.querySelector('main')?.innerText || '');
+// Mobile browsers widen the layout viewport (and zoom out) when content is too wide, so compare with the
+// device width rather than window.innerWidth.
+const overflowX = page => page.evaluate(vw => Math.max(document.documentElement.scrollWidth, window.innerWidth) - vw, page.viewportSize().width);
+const SECTIONS = ['Start','News','Termine','Familie','Service','Mehr'];
+const navButton = (page, label) => page.locator('nav.mobile-main-nav:visible, nav.main-nav:visible').first().getByRole('button', {name: label, exact: true});
+// Emulated mobile browsers resize the viewport while scrolling (collapsing address bar), which can make
+// clicks on the fixed bottom bar miss. Real taps hit where the user sees the button, so tap at the top.
+async function go(page, label) { await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(150); await navButton(page, label).click(); await page.waitForTimeout(350); }
+
+for (const profile of PROFILES) {
+  test(`${profile.name}: alle Hauptbereiche ohne Fehler und ohne seitlichen Überlauf`, async () => {
+    const {context, page, errors, engine} = await open(profile);
+    try {
+      for (const label of SECTIONS) {
+        await go(page, label);
+        assert.ok((await mainText(page)).trim().length > 80, `${label}: Inhalt fehlt (${engine})`);
+        assert.ok(await overflowX(page) <= 1, `${label}: seitlicher Überlauf (${engine})`);
+      }
+      assert.deepEqual(errors, [], `JavaScript-Fehler (${engine})`);
+    } finally { await context.close(); }
+  });
+}
+
+test('große Schrift: Startseite und Rubriken ohne Überlauf, Einstellung bleibt gespeichert', async () => {
+  const profile = PROFILES[1];
+  const {context, page} = await open(profile);
+  try {
+    await page.getByRole('button', {name: /Schrift/i}).first().click();
+    await page.waitForTimeout(300);
+    const large = () => page.evaluate(() => document.querySelector('.app')?.classList.contains('font-large'));
+    if (!(await large())) { await page.getByText(/groß/i).last().click(); await page.waitForTimeout(300); }
+    assert.ok(await large(), 'große Schrift nicht aktiv');
+    await page.reload({waitUntil:'networkidle'});
+    assert.ok(await large(), 'große Schrift nach Neuladen verloren');
+    for (const label of SECTIONS) {
+      await go(page, label);
+      assert.ok(await overflowX(page) <= 1, `${label}: seitlicher Überlauf bei großer Schrift`);
+    }
+    const tiles = await page.evaluate(() => [...document.querySelectorAll('.home-direct button')].filter(b => b.scrollWidth > b.clientWidth + 1).length);
+    assert.equal(tiles, 0, 'Startkacheln laufen über');
+  } finally { await context.close(); }
+});
+
+// Mandatory search cases from section 18 of the master prompt: term -> text that must be among the hits.
+const SEARCHES = [
+  ['dostehaus', 'Droste-Haus'], ['drsotehaus', 'Droste-Haus'], ['Droste Haus', 'Droste-Haus'],
+  ['ewims', 'Evim’s'], ['evims', 'Evim’s'], ['bibiliothek', 'Bibliothek Verl'], ['библиотека', 'Bibliothek Verl'],
+  ['Kompost', 'Gartenabfallannahme Marienstraße'], ['Grünschnitt', 'Gartenabfallannahme Marienstraße'],
+  ['Rasenschnitt', 'Gartenabfallannahme Marienstraße'], ['Marienstraße', 'Gartenabfallannahme Marienstraße'],
+  ['Laub', 'Gartenabfallannahme Marienstraße'], ['Abfallkalender', 'Abfallkalender'], ['Wertstoffhof', 'Wertstoffhof Verl'],
+  ['Apotheke', 'Apotheke'], ['Friseur', 'Friseur'], ['Räume mieten', 'Räume & Säle mieten'], ['Secondhand', 'Secondhand'],
+  ['FLY', /fly/i], ['SC Verl', 'Tabelle, Spielplan'], ['Hallenbad', 'Hallenbad & Freibad'], ['Freibad', 'Hallenbad & Freibad'],
+];
+async function search(page, term) {
+  const input = page.locator('#global-search-input');
+  await input.fill(term);
+  await input.press('Enter');
+  await page.waitForTimeout(400);
+  return page.evaluate(() => document.querySelector('.app-search-results')?.innerText || '');
+}
+
+test('Pflicht-Suchbegriffe finden den richtigen Treffer', async () => {
+  const {context, page} = await open(PROFILES[2]);
+  try {
+    const failed = [];
+    for (const [term, expected] of SEARCHES) {
+      await page.goto(base, {waitUntil:'networkidle'});
+      const hits = await search(page, term);
+      const ok = typeof expected === 'string' ? hits.includes(expected) : expected.test(hits);
+      if (!ok) failed.push(`${term} → ${hits.slice(0, 120).replace(/\s+/g, ' ')}`);
+    }
+    assert.deepEqual(failed, []);
+  } finally { await context.close(); }
+});
+
+test('Bereichsnamen stehen vor Einzeltreffern (Hallenbad, SC Verl)', async () => {
+  const {context, page} = await open(PROFILES[2]);
+  try {
+    for (const [term, first] of [['Hallenbad','Hallenbad & Freibad'],['SC Verl','SC Verl'],['Abfallkalender','Dein Abfallkalender']]) {
+      await page.goto(base, {waitUntil:'networkidle'});
+      await search(page, term);
+      const top = await page.locator('.app-search-results .app-search-grid > *').first().innerText();
+      assert.ok(top.includes(first), `${term}: erster Treffer ist „${top.replace(/\s+/g,' ')}“`);
+    }
+  } finally { await context.close(); }
+});
+
+test('„ewims“ öffnet die Karte von Evim’s und zeigt sie im sichtbaren Bereich', async () => {
+  const {context, page} = await open(PROFILES[0]);
+  try {
+    await search(page, 'ewims');
+    await page.locator('.app-search-results button').filter({hasText: 'Evim’s'}).first().click();
+    await page.waitForTimeout(1200);
+    const card = page.locator('[data-place]').filter({hasText: 'Evim’s'}).first();
+    assert.ok(await card.locator('details.opening-entry').evaluate(d => d.open), 'Karte nicht geöffnet');
+    const box = await card.boundingBox();
+    const height = page.viewportSize().height;
+    assert.ok(box && box.y >= 0 && box.y < height * 0.6, `Karte nicht im Blick (y=${box?.y})`);
+  } finally { await context.close(); }
+});
+
+test('keine Treffer: verständliche Meldung und Suche zurücksetzen', async () => {
+  const {context, page} = await open(PROFILES[2]);
+  try {
+    await search(page, 'xyzqqq');
+    assert.match(await mainText(page), /Keine passenden Inhalte gefunden/);
+    await page.getByRole('button', {name: 'Suche zurücksetzen'}).first().click();
+    assert.equal(await page.locator('#global-search-input').inputValue(), '');
+  } finally { await context.close(); }
+});
+
+test('Zurück-Funktion des Browsers führt zur vorherigen App-Ansicht', async () => {
+  const {context, page} = await open(PROFILES[2]);
+  try {
+    await go(page, 'News');
+    await go(page, 'Familie');
+    await page.goBack({waitUntil:'networkidle'});
+    await page.waitForTimeout(300);
+    assert.equal(await navButton(page, 'News').getAttribute('aria-current'), 'page');
+  } finally { await context.close(); }
+});
+
+test('Nach-oben-Knopf erscheint beim Scrollen und bringt nach oben', async () => {
+  const {context, page} = await open(PROFILES[2], base + '?bereich=news');
+  try {
+    await page.mouse.wheel(0, 2500);
+    await page.evaluate(() => window.scrollTo(0, 2500));
+    await page.waitForTimeout(300);
+    const button = page.locator('#scroll-to-top');
+    assert.ok(await button.isVisible(), 'Nach-oben-Knopf nicht sichtbar');
+    await button.click();
+    await page.waitForFunction(() => window.scrollY < 10, null, {timeout: 4000});
+  } finally { await context.close(); }
+});
+
+test('Russisch: Oberfläche übersetzt, Sprache bleibt nach Neuladen erhalten', async () => {
+  const {context, page} = await open(PROFILES[0]);
+  try {
+    await page.getByRole('button', {name: 'Русский'}).click();
+    await page.waitForFunction(() => !document.body.innerText.includes('Kein offizielles Angebot der Stadt Verl'), null, {timeout: 8000});
+    assert.equal(await page.evaluate(() => document.documentElement.lang), 'ru');
+    await page.reload({waitUntil:'networkidle'});
+    assert.equal(await page.evaluate(() => document.documentElement.lang), 'ru');
+    const nav = await page.locator('nav:visible').first().innerText();
+    assert.match(nav, /Главная/);
+    assert.match(nav, /Новости/);
+    await page.goto(base + '?bereich=events', {waitUntil:'networkidle'});
+    await page.waitForFunction(() => document.body.innerText.includes('каждый час'), null, {timeout: 8000});
+  } finally { await context.close(); }
+});
+
+test('Kalenderexport: ICS-Datei mit Termin, Zeitzone und Erinnerung', async () => {
+  const {context, page} = await open(PROFILES[2], base + '?bereich=events');
+  try {
+    // The last listed event lies furthest ahead, so a reminder one day before is still possible
+    // (for events later today the app correctly refuses reminders that would lie in the past).
+    await page.getByRole('button', {name: 'In Kalender eintragen'}).last().click();
+    const dialog = page.locator('dialog[open]');
+    await dialog.getByLabel('Wann möchtest du erinnert werden?').selectOption({label: 'An einem Tag vorher'});
+    const [download] = await Promise.all([
+      page.waitForEvent('download', {timeout: 8000}),
+      dialog.getByRole('button', {name: /Kalenderdatei/}).click(),
+    ]);
+    assert.match(download.suggestedFilename(), /\.ics$/);
+    const ics = fs.readFileSync(await download.path(), 'utf8');
+    assert.match(ics, /^BEGIN:VCALENDAR/m);
+    assert.match(ics, /^BEGIN:VEVENT/m);
+    assert.match(ics, /^DTSTART(;TZID=Europe\/Berlin|;VALUE=DATE)?:\d{8}/m);
+    assert.match(ics, /^BEGIN:VALARM/m);
+    assert.match(ics, /^TRIGGER;VALUE=DATE-TIME:\d{8}T\d{6}Z/m);
+    assert.match(ics, /^END:VCALENDAR/m);
+  } finally { await context.close(); }
+});
+
+test('Offline-Modus: Service Worker aktiv, zuletzt geladene App startet ohne Netz', async () => {
+  const {context, page} = await open(PROFILES[2]);
+  try {
+    await page.waitForFunction(async () => !!(await navigator.serviceWorker?.getRegistration())?.active, null, {timeout: 10000});
+    await page.reload({waitUntil:'networkidle'});
+    await context.setOffline(true);
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('nav:visible').first().waitFor({timeout: 8000});
+    assert.ok((await mainText(page)).length > 80, 'App startet offline nicht');
+  } finally { await context.close(); }
+});

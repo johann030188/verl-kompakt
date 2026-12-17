@@ -4,3 +4,7 @@
 @media(max-width:650px){.header-inner{gap:8px}.brand{min-width:0;gap:8px}.brand img{width:68px;height:74px;flex-shrink:0}.brand-title{min-width:0;padding-left:10px}.brand-title strong{font-size:20px;white-space:nowrap}.brand-title strong span{margin-left:4px}.brand-title small{font-size:9px;max-width:128px}.header-actions{flex-shrink:0}.header-actions .icon-button{min-width:33px;padding:6px}}
 
 @media(max-width:650px){.site-header .header-inner{gap:8px}.site-header .brand{min-width:0;gap:8px}.site-header .brand img{width:68px;height:74px;flex-shrink:0}.site-header .brand-title{min-width:0;padding-left:10px}.site-header .brand-title strong{font-size:20px;white-space:nowrap}.site-header .brand-title strong span{margin-left:4px}.site-header .brand-title small{font-size:9px;max-width:128px}.site-header .header-actions{flex-shrink:0}.site-header .header-actions .icon-button{min-width:33px;padding:6px}}
+/* Narrow phones (320–360 px): the two family tabs must not widen the page. */
+.family-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
+.family-switch button{min-width:0}
+@media(max-width:360px){.family-switch{grid-template-columns:1fr}}

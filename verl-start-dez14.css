@@ -23,3 +23,6 @@
   .app .home-news-title .text-button {font-size:.875rem}
   .app .home-local-headlines>* {font-size:.925rem}
 }
+
+/* Search hits jump to a place card: keep it clear of the sticky header. */
+.app .directory-place{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 92px)}
