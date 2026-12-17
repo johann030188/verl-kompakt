@@ -63,9 +63,45 @@ export function directoryHomepage(item){
  if(CONFIRMED_HOMEPAGE_HOSTS.has(domain))return url.origin+'/';
  return null;
 }
+// Everyday words people type for a whole branch ("Supermarkt", "Bäcker"), so entries are found without their
+// own aliases. Only generic words that are true for every entry of the group; nothing about single offers.
+export const CATEGORY_TERMS={
+ 'Lebensmittel':'Supermarkt Lebensmittelmarkt Discounter Einkaufen Getränke',
+ 'Bäckereien & Cafés':'Bäcker Bäckerei Brötchen Brot Kuchen Café Kaffee',
+ 'Fleischereien & Werksverkauf':'Metzger Metzgerei Fleischerei Fleisch Wurst',
+ 'Eisdielen':'Eis Eiscafé Eisdiele',
+ 'Drogerie & Gesundheit':'Drogerie Drogeriemarkt',
+ 'Apotheken':'Apotheke Medikamente Arzneimittel',
+ 'Hausarztpraxen':'Arzt Ärztin Hausarzt Hausärztin Allgemeinmedizin Arztpraxis',
+ 'Orthopädie':'Arzt Orthopäde Orthopädin',
+ 'Hautarztpraxen':'Arzt Hautarzt Hautärztin Dermatologie',
+ 'Augenärzte':'Arzt Augenarzt Augenärztin',
+ 'Kinderärzte':'Arzt Kinderarzt Kinderärztin Kinderheilkunde',
+ 'Frauenärzte':'Arzt Frauenarzt Frauenärztin Gynäkologie',
+ 'HNO':'Arzt HNO-Arzt Hals Nasen Ohren',
+ 'Neurologie & Psychotherapie':'Neurologe Neurologin Psychotherapeut Psychotherapeutin',
+ 'Zahnärzte & Kieferorthopädie':'Zahnarzt Zahnärztin Zahnarztpraxis Kieferorthopäde',
+ 'Physiotherapie':'Physiotherapeut Krankengymnastik Physio',
+ 'Optiker':'Optiker Brille Brillen Kontaktlinsen',
+ 'Hörakustik':'Hörgeräte Hörakustiker',
+ 'Bekleidung':'Kleidung Mode Bekleidung',
+ 'Elektro & Technik':'Elektronik Elektrogeräte Technik',
+ 'Möbel & Wohnen':'Möbel Einrichtung Wohnen',
+ 'Tier & Garten':'Tierbedarf Tierfutter Garten',
+ 'Buch & Schreibwaren':'Buchhandlung Bücher Schreibwaren',
+ 'Secondhand & Schnäppchen':'Second Hand gebraucht',
+ 'Friseure':'Friseur Frisör Haare Haarschnitt',
+ 'Banken':'Bank Konto Filiale',
+ 'Versicherungen':'Versicherung',
+ 'Rechtsanwälte & Notare':'Anwalt Rechtsanwalt Notar',
+ 'Post & Paket':'Post Paket Paketshop Briefmarken',
+ 'Tankstellen':'Tankstelle tanken',
+ 'Reisebüros':'Reisebüro',
+ 'Sport & Fitness':'Sport Fitness Fitnessstudio'
+};
 function contactDirectoryItem(x){
- const contact=contacts[x.id]||x.contact||null;
- return {...x,contact,homepageURL:directoryHomepage(x),callHref:contact?.phoneConfirmed===false?null:telephoneHref(contact?.phone)};
+ const contact=contacts[x.id]||x.contact||null,terms=CATEGORY_TERMS[x.category];
+ return {...x,aliases:[x.aliases,terms].filter(Boolean).join(' ')||x.aliases,contact,homepageURL:directoryHomepage(x),callHref:contact?.phoneConfirmed===false?null:telephoneHref(contact?.phone)};
 }
 export function openingDirectory(data={},restaurants={}){
  const entries=[...extras,...(data?.items||[]).map(x=>({...x,category:adaptCategory(x)})),...(restaurants?.items||[]).map(x=>({...x,category:'Restaurants'}))];

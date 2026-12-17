@@ -70,3 +70,16 @@ test('Marienstraße December addendum supersedes the older autumn opening list',
  assert.deepEqual(hoursForDate(item,'2026-12-25'),[]);
  assert.ok(searchApp('Gartenabfall Marienstraße',{openingHours:store['opening-hours']}).some(x=>x.id===item.id));
 });
+
+test('everyday branch words find directory entries without their own aliases', () => {
+  const places = openingDirectory(store['opening-hours'], store.restaurants);
+  const first = query => findDirectoryPlaces(places, {query})[0];
+  assert.equal(first('Supermarkt')?.category, 'Lebensmittel');
+  assert.equal(first('Bäcker')?.category, 'Bäckereien & Cafés');
+  assert.equal(first('Kinderarzt')?.category, 'Kinderärzte');
+  assert.equal(first('Tankstelle')?.category, 'Tankstellen');
+  assert.equal(first('Laub')?.title, 'Gartenabfallannahme Marienstraße');
+  // Category words add to the entry's own aliases instead of replacing them.
+  const lohmann = places.find(x => x.title === 'Reisebüro Lohmann');
+  assert.match(lohmann.aliases, /Urlaub/);
+});

@@ -192,6 +192,7 @@ test('keine Treffer: verständliche Meldung und Suche zurücksetzen', async () =
   try {
     await search(page, 'xyzqqq');
     assert.match(await mainText(page), /Keine passenden Inhalte gefunden/);
+    assert.equal(await page.locator('.city-no-results a[href="https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis.html"]').count(), 1, 'Hinweis auf das Branchenverzeichnis der Stadt fehlt');
     await page.getByRole('button', {name: 'Suche zurücksetzen'}).first().click();
     assert.equal(await page.locator('#global-search-input').inputValue(), '');
   } finally { await context.close(); }

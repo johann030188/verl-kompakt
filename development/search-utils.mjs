@@ -18,7 +18,8 @@ export function searchScore(query, text) {
  if(!q) return 1;
  if(!hay) return 0;
  if(q===hay) return 100;
- if(hay.includes(q)) return 80;
+ // A match at the start of a word ("Laub" in "Laub und Rasenschnitt") ranks above one inside a word ("Urlaub").
+ if(hay.includes(q)) return (' '+hay).includes(' '+q)?80:72;
  const words=hay.split(' '), compact=hay.replaceAll(' ',''), joined=q.replaceAll(' ','');
  if(joined.length>=3&&compact.includes(joined)) return 70;
  const wholeLimit=/\d/.test(joined)||joined.length<4?0:joined.length<8?1:2;
