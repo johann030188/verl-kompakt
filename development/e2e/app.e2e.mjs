@@ -658,6 +658,31 @@ test('Startseite kompakt: Hinweis, acht Schnellzugriffe, „Heute in Verl“ vor
   } finally { await context.close(); }
 });
 
+test('Handystart: Suche und vier Alltagsziele stehen vor dem Wetter und führen ans Ziel', async () => {
+  for (const profile of [PROFILES[0], PROFILES[1], PROFILES[2]]) {
+    const {context, page, errors} = await open(profile);
+    try {
+      const tiles = page.locator('.home-direct button');
+      const search = await page.locator('#global-search-input').boundingBox();
+      const weather = await page.locator('.local-now').boundingBox();
+      assert.equal(await tiles.count(), 8);
+      for (const [i, label, route] of [[0,'Abfall','waste'], [1,'Bus','mobility'], [2,'Termine heute','events'], [3,'Öffnungszeiten','openings']]) {
+        const tile = tiles.nth(i);
+        assert.equal((await tile.innerText()).replaceAll('\u00ad','').trim(), label);
+        const box = await tile.boundingBox();
+        assert.ok(search.y + search.height <= box.y, 'Suchfeld steht nicht vor den Schnellzugriffen');
+        assert.ok(box.y + box.height <= weather.y, 'Alltagsziel steht nicht vor dem Wetter');
+        assert.ok(box.height >= 44 && box.y + box.height <= page.viewportSize().height, 'Alltagsziel ist nicht ohne Scrollen bequem erreichbar');
+        await tile.click();
+        await page.waitForURL(url => url.searchParams.get('bereich') === route);
+        await page.goto(base, {waitUntil:'networkidle'});
+      }
+      assert.ok(await overflowX(page) <= 1);
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
+});
+
 test('Wetterkasten zeigt amtliche DWD-Warnungen für Verl und kennzeichnet einen unbestätigten Stand', async () => {
   const profile = PROFILES[1];
   const engine = browsers[profile.engine] ? profile.engine : 'chromium';

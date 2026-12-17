@@ -87,3 +87,57 @@
 .app .local-warning>summary{display:grid;grid-template-columns:auto 1fr;column-gap:.5rem;row-gap:.1rem;padding:.45rem 0}
 .app .local-warning>summary>svg{grid-row:1}
 .app .local-warning>summary>:not(svg){grid-column:2}
+
+/* Mobile home: search first, then four everyday destinations with full-width labels. */
+@media (max-width: 720px) {
+  .app main:has(.home-project-credit) > .city-search {margin:.45rem 0 0}
+  .app .home-direct.home-direct-eight {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:.4rem;
+  }
+  .app .home-direct.home-direct-eight button:nth-child(-n+4) {
+    grid-column:span 2;
+    flex-direction:row;
+    justify-content:flex-start;
+    gap:.5rem;
+    padding:.45rem .65rem;
+    text-align:start;
+    min-height:48px;
+    background:#e8f4ed;
+    border-color:#c5ded1;
+    color:#173e30;
+    font-weight:700;
+    font-size:clamp(.875rem,2.4vw,1rem);
+  }
+  .app .home-direct.home-direct-eight button:nth-child(n+5) {
+    min-height:48px;
+    padding:.35rem .15rem;
+    gap:.2rem;
+    overflow-wrap:anywhere;
+  }
+  .app .home-direct.home-direct-eight button:nth-child(-n+4) span {overflow-wrap:anywhere}
+  .app .home-direct.home-direct-eight button:nth-child(n+5) span {overflow-wrap:anywhere}
+  .app .home-direct.home-direct-eight button:hover {background:#dceee4}
+  .app .home-direct-eight + .local-now {margin-top:.65rem}
+  .app .home-direct-eight ~ .today-overview {margin-top:.65rem}
+}
+
+@media (max-width: 720px) {
+  .app.font-large .home-direct.home-direct-eight button:nth-child(n) {
+    grid-column:auto;
+    padding:.45rem .6rem;
+    font-size:.94rem;
+  }
+  .app.font-large .home-direct.home-direct-eight button span {overflow-wrap:anywhere}
+}
+@media (max-width: 359px) {
+  .app:not(.font-large) .home-direct.home-direct-eight button:nth-child(n+5) {
+    grid-column:span 2;
+    min-height:44px;
+    flex-direction:row;
+    justify-content:flex-start;
+    text-align:start;
+    gap:.45rem;
+    padding:.35rem .6rem;
+  }
+}
