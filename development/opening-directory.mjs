@@ -1,20 +1,83 @@
 import extras from './directory-extras.json' with {type:'json'};
+import contacts from './directory-contacts.json' with {type:'json'};
 import {searchScore} from './search-utils.mjs';
 import {citySearchTerm,matchesSearch} from './language.mjs';
 
-export const DIRECTORY_GROUPS=['Alle','Ämter','Bibliothek','Lebensmittel','Bäckereien & Cafés','Eisdielen','Restaurants','Bekleidung','Non-Food','Friseure','Banken','Versicherungen','Coworking','Drogerie & Gesundheit','Entsorgung'];
-const adaptCategory=x=>x.id==='modehaus-starp'?'Bekleidung':x.category==='Einkaufen'?(/rossmann|drogerie/i.test(x.title)?'Drogerie & Gesundheit':'Lebensmittel'):x.category;
+export const DIRECTORY_SECTIONS=[
+ {title:'Gesundheit',groups:['Hausarztpraxen','Orthopädie','Hautarztpraxen','Augenärzte','Kinderärzte','Frauenärzte','HNO','Neurologie & Psychotherapie','Zahnärzte & Kieferorthopädie','Apotheken','Optiker','Hörakustik','Drogerie & Gesundheit','Physiotherapie']},
+ {title:'Einkaufen & Genuss',groups:['Lebensmittel','Bäckereien & Cafés','Fleischereien & Werksverkauf','Eisdielen','Restaurants','Bekleidung','Elektro & Technik','Möbel & Wohnen','Tier & Garten','Secondhand & Schnäppchen','Buch & Schreibwaren','Non-Food']},
+ {title:'Dienstleistungen',groups:['Friseure','Banken','Versicherungen','Rechtsanwälte & Notare','Coworking','Post & Paket','Tankstellen','Rad & Mobilität','Reisebüros']},
+ {title:'Freizeit & Räume',groups:['Räume & Säle mieten','Sport & Fitness','Bildung & Beratung']},
+ {title:'Stadt & Service',groups:['Ämter','Bibliothek','Entsorgung']}
+];
+export const FOOD_GROUP='Essen & Trinken';
+export const FOOD_CATEGORIES=['Restaurants','Bäckereien & Cafés','Eisdielen','Fleischereien & Werksverkauf','Lebensmittel'];
+export const DIRECTORY_GROUPS=['Alle',FOOD_GROUP,...DIRECTORY_SECTIONS.flatMap(x=>x.groups)];
+const adaptCategory=x=>x.id==='proarbeit-secondhand-verl'?'Secondhand & Schnäppchen':x.id==='besprechungsraeume-bibliothek-verl'?'Räume & Säle mieten':/apothek/i.test(x.title)?'Apotheken':x.id==='modehaus-starp'?'Bekleidung':x.category==='Einkaufen'?(/rossmann|drogerie/i.test(x.title)?'Drogerie & Gesundheit':'Lebensmittel'):x.category;
+export function safeDirectoryURL(value){
+ try{const u=new URL(String(value));return u.protocol==='https:'&&!u.username&&!u.password?u.href:null}catch{return null}
+}
+export function telephoneHref(value){
+ const formatted=String(value||'').trim();
+ if(!/^\+?[0-9][0-9 ()/–-]{4,23}$/.test(formatted))return null;
+ const n=formatted.replace(/[^+0-9]/g,'');
+ return /^\+?\d{5,17}$/.test(n)?'tel:'+n:null
+}
+export function directoryMailOptions(value){
+ const address=String(value||'').trim();
+ if(!/^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$/i.test(address))return null;
+ const to=encodeURIComponent(address);
+ return {address,app:'mailto:'+to.replace(/%40/i,'@'),gmail:'https://mail.google.com/mail/?view=cm&fs=1&to='+to,outlook:'https://outlook.live.com/mail/0/deeplink/compose?to='+to};
+}
+// A provider's homepage is separate from the exact URL documenting hours, contact or availability.
+const CONFIRMED_HOMEPAGE_HOSTS=new Set([
+ 'backhaus-liening.de','buergerverein-bornholte.de','dermar.de','dreiaugenaerzte.de',
+ 'gelateria-laluna.de','hoerakustik-vollbach.de','moebel-beckhoff.de','wunnerswat.de',
+ 'www.aldi-nord.de','www.arztpraxis-schlewing.de','www.baeckerei-buesch.de','www.beckhoff-td.de',
+ 'www.co-medic.de','www.combi.de','www.cv-recht.de','www.dorfgemeinschaftsen.de',
+ 'www.elektro-beckhoff.de','www.fuerst-wenzel-apotheke.de','www.goeken-backen.de','www.haarteam.de',
+ 'www.haus-ohlmeyer.de','www.kleinemas.de','www.kleinemas-moden.de','www.lidl.de',
+ 'www.proarbeit.info','www.sb-luening.de','www.schroeder-doc.de','www.schuelerhilfe.de',
+ 'www.schumachers-backstube.de','www.starp.org','www.volksbank-dr.de','www.volksbankinostwestfalen.de',
+ 'www.xn--praxis-kleinerschkamp-mic.de','zahn-zentrum-verl.de','www.torten-pralinen-verl.de',
+ 'www.deutsches-haus-verl.de'
+]);
+const HOMEPAGES={
+ 'rathaus-verl':'https://www.verl.de/','buergerservice-verl':'https://www.verl.de/','standesamt-verl':'https://www.verl.de/',
+ 'bibliothek-verl':'https://www.bibliothek.verl.de/','besprechungsraeume-bibliothek-verl':'https://www.bibliothek.verl.de/',
+ 'inbalance-verl':'https://genesis-fitness.de/','rossmann-verl-westfalenweg':'https://www.rossmann.de/de/',
+ 'q1-bornholte':'https://www.q1.eu/de','avia-kaunitz':'https://www.avia.de/privatkunden',
+ 'pizzeria-bellini-verl':null,'wittkemper-verl':null,'dhl-verl-finder':null,'dhl-verl-combi':null
+};
+const OFFICIAL_PROVIDER_LANDING=new Set(['agentur.lvm.de','agentur.barmeniagothaer.de','pwa.prooptik.de','filialen.gerland.de','www.edeka.de','find.shell.com']);
+export function directoryHomepage(item){
+ if(!item||!item.id)return null;
+ if(Object.hasOwn(HOMEPAGES,item.id))return HOMEPAGES[item.id];
+ const exact=safeDirectoryURL(item.sourceURL);
+ if(!exact)return null;
+ const url=new URL(exact);
+ const domain=url.hostname;
+ if(OFFICIAL_PROVIDER_LANDING.has(domain))return exact; // Agency/branch landing rather than generic provider search.
+ if(/^www\.verl\.de$|sportclub-verl\.de$|oeffnungszeitenbuch\.de$|sparkasse\.de$/.test(domain))return null;
+ if(url.pathname==='/'&&!url.search&&!url.hash)return exact; // The already-sourced provider address is its own homepage.
+ if(CONFIRMED_HOMEPAGE_HOSTS.has(domain))return url.origin+'/';
+ return null;
+}
+function contactDirectoryItem(x){
+ const contact=contacts[x.id]||x.contact||null;
+ return {...x,contact,homepageURL:directoryHomepage(x),callHref:contact?.phoneConfirmed===false?null:telephoneHref(contact?.phone)};
+}
 export function openingDirectory(data={},restaurants={}){
  const entries=[...extras,...(data?.items||[]).map(x=>({...x,category:adaptCategory(x)})),...(restaurants?.items||[]).map(x=>({...x,category:'Restaurants'}))];
- return [...new Map(entries.filter(x=>x.title&&x.id&&/^https:\/\//.test(x.sourceURL||'')).map(x=>[x.id,x])).values()];
+ return [...new Map(entries.filter(x=>x.title&&x.id&&safeDirectoryURL(x.sourceURL)).map(x=>[x.id,contactDirectoryItem(x)])).values()];
 }
 export function findDirectoryPlaces(items,{group='Alle',query=''}={}){
  const raw=String(query||'').trim();
  const term=directoryTerm(raw);
- const selected=items.filter(x=>group==='Alle'||x.category===group);
- if(!raw)return selected.sort((a,b)=>DIRECTORY_GROUPS.indexOf(a.category)-DIRECTORY_GROUPS.indexOf(b.category)||a.title.localeCompare(b.title,'de'));
+ const selected=items.filter(x=>group==='Alle'||x.category===group||(group==='Coworking'&&x.id==='besprechungsraeume-bibliothek-verl')||(group===FOOD_GROUP&&FOOD_CATEGORIES.includes(x.category)));
+ if(!raw){const order=group===FOOD_GROUP?FOOD_CATEGORIES:DIRECTORY_GROUPS;return selected.sort((a,b)=>order.indexOf(a.category)-order.indexOf(b.category)||a.title.localeCompare(b.title,'de'));}
  return selected.map(x=>({x,score:searchScore(term,x.title||'')*3+searchScore(term,[x.title,x.address,x.category,x.aliases,x.cuisine].filter(Boolean).join(' '))+(matchesSearch(raw,[x.title,x.address,x.category,x.aliases].filter(Boolean).join(' '))?10:0)})).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).map(r=>r.x);
 }
 
-const RU_GROUP_SEARCH={банки:'Banken',банк:'Banken',страхование:'Versicherungen',парикмахерские:'Friseure',парикмахерская:'Friseure',коворкинг:'Coworking',одежда:'Bekleidung',мороженое:'Eisdielen',пекарни:'Bäckereien',пекарня:'Bäckerei',шумахер:'Schumacher'};
+const RU_GROUP_SEARCH={еда:'Essen & Trinken',банки:'Banken',банк:'Banken',страхование:'Versicherungen',парикмахерские:'Friseure',парикмахерская:'Friseure',коворкинг:'Coworking',одежда:'Bekleidung',мороженое:'Eisdielen',пекарни:'Bäckereien',пекарня:'Bäckerei',шумахер:'Schumacher'};
 export const directoryTerm=value=>RU_GROUP_SEARCH[String(value||'').trim().toLowerCase()]||citySearchTerm(value);

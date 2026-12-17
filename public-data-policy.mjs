@@ -38,6 +38,8 @@ export function publicPoliceRows(input=[],now=Date.now()){
   if(u.origin!==POLICE_ORIGIN||!SAFE_POLICE_PATH.test(u.pathname)||!validDate(a.publishedAt)||Date.parse(a.publishedAt)<min)continue;
   const title=policeTopic(a.title)||(['Verkehrsmeldung aus Verl','Verkehrsprävention in Verl'].includes(a.title)?a.title:null);if(!title)continue;
   const id='police-'+u.pathname.split('/').at(-1);
+  // The press office posted identical Chromstraße notices under two IDs.
+  if(id==='police-6396420')continue;
   items.set(id,{id,title,source:'Polizei Gütersloh / Presseportal',sourceURL:u.origin+u.pathname,publishedAt:a.publishedAt,checkedAt:a.checkedAt,place:'Verl',kind:'source-note',paragraphs:[]});
  }
  return [...items.values()].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,20);

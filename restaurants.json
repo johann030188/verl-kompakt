@@ -365,11 +365,36 @@
       "week": [
         [],
         null,
-        null,
-        null,
-        null,
-        null,
-        null
+        [
+          [
+            "17:00",
+            null
+          ]
+        ],
+        [
+          [
+            "17:00",
+            null
+          ]
+        ],
+        [
+          [
+            "17:00",
+            null
+          ]
+        ],
+        [
+          [
+            "17:00",
+            null
+          ]
+        ],
+        [
+          [
+            "17:00",
+            null
+          ]
+        ]
       ],
       "delivery": {
         "available": null,
@@ -387,13 +412,76 @@
         "checkedAt": "2026-12-02T06:10:34.000Z"
       },
       "notes": [
+        "Weihnachtsferien im Restaurant: 23. Dezember 2026 bis einschließlich 3. Januar 2027.",
         "Die Startseite nennt Restaurantbetrieb von Mittwoch bis Sonntag ab 17:00 Uhr sowie Montag und Dienstag als Ruhetage. Eine Schlusszeit ist nicht angegeben.",
         "Auf der Speisekartenseite steht zusätzlich eine abweichende Angabe ab Dienstag. Den Dienstagsbetrieb deshalb vor dem Besuch direkt prüfen.",
         "Reservierungsanfragen sind erst nach Bestätigung verbindlich. Für denselben Tag bittet das Restaurant um telefonische Reservierung.",
         "Die Adventskarte gilt laut Restaurant vom 27. November bis 19. Dezember 2026. Eine ganze Gans wird ab vier Personen auf Vorbestellung für 42,50 € pro Person angeboten."
       ],
-      "checkedAt": "2026-12-02T06:10:34.000Z",
-      "status": "ok"
+      "checkedAt": "2026-12-08T14:21:15.000Z",
+      "status": "ok",
+      "specialHours": [
+        {
+          "date": "2026-12-23",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-24",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-25",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-26",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-27",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-28",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-29",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-30",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-31",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-01",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-02",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-03",
+          "ranges": [],
+          "reason": "published-closure"
+        }
+      ]
     },
     {
       "id": "kochwerk-verl",
@@ -405,13 +493,38 @@
       "menuURL": "https://kochwerk-verl.de/wp-content/uploads/2026/12/SPEISEKARTE-DEZEMBER-26.pdf",
       "bookingURL": "https://kochwerk-verl.de/",
       "week": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        [],
+        [
+          [
+            "18:00",
+            null
+          ]
+        ],
+        [
+          [
+            "18:00",
+            null
+          ]
+        ],
+        [
+          [
+            "18:00",
+            null
+          ]
+        ],
+        [
+          [
+            "18:00",
+            null
+          ]
+        ],
+        [
+          [
+            "18:00",
+            null
+          ]
+        ],
+        []
       ],
       "delivery": {
         "available": null,
@@ -446,12 +559,32 @@
       "sourceURL": "https://fordkort.de/",
       "menuURL": "https://fordkort.de/#speisen",
       "week": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
+        [],
+        [],
+        [
+          [
+            "17:00",
+            null
+          ]
+        ],
+        [
+          [
+            "17:00",
+            null
+          ]
+        ],
+        [
+          [
+            "17:00",
+            null
+          ]
+        ],
+        [
+          [
+            "17:00",
+            null
+          ]
+        ],
         []
       ],
       "delivery": {
@@ -475,7 +608,7 @@
         "Die Website zeigt eine Auswahl saisonaler Gerichte. Eine vollständige Tageskarte mit verbindlichen Preisen ist dort nicht ausgewiesen.",
         "Reservierungen werden laut Website ausschließlich telefonisch angenommen."
       ],
-      "checkedAt": "2026-12-02T06:10:34.000Z",
+      "checkedAt": "2026-12-08T14:21:15.000Z",
       "status": "ok"
     }
   ],

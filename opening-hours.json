@@ -56,9 +56,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-04T08:45:11.187Z",
+      "checkedAt": "2026-12-08T21:14:50.057Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:11.187Z"
+      "attemptedAt": "2026-12-08T21:14:50.057Z"
     },
     {
       "id": "schumacher-cafe-kaunitz",
@@ -116,9 +116,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-04T08:45:11.201Z",
+      "checkedAt": "2026-12-08T21:14:50.069Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:11.201Z"
+      "attemptedAt": "2026-12-08T21:14:50.069Z"
     },
     {
       "id": "schumacher-backerei-am-netto",
@@ -176,9 +176,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-04T08:45:11.175Z",
+      "checkedAt": "2026-12-08T21:14:50.049Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:11.175Z"
+      "attemptedAt": "2026-12-08T21:14:50.049Z"
     },
     {
       "id": "schumacher-backerei-gutersloher-strasse",
@@ -231,9 +231,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-04T08:45:11.195Z",
+      "checkedAt": "2026-12-08T21:14:50.073Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:11.195Z"
+      "attemptedAt": "2026-12-08T21:14:50.073Z"
     },
     {
       "id": "rathaus-verl",
@@ -294,9 +294,9 @@
       ],
       "specialHours": [],
       "notes": [],
-      "checkedAt": "2026-12-04T08:45:11.970Z",
+      "checkedAt": "2026-12-08T21:14:54.718Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:11.970Z"
+      "attemptedAt": "2026-12-08T21:14:54.718Z"
     },
     {
       "id": "buergerservice-verl",
@@ -364,9 +364,9 @@
       "notes": [
         "Außerhalb der veröffentlichten Zeiten sind laut Stadt Terminvereinbarungen möglich."
       ],
-      "checkedAt": "2026-12-04T08:45:11.976Z",
+      "checkedAt": "2026-12-08T21:14:54.741Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:11.976Z"
+      "attemptedAt": "2026-12-08T21:14:54.741Z"
     },
     {
       "id": "standesamt-verl",
@@ -397,9 +397,9 @@
       "notes": [
         "Montag, Dienstag, Mittwoch und Freitag nennt die Stadt nur telefonische Erreichbarkeit. Die Anzeige zeigt den Besuch vor Ort."
       ],
-      "checkedAt": "2026-12-04T08:45:11.986Z",
+      "checkedAt": "2026-12-08T21:14:54.746Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:11.986Z"
+      "attemptedAt": "2026-12-08T21:14:54.746Z"
     },
     {
       "id": "edeka-luening-suerenheide",
@@ -496,9 +496,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-04T08:45:12.263Z",
+      "checkedAt": "2026-12-08T21:14:51.561Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:12.263Z"
+      "attemptedAt": "2026-12-08T21:14:51.561Z"
     },
     {
       "id": "proarbeit-secondhand-verl",
@@ -546,8 +546,9 @@
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
       "checkedAt": "2026-12-04T08:45:11.767Z",
-      "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:11.767Z"
+      "status": "error",
+      "attemptedAt": "2026-12-08T21:14:57.208Z",
+      "error": "Zeiten bei Pro Arbeit nicht eindeutig gefunden"
     },
     {
       "id": "brotstube-verl",
@@ -641,8 +642,9 @@
         "Die Zeiten gelten für das Ladengeschäft, nicht für den Verkaufsautomaten."
       ],
       "checkedAt": "2026-12-04T08:45:15.048Z",
-      "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:15.048Z"
+      "status": "error",
+      "attemptedAt": "2026-12-08T21:15:04.696Z",
+      "error": "The operation was aborted due to timeout"
     },
     {
       "id": "baeren-apotheke-verl",
@@ -694,9 +696,9 @@
       "notes": [
         "Reguläre Öffnungszeiten; Apotheken-Notdienst separat prüfen."
       ],
-      "checkedAt": "2026-12-04T08:45:12.872Z",
+      "checkedAt": "2026-12-08T21:15:00.409Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:12.872Z"
+      "attemptedAt": "2026-12-08T21:15:00.409Z"
     },
     {
       "id": "fuerst-wenzel-apotheke",
@@ -759,9 +761,9 @@
       "notes": [
         "Reguläre Öffnungszeiten; Apotheken-Notdienst separat prüfen."
       ],
-      "checkedAt": "2026-12-04T08:45:12.446Z",
+      "checkedAt": "2026-12-08T21:14:56.186Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:12.446Z"
+      "attemptedAt": "2026-12-08T21:14:56.186Z"
     },
     {
       "id": "wittkemper-verl",
@@ -833,9 +835,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-04T08:45:13.289Z",
+      "checkedAt": "2026-12-08T21:14:58.041Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:13.289Z"
+      "attemptedAt": "2026-12-08T21:14:58.041Z"
     },
     {
       "id": "modehaus-starp",
@@ -883,8 +885,9 @@
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
       "checkedAt": "2026-12-04T08:45:13.739Z",
-      "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:13.739Z"
+      "status": "error",
+      "attemptedAt": "2026-12-08T21:15:04.698Z",
+      "error": "The operation was aborted due to timeout"
     },
     {
       "id": "aldi-verl-westfalenweg",
@@ -969,8 +972,9 @@
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
       "checkedAt": "2026-12-04T08:45:12.039Z",
-      "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:12.039Z"
+      "status": "error",
+      "attemptedAt": "2026-12-08T21:15:04.698Z",
+      "error": "The operation was aborted due to timeout"
     },
     {
       "id": "lidl-verl-westring",
@@ -1023,8 +1027,8 @@
       ],
       "checkedAt": "2026-11-30T10:06:34.055Z",
       "status": "error",
-      "attemptedAt": "2026-12-04T08:45:12.543Z",
-      "error": "fetch failed"
+      "attemptedAt": "2026-12-08T21:15:04.698Z",
+      "error": "The operation was aborted due to timeout"
     },
     {
       "id": "sb-luening-verl",
@@ -1075,9 +1079,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-04T08:45:12.436Z",
+      "checkedAt": "2026-12-08T21:14:53.326Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:12.436Z"
+      "attemptedAt": "2026-12-08T21:14:53.326Z"
     },
     {
       "id": "rossmann-verl-westfalenweg",
@@ -1130,7 +1134,7 @@
       ],
       "specialHours": [
         {
-          "date": "2026-12-05",
+          "date": "2026-12-12",
           "ranges": [
             [
               "08:00",
@@ -1142,9 +1146,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-04T08:45:12.829Z",
+      "checkedAt": "2026-12-08T21:15:01.446Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:12.829Z"
+      "attemptedAt": "2026-12-08T21:15:01.446Z"
     },
     {
       "id": "edeka-niederschulte-verl",
@@ -1240,9 +1244,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-04T08:45:12.661Z",
+      "checkedAt": "2026-12-08T21:14:51.212Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:12.661Z"
+      "attemptedAt": "2026-12-08T21:14:51.212Z"
     },
     {
       "id": "wertstoffhof-verl",
@@ -1268,14 +1272,15 @@
       "notes": [
         "Für Abfälle aus Verler Privathaushalten. Gültigen Personalausweis mitbringen. An gesetzlichen Feiertagen geschlossen. Annahmearten und mögliche Gebühren bitte im Original prüfen."
       ],
-      "checkedAt": "2026-12-04T08:45:13.585Z",
+      "checkedAt": "2026-12-08T21:14:54.351Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:13.585Z"
+      "attemptedAt": "2026-12-08T21:14:54.351Z"
     },
     {
       "id": "gartenabfallannahme-marienstrasse",
       "title": "Gartenabfallannahme Marienstraße",
       "address": "Marienstraße, Kaunitz",
+      "aliases": "Kompost Kompostabgabe Grünabfall Grünschnitt Rasenschnitt",
       "category": "Entsorgung",
       "sourceURL": "https://www.verl.de/service/abfallentsorgung/gartenabfaelle.html",
       "week": [
@@ -1310,9 +1315,9 @@
       "notes": [
         "Annahme für Verler Bürgerinnen und Bürger; gültigen Personalausweis mitbringen. Andere Gartenabfälle sind nicht pauschal kostenlos."
       ],
-      "checkedAt": "2026-12-04T08:45:13.573Z",
+      "checkedAt": "2026-12-08T21:14:54.546Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:13.573Z",
+      "attemptedAt": "2026-12-08T21:14:54.546Z",
       "extraSources": [
         {
           "kind": "specialHours",
@@ -1337,8 +1342,9 @@
             "Laub kann bis einschließlich 18. Dezember 2026 kostenlos abgegeben werden. Das ist der letzte Öffnungstag des Jahres."
           ],
           "checkedAt": "2026-12-04T08:45:13.930Z",
-          "status": "ok",
-          "attemptedAt": "2026-12-04T08:45:13.930Z"
+          "status": "error",
+          "attemptedAt": "2026-12-08T21:14:54.957Z",
+          "error": "Quelle antwortet mit HTTP 404"
         },
         {
           "kind": "access",
@@ -1346,9 +1352,9 @@
           "notes": [
             "Während der Marienstraßenarbeiten bleibt die Gartenabfallannahme laut Stadt zu den Öffnungszeiten über die gewohnten An- und Abfahrtswege erreichbar. Die Vollsperrung wird dafür jeweils aufgehoben."
           ],
-          "checkedAt": "2026-12-04T08:45:14.117Z",
+          "checkedAt": "2026-12-08T21:14:55.702Z",
           "status": "ok",
-          "attemptedAt": "2026-12-04T08:45:14.117Z"
+          "attemptedAt": "2026-12-08T21:14:55.702Z"
         }
       ]
     },
@@ -1376,9 +1382,9 @@
         "Mit eigenem Zugang täglich rund um die Uhr. Das sind keine öffentlichen Besuchszeiten.",
         "Sprechzeiten: Mo–Fr 08:00–18:00 Uhr. Für Besuche und Probearbeit vorher beim Anbieter nachfragen."
       ],
-      "checkedAt": "2026-12-04T08:45:14.035Z",
+      "checkedAt": "2026-12-08T21:15:02.853Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:14.035Z"
+      "attemptedAt": "2026-12-08T21:15:02.853Z"
     },
     {
       "id": "coworking-verl-paderborner",
@@ -1404,9 +1410,9 @@
         "Mit eigenem Zugang täglich rund um die Uhr. Das sind keine öffentlichen Besuchszeiten.",
         "Sprechzeiten: Mo–Fr 08:00–18:00 Uhr. Für Besuche und Probearbeit vorher beim Anbieter nachfragen."
       ],
-      "checkedAt": "2026-12-04T08:45:14.040Z",
+      "checkedAt": "2026-12-08T21:15:02.860Z",
       "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:14.040Z"
+      "attemptedAt": "2026-12-08T21:15:02.860Z"
     },
     {
       "id": "besprechungsraeume-bibliothek-verl",
@@ -1435,8 +1441,9 @@
         "Freie Termine und abweichende Zeiten stehen im offiziellen Buchungskalender."
       ],
       "checkedAt": "2026-12-04T08:45:13.899Z",
-      "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:13.899Z"
+      "status": "error",
+      "attemptedAt": "2026-12-08T21:15:04.701Z",
+      "error": "The operation was aborted due to timeout"
     },
     {
       "id": "bibliothek-verl",
@@ -1592,8 +1599,8 @@
         "Open Library: Zugang ohne Personal nur mit freigeschaltetem Open-Library-Ausweis für Erwachsene. Die Zustimmung zu den Nutzungsbedingungen ist erforderlich."
       ],
       "checkedAt": "2026-12-04T08:45:13.969Z",
-      "status": "ok",
-      "attemptedAt": "2026-12-04T08:45:13.969Z",
+      "status": "error",
+      "attemptedAt": "2026-12-08T21:15:04.702Z",
       "extraSources": [
         {
           "kind": "openLibrarySpecialHours",
@@ -1866,9 +1873,10 @@
             ]
           ]
         }
-      ]
+      ],
+      "error": "The operation was aborted due to timeout"
     }
   ],
-  "checkedAt": "2026-12-04T08:45:15.048Z",
-  "attemptedAt": "2026-12-04T08:45:15.054Z"
+  "checkedAt": "2026-12-08T21:15:02.860Z",
+  "attemptedAt": "2026-12-08T21:15:04.714Z"
 }

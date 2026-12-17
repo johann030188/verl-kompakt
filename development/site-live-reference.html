@@ -1,0 +1,56 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#16494a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Verl kompakt"><title>Verl kompakt | Unabhängige Lokalübersicht</title><meta name="description" content="Nachrichten, Veranstaltungen, SC Verl, Abfallkalender und Stadtgeschichte. Privates Informationsangebot für Verl."><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png"><link rel="icon" href="/kompakt-logo.svg"><meta name="referrer" content="no-referrer">
+<style>
+  #scroll-to-top[hidden] { display: none; }
+  #scroll-to-top {
+    position: fixed;
+    z-index: 24;
+    right: calc(25px + env(safe-area-inset-right, 0px));
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #25382e;
+    color: #fff;
+    box-shadow: 0 3px 12px #17271f40;
+    cursor: pointer;
+  }
+  #scroll-to-top:focus-visible { outline: 3px solid #25382e; outline-offset: 2px; }
+  @media (hover: hover) { #scroll-to-top:hover { background: #395444; } }
+  @media (max-width: 760px) {
+    #scroll-to-top { right: calc(17px + env(safe-area-inset-right, 0px)); bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  }
+</style>
+  <script type="module" crossorigin src="/index-85e121c5495b.js"></script>
+  <link rel="stylesheet" crossorigin href="/index-DVlzmODi.css">
+  <link rel="stylesheet" href="/verl-start-dez14.css">
+  <link rel="stylesheet" href="/safari-anmerkungen-v1.css">
+  <script defer src="/safari-anmerkungen-v1.js"></script>
+</head><body><div id="root"></div>
+<button type="button" id="scroll-to-top" aria-label="Nach oben scrollen" title="Nach oben" hidden>
+  <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+</button>
+<script>
+  (() => {
+    const button = document.getElementById('scroll-to-top');
+    const syncVisibility = () => { button.hidden = window.scrollY < 260; };
+    const syncLanguage = () => {
+      const russian = document.documentElement.lang === 'ru';
+      button.setAttribute('aria-label', russian ? 'Прокрутить вверх' : 'Nach oben scrollen');
+      button.title = russian ? 'Наверх' : 'Nach oben';
+    };
+    window.addEventListener('scroll', syncVisibility, { passive: true });
+    window.addEventListener('pageshow', syncVisibility);
+    new MutationObserver(syncLanguage).observe(document.documentElement, { attributeFilter: ['lang'] });
+    syncVisibility();
+    syncLanguage();
+    button.addEventListener('click', () => {
+      document.querySelector('.site-header .brand')?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+  })();
+</script>
+</body></html>

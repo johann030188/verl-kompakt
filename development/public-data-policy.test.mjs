@@ -23,3 +23,8 @@ test('Release data omits full directories, history photos, and unlicensed news i
  const rows=JSON.parse(fs.readFileSync(new URL('../articles.json',import.meta.url)));
  assert.deepEqual(publicArticles(rows),rows);
 });
+
+test('identical repost of the Chromstraße release is filtered without merging unrelated generic titles',()=>{
+ const make=(id)=>({title:'Einbruch in Verl',sourceURL:'https://www.presseportal.de/blaulicht/pm/23127/'+id,publishedAt:'2026-11-23'});
+ assert.deepEqual(publicPoliceRows([make(6396420),make(6396422),make(6397000)],Date.parse('2026-12-04')).map(x=>x.id),['police-6396422','police-6397000']);
+});
