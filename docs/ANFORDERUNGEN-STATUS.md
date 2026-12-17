@@ -9,7 +9,7 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 
 | Punkt | Status | Befund / nächster Schritt |
 |---|---|---|
-| Stündlicher serverseitiger Abruf (Abschnitt 21) | 🔧 | Workflow `.github/workflows/pages.yml` (Zeitplan `20 * * * *`) läuft manuell und nach Änderungen zuverlässig (Daten gespeichert, Seite veröffentlicht). GitHub startet seinen Zeitplan aber seit dem 04.12.2026 nicht mehr, auch nicht nach Aus- und Einschalten am 17.12. (06:20–11:20 UTC kein Zeitplan-Lauf). Der Workflow `zeitgeber.yml` (PR #5) soll den Abruf stündlich anstoßen. GitHub hat bis 17.12., 14 Uhr UTC aber auch dessen Zeitplan nicht ausgeführt. Bis das gelöst ist, wird der Abruf manuell gestartet. **Betreiber:** In GitHub unter „Actions“ beide Workflows einmal deaktivieren und wieder aktivieren (siehe Pull Request). |
+| Stündlicher serverseitiger Abruf (Abschnitt 21) | ✅ / 🔧 | Workflow `.github/workflows/pages.yml` (Zeitplan `20 * * * *`). Vom 04.12. bis 17.12. startete GitHub den Zeitplan nicht; der Abruf lief in dieser Zeit nur manuell oder nach Änderungen. Am 17.12. um 17:13 UTC kam der erste zeitgesteuerte Lauf seit dem 04.12. (erfolgreich). Ob die Läufe stündlich weiterkommen, wird beobachtet. Als Rückfallebene stößt `zeitgeber.yml` (PR #5) den Abruf an, wenn 40 Minuten lang kein Lauf begonnen hat. Die App zeigt immer den Zeitpunkt des letzten erfolgreichen Abrufs. |
 | GitHub Pages `johann030188.github.io/verl-kompakt/` | ✅ | Seit dem 17.12. wieder erreichbar. Zweimal meldete GitHub das hochgeladene Seitenpaket direkt danach als „nicht gefunden“; seit dem 17.12. läuft das Veröffentlichen deshalb als eigener Schritt mit automatischem zweitem Versuch. |
 | Abruf-Skripte | ✅ | Am 16.12.2026 lokal geprüft: alle 15 Quellen in `refresh-data.mjs` „ok“, Busabfahrten „ok“, echter Open-Meteo-Wert. Fehler einzelner Quellen blockieren die übrigen nicht. |
 | Nachladen in der offenen App | ✅ | News, Termine und Busabfahrten laden stündlich nach (vorher drei Stunden). |
@@ -52,5 +52,5 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 3. ✅ Browsertests (Pflicht-Suchbegriffe, Navigation, große Schrift, WebKit) und schnelleres Laden (PR #3, #4).
 4. ✅ Englisch (mit maschineller Inhaltsübersetzung), Türkisch und Arabisch (Vorschau, nur Oberfläche, Arabisch von rechts nach links). Aramäisch zurückgestellt, bis eine muttersprachliche Prüfung möglich ist (PR #6).
 5. ✅ Stündlicher Nachrichtenabruf aus offiziellen Quellen, News-Zeitraumfilter, Branchen-Suchwörter, tägliche Linkprüfung des Verzeichnisses, Quellenregister (PR #7). Erster Lauf am 17.12.: 3 neue Meldungen übernommen, 89 von 91 Quellenseiten erreichbar.
-5b. 🔧 Baustellen und Sperrungen automatisch aus der städtischen Baustellenübersicht (dieser PR).
+5b. ✅ Baustellen und Sperrungen automatisch aus der städtischen Baustellenübersicht (PR #8). Live seit 17.12.: Wachtelweg, Marienstraße, Haferkamp und Linie 73.
 6. Feedback-Kanal nach Freigabe von Impressum und Datenschutz.
