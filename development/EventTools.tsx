@@ -1,7 +1,7 @@
 import {excludedService} from './city-search.mjs';
 import React,{useEffect,useId,useRef,useState} from 'react';
 import {Bookmark,CalendarPlus,Info,ArrowUpRight,X} from 'lucide-react';
-import {appLocale} from './language.mjs';
+import {appLocale,countText} from './language.mjs';
 import {canonicalEvent,eventKey,eventPriceFor,calculateEventTotal,eventICS,defaultReminder,eventAlarmInstant,googleEventURL,upcomingCalendarDates} from './event-tools.mjs';
 const GROUP_KEY='verl-event-group-v1';
 const money=(v:number)=>new Intl.NumberFormat(appLocale(),{style:'currency',currency:'EUR'}).format(v);
@@ -45,7 +45,7 @@ export function CalendarPicker({events,fileName='Verl-Veranstaltung.ics',label='
   <button type="button" className="primary-button calendar-trigger" onClick={show}><CalendarPlus size={19} aria-hidden="true"/>{label}</button>
   <dialog ref={dialog} className="calendar-dialog" aria-labelledby={titleId} onClose={()=>setOpen(false)}>{open&&<div className="calendar-dialog-body">
    <div className="calendar-dialog-head"><h2 id={titleId}>In Kalender eintragen</h2><button type="button" className="icon-button" aria-label="Schließen" onClick={()=>dialog.current?.close()}><X size={21}/></button></div>
-   <strong className="calendar-title">{mainTitle}{batchCount>0&&<small> · <span data-no-translate>{batchCount}</span> <span>Termine</span></small>}</strong>
+   <strong className="calendar-title">{mainTitle}{batchCount>0&&<small> · <span data-no-translate>{countText(batchCount,'events')}</span></small>}</strong>
    {single&&date&&(dates.length>1?<label>Welcher Termin?<select value={dateKey(date)} onChange={ev=>{setSelected(ev.target.value);setStatus('')}}>{dates.map(d=><option key={dateKey(d)} value={dateKey(d)}>{new Date(d.date+'T12:00:00Z').toLocaleDateString(appLocale(),{timeZone:'Europe/Berlin'})}{d.time?' · '+d.time+' Uhr':''}</option>)}</select></label>:<time dateTime={date.date}>{new Date(date.date+'T12:00:00Z').toLocaleDateString(appLocale(),{weekday:'short',day:'numeric',month:'long',timeZone:'Europe/Berlin'})}{date.time?' · '+date.time+' Uhr':''}</time>)}
    {sameDay&&<time dateTime={allDates[0].date}>{new Date(allDates[0].date+'T12:00:00Z').toLocaleDateString(appLocale(),{weekday:'short',day:'numeric',month:'long',timeZone:'Europe/Berlin'})}</time>}
    <label>Wann möchtest du erinnert werden?<select value={actualMode} onChange={e=>{setMode(e.target.value);setStatus('')}}>
