@@ -140,6 +140,20 @@ test('Pflicht-Suchbegriffe finden den richtigen Treffer', async () => {
   } finally { await context.close(); }
 });
 
+test('Hauptsuche zeigt passende Stadtthemen kompakt unter den App-Treffern', async () => {
+  const {context, page, errors} = await open(PROFILES[2]);
+  try {
+    await search(page, 'Personalausweis');
+    const city = page.locator('.city-search-results-compact');
+    assert.ok(await city.isVisible(), 'Stadt-Treffer fehlen in der Hauptsuche');
+    assert.ok((await city.innerText()).includes('Personalausweis'));
+    assert.ok(await city.locator('.city-result').count() <= 3, 'mehr als drei Stadt-Treffer sichtbar');
+    await search(page, 'xyzqqq');
+    assert.equal(await page.locator('.city-search-results').count(), 0);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 test('Bereichsnamen stehen vor Einzeltreffern (Hallenbad, SC Verl)', async () => {
   const {context, page} = await open(PROFILES[2]);
   try {

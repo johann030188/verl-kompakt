@@ -187,6 +187,24 @@
       "checkedAt": "2026-12-02T06:10:34.000Z"
     },
     {
+      "id": "notaufnahme-klinikum-guetersloh",
+      "title": "Notaufnahme: Klinikum Gütersloh",
+      "description": "Zentrale Notaufnahme rund um die Uhr bei plötzlichen Erkrankungen und Verletzungen. Reckenberger Straße 19, 33332 Gütersloh. Anmeldung am Haupteingang.",
+      "sourceURL": "https://www.klinikum-guetersloh.de/kliniken/zentrale-notaufnahme",
+      "caution": "Bei Lebensgefahr 112 wählen. Behandelt wird nach Dringlichkeit, nicht nach Ankunftszeit. Angaben vor der Fahrt auf der verlinkten Seite prüfen.",
+      "keywords": "Notaufnahme Krankenhaus Klinik Klinikum Gütersloh Unfall Notfallambulanz",
+      "checkedAt": "2026-12-17T18:08:00.000Z"
+    },
+    {
+      "id": "notaufnahme-sankt-elisabeth-hospital",
+      "title": "Notaufnahme: Sankt Elisabeth Hospital Gütersloh",
+      "description": "Zentrale Notaufnahme rund um die Uhr an allen Tagen im Jahr. Stadtring Kattenstroth 130, 33332 Gütersloh. Zugang über den Haupteingang.",
+      "sourceURL": "https://www.sankt-elisabeth-hospital.de/de/medizin/fachbereiche/notaufnahme.php",
+      "caution": "Bei Lebensgefahr 112 wählen. Behandelt wird nach Dringlichkeit, nicht nach Ankunftszeit. Angaben vor der Fahrt auf der verlinkten Seite prüfen.",
+      "keywords": "Notaufnahme Krankenhaus Klinik Hospital Gütersloh Unfall Notfallambulanz",
+      "checkedAt": "2026-12-17T18:08:00.000Z"
+    },
+    {
       "id": "apothekennotdienst",
       "title": "Apothekennotdienst für Verl suchen",
       "description": "Der offizielle Notdienstkalender der Apothekerkammer Westfalen-Lippe sucht nach Ort und Datum. Für Verl den Ort oder die Postleitzahl 33415 eingeben.",
@@ -202,6 +220,44 @@
       "caution": "Hier ist keine aktuell diensthabende Praxis bestätigt. Bitte vor dem Besuch die in der offiziellen Suche genannte Praxis anrufen.",
       "checkedAt": "2026-12-08T14:21:15.000Z",
       "status": "ok"
+    },
+    {
+      "id": "giftnotruf-bonn",
+      "title": "Giftnotruf Bonn",
+      "description": "Beratung bei Vergiftungen, rund um die Uhr erreichbar. Die Nummer steht in der Liste der Notfallnummern der Stadt Verl.",
+      "sourceURL": "https://www.verl.de/service/hilfe-im-notfall/notfallnummern.html",
+      "phone": "0228 19240",
+      "caution": "Bei Lebensgefahr sofort 112 wählen.",
+      "keywords": "Gift Vergiftung Giftnotruf Pflanzen Reiniger",
+      "checkedAt": "2026-12-17T18:08:00.000Z"
+    },
+    {
+      "id": "psychosozialer-krisendienst",
+      "title": "Psychosozialer Krisendienst im Kreis Gütersloh",
+      "description": "Telefonische Hilfe in seelischen Krisen. Die Nummer steht in der Liste der Notfallnummern der Stadt Verl.",
+      "sourceURL": "https://www.verl.de/service/hilfe-im-notfall/notfallnummern.html",
+      "phone": "05241 531300",
+      "caution": "Bei akuter Gefahr 112 wählen.",
+      "keywords": "Krise Krisendienst psychisch seelisch Hilfe",
+      "checkedAt": "2026-12-17T18:08:00.000Z"
+    },
+    {
+      "id": "telefonseelsorge",
+      "title": "Telefonseelsorge",
+      "description": "Gesprächsangebot in schwierigen Lebenslagen. Zweite Nummer laut Stadt Verl: 0800 1110222.",
+      "sourceURL": "https://www.verl.de/service/hilfe-im-notfall/notfallnummern.html",
+      "phone": "0800 1110111",
+      "caution": "Bei akuter Gefahr 112 wählen.",
+      "keywords": "Seelsorge Gespräch Krise Sorgen",
+      "checkedAt": "2026-12-17T18:08:00.000Z"
+    },
+    {
+      "id": "weitere-notfallnummern",
+      "title": "Weitere Notfallnummern für Verl",
+      "description": "Die Stadt Verl nennt außerdem den Polizei-Bezirksdienst Verl, den Krankentransport, Hilfe bei drohender Kindeswohlgefährdung, das Frauenhaus Gütersloh, den Weißen Ring und die Störungsdienste für Gas, Wasser, Strom und Fernwärme.",
+      "sourceURL": "https://www.verl.de/service/hilfe-im-notfall/notfallnummern.html",
+      "keywords": "Polizei Bezirksdienst Krankentransport Störung Störungsdienst Gas Wasser Strom Fernwärme Frauenhaus Weißer Ring Jugendamt Kindeswohl",
+      "checkedAt": "2026-12-17T18:08:00.000Z"
     }
   ]
 }

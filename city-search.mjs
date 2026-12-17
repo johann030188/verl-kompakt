@@ -10,7 +10,14 @@ export function publicCityTopic(row){
  if(!row||['service-6','service-75','service-80'].includes(row.id)||[row.title,row.url,row.id].some(excludedService))return false;
  try{const u=new URL(row.url);return !(['www.verl.de','verl.de'].includes(u.hostname)&&u.pathname==='/serviceportal'&&u.searchParams.get('ansicht')==='dienstleistung'&&['6','75','80'].includes(u.searchParams.get('eintrag')));}catch{return true;}
 }
-const aliases=[['personalausweis','perso','personal ausweis'],['kindertageseinrichtungen','kita','kindergarten'],['offener ganztag','ogs','ganztagsbetreuung'],['sperrmuellabholung','sperrmuell','sperrmuellabfuhr'],['fundbuero','fundsachen','verloren'],['maengel','maengelmelder','maengel melden'],['buergerservice','buergerbuero','buergeramt'],['terminvereinbarung','rathaustermin','termin buchen'],['hunde','hundesteuer','hund anmelden'],['abfall','muellabfuhr','muellkalender'],['reisepass','reise pass'],['buecherei','bibliothek'],['bildung und teilhabe','bildungspaket','but']];
+const aliases=[['personalausweis','perso','personal ausweis'],['kindertageseinrichtungen','kita','kindergarten'],['offener ganztag','ogs','ganztagsbetreuung'],['sperrmuellabholung','sperrmuell','sperrmuellabfuhr'],['fundbuero','fundsachen','verloren'],['maengel','maengelmelder','maengel melden'],['buergerservice','buergerbuero','buergeramt'],['terminvereinbarung','rathaustermin','termin buchen'],['hunde','hundesteuer','hund anmelden'],['abfall','muellabfuhr','muellkalender'],['reisepass','reise pass'],['buecherei','bibliothek'],['bildung und teilhabe','bildungspaket','but'],
+ ['notfallnummern','notruf','notfall','notdienst','notfallnummer'],['aerztinnen und aerzte','arzt','aerzte','hausarzt','kinderarzt','facharzt'],['apotheken','apotheke'],
+ ['altglas','glascontainer','altkleider','kleidercontainer','altkleidercontainer'],['ladesaeulen','ladesaeule','ladestation','e auto','elektroauto'],['flex mein oepnv','taxi','rufbus','anrufsammeltaxi'],
+ ['volkshochschule','vhs'],['bestattung','beerdigung','friedhof','friedhoefe','grab'],['parkausweise','parkausweis','parken','parkplatz','behindertenparkplatz'],['gartenabfaelle','laub','gruenschnitt','rasenschnitt','strauchschnitt','baumschnitt'],['seniorenwegweiser','senioren','aelter werden','rentner'],
+ ['pflege','pflegeheim','altenheim','pflegedienst','pflegeberatung'],['kraftfahrzeuge','kfz','auto anmelden','auto abmelden','kennzeichen','zulassung'],['gelbe tonne','gelber sack','gelbe saecke'],
+ ['restmuelltonne','restmuell','graue tonne'],['papiertonne','blaue tonne','altpapier'],['kompost','biotonne','gruene tonne','braune tonne','biomuell'],['raeum und streupflicht','winterdienst','schnee raeumen','streupflicht'],
+ ['suchtberatung','sucht','drogenberatung'],['wahlen','wahl','briefwahl'],['vereine','verein','sportverein'],['stellenangebote','jobs','stellen','ausbildung'],['eheschliessung','heiraten','trauung','standesamt'],
+ ['wohnhilfen','obdachlos','wohnungslos'],['wohnsitz','ummeldung','ummelden','umzug','wohnung anmelden'],['verl fuer neubuergerinnen','neubuerger','zugezogen','umzug']];
 const stop=new Set(['ich','moechte','will','wie','wo','was','ist','kann','man','den','die','das','der','ein','eine','einen','fuer','bei','zur','zum','in','und','von','mit','bitte','stadt','verl','beantragen','antrag','bekomme','bekommen','suche','suchen']);
 export function serviceRows(payload){
  if(!payload?.data||!Array.isArray(payload.data.dienstleistungen))throw Error('Die Stadt-Suche liefert kein gültiges Dienstleistungsverzeichnis.');
@@ -23,8 +30,10 @@ export function rankTopics(query,topics,limit=30){
  if(excludedService(query))return [];
  const q=normalize(query),tokens=q.split(' ').filter(t=>t.length>1&&!stop.has(t));if(!q||!tokens.length)return [];
  const alternatives=aliases.filter(g=>g.some(s=>compact(q).includes(compact(s)))).flat();
- const scored=topics.filter(publicCityTopic).map(row=>{const title=normalize(row.title),joined=compact(row.title),extra=aliases.filter(g=>g.some(s=>joined.includes(compact(s)))).flat().join(' '),hay=title+' '+extra;let score=0;
- if(joined===compact(q))score=1000;else if(title===q)score=950;else if(title.includes(q))score=700;else if(alternatives.some(s=>joined===compact(s)))score=600;else if(tokens.every(t=>hay.includes(t)))score=350;else if(tokens.every(t=>hay.split(' ').some(w=>nearly(t,w))))score=120;else if(row.apiMatch)score=50;
+ const scored=topics.filter(publicCityTopic).map(row=>{const title=normalize(row.title),joined=compact(row.title),extra=aliases.filter(g=>g.some(s=>(' '+title+' ').includes(' '+normalize(s)+' '))).flat().join(' '),hay=title+' '+extra,words=hay.split(' ');let score=0;
+ // Short tokens such as "sc" or "vhs" must start a word, otherwise "SC Verl" would match "Eheschließung".
+ const has=t=>t.length<3?words.includes(t):t.length<4?words.some(w=>w.startsWith(t)):hay.includes(t);
+ if(joined===compact(q))score=1000;else if(title===q)score=950;else if((' '+title).includes(' '+q))score=700;else if(alternatives.some(s=>joined===compact(s)))score=600;else if(title.includes(q))score=400;else if(tokens.every(has))score=350;else if(tokens.every(t=>hay.split(' ').some(w=>nearly(t,w))))score=120;else if(row.apiMatch)score=50;
  if(score&&row.kind==='service')score+=10;return {...row,score};}).filter(r=>r.score>0).sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title,'de'));
  const seen=new Set();return scored.filter(r=>{const key=compact(r.title);if(seen.has(key))return false;seen.add(key);return true;}).slice(0,limit);
 }
