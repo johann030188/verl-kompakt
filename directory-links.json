@@ -1,0 +1,458 @@
+{
+ "checkedAt": "2026-12-17T14:14:24.390Z",
+ "links": {
+  "https://bellinipizzeria.de/contact": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://backhaus-liening.de/filialen": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://augenoptik-cords.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://agentur.lvm.de/brockbals/1": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://coworking-verl.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://agentur.lvm.de/bischoff/1": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://agentur.barmeniagothaer.de/verl/siedenhans": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://buergerverein-bornholte.de/vermietung/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://filialen.gerland.de/verl/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://find.shell.com/de/fuel/10025832-verl-guetersloherstr-143/de_DE": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://dermar.de/kontakt/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://frauenarzt-verl.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://dreiaugenaerzte.de/verl/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://gelateria-laluna.de/filialen/verl/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://fordkort.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://everly.dental/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://grillathen-verl.com/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://genesis-fitness.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://kochwerk-verl.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://gesundheitszentrum-verl.de/arzt-zentrum/kontakt/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://kampwirth.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://moebel-beckhoff.de/kontakt/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://hoerakustik-vollbach.de/verl/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://markt-apotheke-verl.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://pwa.prooptik.de/optik-zentrum/verl": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://verler-neuropraxis.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://wunnerswat.de/veranstaltungen/feiern/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://reisebuerolohmann.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://praxis-overkamp.com/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.arztpraxis-schlewing.de/Sprechzeiten": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.austerschmidt.com/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.avia.de/privatkunden/tanken/tankstellensuche/tankstellen-details?facilityID=1452": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.baeckerei-thiesbrummel.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.baeckerei-buesch.de/fachgeschaefte": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.dentalteam-kaunitz.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.beckhoff-td.de/standorte-und-offnungszeiten": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.co-medic.de/kontakt/standort-verl-kaunitz/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.deutsches-haus-verl.de/feiern.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.combi.de/marktauswahl/Verl": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.cv-recht.de/kontakt": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.dhl.de/de/privatkunden/dhl-standorte-finden.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.dhl.de/de/privatkunden/dhl-standorte-finden.html?address=33415%3A250&locationType=packstationen": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.fraubeckhoff.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.evimsrestaurant.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.elektro-beckhoff.de/verl": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.dr-obermeier.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.genesis-fitness.de/physiotherapie/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.dorfgemeinschaftsen.de/dorfgemeinschaftshaus/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.hairdesignjohanna.com/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.goeken-backen.de/filialien/goeken-backen-combi-verl/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.haarteam.de/team/wilhelmstrasse/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.hausaerzte-verl.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.haus-henkenjohann.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.haus-ohlmeyer.de/festsaal-bielefeld.php": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.kinderarztpraxis-weeg.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.kanzlei-cords.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.proarbeit.info/p%C3%A4dagogische-projekte/beratung/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.kleinemas.de/de/direktverkauf.php": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.moden-kleinemas.de/": {
+   "status": "error",
+   "failingSince": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.kleinemas-moden.de/modehaus/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.mein-zahnarzt.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.robin-schumacher.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.q1.eu/de/tankstellen/verl-bergstrasse-tankstelle-bornholte": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.oeffnungszeitenbuch.de/filiale/Verl-Super-Schnaeppchen%252C%2520Inh.%2520A.%2520Vinnemeier-2358393I.html": {
+   "status": "blocked",
+   "code": 403
+  },
+  "https://www.schuelerhilfe.de/nachhilfe/verl/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.sparkasse.de/standorte/filialen/kreissparkasse-halle-wiedenbrueck-beratungs-center-verl-16611": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.salonpollmeier.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.sportclub-verl.de/artikel/93270/eiscafe-venezia-neu-im-partner-netzwerk": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.verl.de/freizeit-kultur/ostwestfalenhalle.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.tiega.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.schroeder-doc.de/orthopaedie-unfallchirurgie-in-verl/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.torten-pralinen-verl.de/kontakt/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/das-duo-hairdesign.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/baeckerei-konditorei-kammertoens-bauer.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/elegance-hair-emrah-eyibil.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/friseur-ambiente-studio-zwo.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/friseur-kosmetik-sabine-pesenecker.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/dodt-optikerei.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/handwerk-friseure.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/goldschmiede-meier-to-krax.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.xn--bttes-jua.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/salon-stilo.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/schreibwaren-feuerborn.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.verl.de/wohnen-leben/gesundheit/aerztinnen-und-aerzte-in-verl.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.volksbank-dr.de/meine-bank/filialen/filialen-uebersicht/geschaeftsstelle-kaunitz.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.volksbankinostwestfalen.de/meine-bank/filialen/geschaeftsstellen-und-ansprechpartner/geschaeftsstelle-verl.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.zahnarztpraxis-esken.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.xn--praxis-kleinerschkamp-mic.de/kontakt/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://www.zahnspange-verl.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://xn--hausarzt-srenheide-v6b.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  },
+  "https://zahn-zentrum-verl.de/kontakt/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-17T14:14:24.390Z"
+  }
+ }
+}
