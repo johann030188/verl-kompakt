@@ -1,0 +1,34 @@
+name: Zeitgeber für den stündlichen Datenabruf
+# GitHub startet die Zeitplan-Läufe von pages.yml seit dem 04.12.2026 nicht mehr (auch nicht nach
+# Aus- und Einschalten am 17.12.2026). Dieser Workflow startet „Verl aktualisieren und veröffentlichen“
+# deshalb stündlich selbst, aber nur, wenn in den letzten 40 Minuten kein Lauf begonnen hat.
+# Er ändert keine Dateien und veröffentlicht nichts selbst. Läuft der Zeitplan von pages.yml wieder
+# zuverlässig, kann diese Datei ersatzlos gelöscht werden.
+on:
+  schedule:
+    - cron: '40 * * * *'
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: verl-zeitgeber
+  cancel-in-progress: false
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Datenabruf starten, falls er zuletzt nicht lief
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          since=$(date -u -d '-40 minutes' +%Y-%m-%dT%H:%M:%SZ)
+          recent=$(gh run list --workflow pages.yml --branch main --limit 10 --json createdAt --jq "[.[] | select(.createdAt >= \"$since\")] | length")
+          if [ "$recent" -gt 0 ]; then
+            echo "Datenabruf lief bereits seit $since – nichts zu tun."
+          else
+            gh workflow run pages.yml --ref main
+            echo "Datenabruf gestartet."
+          fi
