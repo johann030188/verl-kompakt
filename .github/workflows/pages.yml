@@ -26,6 +26,12 @@ jobs:
         run: node refresh-departures.mjs
       - name: Öffentliche Quellen prüfen
         run: node refresh-data.mjs
+      # Neue Meldungen von Stadt Verl, Bibliothek und TV Verl (nur Titel, Datum, Link). Ein Fehler hält den
+      # übrigen Abruf nicht an; der Nachrichtenstand behält dann seinen letzten erfolgreichen Prüfzeitpunkt.
+      - name: Neue Meldungen offizieller Quellen prüfen
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node refresh-news.mjs
       - name: Offizielle Öffnungszeiten prüfen
         run: node refresh-opening-hours.mjs
       - name: Wetter für Verl abrufen
@@ -59,7 +65,7 @@ jobs:
         run: |
           git config user.name 'Verl kompakt'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add live.json departures.json russian.json opening-hours.json
+          git add live.json departures.json russian.json opening-hours.json articles.json digest.json
           if [ -f english.json ]; then git add english.json; fi
           if [ -f weather.json ]; then git add weather.json; fi
           if ! git diff --cached --quiet; then
