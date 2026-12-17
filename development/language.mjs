@@ -11,7 +11,9 @@ export const displayText=value=>language==='ru'?russianText(value):value;
 const plural=(n,one,few,many)=>{const x=Math.abs(+n);return x%10===1&&x%100!==11?one:x%10>=2&&x%10<=4&&(x%100<12||x%100>14)?few:many};
 export function countText(n,kind){if(language!=='ru')return `${n} ${{articles:'Beiträge',offers:'Angebote',results:'Treffer',events:'Termine'}[kind]||kind}`;const forms={articles:['статья','статьи','статей'],offers:['предложение','предложения','предложений'],results:['результат','результата','результатов'],events:['мероприятие','мероприятия','мероприятий']};return `${n} ${plural(n,...(forms[kind]||[kind,kind,kind]))}`;}
 export function russianText(value){
- const s=clean(value);if(!s)return value;if(Object.hasOwn(dictionary,s))return (String(value).match(/^\s*/)?.[0]||'')+dictionary[s]+(String(value).match(/\s*$/)?.[0]||'');
+ const s=clean(value);if(!s)return value;
+ {let m;if((m=s.match(/^(\d+)\s*[–-]\s*(\d+) Jahre$/)))return `${m[1]}–${m[2]} лет`;if((m=s.match(/^(\d+) Jahre$/)))return `${m[1]} ${plural(m[1],'год','года','лет')}`;if((m=s.match(/^Für (\d+) Jahre? bestätigt$/)))return `Подтверждено для возраста ${m[1]} ${plural(m[1],'год','года','лет')}`;}
+ if(Object.hasOwn(dictionary,s))return (String(value).match(/^\s*/)?.[0]||'')+dictionary[s]+(String(value).match(/\s*$/)?.[0]||'');
  let m;if((m=s.match(/^(\d+) Jahre$/)))return `${m[1]} ${plural(m[1],'год','года','лет')}`;
  if((m=s.match(/^Nur (\d+) Jahre$/)))return `Только для возраста ${m[1]} ${plural(m[1],'год','года','лет')}`;
  if((m=s.match(/^(\d+)[–-](\d+) Jahre$/)))return `${m[1]}–${m[2]} лет`;

@@ -35,11 +35,11 @@ export function appSearchRecords(data={},today=''){
 }
 export function searchApp(query,data,today){
  const q=String(query||'').trim();if(q.length<2||excludedService(q))return [];
- const term=directoryTerm(q);const intent=clean(term).trim().replace(/[^a-z]/g,'');const primary=['mull','abfall','mullabfuhr','abfallkalender','restmull'].includes(intent)?'waste':['bibliothek','bucherei','stadtbucherei'].includes(intent)?'bibliothek-verl':['bus','busabfahrten','haltestelle'].includes(intent)?'mobility':['rathaus','stadtverwaltung'].includes(intent)?'rathaus-verl':['burgerburo','burgerservice','burgeramt'].includes(intent)?'buergerservice-verl':intent==='standesamt'?'standesamt-verl':intent==='offnungszeiten'?'hours-directory':['saalmieten','raummieten','mietraume'].includes(intent)?'rooms-directory':'';
+ const term=directoryTerm(q);const intent=clean(term).trim().replace(/[^a-z]/g,'');const primary=['mull','abfall','mullabfuhr','abfallkalender','restmull'].includes(intent)?'waste':['bibliothek','bucherei','stadtbucherei'].includes(intent)?'bibliothek-verl':['bus','busabfahrten','haltestelle'].includes(intent)?'mobility':['rathaus','stadtverwaltung'].includes(intent)?'rathaus-verl':['burgerburo','burgerservice','burgeramt'].includes(intent)?'buergerservice-verl':intent==='standesamt'?'standesamt-verl':intent==='offnungszeiten'?'hours-directory':['hallenbad','freibad','schwimmbad','schwimmbader','bader'].includes(intent)?'pools':['saalmieten','raummieten','mietraume'].includes(intent)?'rooms-directory':'';
  return appSearchRecords(data,today).map(r=>{
   const heading=searchScore(term,r.title),context=searchScore(term,[r.title,r.description,r.kind,r.aliases].join(' '));
   const translated=matchesSearch(q,[r.title,r.description,r.aliases].join(' '));
-  return {...r,score:(r.id===primary?1200:0)+heading*3+context+(translated?10:0)+(context&&r.kind!=='Nachrichten'?150:0),approximate:context>0&&context<50};
+  return {...r,score:(r.id===primary?1200:0)+heading*3+context+(translated?10:0)+(context&&r.kind!=='Nachrichten'?150:0)+(r.kind==='Suchbereich'&&heading>=80?100:0),approximate:context>0&&context<50};
  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score)
  .filter((x,i,all)=>all.findIndex(y=>y.section===x.section&&y.title===x.title)===i).slice(0,30);
 }
