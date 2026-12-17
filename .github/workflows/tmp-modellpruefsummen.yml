@@ -1,0 +1,21 @@
+name: Temporär – Prüfsummen der Übersetzungsmodelle
+# Einmaliger Hilfslauf auf einem Wegwerf-Branch; wird danach mit dem Branch gelöscht.
+on:
+  push:
+    branches: [claude/tmp-modellpruefsummen]
+permissions:
+  contents: read
+jobs:
+  hashes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prüfsummen ermitteln
+        run: |
+          for n in translate-de_en-1_3 translate-en_ru-1_9 translate-en_tr-1_5 translate-en_ar-1_0; do
+            for base in https://data.argosopentech.com/argospm/v1 https://argos-net.com/v1; do
+              if curl -sfL -A 'VerlKompakt translation setup' -o m.zip "$base/$n.argosmodel"; then
+                echo "PRUEFSUMME $n $base $(sha256sum m.zip | cut -d' ' -f1) $(stat -c%s m.zip)"
+                unzip -l m.zip | grep -E 'model.bin|sentencepiece|metadata' | sed "s/^/INHALT $n /"
+              else echo "PRUEFSUMME $n $base FEHLT"; fi
+            done
+          done
