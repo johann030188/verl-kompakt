@@ -60,3 +60,8 @@ test('Reguläre Eintrittspreise, freier Eintritt und normale Familienkarten funk
  assert.equal(calculateEventTotal({regular:{adultEUR:6}},1,0,[]).entryEUR,6);
  assert.equal(calculateEventTotal(prices,2,2,[7,13]).totalEUR,null);
 });
+
+test('Dashboard registriert den Service Worker für Offline-Nutzung und Updates', () => {
+ const src=readFileSync(new URL('./Dashboard.tsx',import.meta.url),'utf8');
+ assert.match(src,/navigator\.serviceWorker\.register\(BASE\+'sw\.js',\{updateViaCache:'none'\}\)/);
+});

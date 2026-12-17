@@ -43,3 +43,15 @@ test('readable source finds Marienstraße using synonymous terms', () => {
   assert.ok(searchApp('Kompost', latest, '2026-12-12').some(x=>x.id==='waste'));
   assert.equal(openingDirectory(latest.openingHours, latest.restaurants).find(x=>x.id===entry)?.address,'Marienstraße, Kaunitz');
 });
+
+// The hourly refresh rebuilds opening-hours.json from OPENING_SOURCES. Search aliases that live only
+// in the JSON file are lost on the next run, so every alias in the data must also exist in the config.
+test('Suchbegriffe überstehen den stündlichen Öffnungszeiten-Abruf', async () => {
+  const {OPENING_SOURCES} = await import('../opening-hours-source.mjs');
+  const byId = new Map(OPENING_SOURCES.map(x=>[x.id,x]));
+  const garden = byId.get(entry)?.aliases || '';
+  for (const term of ['Kompost','Grünschnitt','Rasenschnitt','Laub']) assert.ok(garden.includes(term), term);
+  assert.ok((byId.get('wertstoffhof-verl')?.aliases||'').includes('Recyclinghof'));
+  const data = JSON.parse(readFileSync(new URL('opening-hours.json', dist)));
+  for (const item of data.items) if (item.aliases && byId.has(item.id)) assert.equal(byId.get(item.id).aliases, item.aliases, item.id);
+});
