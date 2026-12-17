@@ -339,3 +339,35 @@ test('Offline-Modus: Service Worker aktiv, zuletzt geladene App startet ohne Net
     assert.ok((await mainText(page)).length > 80, 'App startet offline nicht');
   } finally { await context.close(); }
 });
+
+test('Familie: keine feste Altersvorgabe, Auswahl bleibt nur lokal gespeichert, alte Auswahl bleibt erhalten', async () => {
+  const {context, page, errors} = await open(PROFILES[1], base + '?bereich=family');
+  try {
+    const main = page.locator('main');
+    await main.getByRole('heading', {name: 'Angebote für Kinder und Jugendliche'}).waitFor({timeout: 8000});
+    const text = await mainText(page);
+    assert.ok(!/7 oder 10 Jahre|Kinder ab 7 Jahren/.test(text), 'Feste Vorauswahl 7/10 ist noch sichtbar');
+    assert.ok(text.includes('Alle Kinderangebote'), 'Ohne Auswahl fehlen „Alle Kinderangebote“');
+    const count = async () => Number((await main.locator('.section-heading .muted').first().innerText()).match(/\d+/)?.[0] || 0);
+    const all = await count();
+    assert.ok(all > 0, 'Keine Angebote ohne Altersauswahl');
+    await main.getByLabel('Alter hinzufügen').selectOption('12');
+    await main.getByRole('button', {name: 'Alter entfernen'}).first().waitFor();
+    const filtered = await count();
+    assert.ok(filtered > 0 && filtered < all, `Altersfilter wirkt nicht (${filtered} von ${all})`);
+    assert.equal(await page.evaluate(() => localStorage.getItem('verl-family-profile')), '{"ages":[12]}');
+    await page.reload({waitUntil: 'networkidle'});
+    await main.getByRole('button', {name: 'Alter entfernen'}).first().waitFor({timeout: 8000});
+    assert.equal(await count(), filtered, 'Auswahl nach Neuladen nicht erhalten');
+    await main.getByRole('button', {name: 'Alle Altersgruppen zeigen'}).click();
+    assert.equal(await count(), all);
+    // A choice saved by the previous version ({age1, age2}) is taken over.
+    await page.evaluate(() => localStorage.setItem('verl-family-profile', JSON.stringify({age1: 8, age2: 13})));
+    await page.reload({waitUntil: 'networkidle'});
+    await main.getByRole('button', {name: 'Für alle Kinder gemeinsam'}).waitFor({timeout: 8000});
+    const chips = await main.locator('.family-age-chip').allInnerTexts();
+    assert.deepEqual(chips.map(s => s.trim()), ['8 Jahre', '13 Jahre']);
+    assert.ok(await overflowX(page) <= 1, 'Horizontaler Überlauf im Familienbereich');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});

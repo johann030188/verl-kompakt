@@ -8,3 +8,4 @@
 .family-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
 .family-switch button{min-width:0}
 @media(max-width:360px){.family-switch{grid-template-columns:1fr}}
+.family-age-inputs{flex-wrap:wrap;align-items:flex-end}.family-age-chips{display:flex;flex-wrap:wrap;gap:8px;width:100%}.family-age-chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #c9cde3;background:#fff;color:#33395e;font-weight:700;font-size:15px;cursor:pointer}.family-age-chip:hover,.family-age-chip:focus-visible{background:#f4f5fb}.family-age-reset{min-height:44px}
