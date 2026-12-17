@@ -44,6 +44,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: node refresh-restaurants.mjs
+      # Straßenverzeichnis und Abfuhrtermine der Stadt Verl für die Straßensuche des Abfallkalenders (abfall.json).
+      # Nur aktiv, wenn WASTE_DIRECTORY_PUBLIC in public-data-policy.mjs eingeschaltet ist (Zustimmung der Stadt Verl nötig).
+      - name: Abfuhrdaten für die Straßensuche
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node refresh-waste.mjs
       - name: Wetter für Verl abrufen
         run: node refresh-weather.mjs
       - name: Neue Übersetzungen erkennen (Russisch, Englisch)
@@ -80,6 +86,7 @@ jobs:
           if [ -f weather.json ]; then git add weather.json; fi
           if [ -f directory-links.json ]; then git add directory-links.json; fi
           git add restaurants.json
+          git add -A -- abfall.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m 'Aktualisierte Verler Quellen und Busabfahrten'
             git pull --rebase origin main

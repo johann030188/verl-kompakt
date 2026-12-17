@@ -35,6 +35,33 @@
 .waste-next-bins{display:flex;flex-wrap:wrap;gap:8px}
 .waste-next-bins span{display:inline-flex;align-items:center;gap:7px;background:#fff;padding:6px 9px;border-radius:10px;border:1px solid #dfe7df}
 .waste-options summary{cursor:pointer;color:#315f4e;padding:5px 0}
+.waste-finder input[type=search],.waste-finder #waste-house-input{width:100%;max-width:390px;min-height:50px;padding:10px 12px;border:1px solid #87988d;border-radius:12px;background:#fff;color:#25382e;font:inherit;font-weight:650;box-sizing:border-box}
+.waste-suggestions{display:grid;gap:6px;max-width:390px}
+.waste-suggestions:empty{display:none}
+.waste-suggestion{display:flex;align-items:center;gap:9px;width:100%;min-height:48px;padding:9px 12px;text-align:start;background:#fff;border:1px solid #cfdccf;border-radius:12px;color:#25382e;font:inherit;font-weight:650;cursor:pointer}
+.waste-suggestion>svg{flex:none;color:#315f4e}
+.waste-suggestion small{margin-inline-start:auto;color:#5b6b60;font-weight:500;text-align:end}
+.waste-suggestion:focus-visible,.waste-suggestion:hover{border-color:#315f4e;background:#f3f8f3}
+.waste-chosen{gap:6px}
+.waste-chosen p{margin:0}
+.waste-chosen-street{margin:0;font-size:clamp(18px,4.6vw,21px);overflow-wrap:anywhere}
+.waste-chosen-street strong{color:#25382e}
+.waste-chosen-actions{display:flex;flex-wrap:wrap;gap:4px 18px}
+.waste-chosen-actions .text-button{padding-inline:0}
+.waste-house-form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:6px}
+.waste-house-form>*{min-width:0}
+.waste-house-form>p{margin:0}
+.waste-house-form>label{font-weight:750}
+.waste-house-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.waste-house-row #waste-house-input{flex:1 1 140px;max-width:220px}
+.waste-ranges{margin:6px 0 0;padding-inline-start:20px}
+.waste-official-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0}
+.waste-official-links a{white-space:normal}
+.waste-finder .waste-unknown,.waste-finder .waste-unclear{display:block}
+.waste-unknown p,.waste-unclear p{margin:0 0 4px}
+.waste-next-year{margin:0 0 10px}
+.waste-coverage,.waste-source{margin:8px 0}
+.waste-pack-tools{margin-top:12px}
 /* The waste card's general form styles must not widen fields in the dialog. */
 .settings-panel .calendar-dialog label{min-width:0;font-size:14px}
 .settings-panel .calendar-dialog select{margin-top:0}
