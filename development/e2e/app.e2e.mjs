@@ -407,7 +407,8 @@ test('Wetterkasten zeigt amtliche DWD-Warnungen für Verl und kennzeichnet einen
   const profile = PROFILES[1];
   const engine = browsers[profile.engine] ? profile.engine : 'chromium';
   const {defaultBrowserType, ...device} = profile.device;
-  const context = await browsers[engine].newContext({...device, locale: 'de-DE', timezoneId: 'Europe/Berlin'});
+  // Playwright cannot intercept requests that pass a service worker (WebKit), so the worker is blocked here.
+  const context = await browsers[engine].newContext({...device, locale: 'de-DE', timezoneId: 'Europe/Berlin', serviceWorkers: 'block'});
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
