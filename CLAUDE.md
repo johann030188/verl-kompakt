@@ -16,6 +16,7 @@
 - Prüfe, dass die Build-Dateien die bestehende GitHub-Pages-Basis `/verl-kompakt/` und die PWA-URL beibehalten. Änderungen an Service Worker, Cache, Manifest oder Veröffentlichung nur wenn nötig und getestet.
 
 ## Arbeitsablauf
+- Am Repository arbeiten mehrere KI-Assistenten (Claude und ChatGPT/Codex). Die gemeinsamen Absprachen stehen in `AGENTS.md` (eigene Branches `claude/…`, vor dem Start offene Pull Requests prüfen, fremde Branches und Pull Requests nicht ändern oder zusammenführen).
 - Vor jedem Eingriff den aktuellen Stand des Repositories prüfen. Auf einem eigenen Arbeitsbranch arbeiten; Änderungen, Tests und offene Punkte im Pull Request dokumentieren. Veröffentlichung/Übernahme nach main durch den Betreiber oder nach seiner ausdrücklichen Freigabe.
 - Das vorhandene GitHub-Actions-Workflow `.github/workflows/pages.yml` ist für die GitHub-Pages-Veröffentlichung und Datenpflege vorgesehen. Erfolg des Builds und der Bereitstellung prüfen, keine Veröffentlichung nur versprechen. Die separate unter chatgpt.site gehostete Site ist nicht automatisch mit diesem GitHub-Deployment gleichzusetzen. Nicht behaupten, diese Site verändert zu haben, sofern ihre Aktualisierung nicht nachgewiesen ist.
 - Keine Zeitplanung, öffentliche Sichtbarkeit, Hosting-Konfiguration, Daten- oder Repository-Berechtigung ändern, sofern dies nicht konkret beauftragt wurde. Niemals Schreibzugriff für anonyme Besucher erteilen; nur autorisierte GitHub-Verbindungen verwenden.
