@@ -69,3 +69,8 @@
 .calendar-dialog input[type=time]{max-width:100%;margin:0}
 
 .calendar-dialog .calendar-help[open] p{margin:8px 0}
+.event-price-line{display:flex;align-items:flex-start;gap:6px;margin:4px 0;font-size:14px;color:#2f4a3a}
+.event-price-line>svg{flex:none;color:#315f4e;margin-top:.2em}
+.event-price-line>span{min-width:0}
+.event-price-fact{white-space:nowrap}
+.family-course-calendar{margin:6px 0}

@@ -459,6 +459,82 @@ test('Abfallkalender: unbekannte Straße und noch nicht freigeschaltete Daten', 
   } finally { await context.close(); }
 });
 
+// Ortskarte, Termin und Kurs mit erfundenen Testdaten (relativ zu heute), damit der Test nicht vom
+// stündlich wechselnden echten Datenstand abhängt.
+test('Auf einen Blick: Ortskarte mit Sonderzeiten, Termin mit Preis, Kurs mit Kalenderexport (schmal, große Schrift)', async () => {
+  const profile = PROFILES[1];
+  const engine = browsers[profile.engine] ? profile.engine : 'chromium';
+  const {defaultBrowserType, ...device} = profile.device;
+  const context = await browsers[engine].newContext({...device, locale:'de-DE', timezoneId:'Europe/Berlin', acceptDownloads:true, serviceWorkers:'block'});
+  const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin'}).format(new Date());
+  const plus = n => { const d = new Date(today + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const DAYS = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+  const weekday = s => DAYS[(new Date(s + 'T12:00:00Z').getUTCDay() + 6) % 7];
+  const ddmm = s => s.slice(8, 10) + '.' + s.slice(5, 7) + '.';
+  const now = new Date().toISOString(), start = plus(8);
+  const json = (route, data) => route.fulfill({status:200, contentType:'application/json', body:JSON.stringify(data)});
+  await context.route('**/live.json*', async route => {
+    const data = await (await route.fetch({url: base + 'live.json?t=' + Date.now()})).json();
+    data.events = [...(data.events || []), {id:'test-konzert', title:'Testkonzert Verl kompakt', date:plus(6), time:'18:00', location:'Testhalle Verl', organizer:'Testverein', url:'https://example.org/', category:'Kultur', source:'Stadt Verl', checkedAt:now}];
+    data.tvCourses = {...(data.tvCourses || {}), offers:[...(data.tvCourses?.offers || []), {id:'test-kurs', provider:'TV Verl', kind:'course', title:'Testkurs Verl kompakt', category:'Sportkurse', sourceURL:'https://example.org/', programURL:'https://example.org/', checkedAt:now, minAge:6, maxAge:10, ageLabel:'6-10 Jahre', startDate:start, endDate:plus(50), weekday:weekday(start), time:'16:00–17:00', weekly:[{weekday:weekday(start), from:'16:00', to:'17:00', location:'Testhalle Verl'}], sessions:6, location:'Testhalle Verl', bookingStatus:'available', scheduleStatus:'upcoming'}]};
+    return json(route, data);
+  });
+  await context.route('**/event-prices.json*', route => json(route, {items:[{id:'test-preis', eventMatch:'Testkonzert Verl kompakt', sourceURL:'https://example.org/', checkedAt:now, free:false, regular:{adultEUR:12, childEUR:0}, validFrom:plus(6), validUntil:plus(6)}]}));
+  await context.route('**/opening-hours.json*', async route => {
+    const data = await (await route.fetch({url: base + 'opening-hours.json?t=' + Date.now()})).json();
+    const day = [['08:00', '18:00']];
+    data.items = [...(data.items || []), {id:'testladen', title:'Testladen Verl kompakt', address:'Teststraße 1, 33415 Verl', category:'Lebensmittel', sourceURL:'https://example.org/', week:[day, day, day, day, day, [['08:00', '13:00']], []], specialHours:[{date:plus(3), ranges:[]}, {date:plus(4), ranges:[]}, {date:plus(10), ranges:[['10:00', '12:00']]}], checkedAt:now, status:'ok', attemptedAt:now}];
+    return json(route, data);
+  });
+  await context.addInitScript(() => { try { localStorage.setItem('verl-large', 'true'); } catch {} });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  try {
+    // Termin: Datum, Ort und bestätigter Preis direkt auf der Karte; Kalenderexport bleibt in der App.
+    await page.goto(base + '?bereich=events', {waitUntil:'networkidle'});
+    const event = page.locator('main .event-card').filter({hasText:'Testkonzert Verl kompakt'}).first();
+    await event.waitFor({timeout:8000});
+    const eventText = (await event.innerText()).replace(/\s+/g, ' ');
+    assert.match(eventText, /Testhalle Verl/);
+    assert.match(eventText, /Erwachsene 12 €/);
+    assert.match(eventText, /Kinder frei/);
+    assert.equal(await event.getByRole('button', {name:'In Kalender eintragen'}).count(), 1, 'Kalenderexport am Termin fehlt');
+    assert.ok(await overflowX(page) <= 1, 'Termine: seitlicher Überlauf');
+
+    // Kurs: Kursstart als Kalenderdatei mit Datum und Uhrzeit des ersten Termins.
+    await page.goto(base + '?bereich=family', {waitUntil:'networkidle'});
+    const course = page.locator('main .family-offer').filter({hasText:'Testkurs Verl kompakt'}).first();
+    await course.waitFor({timeout:8000});
+    await course.locator('.family-course-calendar').getByRole('button', {name:'In Kalender eintragen'}).click();
+    const dialog = page.locator('dialog[open]');
+    const [download] = await Promise.all([
+      page.waitForEvent('download', {timeout:8000}),
+      dialog.getByRole('button', {name:/Kalenderdatei/}).click(),
+    ]);
+    const ics = fs.readFileSync(await download.path(), 'utf8').replace(/\r\n[ \t]/g, '');
+    assert.match(ics, /^SUMMARY:Testkurs Verl kompakt – Kursstart/m);
+    assert.match(ics, new RegExp('^DTSTART;TZID=Europe/Berlin:' + start.replaceAll('-', '') + 'T160000', 'm'));
+    await page.keyboard.press('Escape');
+    assert.ok(await overflowX(page) <= 1, 'Familie: seitlicher Überlauf');
+
+    // Ortskarte: Schließtage werden zusammengefasst, Sonderzeiten stehen mit Datum auf der Karte.
+    await search(page, 'Testladen');
+    await page.locator('.app-search-results button').filter({hasText:'Testladen Verl kompakt'}).first().click();
+    await page.waitForTimeout(1200);
+    const place = page.locator('[data-place="testladen"]');
+    assert.ok(await place.locator('details.opening-entry').evaluate(d => d.open), 'Ortskarte nicht geöffnet');
+    const box = (await place.locator('.opening-deviations').innerText()).replace(/\s+/g, ' ');
+    assert.match(box, /Feiertage & Sonderzeiten/);
+    assert.ok(box.includes(ddmm(plus(3))) && box.includes(ddmm(plus(4))), `Schließtage fehlen: ${box}`);
+    assert.match(box, /Geschlossen/);
+    assert.ok(box.includes(ddmm(plus(10))) && box.includes('10:00–12:00'), `Sonderzeit fehlt: ${box}`);
+    assert.match((await place.innerText()).replace(/\s+/g, ' '), /Teststraße 1, 33415 Verl/);
+    assert.ok(await overflowX(page) <= 1, 'Ortskarte: seitlicher Überlauf');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 test('Offline-Modus: Service Worker aktiv, zuletzt geladene App startet ohne Netz', async () => {
   const {context, page} = await open(PROFILES[2]);
   try {
