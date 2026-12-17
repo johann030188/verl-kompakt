@@ -154,6 +154,26 @@ test('Hauptsuche zeigt passende Stadtthemen kompakt unter den App-Treffern', asy
   } finally { await context.close(); }
 });
 
+test('Verl von A bis Z: Suchtreffer öffnet den Eintrag, Mehr verlinkt die Übersicht', async () => {
+  const {context, page, errors} = await open(PROFILES[0]);
+  try {
+    await search(page, 'Gottesdienst');
+    await page.locator('.app-search-results button').filter({hasText: 'Kirchen & Gottesdienste'}).first().click();
+    await page.waitForTimeout(900);
+    const entry = page.locator('#abc-kirchen');
+    assert.ok(await entry.evaluate(d => d.open), 'Eintrag nicht geöffnet');
+    const box = await entry.boundingBox();
+    assert.ok(box && box.y >= 0 && box.y < page.viewportSize().height * 0.6, `Eintrag nicht im Blick (y=${box?.y})`);
+    assert.ok(await entry.locator('a[href^="https://"]').count() >= 2);
+    await page.goto(base + '?bereich=more', {waitUntil: 'networkidle'});
+    await page.locator('.more-list button').filter({hasText: 'Verl von A bis Z'}).click();
+    await page.waitForTimeout(500);
+    assert.ok(await page.locator('.abc-entry').count() >= 15);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), 'horizontaler Überlauf');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 test('Bereichsnamen stehen vor Einzeltreffern (Hallenbad, SC Verl)', async () => {
   const {context, page} = await open(PROFILES[2]);
   try {

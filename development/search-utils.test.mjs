@@ -17,6 +17,8 @@ test('short words and numbers do not generate approximate matches',()=>{
  assert.equal(searchScore('3','7 Jahre'),0);
  assert.equal(searchScore('bad','Bus'),0);
  assert.equal(searchScore('xyzqqq','Droste-Haus'),0);
+ assert.equal(searchScore('Laub','Zweite Nummer laut Stadt Verl'),0);
+ assert.ok(searchScore('luab','Laub und Rasenschnitt')>0);
 });
 test('multiple meaningful words must match',()=>{
  assert.equal(searchScore('dostehaus bananen','Droste-Haus Kurse Kinder'),0);
