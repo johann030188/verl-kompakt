@@ -535,6 +535,50 @@ test('Auf einen Blick: Ortskarte mit Sonderzeiten, Termin mit Preis, Kurs mit Ka
   } finally { await context.close(); }
 });
 
+// Notdienste und Ausflugsfinder mit angepassten Prüfdaten (relativ zu heute).
+test('Notdienste: von Hand geprüfte Angaben gelten 30 Tage; Ausflugsfinder ohne feste Altersstufen', async () => {
+  const profile = PROFILES[1];
+  const engine = browsers[profile.engine] ? profile.engine : 'chromium';
+  const {defaultBrowserType, ...device} = profile.device;
+  const context = await browsers[engine].newContext({...device, locale:'de-DE', timezoneId:'Europe/Berlin', serviceWorkers:'block'});
+  const daysAgo = n => new Date(Date.now() - n * 864e5).toISOString();
+  let withAge = false;
+  await context.route('**/family-guide.json*', async route => {
+    const data = await (await route.fetch({url: base + 'family-guide.json?t=' + Date.now()})).json();
+    data.help = data.help.map((x, i) => ({...x, checkedAt: i === 0 ? daysAgo(10) : i === 1 ? daysAgo(40) : x.checkedAt}));
+    data.outings = data.outings.map((x, i) => ({...x, minAge: withAge && i === 0 ? 6 : null, maxAge: null}));
+    return route.fulfill({status:200, contentType:'application/json', body:JSON.stringify(data)});
+  });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  try {
+    await page.goto(base + '?bereich=help', {waitUntil:'networkidle'});
+    const cards = page.locator('main .help-guide .local-place-card');
+    await cards.first().waitFor({timeout:8000});
+    assert.match(await cards.nth(0).locator('.local-source-note').innerText(), /Offizielle Angaben geprüft/);
+    assert.equal(await cards.nth(0).locator('.local-source-note.warn').count(), 0, 'Vor 10 Tagen geprüfte Angabe als veraltet markiert');
+    assert.match(await cards.nth(1).locator('.local-source-note').innerText(), /Älterer oder eingeschränkter Stand/);
+
+    // Ohne bestätigte Altersgrenzen gibt es keine Altersauswahl, und nie die festen Stufen „7“ und „10“.
+    await page.goto(base + '?bereich=outings', {waitUntil:'networkidle'});
+    const finder = page.locator('main .family-guide');
+    await finder.waitFor({timeout:8000});
+    const ageSelect = finder.locator('select:has(option:text-is("Alle Altersangaben"))');
+    assert.equal(await finder.locator('select').count(), 1, 'Nur die Auswahl „Wetter und Ort“ erwartet');
+    assert.equal(await ageSelect.count(), 0, 'Altersauswahl ohne bestätigte Altersgrenzen');
+    assert.ok(!/7 und 10 Jahre/.test(await finder.innerText()));
+    withAge = true;
+    await page.reload({waitUntil:'networkidle'});
+    await ageSelect.waitFor({timeout:8000});
+    const options = await ageSelect.locator('option').allInnerTexts();
+    assert.equal(options.length, 19, `Altersauswahl: ${options.join(', ')}`);
+    assert.ok(!options.some(o => /7 und 10/.test(o)));
+    assert.ok(await overflowX(page) <= 1, 'Ausflugsfinder: seitlicher Überlauf');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 test('Offline-Modus: Service Worker aktiv, zuletzt geladene App startet ohne Netz', async () => {
   const {context, page} = await open(PROFILES[2]);
   try {

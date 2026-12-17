@@ -66,6 +66,11 @@ test('topic matching and categories',()=>{
  assert.equal(sameTopic({title:'FC Kaunitz holt einen Punkt in Herford',publishedAt:'2026-11-29'},{title:'SC Verl holt in Münster einen Punkt',publishedAt:'2026-11-28'}),false,'generic match words do not count');
  assert.equal(sameTopic({title:'Verkehrsausschuss berät über Lkw-Durchfahrt in der Hauptstraße',publishedAt:'2026-11-25'},{title:'Verkehrsausschuss berät über den Ausbau des Schnepfenwegs',publishedAt:'2026-11-25'}),false,'one committee, two topics');
  assert.equal(newsCategory('Neuer Geh- und Radweg an der K 42','Stadt Verl'),'Verkehr');
+ // Eine Adresse im Titel ist kein Verkehrsthema; „Straße“ als eigenes Wort, Straßensperrung oder Kreisstraße schon.
+ assert.equal(newsCategory('Beratungszentrum an der Hauptstraße 15: Viele Angebote unter einem Dach','Stadt Verl'),'Rathaus');
+ assert.equal(newsCategory('Sende regt Querungshilfe an der Sender Straße an','Stadt Verl'),'Verkehr');
+ assert.equal(newsCategory('Kreisstraßenprogramm 2027: Verler Abschnitt als Alternative aufgeführt','Stadt Verl'),'Verkehr');
+ assert.equal(newsCategory('Straßensperrung am Wachtelweg','Stadt Verl'),'Verkehr');
  assert.equal(newsCategory('Spielenachmittag im Hallenbad','Stadt Verl'),'Familie');
  assert.equal(newsCategory('Treffnix Verl – 2.Saisonsieg','TV Verl'),'Sport');
  assert.equal(newsCategory('Weihnachtsgruß des Bürgermeisters','Stadt Verl'),'Rathaus');
