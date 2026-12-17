@@ -1,0 +1,354 @@
+{
+ "version": 1,
+ "note": "Verl von A bis Z: eigene Kurztexte mit Links zu den Originalseiten. Kein kopiertes Verzeichnis; Angaben einzeln aus den verlinkten Quellen geprüft.",
+ "checkedAt": "2026-12-17T18:30:00.000Z",
+ "items": [
+  {
+   "id": "abc-kitas",
+   "group": "Familie & Bildung",
+   "title": "Kitas & Kindertagespflege",
+   "description": "Plätze in Kitas und in der Kindertagespflege fragst du über das Elternportal Little Bird an, bei bis zu vier Stellen gleichzeitig. Die persönliche Anmeldung bleibt möglich. Das Portal ersetzt nicht die Vorstellung in der Kita oder bei der Tagespflegeperson.",
+   "links": [
+    {
+     "label": "Kitas & mehr (Stadt Verl)",
+     "url": "https://www.verl.de/wohnen-leben/bildung/kitas-mehr.html"
+    },
+    {
+     "label": "Anmeldeportal Little Bird",
+     "url": "https://www.verl.de/wohnen-leben/bildung/kitas-mehr/anmeldeportal-little-bird.html"
+    },
+    {
+     "label": "Aufnahmekriterien",
+     "url": "https://www.verl.de/wohnen-leben/bildung/kitas-mehr/aufnahmekriterien-der-kitas.html"
+    }
+   ],
+   "keywords": "Kita Kitas Kindergarten Kindertagesstätte Krippe U3 Tagesmutter Tagesvater Kindertagespflege Betreuungsplatz Little Bird",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-schulen",
+   "group": "Familie & Bildung",
+   "title": "Schulen",
+   "description": "Verl hat vier Grundschulen sowie die Gesamtschule Verl und das Gymnasium Verl, beide mit Oberstufe. Die Stadt nennt alle Schulen mit Kontakt und informiert über die Schulanmeldung.",
+   "links": [
+    {
+     "label": "Überblick der Schulen",
+     "url": "https://www.verl.de/wohnen-leben/bildung/schulen/ueberblick-der-schulen.html"
+    },
+    {
+     "label": "Schulanmeldungen",
+     "url": "https://www.verl.de/wohnen-leben/bildung/schulen/schulanmeldungen.html"
+    }
+   ],
+   "keywords": "Schule Schulen Grundschule Gesamtschule Gymnasium Schulanmeldung Einschulung Marienschule Bühlbusch Sürenheide Kaunitz Bornholte",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-ogs",
+   "group": "Familie & Bildung",
+   "title": "Ganztag & Betreuung an Grundschulen",
+   "description": "An den vier Grundschulen gibt es die Offene Ganztagsschule (OGS), Träger ist das Jugendaustauschwerk Droste-Haus. Betreut wird an Unterrichtstagen regulär von 8 bis 16 Uhr, gegen Zusatzbeitrag ab 7 oder bis 17 Uhr. Daneben gibt es die Randstundenbetreuung.",
+   "links": [
+    {
+     "label": "Betreuung an den Grundschulen",
+     "url": "https://www.verl.de/wohnen-leben/bildung/schulen/betreuungsmoeglichkeiten-an-den-grundschulen.html"
+    },
+    {
+     "label": "Elternbeiträge OGS und BetreuungPlus",
+     "url": "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=210"
+    }
+   ],
+   "keywords": "OGS Offener Ganztag Ganztagsschule Nachmittagsbetreuung Randstunde Randstundenbetreuung Hort BetreuungPlus Betreuung Grundschule",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-vhs",
+   "group": "Familie & Bildung",
+   "title": "Volkshochschule (VHS)",
+   "description": "Verl bildet mit Harsewinkel und Schloß Holte-Stukenbrock den Zweckverband der Volkshochschule. Das gemeinsame Kursprogramm steht auf der Website der VHS.",
+   "facts": [
+    "Geschäftsstelle: Kirchstraße 2, 33758 Schloß Holte-Stukenbrock"
+   ],
+   "phone": "05207 91740",
+   "links": [
+    {
+     "label": "Kursprogramm der VHS",
+     "url": "https://www.vhs-vhs.de/"
+    },
+    {
+     "label": "Volkshochschule (Stadt Verl)",
+     "url": "https://www.verl.de/wohnen-leben/bildung/volkshochschule.html"
+    }
+   ],
+   "keywords": "VHS Volkshochschule Kurs Kurse Sprachkurs Weiterbildung Erwachsenenbildung",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-vereine",
+   "group": "Freizeit & Gemeinschaft",
+   "title": "Vereine & Sport",
+   "description": "In Verl gibt es mehr als 100 Vereine, von Sport und Musik über Kirche bis zum sozialen Engagement. Die Stadt führt eine Übersicht mit Links zu den Vereinen und zu den städtischen Sportstätten.",
+   "links": [
+    {
+     "label": "Vereine im Überblick",
+     "url": "https://www.verl.de/freizeit-kultur/vereine.html"
+    },
+    {
+     "label": "Sportstätten",
+     "url": "https://www.verl.de/freizeit-kultur/sport/sportstaetten.html"
+    }
+   ],
+   "keywords": "Verein Vereine Sportverein Fußball Turnverein Chor Musikverein Schützenverein Hobby Mitglied Sport",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-musik",
+   "group": "Freizeit & Gemeinschaft",
+   "title": "Musik & Kultur",
+   "description": "Im Musik- und Kulturverband Verl haben sich 23 Vereinigungen zusammengeschlossen, etwa Orchester, Bands, Chöre und Theatergruppen. Das Jahresprogramm reicht vom Puppentheater für Kinder bis zu Konzerten und Kabarett.",
+   "links": [
+    {
+     "label": "Musik- und Kulturverband Verl",
+     "url": "https://www.mkv-verl.de/"
+    },
+    {
+     "label": "Seite der Stadt Verl",
+     "url": "https://www.verl.de/freizeit-kultur/musik-und-kulturverband.html"
+    }
+   ],
+   "keywords": "Musik Kultur Chor Orchester Band Theater Konzert Kabarett Musikunterricht Musikschule Puppentheater",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-ehrenamt",
+   "group": "Freizeit & Gemeinschaft",
+   "title": "Ehrenamt",
+   "description": "Die Ehrenamtskoordination der Stadt berät Menschen, die sich engagieren möchten, und unterstützt Vereine. Auf der Plattform VoluMap findest du Möglichkeiten zum Mitmachen. Die Ehrenamtskarte bringt Vergünstigungen in vielen Einrichtungen.",
+   "links": [
+    {
+     "label": "Ehrenamtskoordination",
+     "url": "https://www.verl.de/freizeit-kultur/ehrenamtskoordination/ehrenamtskoordination.html"
+    },
+    {
+     "label": "VoluMap",
+     "url": "https://www.verl.de/freizeit-kultur/ehrenamtskoordination/volumap.html"
+    },
+    {
+     "label": "Ehrenamtskarte",
+     "url": "https://www.verl.de/freizeit-kultur/ehrenamtskoordination/ehrenamtskarte.html"
+    }
+   ],
+   "keywords": "Ehrenamt ehrenamtlich freiwillig Engagement helfen mitmachen VoluMap Ehrenamtskarte",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-kirchen",
+   "group": "Freizeit & Gemeinschaft",
+   "title": "Kirchen & Gottesdienste",
+   "description": "Die katholischen Gemeinden St. Anna Verl, St. Maria Immaculata Kaunitz und St. Judas Thaddäus Sürenheide gehören zum Pastoralen Raum am Ölbach. Die Evangelische Kirchengemeinde Verl lädt sonntags in die Erlöserkirche an der Paul-Gerhardt-Straße 6 ein. Aktuelle Zeiten stehen bei den Gemeinden.",
+   "links": [
+    {
+     "label": "Pastoraler Raum am Ölbach",
+     "url": "https://www.pr-am-oelbach.de/"
+    },
+    {
+     "label": "Evangelische Kirchengemeinde Verl: Gottesdienste",
+     "url": "https://www.ev-kirche-verl.de/gottesdienste"
+    }
+   ],
+   "keywords": "Kirche Kirchen Gottesdienst Gottesdienste Messe katholisch evangelisch Pfarrei Gemeinde Taufe Kommunion Konfirmation St. Anna Erlöserkirche",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-aerzte",
+   "group": "Gesundheit, Alter & Pflege",
+   "title": "Ärzte & Apotheken",
+   "description": "Die Stadt Verl listet die Arztpraxen und Apotheken im Stadtgebiet mit Adresse und Telefon. Notaufnahmen, Bereitschaftsdienste und Notfallnummern findest du in dieser App unter „Notdienste & Hilfe“.",
+   "links": [
+    {
+     "label": "Ärztinnen und Ärzte in Verl",
+     "url": "https://www.verl.de/wohnen-leben/gesundheit/aerztinnen-und-aerzte-in-verl.html"
+    },
+    {
+     "label": "Apotheken in Verl",
+     "url": "https://www.verl.de/wohnen-leben/gesundheit/apotheken-in-verl.html"
+    }
+   ],
+   "app": {
+    "label": "Notdienste & Hilfe",
+    "tab": "help"
+   },
+   "keywords": "Arzt Ärzte Ärztin Hausarzt Kinderarzt Zahnarzt Facharzt Praxis Apotheke Apotheken Doktor Gesundheit",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-senioren",
+   "group": "Gesundheit, Alter & Pflege",
+   "title": "Älter werden in Verl",
+   "description": "Zweimal im Jahr bündelt die Stadt im Seniorenwegweiser „VERLer AKTIV“ Tipps, Hilfen und Termine für die Generation 55plus. Dazu kommen Angebote wie Geh-Treffs, Nachbarschaftstische und ein ehrenamtlicher Besuchsdienst.",
+   "links": [
+    {
+     "label": "Seniorenwegweiser",
+     "url": "https://www.verl.de/wohnen-leben/aelter-werden-in-verl/seniorenwegweiser.html"
+    },
+    {
+     "label": "Älter werden in Verl",
+     "url": "https://www.verl.de/wohnen-leben/aelter-werden-in-verl.html"
+    }
+   ],
+   "keywords": "Senioren Seniorin Rentner Rente Alter älter 55plus Seniorenwegweiser Besuchsdienst Geh-Treff Nachbarschaftstisch",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-pflege",
+   "group": "Gesundheit, Alter & Pflege",
+   "title": "Pflege & Pflegeberatung",
+   "description": "Die Stadt Verl bietet eine Pflegeberatung an. Sie informiert über häusliche und stationäre Pflege, Hilfen bei Demenz, die Finanzierung der Pflege und Unterstützung für pflegende Angehörige.",
+   "links": [
+    {
+     "label": "Pflege (Stadt Verl)",
+     "url": "https://www.verl.de/wohnen-leben/pflege.html"
+    },
+    {
+     "label": "Pflegeberatung",
+     "url": "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=195"
+    },
+    {
+     "label": "Heimfinder NRW",
+     "url": "https://www.verl.de/wohnen-leben/pflege/heimfinder-nrw.html"
+    }
+   ],
+   "keywords": "Pflege Pflegeheim Altenheim Pflegedienst Pflegeberatung Demenz Kurzzeitpflege Tagespflege Pflegegrad Angehörige",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-altglas",
+   "group": "Umwelt & Abfall",
+   "title": "Altglas & Altkleider",
+   "description": "Altglas kommt getrennt nach Weiß- und Buntglas und ohne Deckel in die Container. Fensterglas, Spiegel, Trinkgläser und Glühbirnen gehören nicht hinein, sie nimmt der Wertstoffhof am Ewersweg. Altkleider-Container stehen vor dem Wertstoffhof. Tragbare Kleidung nimmt auch das Sozialkaufhaus der Pro Arbeit.",
+   "facts": [
+    "Containerstandorte: Liste auf der Seite der Stadt Verl"
+   ],
+   "links": [
+    {
+     "label": "Altglas & Altkleider (Stadt Verl)",
+     "url": "https://www.verl.de/service/abfallentsorgung/altglas-altkleider.html"
+    },
+    {
+     "label": "Wertstoffhof",
+     "url": "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=198"
+    }
+   ],
+   "app": {
+    "label": "Dein Abfallkalender",
+    "tab": "waste"
+   },
+   "keywords": "Altglas Glascontainer Glas Flaschen Altkleider Kleidercontainer Altkleidercontainer Kleidung Textilien Schuhe Container",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-hunde",
+   "group": "Umwelt & Abfall",
+   "title": "Hund anmelden & Hundesteuer",
+   "description": "Einen Hund meldest du bei der Stadt Verl zur Hundesteuer an und wieder ab. Wie das geht, steht im Serviceportal der Stadt.",
+   "links": [
+    {
+     "label": "Hunde: Anmeldung, Abmeldung und Hundesteuer",
+     "url": "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=184"
+    }
+   ],
+   "keywords": "Hund Hunde Hundesteuer Hundemarke anmelden abmelden",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-flex-taxi",
+   "group": "Unterwegs",
+   "title": "flex taxi & Taxi",
+   "description": "Das flex taxi fährt auf Bestellung innerhalb von Verl zum Nahverkehrspreis, wenn eine halbe Stunde vor oder nach der gewünschten Zeit kein Linienbus fährt. Buchen mindestens 30 Minuten vorher; gegen 2 Euro Aufpreis auch ab oder bis zur Haustür. Klassische Taxiunternehmen nennt das Branchenverzeichnis der Stadt.",
+   "facts": [
+    "Buchung per Telefon oder über die OWLmobil-App",
+    "Montag bis Donnerstag, Sonntag und feiertags 6 bis 23 Uhr",
+    "Freitag, Samstag und vor Feiertagen 6 bis 1 Uhr"
+   ],
+   "phone": "0521 43060750",
+   "links": [
+    {
+     "label": "flex mein ÖPNV taxi (Stadt Verl)",
+     "url": "https://www.verl.de/stadt-zukunft/mobilitaet/flex-mein-oepnv-taxi.html"
+    },
+    {
+     "label": "Branchenverzeichnis der Stadt Verl",
+     "url": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis.html"
+    }
+   ],
+   "app": {
+    "label": "Bus & Verkehr",
+    "tab": "mobility"
+   },
+   "keywords": "Taxi flex Rufbus Anrufsammeltaxi On-Demand OWLmobil Fahrdienst Bus Nachtfahrt",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-ladesaeulen",
+   "group": "Unterwegs",
+   "title": "Ladesäulen",
+   "description": "E-Autos laden in Verl unter anderem am Rathaus-Parkplatz, am Marktplatz, am Delphos-Platz und am Freibad-Parkplatz sowie in Kaunitz und Sürenheide (kostenpflichtig). E-Bikes laden kostenlos, etwa am Marktplatz und am Rathaus.",
+   "links": [
+    {
+     "label": "Ladesäulen für E-Fahrzeuge (Stadt Verl)",
+     "url": "https://www.verl.de/stadt-zukunft/mobilitaet/ladesaeulen-fuer-e-fahrzeuge.html"
+    }
+   ],
+   "keywords": "Ladesäule Ladesäulen Ladestation E-Auto Elektroauto E-Bike laden Strom Elektro",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-neu-in-verl",
+   "group": "Rathaus & Alltag",
+   "title": "Neu in Verl",
+   "description": "Für Zugezogene hat die Stadt Verl wichtige Links gesammelt: Bürgerservice, Kinderbetreuung, Schulen, Vereine, Gesundheit und Abfall. Den Wohnsitz meldest du beim Bürgerservice an, Termine kannst du online buchen.",
+   "links": [
+    {
+     "label": "Verl für Neubürgerinnen und Neubürger",
+     "url": "https://www.verl.de/wohnen-leben/verl-fuer-neubuergerinnen-und-neubuerger.html"
+    },
+    {
+     "label": "Wohnsitz anmelden",
+     "url": "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=45"
+    },
+    {
+     "label": "Termin im Rathaus",
+     "url": "https://www.verl.de/serviceportal?ansicht=terminvereinbarung"
+    }
+   ],
+   "keywords": "neu zugezogen Umzug Neubürger anmelden ummelden Wohnsitz Willkommen Bürgerservice",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  },
+  {
+   "id": "abc-friedhof",
+   "group": "Rathaus & Alltag",
+   "title": "Friedhöfe & Sterbefall",
+   "description": "Träger von Friedhöfen in Verl sind unter anderem katholische Kirchengemeinden und die Evangelische Kirchengemeinde. Zu Grabstellen geben die Gemeinden Auskunft. Was nach einem Sterbefall bei der Stadt Verl zu erledigen ist, steht im Serviceportal.",
+   "links": [
+    {
+     "label": "Sterbefall (Serviceportal)",
+     "url": "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=92"
+    },
+    {
+     "label": "Bestattung (Serviceportal)",
+     "url": "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=62"
+    },
+    {
+     "label": "Pastoraler Raum am Ölbach",
+     "url": "https://www.pr-am-oelbach.de/"
+    },
+    {
+     "label": "Evangelische Kirchengemeinde Verl",
+     "url": "https://www.ev-kirche-verl.de/"
+    }
+   ],
+   "keywords": "Friedhof Friedhöfe Grab Grabstelle Beerdigung Bestattung Sterbefall Trauer Todesfall",
+   "checkedAt": "2026-12-17T18:30:00.000Z"
+  }
+ ]
+}

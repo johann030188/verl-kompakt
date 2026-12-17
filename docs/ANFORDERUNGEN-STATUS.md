@@ -43,7 +43,7 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 | 21 | Quellenregister | ✅ | `docs/QUELLEN.md` listet jede automatisch abgerufene Quelle: was übernommen wird, wie oft, durch welches Skript und, soweit veröffentlicht, mit welchen Nutzungsbedingungen. Den Status pro Quelle zeigen `live.json` und `digest.json`. |
 | 22 | Performance | 🔧 | Am 17.12. das geprüfte Russisch-Paket abgetrennt: Haupt-Bundle von 1,46 MB (379 kB gzip) auf 0,84 MB (200 kB gzip). Das Russisch-Paket lädt sofort bei Russisch, sonst nach 1,5 s im Hintergrund und steht dann auch offline bereit. Weitere Aufteilung nach Rubrik möglich. |
 | 22 | Impressum/Datenschutz | 🔑 | Offen; Entscheidung des Betreibers. Keine privaten Kontaktdaten ungefragt veröffentlichen. |
-| 23 | Abnahmetests | ✅ / 🔧 | 80 Unit-Tests und 22 Browsertests (`development/e2e/app.e2e.mjs`): iPhone 13, iPhone SE, Android Pixel 7, iPad hoch/quer, Desktop 1024/1440, große Schrift, Pflicht-Suchbegriffe, Russisch, Englisch/Türkisch/Arabisch (Richtung, Navigation ohne Überlauf, Speichern der Sprache), News-Zeitraumfilter, ICS-Export, Offline-Start. Der Workflow `.github/workflows/tests.yml` führt sie bei jedem Pull Request aus, dort auch mit WebKit (Safari-Engine). Emulation ersetzt keinen Test auf einem echten iPhone. |
+| 23 | Abnahmetests | ✅ / 🔧 | 82 Unit-Tests und 23 Browsertests (`development/e2e/app.e2e.mjs`): iPhone 13, iPhone SE, Android Pixel 7, iPad hoch/quer, Desktop 1024/1440, große Schrift, Pflicht-Suchbegriffe, Russisch, Englisch/Türkisch/Arabisch (Richtung, Navigation ohne Überlauf, Speichern der Sprache), News-Zeitraumfilter, ICS-Export, Offline-Start. Der Workflow `.github/workflows/tests.yml` führt sie bei jedem Pull Request aus, dort auch mit WebKit (Safari-Engine). Emulation ersetzt keinen Test auf einem echten iPhone. |
 
 ## Etappen
 
@@ -53,5 +53,6 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 4. ✅ Englisch (mit maschineller Inhaltsübersetzung), Türkisch und Arabisch (Vorschau, nur Oberfläche, Arabisch von rechts nach links). Aramäisch zurückgestellt, bis eine muttersprachliche Prüfung möglich ist (PR #6).
 5. ✅ Stündlicher Nachrichtenabruf aus offiziellen Quellen, News-Zeitraumfilter, Branchen-Suchwörter, tägliche Linkprüfung des Verzeichnisses, Quellenregister (PR #7). Erster Lauf am 17.12.: 3 neue Meldungen übernommen, 89 von 91 Quellenseiten erreichbar.
 5b. ✅ Baustellen und Sperrungen automatisch aus der städtischen Baustellenübersicht (PR #8). Live seit 17.12.: Wachtelweg, Marienstraße, Haferkamp und Linie 73.
-6a. ✅ Hauptsuche mit Stadtthemen, Notaufnahmen und weiteren Notfallnummern (PR folgt).
+6a. ✅ Hauptsuche mit Stadtthemen, Notaufnahmen und weiteren Notfallnummern (PR #11). Live seit 17.12.: 135 Stadtthemen.
+6b. ✅ „Verl von A bis Z“ unter „Mehr“: 17 Alltagsthemen (Kitas, Schulen, OGS, VHS, Vereine, Musik & Kultur, Ehrenamt, Kirchen, Ärzte, Senioren, Pflege, Altglas & Altkleider, Hundesteuer, flex taxi, Ladesäulen, Neu in Verl, Friedhöfe) mit eigenen Kurztexten und Links; Suchtreffer öffnen den Eintrag direkt (PR folgt).
 6. Feedback-Kanal nach Freigabe von Impressum und Datenschutz.

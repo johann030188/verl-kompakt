@@ -111,7 +111,7 @@ def restore_numbers(text,originals):
     return result
 def wanted_strings(root):
     wanted=set()
-    for file in ['live.json','articles.json','droste-program.json','opening-hours.json','event-tips.json','restaurants.json','family-guide.json','event-prices.json','development/directory-extras.json','development/directory-contacts.json']:
+    for file in ['live.json','articles.json','droste-program.json','opening-hours.json','event-tips.json','restaurants.json','family-guide.json','verl-abc.json','event-prices.json','development/directory-extras.json','development/directory-contacts.json']:
         value=load(root/file,{});collect(value,wanted)
     wanted.update(clean(s) for s in load(root/'translation-ui-strings.json',[]) if clean(s) and not private_text(s))
     return wanted
