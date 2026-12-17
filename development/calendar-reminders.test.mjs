@@ -44,3 +44,23 @@ test('Same-day reminders use timed events only and disappear if elapsed; no-remi
  assert.doesNotMatch(eventICS([market,bin],now,{mode:'none'}),/VALARM/);
  assert.match(eventICS([bin],now,{mode:'days',days:2,time:'20:15'}),/TRIGGER;VALUE=DATE-TIME:20261206T191500Z/);
 });
+
+test('Next-pickup and all-pickup downloads keep two types on the same day as separate all-day entries',()=>{
+ const now=new Date('2026-12-03T08:00:00Z');
+ const pickups=[
+  {id:'mull-rest-2026-12-08',title:'Restmüll rausstellen',date:'2026-12-08'},
+  {id:'mull-gelb-2026-12-08',title:'Gelbe Tonne rausstellen',date:'2026-12-08'},
+  {id:'mull-altpapier-2026-12-10',title:'Papiertonne rausstellen',date:'2026-12-10'},
+ ];
+ const reminder={mode:'days',days:2,time:'08:30'};
+ const next=eventICS(pickups.slice(0,2),now,reminder);
+ assert.equal(next.match(/BEGIN:VEVENT/g)?.length,2);
+ assert.equal(next.match(/DTSTART;VALUE=DATE:20261208\r\n/g)?.length,2);
+ assert.equal(next.match(/TRIGGER;VALUE=DATE-TIME:20261206T073000Z\r\n/g)?.length,2);
+ assert.match(next,/SUMMARY:Restmüll rausstellen/);
+ assert.match(next,/SUMMARY:Gelbe Tonne rausstellen/);
+ const all=eventICS(pickups,now,reminder);
+ assert.equal(all.match(/BEGIN:VEVENT/g)?.length,3);
+ assert.match(all,/DTSTART;VALUE=DATE:20261210\r\n/);
+ assert.match(all,/TRIGGER;VALUE=DATE-TIME:20261208T073000Z\r\n/);
+});

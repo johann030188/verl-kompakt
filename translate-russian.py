@@ -13,6 +13,19 @@ TEXT_KEYS = {'title','summary','paragraphs','imageCaption','category','credit','
 SKIP_KEYS = {'streets','stops','urls','team','home','away','teamURL','address','stationName','direction','provider','place','organizer'}
 NAMES = {'Verl kompakt','Stadt Verl','TV Verl','SC Verl','Sportclub Verl','Droste-Haus','Radio Gütersloh','Schulministerium NRW','Polizei Gütersloh / Presseportal'}
 def clean(s): return re.sub(r'\s+', ' ', str(s)).strip()
+
+# Strings with operator/family details must never enter the public translation file.
+# Personal names are kept out of this public script: list them one per line in the
+# untracked file .private-terms (see .gitignore) or in VERL_PRIVATE_TERMS (comma-separated).
+def _private_terms():
+    terms=['Johann','hotmail']
+    f=pathlib.Path(__file__).with_name('.private-terms')
+    if f.exists(): terms+=[t.strip() for t in f.read_text(encoding='utf-8').splitlines() if t.strip() and not t.startswith('#')]
+    terms+=[t.strip() for t in os.environ.get('VERL_PRIVATE_TERMS','').split(',') if t.strip()]
+    return re.compile('|'.join(re.escape(t) for t in terms),re.I)
+PRIVATE_TERMS=_private_terms()
+def private_text(s): return bool(PRIVATE_TERMS.search(s) or re.search(r'[\w.+-]+@[\w-]+\.[\w.]+',s))
+
 def load(path, default=None):
     try: return json.loads(path.read_text(encoding='utf-8'))
     except FileNotFoundError: return default
@@ -81,7 +94,7 @@ def main():
     wanted=set();
     for file in ['live.json','articles.json','droste-program.json','opening-hours.json','event-tips.json','restaurants.json','family-guide.json','event-prices.json']:
         value=load(root/file,{});collect(value,wanted)
-    wanted.update(clean(s) for s in load(root/'translation-ui-strings.json',[]) if clean(s) and not re.search(r'Johann|hotmail|Diana|Lina',s,re.I))
+    wanted.update(clean(s) for s in load(root/'translation-ui-strings.json',[]) if clean(s) and not private_text(s))
     stale=set(translations)-wanted-set(reviewed)
     for key in stale: del translations[key]
     missing=sorted(s for s in wanted if s not in translations)

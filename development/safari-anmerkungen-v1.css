@@ -1,0 +1,23 @@
+/* Private review mode only; the normal site is unaffected. */
+html[data-verl-review] .app:has(.home-direct) {background:#faf8f2}
+html[data-verl-review] .app:has(.home-direct) .site-header {background:#fffdf7;border-bottom-color:#e8dfc7}
+html[data-verl-review] .app .home-direct button {border-color:#e5ddcb;color:#1d4748}
+html[data-verl-review] .app .home-direct button:hover {background:#f9f0d7}
+html[data-verl-review] .app .home-news-doors button {background:#f8edcb;border-color:#eadeb7;color:#49370d}
+html[data-verl-review] .app .home-local-news {border-color:#e8dfc7}
+#verl-review-open {position:fixed;z-index:90;left:50%;transform:translateX(-50%);bottom:calc(65px + env(safe-area-inset-bottom,0px));white-space:nowrap;box-shadow:0 3px 14px #18352b35}
+#verl-review button,#verl-review-open {font:600 .94rem system-ui;min-height:44px;border-radius:.65rem;border:1px solid #c8d8d1;background:#fff;color:#16494a;padding:.45rem .75rem;cursor:pointer}
+#verl-review-open,#verl-review button[type=submit] {background:#16494a;color:#fff;border-color:#16494a}
+#verl-review {box-sizing:border-box;border:1px solid #d6ded5;border-radius:1rem;background:#fffdf7;color:#193e3e;width:min(34rem,calc(100% - 1.2rem));max-height:88dvh;overflow:auto;padding:1rem;font:1rem/1.45 system-ui;box-shadow:0 14px 40px #193e3e33}
+#verl-review::backdrop {background:#193e3e66}
+#verl-review :is(h2,h3,p) {margin:0 0 .55rem}
+#verl-review h2 {font-size:1.3rem}
+#verl-review label {display:block;font-weight:650;margin:.65rem 0 .25rem}
+#verl-review :is(input,textarea) {width:100%;box-sizing:border-box;border:1px solid #aebfb7;border-radius:.55rem;background:white;color:#163b3a;font:1rem system-ui;padding:.55rem}
+#verl-review textarea {min-height:5rem;resize:vertical}
+#verl-review .vr-actions {display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}
+#verl-review .vr-title {display:flex;align-items:start;justify-content:space-between;gap:.5rem}
+#verl-review .vr-notes {padding-left:1.3rem}
+#verl-review .vr-notes li {padding:.45rem 0;border-bottom:1px solid #e8dfc7;white-space:pre-wrap;overflow-wrap:anywhere}
+#verl-review .vr-notes li button {margin-left:.5rem}
+#verl-review-status {min-height:1.4em}

@@ -68,3 +68,26 @@
 @media (hover:hover){.app-back-button:hover{background:#395444}}
 .app-back-button:focus-visible{outline:3px solid #25382e;outline-offset:2px}
 @media (max-width:760px){.app-back-button{left:calc(17px + env(safe-area-inset-left, 0px));bottom:calc(72px + env(safe-area-inset-bottom, 0px))}}
+/* Back belongs to the page flow rather than floating over the bottom of long lists. */
+.app .app-back-row{margin:.25rem 0 .45rem}
+.app .app-back-row .app-back-button{position:static;width:auto;height:auto;min-height:44px;display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .8rem;border:1px solid #c7d7cc;border-radius:10px;background:#fff;color:#284638;box-shadow:none;text-align:left;max-width:100%;font-weight:650}
+.app .app-back-row .app-back-button:hover{background:#e8f1eb}
+.app-back-row .app-back-button svg{flex:none}
+.service-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.5rem;margin:.75rem 0 1.1rem}
+.service-shortcuts button{display:flex;align-items:center;gap:.5rem;text-align:left;min-height:44px;border:1px solid #d6e2d9;border-radius:11px;padding:.65rem;background:white;color:#254437;font-weight:650;min-width:0}
+.service-shortcuts button svg{flex:none}.service-shortcuts button span{overflow-wrap:anywhere}
+@media(max-width:600px){.service-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));}.service-shortcuts button{font-size:.92em;}}
+.event-info .event-tools-actions{gap:.4rem .6rem;align-items:center;margin:.45rem 0}
+.event-info .event-tools-actions .calendar-picker{margin:0}
+
+/* Independent palette: forest green with terracotta accents, not the city's signet. */
+.app .site-header{background:#f4f8f5;border-top:3px solid #23664f}
+.app .site-header .brand-title strong{color:#174c3c}
+.app .site-header .brand-title strong span{color:#9e3f1e}
+.app .home-project-credit{margin:.65rem 0 0;padding:.28rem .65rem;border-left:3px solid #b65330;color:#344a41;font-size:.875rem;line-height:1.4}
+.app .home-project-credit p{margin:0}
+.app .home-project-credit .home-project-independence{color:#50635a;font-size:.8125rem}
+.app .home-direct button{border-color:#ccdcd2;background:#f2f7f3;color:#174c3c}
+.app .home-direct button:hover{background:#e5f0e9}
+.app .main-nav .nav-item.active,.app .mobile-main-nav .nav-item.active{color:#903815;background:#fff2eb}
+@media(min-width:721px){.app .home-project-credit{display:flex;align-items:baseline;flex-wrap:wrap;gap:.15rem .75rem}}

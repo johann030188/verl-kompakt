@@ -172,10 +172,10 @@
       "id": "notruf-112",
       "title": "112: Lebensbedrohlicher Notfall",
       "description": "Bei lebensbedrohlichen Erkrankungen oder schweren Unfällen den Rettungsdienst über 112 alarmieren.",
-      "sourceURL": "https://www.116117.de/de/aerztlicher-bereitschaftsdienst.php",
+      "sourceURL": "https://www.verl.de/service/hilfe-im-notfall/notfallnummern.html",
       "phone": "112",
       "caution": "Die Notrufnummer ist für akute Notfälle vorgesehen. Hier wird keine medizinische Diagnose gestellt.",
-      "checkedAt": "2026-12-02T06:10:34.000Z"
+      "checkedAt": "2026-12-08T14:21:15.000Z"
     },
     {
       "id": "aerztlicher-bereitschaftsdienst",
@@ -199,9 +199,9 @@
       "title": "Zahnärztlichen Notdienst für Verl suchen",
       "description": "Die zahnärztlichen Körperschaften Westfalen-Lippe bieten eine kostenlose Suche nach dem regional zuständigen Notfalldienst. Als Suchort Verl eingeben.",
       "sourceURL": "https://www.zahnaerzte-wl.de/notdienstsuche",
-      "caution": "Der direkte Abruf der offiziellen Website war bei dieser Prüfung technisch eingeschränkt. Es ist keine heute diensthabende Praxis bestätigt. Vor dem Besuch die im offiziellen Suchergebnis genannte Praxis anrufen; Bereitschaft bedeutet keine durchgehende Besetzung.",
-      "checkedAt": "2026-11-17T08:09:31Z",
-      "status": "error"
+      "caution": "Hier ist keine aktuell diensthabende Praxis bestätigt. Bitte vor dem Besuch die in der offiziellen Suche genannte Praxis anrufen.",
+      "checkedAt": "2026-12-08T14:21:15.000Z",
+      "status": "ok"
     }
   ]
 }

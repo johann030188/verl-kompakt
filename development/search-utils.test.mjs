@@ -24,7 +24,7 @@ test('multiple meaningful words must match',()=>{
  assert.ok(searchScore('Muell','Müllabfuhr')>0);
 });
 test('a provider or restaurant can be opened ahead of an incidental news mention',()=>{
- const data={restaurants:{items:[{id:'evim',title:'Evim’s',cuisine:'Türkisch'}]},
+ const data={restaurants:{items:[{id:'evim',title:'Evim’s',cuisine:'Türkisch',sourceURL:'https://www.evimsrestaurant.de/'}]},
   events:[{id:'film',title:'Familienkino im Droste-Haus',date:'2027-01-31'}],
   articles:[{id:'incidental',title:'Neuer Kurs in Verl',summary:'Ein Angebot im Droste-Haus.'}]};
  assert.equal(searchApp('dostehaus',data,'2026-12-02')[0].title,'Droste-Haus');
@@ -44,4 +44,12 @@ test('everyday searches prioritize a direct place or app section',async()=>{
  assert.equal(searchApp('Müll',data)[0].id,'waste');
  assert.equal(searchApp('Bibliothek',data)[0].id,'bibliothek-verl');
  assert.equal(searchApp('Bus',data)[0].section,'mobility');
+});
+
+test('rentals and food use the shared directory without duplicate restaurant results',()=>{
+ const data={restaurants:{items:[{id:'sample-bistro',title:'Musterbistro',sourceURL:'https://example.org/',cuisine:'Bistro'}]}};
+ const food=searchApp('Musterbistro',data).filter(r=>r.id==='sample-bistro');
+ assert.equal(food.length,1);assert.equal(food[0].section,'restaurants');
+ assert.equal(searchApp('Saal mieten',data)[0].id,'rooms-directory');
+ assert.equal(searchApp('Hühnerstall',data).find(r=>r.id==='huehnerstall').section,'rooms');
 });

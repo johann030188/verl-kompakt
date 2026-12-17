@@ -1,1 +1,305 @@
-{"stations":[{"stationId":23006753,"stationName":"Verl, Bahnhof","sourceTime":"2026-12-04T08:45:00.000Z","checkedAt":"2026-12-04T08:44:59.968Z","source":"moBiel / VRR Haltestellenmonitor","sourceURL":"https://haltestellenmonitor.vrr.de/vu/mobiel?station=23006753#/index","rows":[{"id":"23006753-52073-1796375220-R","line":"73","direction":"Gütersloh, Hbf/ZOB","departureAt":"2026-12-04T09:07:00.000Z","scheduledAt":"2026-12-04T09:07:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006753-52073-1796375520-H","line":"73","direction":"Hövelhof, Bahnhof","departureAt":"2026-12-04T09:12:00.000Z","scheduledAt":"2026-12-04T09:12:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006753-52S18-1796376840-H","line":"S18","direction":"Bielefeld, Europa Platz/Hbf","departureAt":"2026-12-04T09:34:00.000Z","scheduledAt":"2026-12-04T09:34:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006753-52085-1796377320-R","line":"85","direction":"Schloß Holte, Bahnhof","departureAt":"2026-12-04T09:42:00.000Z","scheduledAt":"2026-12-04T09:42:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006753-52085-1796377440-H","line":"85","direction":"Gütersloh, Hbf/ZOB","departureAt":"2026-12-04T09:44:00.000Z","scheduledAt":"2026-12-04T09:44:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""}],"status":"ok"},{"stationId":23006782,"stationName":"Verl, Pausheide","sourceTime":"2026-12-04T08:45:01.000Z","checkedAt":"2026-12-04T08:45:01.068Z","source":"moBiel / VRR Haltestellenmonitor","sourceURL":"https://haltestellenmonitor.vrr.de/vu/mobiel?station=23006782#/index","rows":[{"id":"23006782-52S18-1796375820-R","line":"S18","direction":"Verl, Bahnhof","departureAt":"2026-12-04T09:17:00.000Z","scheduledAt":"2026-12-04T09:17:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006782-52S18-1796377260-H","line":"S18","direction":"Bielefeld, Europa Platz/Hbf","departureAt":"2026-12-04T09:41:00.000Z","scheduledAt":"2026-12-04T09:41:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006782-52S18-1796379420-R","line":"S18","direction":"Verl, Bahnhof","departureAt":"2026-12-04T10:17:00.000Z","scheduledAt":"2026-12-04T10:17:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006782-52S18-1796380860-H","line":"S18","direction":"Bielefeld, Europa Platz/Hbf","departureAt":"2026-12-04T10:41:00.000Z","scheduledAt":"2026-12-04T10:41:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006782-52S18-1796383020-R","line":"S18","direction":"Verl, Bahnhof","departureAt":"2026-12-04T11:17:00.000Z","scheduledAt":"2026-12-04T11:17:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006782-52S18-1796384460-H","line":"S18","direction":"Bielefeld, Europa Platz/Hbf","departureAt":"2026-12-04T11:41:00.000Z","scheduledAt":"2026-12-04T11:41:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""}],"status":"ok"},{"stationId":23006771,"stationName":"Verl, Jagdhütte","sourceTime":"2026-12-04T08:45:02.000Z","checkedAt":"2026-12-04T08:45:02.616Z","source":"moBiel / VRR Haltestellenmonitor","sourceURL":"https://haltestellenmonitor.vrr.de/vu/mobiel?station=23006771#/index","rows":[{"id":"23006771-52073-1796374980-R","line":"73","direction":"Gütersloh, Hbf/ZOB","departureAt":"2026-12-04T09:03:00.000Z","scheduledAt":"2026-12-04T09:03:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006771-52073-1796375580-H","line":"73","direction":"Hövelhof, Bahnhof","departureAt":"2026-12-04T09:13:00.000Z","scheduledAt":"2026-12-04T09:13:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006771-52085-1796377140-H","line":"85","direction":"Gütersloh, Hbf/ZOB","departureAt":"2026-12-04T09:39:00.000Z","scheduledAt":"2026-12-04T09:39:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006771-52085-1796377440-R","line":"85","direction":"Schloß Holte, Bahnhof","departureAt":"2026-12-04T09:44:00.000Z","scheduledAt":"2026-12-04T09:44:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006771-52073-1796378580-R","line":"73","direction":"Gütersloh, Hbf/ZOB","departureAt":"2026-12-04T10:03:00.000Z","scheduledAt":"2026-12-04T10:03:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""}],"status":"ok"},{"stationId":23006774,"stationName":"Verl, Freibad","sourceTime":"2026-12-04T08:45:03.000Z","checkedAt":"2026-12-04T08:45:03.323Z","source":"moBiel / VRR Haltestellenmonitor","sourceURL":"https://haltestellenmonitor.vrr.de/vu/mobiel?station=23006774#/index","rows":[{"id":"23006774-52085-1796374020-H","line":"85","direction":"Gütersloh, Hbf/ZOB","departureAt":"2026-12-04T08:47:00.000Z","scheduledAt":"2026-12-04T08:47:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006774-52085-1796377080-R","line":"85","direction":"Schloß Holte, Bahnhof","departureAt":"2026-12-04T09:38:00.000Z","scheduledAt":"2026-12-04T09:38:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006774-52085-1796377620-H","line":"85","direction":"Gütersloh, Hbf/ZOB","departureAt":"2026-12-04T09:47:00.000Z","scheduledAt":"2026-12-04T09:47:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006774-52085-1796380680-R","line":"85","direction":"Schloß Holte, Bahnhof","departureAt":"2026-12-04T10:38:00.000Z","scheduledAt":"2026-12-04T10:38:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006774-52085-1796381220-H","line":"85","direction":"Gütersloh, Hbf/ZOB","departureAt":"2026-12-04T10:47:00.000Z","scheduledAt":"2026-12-04T10:47:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""},{"id":"23006774-52085-1796384280-R","line":"85","direction":"Schloß Holte, Bahnhof","departureAt":"2026-12-04T11:38:00.000Z","scheduledAt":"2026-12-04T11:38:00.000Z","hasRealtime":false,"delayMinutes":null,"platform":"","supplement":""}],"status":"ok"}],"attemptedAt":"2026-12-04T08:44:58.645Z","source":"moBiel / VRR Haltestellenmonitor"}
+{
+  "stations": [
+    {
+      "stationId": 23006753,
+      "stationName": "Verl, Bahnhof",
+      "sourceTime": "2026-12-04T08:45:00.000Z",
+      "checkedAt": "2026-12-04T08:44:59.968Z",
+      "source": "moBiel / VRR Haltestellenmonitor",
+      "sourceURL": "https://haltestellenmonitor.vrr.de/vu/mobiel?station=23006753#/index",
+      "rows": [
+        {
+          "id": "23006753-52073-1796375220-R",
+          "line": "73",
+          "direction": "Gütersloh, Hbf/ZOB",
+          "departureAt": "2026-12-04T09:07:00.000Z",
+          "scheduledAt": "2026-12-04T09:07:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006753-52073-1796375520-H",
+          "line": "73",
+          "direction": "Hövelhof, Bahnhof",
+          "departureAt": "2026-12-04T09:12:00.000Z",
+          "scheduledAt": "2026-12-04T09:12:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006753-52S18-1796376840-H",
+          "line": "S18",
+          "direction": "Bielefeld, Europa Platz/Hbf",
+          "departureAt": "2026-12-04T09:34:00.000Z",
+          "scheduledAt": "2026-12-04T09:34:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006753-52085-1796377320-R",
+          "line": "85",
+          "direction": "Schloß Holte, Bahnhof",
+          "departureAt": "2026-12-04T09:42:00.000Z",
+          "scheduledAt": "2026-12-04T09:42:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006753-52085-1796377440-H",
+          "line": "85",
+          "direction": "Gütersloh, Hbf/ZOB",
+          "departureAt": "2026-12-04T09:44:00.000Z",
+          "scheduledAt": "2026-12-04T09:44:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        }
+      ],
+      "status": "error",
+      "attemptedAt": "2026-12-08T21:14:44.701Z",
+      "error": "The operation was aborted due to timeout"
+    },
+    {
+      "stationId": 23006782,
+      "stationName": "Verl, Pausheide",
+      "sourceTime": "2026-12-08T21:15:09.000Z",
+      "checkedAt": "2026-12-08T21:15:09.254Z",
+      "source": "moBiel / VRR Haltestellenmonitor",
+      "sourceURL": "https://haltestellenmonitor.vrr.de/vu/mobiel?station=23006782#/index",
+      "rows": [
+        {
+          "id": "23006782-52S18-1796764620-R",
+          "line": "S18",
+          "direction": "Verl, Bahnhof",
+          "departureAt": "2026-12-08T21:17:00.000Z",
+          "scheduledAt": "2026-12-08T21:17:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006782-52S18-1796768220-R",
+          "line": "S18",
+          "direction": "Verl, Bahnhof",
+          "departureAt": "2026-12-08T22:17:00.000Z",
+          "scheduledAt": "2026-12-08T22:17:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006782-52S18-1796791260-H",
+          "line": "S18",
+          "direction": "Bielefeld, Europa Platz/Hbf",
+          "departureAt": "2026-12-09T04:41:00.000Z",
+          "scheduledAt": "2026-12-09T04:41:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006782-52802-1796793540-R",
+          "line": "80.2",
+          "direction": "Bielefeld, Hauptbahnhof",
+          "departureAt": "2026-12-09T05:19:00.000Z",
+          "scheduledAt": "2026-12-09T05:19:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006782-52S18-1796794860-H",
+          "line": "S18",
+          "direction": "Bielefeld, Europa Platz/Hbf",
+          "departureAt": "2026-12-09T05:41:00.000Z",
+          "scheduledAt": "2026-12-09T05:41:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006782-52S18-1796797020-R",
+          "line": "S18",
+          "direction": "Verl, Bahnhof",
+          "departureAt": "2026-12-09T06:17:00.000Z",
+          "scheduledAt": "2026-12-09T06:17:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "stationId": 23006771,
+      "stationName": "Verl, Jagdhütte",
+      "sourceTime": "2026-12-08T21:15:26.000Z",
+      "checkedAt": "2026-12-08T21:15:26.414Z",
+      "source": "moBiel / VRR Haltestellenmonitor",
+      "sourceURL": "https://haltestellenmonitor.vrr.de/vu/mobiel?station=23006771#/index",
+      "rows": [
+        {
+          "id": "23006771-52085-1796765940-H",
+          "line": "85",
+          "direction": "Gütersloh, Hbf/ZOB",
+          "departureAt": "2026-12-08T21:39:00.000Z",
+          "scheduledAt": "2026-12-08T21:39:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006771-52085-1796766240-R",
+          "line": "85",
+          "direction": "Schloß Holte, Bahnhof",
+          "departureAt": "2026-12-08T21:44:00.000Z",
+          "scheduledAt": "2026-12-08T21:44:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006771-52073-1796767260-R",
+          "line": "73",
+          "direction": "Verl, Bahnhof",
+          "departureAt": "2026-12-08T22:01:00.000Z",
+          "scheduledAt": "2026-12-08T22:01:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006771-52073-1796768040-H",
+          "line": "73",
+          "direction": "Hövelhof, Bahnhof",
+          "departureAt": "2026-12-08T22:14:00.000Z",
+          "scheduledAt": "2026-12-08T22:14:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006771-52085-1796769840-R",
+          "line": "85",
+          "direction": "Schloß Holte, Bahnhof",
+          "departureAt": "2026-12-08T22:44:00.000Z",
+          "scheduledAt": "2026-12-08T22:44:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006771-52085-1796787540-H",
+          "line": "85",
+          "direction": "Gütersloh, Hbf/ZOB",
+          "departureAt": "2026-12-09T03:39:00.000Z",
+          "scheduledAt": "2026-12-09T03:39:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "stationId": 23006774,
+      "stationName": "Verl, Freibad",
+      "sourceTime": "2026-12-08T21:15:39.000Z",
+      "checkedAt": "2026-12-08T21:15:39.670Z",
+      "source": "moBiel / VRR Haltestellenmonitor",
+      "sourceURL": "https://haltestellenmonitor.vrr.de/vu/mobiel?station=23006774#/index",
+      "rows": [
+        {
+          "id": "23006774-52085-1796765880-R",
+          "line": "85",
+          "direction": "Schloß Holte, Bahnhof",
+          "departureAt": "2026-12-08T21:38:00.000Z",
+          "scheduledAt": "2026-12-08T21:38:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006774-52085-1796766420-H",
+          "line": "85",
+          "direction": "Gütersloh, Hbf/ZOB",
+          "departureAt": "2026-12-08T21:47:00.000Z",
+          "scheduledAt": "2026-12-08T21:47:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006774-52085-1796769480-R",
+          "line": "85",
+          "direction": "Schloß Holte, Bahnhof",
+          "departureAt": "2026-12-08T22:38:00.000Z",
+          "scheduledAt": "2026-12-08T22:38:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006774-52085-1796788020-H",
+          "line": "85",
+          "direction": "Gütersloh, Hbf/ZOB",
+          "departureAt": "2026-12-09T03:47:00.000Z",
+          "scheduledAt": "2026-12-09T03:47:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006774-52085-1796789820-H",
+          "line": "85",
+          "direction": "Gütersloh, Hbf/ZOB",
+          "departureAt": "2026-12-09T04:17:00.000Z",
+          "scheduledAt": "2026-12-09T04:17:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        },
+        {
+          "id": "23006774-52085-1796791080-R",
+          "line": "85",
+          "direction": "Schloß Holte, Bahnhof",
+          "departureAt": "2026-12-09T04:38:00.000Z",
+          "scheduledAt": "2026-12-09T04:38:00.000Z",
+          "hasRealtime": false,
+          "delayMinutes": null,
+          "platform": "",
+          "supplement": ""
+        }
+      ],
+      "status": "ok"
+    }
+  ],
+  "attemptedAt": "2026-12-08T21:14:44.701Z",
+  "source": "moBiel / VRR Haltestellenmonitor"
+}

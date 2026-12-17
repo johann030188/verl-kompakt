@@ -1,0 +1,582 @@
+{
+  "proarbeit-secondhand-verl": {
+    "phone": "05246 7029715",
+    "email": "verkauf-verl@proarbeit.biz",
+    "sourceURL": "https://www.proarbeit.info/secondhand/verl/",
+    "checkedAt": "2026-12-04"
+  },
+  "proarbeit-mobile-beratung": {
+    "sourceURL": "https://www.proarbeit.info/p%C3%A4dagogische-projekte/beratung/",
+    "formURL": "https://www.proarbeit.info/p%C3%A4dagogische-projekte/beratung/terminvergabe/",
+    "checkedAt": "2026-12-04"
+  },
+  "super-schnaeppchen-verl": {
+    "phone": "05246 83538",
+    "sourceURL": "https://www.oeffnungszeitenbuch.de/filiale/Verl-Super-Schnaeppchen%252C%2520Inh.%2520A.%2520Vinnemeier-2358393I.html",
+    "label": "Telefon laut Branchenverzeichnissen",
+    "checkedAt": "2026-12-04",
+    "phoneConfirmed": false
+  },
+  "lvm-bischoff-verl": {
+    "phone": "05246 930800",
+    "email": "bischoff@agentur.lvm.de",
+    "sourceURL": "https://agentur.lvm.de/bischoff/1",
+    "checkedAt": "2026-12-04"
+  },
+  "lvm-brockbals-kaunitz": {
+    "phone": "05246 932596",
+    "email": "info@brockbals.lvm.de",
+    "sourceURL": "https://agentur.lvm.de/brockbals/1",
+    "checkedAt": "2026-12-04"
+  },
+  "haarteam-wilhelmstrasse": {
+    "phone": "05246 81657",
+    "email": "kontakt@haarteam.de",
+    "sourceURL": "https://www.haarteam.de/team/wilhelmstrasse/",
+    "label": "Salontelefon und zentrale E-Mail",
+    "checkedAt": "2026-12-04"
+  },
+  "friseur-das-duo": {
+    "phone": "05246 5477",
+    "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/das-duo-hairdesign.html",
+    "checkedAt": "2026-12-04"
+  },
+  "elegance-hair-verl": {
+    "phone": "05246 7018400",
+    "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/elegance-hair-emrah-eyibil.html",
+    "checkedAt": "2026-12-04"
+  },
+  "salon-stilo": {
+    "phone": "05246 3681",
+    "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/salon-stilo.html",
+    "checkedAt": "2026-12-04"
+  },
+  "handwerk-friseure-verl": {
+    "phone": "05246 7603",
+    "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/handwerk-friseure.html",
+    "checkedAt": "2026-12-04"
+  },
+  "studio-zwo-paderborner": {
+    "phone": "05246 8383598",
+    "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/friseur-ambiente-studio-zwo.html",
+    "checkedAt": "2026-12-04"
+  },
+  "pesenecker-verl": {
+    "phone": "05246 7004811",
+    "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/friseur-kosmetik-sabine-pesenecker.html",
+    "checkedAt": "2026-12-04"
+  },
+  "hairdesign-johanna": {
+    "phone": "05246 7008750",
+    "sourceURL": "https://www.hairdesignjohanna.com/",
+    "checkedAt": "2026-12-04"
+  },
+  "salon-pollmeier": {
+    "phone": "05246 6691",
+    "sourceURL": "https://www.salonpollmeier.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "dorfgemeinschaftshaus-sende": {
+    "email": "vorstand@dorfgemeinschaftsen.de",
+    "sourceURL": "https://www.dorfgemeinschaftsen.de/dorfgemeinschaftshaus/",
+    "label": "Kontakt für Anfragen",
+    "checkedAt": "2026-12-04"
+  },
+  "ostwestfalenhalle": {
+    "phone": "05246 961171",
+    "sourceURL": "https://www.verl.de/freizeit-kultur/ostwestfalenhalle.html",
+    "label": "Anfrage zur Vermietung",
+    "formURL": "https://www.verl.de/service/formularservice/ostwestfalenhalle-kontaktformular.html",
+    "checkedAt": "2026-12-04"
+  },
+  "wunnerswat-feiern": {
+    "phone": "05246 900920",
+    "email": "info@wunnerswat.de",
+    "sourceURL": "https://wunnerswat.de/veranstaltungen/feiern/",
+    "label": "Kontakt für Anfragen",
+    "checkedAt": "2026-12-04"
+  },
+  "deutsches-haus-feiern": {
+    "phone": "05246 9354276",
+    "email": "post@deutsches-haus-verl.de",
+    "sourceURL": "https://www.deutsches-haus-verl.de/feiern.html",
+    "label": "Kontakt für Anfragen",
+    "checkedAt": "2026-12-04"
+  },
+  "haus-ohlmeyer-feiern": {
+    "phone": "05246 2347",
+    "email": "info@haus-ohlmeyer.de",
+    "sourceURL": "https://www.haus-ohlmeyer.de/festsaal-bielefeld.php",
+    "label": "Kontakt für Anfragen",
+    "checkedAt": "2026-12-04"
+  },
+  "haus-henkenjohann-feiern": {
+    "phone": "05246 2785",
+    "email": "info@haus-henkenjohann.de",
+    "sourceURL": "https://www.haus-henkenjohann.de/",
+    "label": "Kontakt für Anfragen",
+    "checkedAt": "2026-12-04"
+  },
+  "genesis-verl": {
+    "phone": "05246 82521",
+    "sourceURL": "https://genesis-fitness.de/",
+    "checkedAt": "2026-12-04",
+    "email": "verl@genesis-fitness.de"
+  },
+  "inbalance-verl": {
+    "phone": "05246 8383615",
+    "sourceURL": "https://www.genesis-fitness.de/physiotherapie/",
+    "checkedAt": "2026-12-04",
+    "email": "inbalancephysiotherapie@gmail.com"
+  },
+  "feuerborn-verl": {
+    "phone": "05246 3690",
+    "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/schreibwaren-feuerborn.html",
+    "checkedAt": "2026-12-04"
+  },
+  "meier-to-krax-verl": {
+    "phone": "05246 5200",
+    "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/goldschmiede-meier-to-krax.html",
+    "checkedAt": "2026-12-04"
+  },
+  "reisebuero-lohmann": {
+    "phone": "05246 8800",
+    "sourceURL": "https://reisebuerolohmann.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "schuelerhilfe-verl": {
+    "phone": "05246 9678999",
+    "sourceURL": "https://www.schuelerhilfe.de/nachhilfe/verl/",
+    "checkedAt": "2026-12-04"
+  },
+  "kleinemas-braut": {
+    "phone": "05246 92420",
+    "sourceURL": "https://www.moden-kleinemas.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "moebel-beckhoff-verl": {
+    "phone": "05246 92240",
+    "email": "info@moebel-beckhoff.de",
+    "sourceURL": "https://moebel-beckhoff.de/kontakt/",
+    "checkedAt": "2026-12-04"
+  },
+  "dodt-verl": {
+    "phone": "05246 3568",
+    "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/dodt-optikerei.html",
+    "checkedAt": "2026-12-04"
+  },
+  "elektro-beckhoff-verl": {
+    "phone": "05246 70070",
+    "email": "info@elektro-beckhoff.de",
+    "sourceURL": "https://www.elektro-beckhoff.de/kontakt",
+    "checkedAt": "2026-12-04"
+  },
+  "beckhoff-td-verl": {
+    "phone": "05246 92600",
+    "email": "customer-care@beckhoff-td.de",
+    "sourceURL": "https://www.beckhoff-td.de/standorte-und-offnungszeiten",
+    "label": "Kontakt des Unternehmens",
+    "checkedAt": "2026-12-04"
+  },
+  "combi-verl": {
+    "sourceURL": "https://www.combi.de/marktauswahl/Verl",
+    "label": "Zentraler Kundenservice von Combi",
+    "formURL": "https://www.combi.de/kontakt",
+    "checkedAt": "2026-12-04"
+  },
+  "coworking-verl-hauptstrasse": {
+    "phone": "05246 9367800",
+    "email": "email@coworking-verl.de",
+    "sourceURL": "https://coworking-verl.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "coworking-verl-paderborner": {
+    "phone": "05246 9367800",
+    "email": "email@coworking-verl.de",
+    "sourceURL": "https://coworking-verl.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "barmenia-gothaer-verl": {
+    "phone": "05246 92930",
+    "email": "info.siedenhans@gothaer.de",
+    "sourceURL": "https://agentur.barmeniagothaer.de/verl/siedenhans",
+    "checkedAt": "2026-12-04"
+  },
+  "frau-beckhoff-verl": {
+    "email": "info@fraubeckhoff.de",
+    "sourceURL": "https://www.fraubeckhoff.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "kleinemas-mode": {
+    "phone": "05246 92180",
+    "sourceURL": "https://www.kleinemas-moden.de/unternehmen/impressum/",
+    "checkedAt": "2026-12-04",
+    "email": "info@kleinemas-moden.de"
+  },
+  "kleinemas-werksverkauf": {
+    "phone": "05246 92110",
+    "sourceURL": "https://www.kleinemas.de/de/direktverkauf.php",
+    "checkedAt": "2026-12-04"
+  },
+  "tiega-verl": {
+    "phone": "05246 1241",
+    "sourceURL": "https://www.tiega.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "markt-apotheke-verl": {
+    "phone": "05246 936388",
+    "email": "info@markt-apotheke-verl.de",
+    "sourceURL": "https://markt-apotheke-verl.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "baeren-apotheke-verl": {
+    "phone": "05246 702828",
+    "email": "info@baeren-apotheke-verl.de",
+    "sourceURL": "https://www.baeren-apotheke-verl.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "fuerst-wenzel-apotheke": {
+    "phone": "05246 1617",
+    "email": "info@fuerst-wenzel-apotheke.de",
+    "sourceURL": "https://www.fuerst-wenzel-apotheke.de/kontakt/",
+    "checkedAt": "2026-12-04"
+  },
+  "goeken-verl": {
+    "phone": "05246 702706",
+    "sourceURL": "https://www.goeken-backen.de/filialien/goeken-backen-combi-verl/",
+    "checkedAt": "2026-12-04"
+  },
+  "thiesbrummel-suerenheide": {
+    "phone": "05246 3660",
+    "sourceURL": "https://www.baeckerei-thiesbrummel.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "baecker-schulke": {
+    "phone": "05246 6222",
+    "email": "d.schulke@t-online.de",
+    "sourceURL": "https://www.torten-pralinen-verl.de/kontakt/",
+    "checkedAt": "2026-12-04"
+  },
+  "kammertoens-bauer": {
+    "phone": "05246 6190",
+    "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/baeckerei-konditorei-kammertoens-bauer.html",
+    "checkedAt": "2026-12-04"
+  },
+  "brotstube-verl": {
+    "phone": "0160 98541770",
+    "email": "info@diebrotstube.de",
+    "sourceURL": "https://die-brotstube.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "gerland-verl": {
+    "phone": "05246 701827",
+    "sourceURL": "https://filialen.gerland.de/verl/",
+    "checkedAt": "2026-12-04"
+  },
+  "vollbach-verl": {
+    "phone": "05246 9009010",
+    "email": "verl@hoerakustik-vollbach.de",
+    "sourceURL": "https://hoerakustik-vollbach.de/verl/",
+    "checkedAt": "2026-12-04"
+  },
+  "pro-optik-verl": {
+    "phone": "05246 7031848",
+    "sourceURL": "https://pwa.prooptik.de/optik-zentrum/verl",
+    "checkedAt": "2026-12-04"
+  },
+  "augenoptik-cords-verl": {
+    "phone": "05246 5300",
+    "email": "info@augenoptik-cords.de",
+    "sourceURL": "https://augenoptik-cords.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "shell-verl": {
+    "phone": "05246 7949",
+    "sourceURL": "https://find.shell.com/de/fuel/10025832-verl-guetersloherstr-143/de_DE",
+    "checkedAt": "2026-12-04"
+  },
+  "q1-bornholte": {
+    "phone": "05246 7005436",
+    "sourceURL": "https://www.q1.eu/de/tankstellen/verl-bergstrasse-tankstelle-bornholte",
+    "checkedAt": "2026-12-04"
+  },
+  "avia-kaunitz": {
+    "phone": "05246 81888",
+    "email": "avia-tankstelle-kaunitz@web.de",
+    "sourceURL": "https://www.avia.de/privatkunden/tanken/tankstellensuche/tankstellen-details?facilityID=1452",
+    "checkedAt": "2026-12-04"
+  },
+  "cords-kanzlei": {
+    "email": "Rechtsanwalt-und-Notar@cords.nrw",
+    "sourceURL": "https://www.kanzlei-cords.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "vernekohl-notar-verl": {
+    "email": "notar@cv-recht.de",
+    "sourceURL": "https://www.cv-recht.de/kontakt",
+    "checkedAt": "2026-12-04"
+  },
+  "co-medic-kaunitz": {
+    "phone": "05246 929100",
+    "email": "kaunitz@co-medic.de",
+    "sourceURL": "https://www.co-medic.de/kontakt/standort-verl-kaunitz/",
+    "checkedAt": "2026-12-04"
+  },
+  "hausarzt-verl-mitte": {
+    "phone": "05246 6951",
+    "sourceURL": "https://www.hausaerzte-verl.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "hausarzt-klein": {
+    "phone": "05246 8908",
+    "sourceURL": "https://www.xn--praxis-kleinerschkamp-mic.de/kontakt/",
+    "checkedAt": "2026-12-04"
+  },
+  "kinderarzt-klein": {
+    "phone": "05246 8908",
+    "sourceURL": "https://www.xn--praxis-kleinerschkamp-mic.de/kontakt/",
+    "checkedAt": "2026-12-04"
+  },
+  "hausarzt-overkamp": {
+    "phone": "05246 700550",
+    "sourceURL": "https://praxis-overkamp.com/",
+    "checkedAt": "2026-12-04"
+  },
+  "hausarzt-schumacher": {
+    "phone": "05246 3510",
+    "email": "praxis@robin-schumacher.de",
+    "sourceURL": "https://www.robin-schumacher.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "frauenarzt-verl": {
+    "phone": "05246 3087",
+    "email": "frauenarzt-verl@t-online.de",
+    "sourceURL": "https://frauenarzt-verl.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "dermar-verl": {
+    "phone": "05246 933433",
+    "email": "verl@dermar.de",
+    "sourceURL": "https://dermar.de/kontakt/",
+    "checkedAt": "2026-12-04"
+  },
+  "kinderarzt-weeg": {
+    "phone": "05246 933903",
+    "email": "info@kinderarztpraxis-weeg.de",
+    "sourceURL": "https://www.kinderarztpraxis-weeg.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "zahnarzt-abramovski": {
+    "phone": "05246 81090",
+    "email": "kontakt@zahn-zentrum-verl.de",
+    "sourceURL": "https://zahn-zentrum-verl.de/kontakt/",
+    "checkedAt": "2026-12-04"
+  },
+  "dentalteam-kaunitz": {
+    "email": "praxis@dentalteam-kaunitz.de",
+    "sourceURL": "https://www.dentalteam-kaunitz.de/",
+    "checkedAt": "2026-12-04",
+    "phone": "05246 92440"
+  },
+  "everly-verl": {
+    "phone": "05246 92230",
+    "email": "kontakt@everly.dental",
+    "sourceURL": "https://everly.dental/",
+    "checkedAt": "2026-12-04"
+  },
+  "kfo-obermeier": {
+    "phone": "05246 935454",
+    "sourceURL": "https://www.dr-obermeier.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "kfo-roth": {
+    "phone": "05246 3084",
+    "email": "meine@zahnspange-verl.de",
+    "sourceURL": "https://www.zahnspange-verl.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "neuro-verl": {
+    "email": "info@verler-neuropraxis.de",
+    "sourceURL": "https://verler-neuropraxis.de/",
+    "checkedAt": "2026-12-04",
+    "phone": "05246 3330"
+  },
+  "orthopaedie-brunner": {
+    "phone": "05246 82277",
+    "sourceURL": "https://gesundheitszentrum-verl.de/arzt-zentrum/kontakt/",
+    "checkedAt": "2026-12-04"
+  },
+  "orthopaedie-schroeder": {
+    "phone": "05246 7096494",
+    "email": "praxis@schroeder-doc.de",
+    "sourceURL": "https://www.schroeder-doc.de/orthopaedie-unfallchirurgie-in-verl/",
+    "checkedAt": "2026-12-04"
+  },
+  "edeka-luening-suerenheide": {
+    "phone": "05246 8279903",
+    "email": "ellisuerenheide@luening.de",
+    "sourceURL": "https://www.edeka.de/maerkte/802171/",
+    "checkedAt": "2026-12-04"
+  },
+  "edeka-niederschulte-verl": {
+    "phone": "05246 4122",
+    "sourceURL": "https://www.edeka.de/maerkte/071796/",
+    "checkedAt": "2026-12-04"
+  },
+  "sb-luening-verl": {
+    "phone": "05246 931330",
+    "email": "sbverl@luening.de",
+    "sourceURL": "https://www.sb-luening.de/standorte/verl",
+    "checkedAt": "2026-12-04"
+  },
+  "rossmann-verl-westfalenweg": {
+    "phone": "05246 9365298",
+    "sourceURL": "https://www.rossmann.de/de/filialen/nordrhein-westfalen/verl/westfalenweg-16.html",
+    "checkedAt": "2026-12-04"
+  },
+  "wittkemper-verl": {
+    "phone": "05246 2438",
+    "sourceURL": "https://www.wittkemper-verl.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "modehaus-starp": {
+    "email": "modehaus@starp.org",
+    "sourceURL": "https://www.starp.org/kontakt/",
+    "checkedAt": "2026-12-04"
+  },
+  "schumacher-cafe-verl": {
+    "phone": "05246 5030201",
+    "sourceURL": "https://www.schumachers-backstube.de/filialen/cafe-verl",
+    "checkedAt": "2026-12-04"
+  },
+  "schumacher-cafe-kaunitz": {
+    "phone": "05246 925120",
+    "sourceURL": "https://www.schumachers-backstube.de/filialen/cafe-kaunitz",
+    "checkedAt": "2026-12-04"
+  },
+  "schumacher-backerei-am-netto": {
+    "phone": "05246 5030127",
+    "sourceURL": "https://www.schumachers-backstube.de/filialen/backerei-am-netto",
+    "checkedAt": "2026-12-04"
+  },
+  "schumacher-backerei-gutersloher-strasse": {
+    "phone": "05246 2892",
+    "sourceURL": "https://www.schumachers-backstube.de/filialen/backerei-gutersloher-strasse",
+    "checkedAt": "2026-12-04"
+  },
+  "kampwirth-verl": {
+    "phone": "05246 3508",
+    "email": "info@kampwirth.de",
+    "sourceURL": "https://kampwirth.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "evims-verl": {
+    "phone": "05246 7004265",
+    "email": "evimsrestaurant@gmail.com",
+    "sourceURL": "https://www.evimsrestaurant.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "kochwerk-verl": {
+    "phone": "05246 7029696",
+    "email": "post@kochwerk-verl.de",
+    "sourceURL": "https://kochwerk-verl.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "fordkorts-kaunitz": {
+    "phone": "05246 2474",
+    "sourceURL": "https://fordkort.de/",
+    "checkedAt": "2026-12-04"
+  },
+  "volksbank-verl": {
+    "phone": "0521 5440",
+    "email": "serviceteam-verl@volksbankinostwestfalen.de",
+    "sourceURL": "https://www.volksbankinostwestfalen.de/meine-bank/filialen/geschaeftsstellen-und-ansprechpartner/geschaeftsstelle-verl.html",
+    "label": "Service für die Filiale",
+    "checkedAt": "2026-12-04"
+  },
+  "sparkasse-verl": {
+    "phone": "05242 5990",
+    "email": "verl@kskhwd.de",
+    "sourceURL": "https://www.sparkasse.de/standorte/filialen/kreissparkasse-halle-wiedenbrueck-beratungs-center-verl-16611",
+    "label": "Service für die Filiale",
+    "checkedAt": "2026-12-04"
+  },
+  "volksbank-kaunitz": {
+    "phone": "05246 96010",
+    "email": "info@volksbank-dr.de",
+    "sourceURL": "https://www.volksbank-dr.de/meine-bank/filialen/filialen-uebersicht/geschaeftsstelle-kaunitz.html",
+    "label": "Filialtelefon und zentrale E-Mail",
+    "checkedAt": "2026-12-04"
+  },
+  "rathaus-verl": {
+    "phone": "05246 9610",
+    "email": "kontakt@verl.de",
+    "sourceURL": "https://www.verl.de/service/oeffnungszeiten.html",
+    "label": "Stadtverwaltung",
+    "checkedAt": "2026-12-04"
+  },
+  "bibliothek-verl": {
+    "phone": "05246 9252320",
+    "sourceURL": "https://www.bibliothek.verl.de/de/ueber-uns/oeffnungszeiten.php",
+    "formURL": "https://www.bibliothek.verl.de/de/kontakt/kontaktformular.php",
+    "checkedAt": "2026-12-04"
+  },
+  "besprechungsraeume-bibliothek-verl": {
+    "phone": "05246 9252320",
+    "sourceURL": "https://www.bibliothek.verl.de/de/service/raumbuchung.php",
+    "formURL": "https://www.bibliothek.verl.de/de/kontakt/kontaktformular.php",
+    "checkedAt": "2026-12-04"
+  },
+  "huehnerstall": {
+    "checkedAt": "2026-12-04",
+    "sourceURL": "https://buergerverein-bornholte.de/impressum/",
+    "email": "info@huehnerstall-bornholte.de",
+    "label": "Vermietungsanfragen nur per E-Mail"
+  },
+  "hausarzt-suerenheide": {
+    "checkedAt": "2026-12-04",
+    "sourceURL": "https://xn--hausarzt-srenheide-v6b.de/",
+    "phone": "05246 8291410",
+    "email": "info@hausarzt-suerenheide.de"
+  },
+  "hausarzt-schlewing": {
+    "checkedAt": "2026-12-04",
+    "sourceURL": "https://www.arztpraxis-schlewing.de/Sprechzeiten",
+    "phone": "05246 930909"
+  },
+  "hausarzt-menze": {
+    "checkedAt": "2026-12-04",
+    "sourceURL": "https://www.verl.de/wohnen-leben/gesundheit/aerztinnen-und-aerzte-in-verl.html",
+    "phone": "05246 2601"
+  },
+  "auge-verl": {
+    "checkedAt": "2026-12-04",
+    "sourceURL": "https://www.verl.de/wohnen-leben/gesundheit/aerztinnen-und-aerzte-in-verl.html",
+    "phone": "05246 5270"
+  },
+  "hno-combrink": {
+    "checkedAt": "2026-12-04",
+    "sourceURL": "https://www.verl.de/wohnen-leben/gesundheit/aerztinnen-und-aerzte-in-verl.html",
+    "phone": "05246 3142"
+  },
+  "psychotherapie-niewind": {
+    "checkedAt": "2026-12-04",
+    "sourceURL": "https://www.verl.de/wohnen-leben/gesundheit/aerztinnen-und-aerzte-in-verl.html",
+    "phone": "05246 934772"
+  },
+  "zahnarzt-oweisi": {
+    "checkedAt": "2026-12-04",
+    "sourceURL": "https://www.verl.de/wohnen-leben/gesundheit/aerztinnen-und-aerzte-in-verl.html",
+    "phone": "05246 7994"
+  },
+  "zahnarzt-sude": {
+    "checkedAt": "2026-12-04",
+    "sourceURL": "https://www.verl.de/wohnen-leben/gesundheit/aerztinnen-und-aerzte-in-verl.html",
+    "phone": "05246 1050"
+  },
+  "zahnarzt-esken": {
+    "checkedAt": "2026-12-04",
+    "sourceURL": "https://www.zahnarztpraxis-esken.de/",
+    "phone": "05246 2387"
+  }
+}
