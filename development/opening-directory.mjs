@@ -99,13 +99,24 @@ export const CATEGORY_TERMS={
  'Reisebüros':'Reisebüro',
  'Sport & Fitness':'Sport Fitness Fitnessstudio'
 };
-function contactDirectoryItem(x){
- const contact=contacts[x.id]||x.contact||null,terms=CATEGORY_TERMS[x.category];
- return {...x,aliases:[x.aliases,terms].filter(Boolean).join(' ')||x.aliases,contact,homepageURL:directoryHomepage(x),callHref:contact?.phoneConfirmed===false?null:telephoneHref(contact?.phone)};
+// directory-links.json (daily reachability check of each source page, see refresh-directory-links.mjs):
+// a hint only after the page has been gone or failing for several days, so short outages stay silent.
+export const LINK_WARN_DAYS=3;
+export function linkIssue(state,url,now=new Date()){
+ let key=String(url||'');try{key=new URL(key).href}catch{}
+ const l=state?.links?.[key]||state?.links?.[url];
+ if(!(l?.status==='gone'||l?.status==='error')||!l.failingSince)return null;
+ const since=Date.parse(l.failingSince);
+ if(!Number.isFinite(since)||now.getTime()-since<LINK_WARN_DAYS*86400000)return null;
+ return {status:l.status,since:l.failingSince.slice(0,10)};
 }
-export function openingDirectory(data={},restaurants={}){
+function contactDirectoryItem(x,links,now){
+ const contact=contacts[x.id]||x.contact||null,terms=CATEGORY_TERMS[x.category];
+ return {...x,sourceIssue:links?linkIssue(links,x.sourceURL,now):null,aliases:[x.aliases,terms].filter(Boolean).join(' ')||x.aliases,contact,homepageURL:directoryHomepage(x),callHref:contact?.phoneConfirmed===false?null:telephoneHref(contact?.phone)};
+}
+export function openingDirectory(data={},restaurants={},links=null,now=new Date()){
  const entries=[...extras,...(data?.items||[]).map(x=>({...x,category:adaptCategory(x)})),...(restaurants?.items||[]).map(x=>({...x,category:'Restaurants'}))];
- return [...new Map(entries.filter(x=>x.title&&x.id&&safeDirectoryURL(x.sourceURL)).map(x=>[x.id,contactDirectoryItem(x)])).values()];
+ return [...new Map(entries.filter(x=>x.title&&x.id&&safeDirectoryURL(x.sourceURL)).map(x=>[x.id,contactDirectoryItem(x,links,now)])).values()];
 }
 export function findDirectoryPlaces(items,{group='Alle',query=''}={}){
  const raw=String(query||'').trim();
