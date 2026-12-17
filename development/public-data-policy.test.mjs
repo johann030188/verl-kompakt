@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
-import {publicArticles,publicPoliceRows,publicLive} from '../public-data-policy.mjs';
+import {publicArticles,publicPoliceRows,publicLive,CITY_TOPIC_LIMIT} from '../public-data-policy.mjs';
 const date='2026-12-03', now=Date.parse(date);
 const sample={id:'news1',title:'Konzert in Verl',source:'Die Glocke',sourceURL:'https://example.com/a',publishedAt:date,paragraphs:['Fremder Absatz'],image:'https://example.com/image.jpg'};
 test('Press reports are source links, not republications',()=>{
@@ -19,7 +19,7 @@ test('Release data omits full directories, history photos, and unlicensed news i
  const raw=JSON.parse(fs.readFileSync(new URL('../live.json',import.meta.url)));
  const d=publicLive(raw,now);
  assert.deepEqual(d.waste,[]);assert.deepEqual(d.streets,[]);assert.deepEqual(d.history,[]);
- assert(d.citySearch.topics.length<=50);assert(d.sports.standings.every(r=>r.team==='SC Verl'));
+ assert(d.citySearch.topics.length<=CITY_TOPIC_LIMIT&&CITY_TOPIC_LIMIT<=140);assert(d.sports.standings.every(r=>r.team==='SC Verl'));
  const rows=JSON.parse(fs.readFileSync(new URL('../articles.json',import.meta.url)));
  assert.deepEqual(publicArticles(rows),rows);
 });

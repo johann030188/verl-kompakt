@@ -44,7 +44,9 @@ export function publicPoliceRows(input=[],now=Date.now()){
  }
  return [...items.values()].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,20);
 }
-const CORE_SERVICE=/terminvereinbarung|bücher|bibliothek|bürger(?:büro|service)|personalausweis|reisepass|anmeldung einer wohnung|ummeldung|sperrmüll|abfuhr|mängel|fundbüro|abfall|wertstoffhof|rathaus|hallenbad|freibad|öffnungszeiten|schulen|kindertageseinrichtung/i;
+// A curated selection of everyday city topics, linked to the city's own pages. It is not a copy of the full service catalogue.
+const CORE_SERVICE=/terminvereinbarung|bücher|bibliothek|bürger(?:büro|service)|personalausweis|reisepass|identitätsnachweis|anmeldung einer wohnung|ummeldung|wohnsitz|meldebescheinigung|sperrmüll|abfuhr|mängel|fundbüro|abfall|wertstoffhof|altglas|tonne|restmüll|kompost|gartenabfälle|sondermüll|wilder müll|straßenreinigung|räum- und streupflicht|straßenbeleuchtung|straßenschaden|rathaus|hallenbad|freibad|bäder|schwimmabzeichen|öffnungszeiten|schulen|schulanmeldung|kindertageseinrichtung|kindertagespflege|kitas|elternbeiträge|elterngeld|frühe hilfen|erziehungsberatung|infos für familien|angebote für (?:kinder|jugendliche)|bildungs- und teilhabe|unterhaltsvorschuss|notfall|krisensituation|gesundheit|apotheke|ärztinnen|suchtberatung|patientenverfügung|\bpflege|demenz|älter werden|seniorenwegweiser|schwerbehindert|parkausweis|menschen mit behinderung|leichte sprache|soziale hilfen|grundsicherung|wohnberechtigungsschein|wohnhilfen|neubürger|migrant|hunde|bestattung|sterbefall|geburt|eheschließung|heiraten|führerschein|führungszeugnis|kraftfahrzeuge|ladesäulen|flex mein|bus und bahn|mitfahrbänke|volkshochschule|vereine|ehrenamt|sportstätten|freizeitanlagen|rad- und wandertouren|sehenswürdigkeiten|wohnmobil|wlan|beratungszentrum|schiedsstelle|wahlen|ratsinformationssystem|stellenangebote|veranstaltungen|osterfeuer|grundsteuer|bauanträge|mietspiegel|fernwärme/i;
+export const CITY_TOPIC_LIMIT=140;
 export function publicLive(data,now=Date.now()){
  const d={...data};delete d.material;
  d.history=[];d.streets=[];d.waste=[];
@@ -52,7 +54,7 @@ export function publicLive(data,now=Date.now()){
  if(d.sports)d.sports={...d.sports,standings:(d.sports.standings||[]).filter(s=>s.team==='SC Verl'),matches:(d.sports.matches||[]).filter(m=>Date.parse(m.date)>=now-10*86400000).slice(0,6)};
  if(d.citySearch){
   const {sourceURL,searchURL,checkedAt}=d.citySearch;
-  d.citySearch={sourceURL,searchURL,checkedAt,topics:(d.citySearch.topics||[]).filter(t=>CORE_SERVICE.test(t.title)).slice(0,50)};
+  d.citySearch={sourceURL,searchURL,checkedAt,topics:(d.citySearch.topics||[]).filter(t=>CORE_SERVICE.test(t.title)).slice(0,CITY_TOPIC_LIMIT)};
  }
  if(d.police){const {sourceURL,checkedAt,partial}=d.police;d.police={sourceURL,checkedAt,partial,items:publicPoliceRows(d.police.items,now)};}
  return d;

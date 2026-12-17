@@ -90,3 +90,4 @@ main>.intro{padding-top:0;padding-bottom:0;margin-top:12px}
  .app .family-filters{grid-template-columns:1fr}
  .app .family-filters select{width:100%;font-size:16px}
 }
+.city-search-results-compact{margin-top:16px;padding:18px}.city-search-results-compact .city-results-heading h2{font-size:21px}.city-search-results-compact .city-search-status{margin-bottom:12px}.city-search-results-compact .city-result{padding:14px}.city-search-results-compact .city-result strong{font-size:17px;margin:2px 0 3px}.city-search-results-compact .city-search-actions{margin-top:14px}

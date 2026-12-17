@@ -16,7 +16,7 @@ export function appSearchRecords(data={},today=''){
  for(const group of [data.tvSports,data.tvCourses])for(const x of group?.offers||[])add('Kinderangebote','family',x,[x.ageLabel,x.category].filter(Boolean).join(' · '),'TV Verl Sport Kinder Familie');
  for(const [i,x] of (data.poolCourses?.courses||[]).entries())add('Schwimmkurse','pools',{...x,id:x.id||'pool-course-'+i,title:x.name||x.title},'Offizielle Schwimm- und Aquakurse.','Schwimmen Schwimmkurs Kurs Hallenbad Freibad Aqua');
  for(const x of data.familyGuide?.outings||[])add('Ausflüge','outings',x,x.description,'Ausflug Spielplatz Freizeit Familie '+x.setting);
- for(const x of data.familyGuide?.help||[])add('Hilfe','help',x,x.description,'Notdienst Bereitschaft Hilfe');
+ for(const x of data.familyGuide?.help||[])add('Hilfe','help',x,x.description,'Notdienst Bereitschaft Hilfe Notfall '+(x.keywords||''));
  add('Verkehr','mobility',{id:'mobility',title:'Bus & Verkehr'},'Busabfahrten, Fahrpläne und Umleitungen in Verl.','Bus Haltestelle Abfahrt S18 Verkehr');
  add('Öffnungszeiten','openings',{id:'hours-directory',title:'Orte & Öffnungszeiten in Verl'},'Rathaus, Bibliothek, Geschäfte, Bäckereien und Restaurants.','Öffnungszeiten Ladenöffnungszeiten Geschäft Laden');
  add('Räume mieten','rooms',{id:'rooms-directory',title:'Räume & Säle mieten'},'Säle, Veranstaltungsräume und Besprechungsräume in Verl.','Raum mieten Saal mieten Party Feier Hochzeit Geburtstag Mieträume Vereinsheim');

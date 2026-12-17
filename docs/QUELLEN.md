@@ -30,6 +30,8 @@ Für alle Quellen gilt:
 | Bus | VRR-Haltestellenmonitor (`haltestellenmonitor.vrr.de`) | Abfahrten an vier Verler Haltestellen | stündlich | `refresh-departures.mjs` / `departures-source.mjs` |
 | Verkehr | go.on Gütersloh (`www.go-on-gbs.de`) | Linienmeldungen (Linie 73) und S18-Fahrplan, Link | stündlich | `mobility-source.mjs` |
 | Baustellen | Baustellenübersicht der Stadt Verl | Straße, Beginn, von der Stadt genanntes geplantes Ende, Link; eigene Kurztexte statt des städtischen Textes | stündlich | `mobility-source.mjs` (`parseCityWorks`) |
+| Stadtthemen in der Suche | Startseite und Serviceportal der Stadt Verl (`www.verl.de`) | Titel und Link einer ausgewählten Liste von Alltagsthemen (zurzeit rund 135, höchstens 140), nicht der vollständige Dienstleistungskatalog; die Auswahl steht in `public-data-policy.mjs` | stündlich | `sources.mjs` / `refresh-data.mjs` |
+| Notdienste & Hilfe | Notfallnummern der Stadt Verl, 116117, Apothekerkammer, Zahnärzte Westfalen-Lippe, Notaufnahme-Seiten von Klinikum Gütersloh und Sankt Elisabeth Hospital Gütersloh | Nummer, Adresse und kurzer eigener Hinweis mit Link; Links täglich auf Erreichbarkeit geprüft | Inhalt bei redaktioneller Pflege, Linkprüfung täglich | `family-guide.json` / `refresh-directory-links.mjs` |
 | Wetter | Open-Meteo (`api.open-meteo.com`) | Vorhersage für Verl; Lizenz CC BY 4.0, Quelle in der App genannt | stündlich | `refresh-weather.mjs` |
 | Übersetzung | Argos-Translate-Modelle, lokal auf GitHub ausgeführt | maschinelle Übersetzung neuer Inhalte (Russisch, Englisch); keine Übermittlung an Übersetzungsdienste | stündlich, nur bei neuen Texten | `translate-languages.py` |
 
