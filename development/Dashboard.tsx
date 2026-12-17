@@ -18,8 +18,9 @@ import {openingState} from './local-guide-utils.mjs';
 import {LocalPhotoTeaser} from './LocalPhotos';
 import {FamilyGuide,HelpGuide} from './LocalPlaces';
 import {CalendarPicker,EventCalendarActions,EventSaveButton,EventPriceControl} from './EventTools';
-import PrivateWasteLookup from './PrivateWasteLookup';
-import {deletePrivateWasteOnDevice} from './private-waste.mjs';
+import WasteFinder,{useWasteSource,type WasteChoice} from './WasteFinder';
+import {readWasteChoice,saveWasteChoice,resolveChoice,parseStreetLabel} from './waste-directory.mjs';
+import {deletePrivateWasteOnDevice,savePrivateWasteOnDevice} from './private-waste.mjs';
 import {canonicalEvent,eventKey} from './event-tools.mjs';
 import './daily-guide.css';
 import {relevantToAudience} from './local-guide-utils.mjs';
@@ -57,6 +58,13 @@ const appHistoryDepth=()=>{const depth=history.state?.verlAppDepth;return Number
 export default function Dashboard({initial}:any){
  const [language,changeLanguage]=useState(initialLanguage),[translationRevision,setTranslationRevision]=useState(0);
  const [data,setData]=useState(initial),[tab,setTab]=useState('today'),[search,setSearch]=useState(''),[category,setCategory]=useState('Alle'),[saved,setSaved]=useState<string[]>([]),[savedOnly,setSavedOnly]=useState(false),[busy,setBusy]=useState(false),[toast,setToast]=useState(''),[offline,setOffline]=useState(false),[sourceOpen,setSourceOpen]=useState(false),[installOpen,setInstallOpen]=useState(false),[article,setArticle]=useState<any>(null),[street,setStreet]=useState(''),[district,setDistrict]=useState(0),[rhythm,setRhythm]=useState(2),[showWasteSettings,setShowWasteSettings]=useState(false),[eventType,setEventType]=useState('Alle'),[eventPeriod,setEventPeriod]=useState('all'),[eventVenue,setEventVenue]=useState(''),[eventAge,setEventAge]=useState(''),[eventFree,setEventFree]=useState(false),[eventSetting,setEventSetting]=useState(''),[month,setMonth]=useState(dateKey().slice(0,7)),[chosenDay,setChosenDay]=useState(''),[archiveMonth,setArchiveMonth]=useState('Alle'),[newsPeriod,setNewsPeriod]=useState('30'),[fontBig,setFontBig]=useState(false),[favorites,setFavorites]=useState<any[]>([]),[newsMode,setNewsMode]=useState('all');
+ // Abfall: Auswahl (Straße, ggf. Hausnummer, Rhythmus) nur auf diesem Gerät; gemerkt nur, wenn gewünscht.
+ const [wasteChoice,setWasteChoice]=useState<WasteChoice|null>(()=>readWasteChoice()),[wasteRemember,setWasteRemember]=useState(()=>!!readWasteChoice());
+ const wasteSource=useWasteSource(BASE+'abfall.json',tab==='waste'||!!wasteChoice);
+ useEffect(()=>{saveWasteChoice(wasteRemember&&wasteChoice?wasteChoice:null)},[wasteChoice,wasteRemember]);
+ useEffect(()=>{const p=wasteSource.pack;if(!p?.streetId)return;const row=p.data.streets.find((x:any)=>x.id===Number(p.streetId));const next={...p,streetId:''};wasteSource.setPack(next);void savePrivateWasteOnDevice(next);if(row&&!wasteChoice){setWasteChoice({street:parseStreetLabel(row.name).street,house:'',rhythm:p.rhythm==='4'?'4':'2'});setWasteRemember(true);}},[wasteSource.pack]);
+ const wasteResolved=resolveChoice(wasteSource.index,wasteChoice),wasteDistrict=wasteResolved?.status==='ok'?wasteResolved.district:0;
+ const wasteLabel=wasteChoice&&wasteDistrict?wasteChoice.street+(wasteChoice.house?' '+wasteChoice.house:''):'';
  const [abcFocus,setAbcFocus]=useState(''),[libraryFocus,setLibraryFocus]=useState(false),[directoryGroup,setDirectoryGroup]=useState('Alle'),[directoryView,setDirectoryView]=useState<any>(null);
  const [backLabel,setBackLabel]=useState<string>(()=>history.state?.verlBackLabel||'');
  const [canGoBack,setCanGoBack]=useState(()=>appHistoryDepth()>0),backPending=useRef(false);
@@ -145,7 +153,7 @@ export default function Dashboard({initial}:any){
    {(tab==='news'||tab==='archive')&&<NewsFreshness hidePanel compact={tab!=='archive'} base={BASE} checkedAt={data.lastDigestAt} onFeed={(feed:any)=>{mergeNewsFeed(data,feed);setData((previous:any)=>{try{const next=mergeNewsFeed(previous,feed);safeStore('verl-offline-v2',next);return next;}catch{return previous;}});}}/>}
    {['openings','rooms','restaurants'].includes(tab)&&<>{libraryFocus&&<section className="library-focus"><h2>Bibliothek Verl</h2>{library&&<p>{openingState(library).label}</p>}<div className="filter-row"><a className="primary-button" href={LIBRARY.catalog} target="_blank" rel="noreferrer">Bibliothekskatalog <ArrowUpRight size={16}/></a><a className="outline-button" href={LIBRARY.home} target="_blank" rel="noreferrer">Offizielle Website <ArrowUpRight size={16}/></a></div></section>}<OpeningHours key={tab} data={data.openingHours} restaurants={data.restaurants} links={data.directoryLinks} query={libraryFocus?'Bibliothek Verl':search} initialGroup={directoryGroup} initialView={directoryView} onGroupChange={(g:string,v:any)=>{setDirectoryGroup(g);setDirectoryView(v)}} onViewChange={setDirectoryView}/>{libraryFocus&&<button className="text-button" onClick={()=>navigate('openings')}>Alle Öffnungszeiten <ArrowRight size={16}/></button>}</>}
    {tab==='market'&&<Market query={search}/>}
-   {tab==='today'&&newsMode==='all'&&!search&&<><TodayOverview data={{...calendarData,events:relevantEvents}} today={today} district={district} street={street} rhythm={rhythm} onChooseStreet={showWasteForm} favorites={favorites} savedEvents={currentSavedEvents} onToggleSaved={toggleSavedEvent} onNavigate={navigateTo}/></>}
+   {tab==='today'&&newsMode==='all'&&!search&&<><TodayOverview data={{...calendarData,events:relevantEvents,waste:wasteSource.data?.dates||[]}} today={today} district={wasteDistrict} street={wasteLabel} rhythm={wasteChoice?.rhythm==='4'?4:2} onChooseStreet={showWasteForm} favorites={favorites} savedEvents={currentSavedEvents} onToggleSaved={toggleSavedEvent} onNavigate={navigateTo}/></>}
    {tab==='today'&&!search&&<section className="home-local-news" aria-labelledby="home-local-news-title">
     <div className="home-news-title"><h2 id="home-local-news-title">Aktuell in Verl</h2><button className="text-button" onClick={()=>openNews()}>Alle Meldungen <ArrowRight size={16}/></button></div>
     <div className="home-news-doors" role="group" aria-label="Wichtige Verler Themen"><button onClick={()=>openNews('police')}><Shield size={18}/>Polizei</button><button onClick={()=>openNews('press')}><Newspaper size={18}/>Lokale Presse</button><button onClick={()=>navigate('sc')}><Trophy size={18}/>SC Verl</button></div>
@@ -194,7 +202,7 @@ export default function Dashboard({initial}:any){
     {selectedTips.length>0&&<EventHighlights data={calendarData} tips={selectedTips} savedEvents={currentSavedEvents} onToggleSaved={toggleSavedEvent}/>}
     <div className="filter-row"><a className="outline-button" href={data.urls.events} target="_blank" rel="noreferrer">Städtischer Kalender <ExternalLink size={16}/></a></div>
    </>}
-   {tab==='waste'&&<PrivateWasteLookup wasteURL={data.urls.waste} streetsURL={data.urls.streets}/>}
+   {tab==='waste'&&<WasteFinder source={wasteSource} choice={wasteChoice} onChoice={setWasteChoice} remember={wasteRemember} onRemember={setWasteRemember} wasteURL={data.urls.waste} streetsURL={data.urls.streets}/>}
    {tab==='sc'&&<>
     <div className="sport-top"><div className="club-identity"><span className="circle-icon green" aria-hidden="true"><Trophy size={30}/></span><div><span className="eyebrow">Sportclub Verl von 1924</span><h2>SC Verl in der 3. Liga</h2><p>{scStanding?'Platz '+scStanding.rank+' · '+scStanding.points+' Punkte · '+scStanding.played+' Spiele':'3. Liga'}</p></div></div><a className="primary-button" href={data.urls.tickets} target="_blank" rel="noreferrer"><Ticket size={20}/>Zum offiziellen Ticketshop <ArrowUpRight size={18}/></a></div>
     <div className="section-heading"><div><span className="eyebrow">Heim & auswärts</span><h2>Die kommenden Spiele</h2></div></div><div className="fixture-grid">{upcoming.slice(0,6).map((m:any)=><article className="fixture-card" key={m.id}><span className={'tag '+(m.home==='SC Verl'?'tag-green':'tag-blue')}>{m.home==='SC Verl'?'Heimspiel':'Auswärtsspiel'}</span><p className="fixture-date">{fmt(m.date,{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})} · {m.time?m.time+' Uhr':'Zeit noch offen'}</p><h3>{m.home}<span>gegen</span>{m.away}</h3>{!m.confirmed&&<p className="small muted">Vorläufiger Spieltag · genaue Ansetzung offen</p>}<a href={m.home==='SC Verl'?data.urls.tickets:m.url} target="_blank" rel="noreferrer" className="text-button">{m.home==='SC Verl'?'Tickets & Vorverkauf':'Spielinformationen'}<ArrowUpRight size={16}/></a></article>)}</div>

@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium, webkit, devices} from 'playwright';
+import {wasteFixture} from '../waste-fixture.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const TYPES = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8'};
@@ -327,6 +328,104 @@ test('Kalenderexport: ICS-Datei mit Termin, Zeitzone und Erinnerung', async () =
     assert.match(ics, /^BEGIN:VALARM/m);
     assert.match(ics, /^TRIGGER;VALUE=DATE-TIME:\d{8}T\d{6}Z/m);
     assert.match(ics, /^END:VCALENDAR/m);
+  } finally { await context.close(); }
+});
+
+// Abfallkalender mit erfundenen Testdaten (die echten Stadtdaten liegen nicht im Repository).
+async function openWaste(profile, {large = false, available = true} = {}) {
+  const engine = browsers[profile.engine] ? profile.engine : 'chromium';
+  const {defaultBrowserType, ...device} = profile.device;
+  const context = await browsers[engine].newContext({...device, locale:'de-DE', timezoneId:'Europe/Berlin', acceptDownloads:true, serviceWorkers:'block'});
+  const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin'}).format(new Date());
+  const requests = [];
+  await context.route('**/abfall.json*', route => { requests.push(route.request().url()); return available ? route.fulfill({status:200, contentType:'application/json', body:JSON.stringify(wasteFixture(today))}) : route.fulfill({status:404, body:''}); });
+  if (large) await context.addInitScript(() => { try { localStorage.setItem('verl-large', 'true'); } catch {} });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  await page.goto(base + '?bereich=waste', {waitUntil:'networkidle'});
+  return {context, page, errors, requests};
+}
+const suggestion = (page, name) => page.locator('.waste-suggestion').filter({hasText: name}).first();
+
+test('Abfallkalender: Straße eintippen, Vorschlag antippen, Leerungen, Export mit Erinnerung, Auswahl gemerkt (schmal, große Schrift)', async () => {
+  const {context, page, errors, requests} = await openWaste(PROFILES[1], {large: true});
+  try {
+    assert.ok(await page.evaluate(() => document.querySelector('.app')?.classList.contains('font-large')), 'große Schrift nicht aktiv');
+    await page.locator('#waste-street-input').fill('bahnhofstr');
+    await suggestion(page, 'Bahnhofstraße').click();
+    await page.locator('.waste-district').filter({hasText: '3'}).waitFor({timeout: 5000});
+    assert.equal(await page.locator('#waste-house-input').count(), 0, 'eindeutige Straße fragt nicht nach der Hausnummer');
+    await page.locator('.waste-next h2').waitFor({timeout: 5000});
+    assert.ok((await page.locator('.waste-next-bins').innerText()).trim().length > 0);
+    assert.ok(await overflowX(page) <= 1, 'horizontaler Überlauf');
+    for (const url of requests) assert.doesNotMatch(url, /bahnhof/i, 'Eingabe darf nicht übertragen werden');
+
+    await page.locator('.waste-next').getByRole('button', {name: 'In Kalender eintragen'}).click();
+    const dialog = page.locator('dialog[open]');
+    await dialog.getByLabel('Wann möchtest du erinnert werden?').selectOption({label: 'An einem Tag vorher'});
+    const [download] = await Promise.all([
+      page.waitForEvent('download', {timeout: 8000}),
+      dialog.getByRole('button', {name: /Kalenderdatei/}).click(),
+    ]);
+    const ics = fs.readFileSync(await download.path(), 'utf8');
+    assert.match(ics, /^SUMMARY:(Restmüll|Biotonne|Papiertonne|Gelbe Tonne) rausstellen/m);
+    assert.match(ics, /^DTSTART;VALUE=DATE:\d{8}/m);
+    assert.match(ics, /^BEGIN:VALARM/m);
+    assert.match(ics, /^TRIGGER;VALUE=DATE-TIME:\d{8}T\d{6}Z/m);
+    await page.keyboard.press('Escape');
+
+    await page.getByLabel('Auswahl auf diesem Gerät merken').check();
+    await page.reload({waitUntil: 'networkidle'});
+    await page.locator('.waste-chosen-street').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
+    await page.locator('.waste-district').filter({hasText: '3'}).waitFor({timeout: 5000});
+    await go(page, 'Start');
+    await page.locator('.today-overview').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('Abfallkalender: geteilte Straße fragt nach der Hausnummer und rät bei Lücken nicht', async () => {
+  const {context, page, errors} = await openWaste(PROFILES[1], {large: true});
+  try {
+    await page.locator('#waste-street-input').fill('Sendweg');
+    await suggestion(page, 'Sendweg').click();
+    await page.locator('#waste-house-input').waitFor({timeout: 5000});
+    assert.equal(await page.locator('.waste-next').count(), 0, 'ohne Hausnummer keine Termine');
+    await page.locator('#waste-house-input').fill('120');
+    await page.getByRole('button', {name: 'Termine anzeigen'}).click();
+    await page.getByText('Kein eindeutiger Abfuhrbezirk.').waitFor({timeout: 5000});
+    assert.equal(await page.locator('.waste-next').count(), 0, 'unklare Zuordnung zeigt keine Termine');
+    await page.locator('#waste-house-input').fill('141');
+    await page.getByRole('button', {name: 'Termine anzeigen'}).click();
+    await page.locator('.waste-district').filter({hasText: '3'}).waitFor({timeout: 5000});
+    await page.locator('.waste-next h2').waitFor({timeout: 5000});
+    assert.equal(await page.getByLabel('Auswahl auf diesem Gerät merken').isChecked(), false, 'Merken ist freiwillig');
+    await page.reload({waitUntil: 'networkidle'});
+    assert.equal(await page.locator('.waste-chosen-street').count(), 0, 'ohne Merken bleibt nach dem Neuladen nichts gespeichert');
+    await page.locator('#waste-street-input').fill('Sendweg 300');
+    await suggestion(page, 'Sendweg').click();
+    await page.locator('.waste-district').filter({hasText: '4'}).waitFor({timeout: 5000});
+    assert.ok(await overflowX(page) <= 1, 'horizontaler Überlauf');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('Abfallkalender: unbekannte Straße und noch nicht freigeschaltete Daten', async () => {
+  let {context, page, errors} = await openWaste(PROFILES[1]);
+  try {
+    await page.locator('#waste-street-input').fill('Zypressenpfad');
+    await page.getByText('Keine passende Straße gefunden.').waitFor({timeout: 5000});
+    assert.equal(await page.locator('.waste-suggestion').count(), 0);
+    assert.equal(await page.locator('.waste-next').count(), 0);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+  ({context, page, errors} = await openWaste(PROFILES[1], {available: false}));
+  try {
+    await page.getByText('Abfuhrtermine noch nicht in der App').waitFor({timeout: 5000});
+    assert.ok(await page.getByRole('link', {name: 'Abfallkalender der Stadt'}).count() >= 1);
+    assert.equal(await page.locator('#waste-street-input').count(), 0);
+    assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
 

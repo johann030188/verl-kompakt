@@ -1,3 +1,4 @@
+import {PUBLIC_WASTE_FORMAT,parsePublicWaste} from './development/waste-directory.mjs';
 const POLICE_ORIGIN='https://www.presseportal.de';
 const SAFE_POLICE_PATH=/^\/blaulicht\/pm\/23127\/\d+$/;
 const PERSONAL_POLICE=/vermisst|fahndung|\bfoto|\blichtbild|\bidenti[tf]|minderjährig|\bkind(?:er|es)?\b|\bjugendlich|\d+[- ]jährig/i;
@@ -58,4 +59,27 @@ export function publicLive(data,now=Date.now()){
  }
  if(d.police){const {sourceURL,checkedAt,partial}=d.police;d.police={sourceURL,checkedAt,partial,items:publicPoliceRows(d.police.items,now)};}
  return d;
+}
+
+// Abfuhrbezirke und Abfallkalender der Stadt Verl für die Straßensuche (Datei abfall.json).
+// Das Impressum der Stadt Verl macht die Vervielfältigung von Daten ihrer Webseite von ihrer vorherigen Zustimmung abhängig.
+// Bis diese Zustimmung vorliegt, bleibt die Veröffentlichung abgeschaltet: refresh-waste.mjs schreibt dann keine Datei
+// und entfernt eine vorhandene. Erst nach Zustimmung (mit Datum im README vermerken) auf true setzen.
+export const WASTE_DIRECTORY_PUBLIC=false;
+const WASTE_TYPE={'Restmüll':'Restmüll',Bio:'Biotonne',Biotonne:'Biotonne',Papier:'Papiertonne',Papiertonne:'Papiertonne','Gelbe Tonne':'Gelbe Tonne'};
+const berlinDay=now=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
+export function publicWaste(streets=[],dates=[],{now=Date.now(),sourceURL,streetsURL}={}){
+ const today=berlinDay(now);
+ const rows=[...new Map(streets.filter(s=>typeof s?.name==='string'&&s.name.trim()&&Number.isInteger(s.district)).map(s=>[s.name.trim()+'|'+s.district,{name:s.name.trim(),district:s.district}])).values()];
+ if(rows.length<300)throw new Error('Straßenverzeichnis der Stadt unvollständig ('+rows.length+' Zeilen)');
+ const kept=new Map();
+ for(const d of dates){
+  const type=WASTE_TYPE[d?.type];if(!type||typeof d.date!=='string'||d.date<today)continue;
+  const item={date:d.date,district:d.district,type,extra:!!d.extra&&type==='Restmüll'},key=[item.date,item.district,type].join('|'),old=kept.get(key);
+  if(!old||old.extra&&!item.extra)kept.set(key,item);
+ }
+ const list=[...kept.values()].sort((a,b)=>a.date.localeCompare(b.date)||a.district-b.district||a.type.localeCompare(b.type));
+ const out={format:PUBLIC_WASTE_FORMAT,sourceURL,streetsURL,checkedAt:new Date(now).toISOString(),through:list.at(-1)?.date,streets:rows,dates:list};
+ parsePublicWaste(out);
+ return out;
 }
