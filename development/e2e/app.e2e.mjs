@@ -207,9 +207,11 @@ test('News: Zeitraumfilter grenzt ein, bleibt ohne Überlauf, Quellenhinweis nen
     const cards = () => page.locator('.news-grid > *').count();
     const period = page.locator('select.news-period');
     assert.ok(await period.isVisible(), 'Zeitraumauswahl fehlt');
-    const all = await cards();
-    await period.selectOption('30');
+    assert.equal(await period.inputValue(), '30', 'News sollen standardmäßig die letzten 30 Tage zeigen');
     const month = await cards();
+    assert.ok(await page.getByRole('button', {name: /Zum Nachrichtenarchiv/}).isVisible(), 'Hinweis auf das Archiv fehlt');
+    await period.selectOption('Alle');
+    const all = await cards();
     await period.selectOption('7');
     const week = await cards();
     assert.ok(all > 0 && week <= month && month <= all, `Zeitraum grenzt nicht ein (${all}/${month}/${week})`);
@@ -368,6 +370,35 @@ test('Familie: keine feste Altersvorgabe, Auswahl bleibt nur lokal gespeichert, 
     const chips = await main.locator('.family-age-chip').allInnerTexts();
     assert.deepEqual(chips.map(s => s.trim()), ['8 Jahre', '13 Jahre']);
     assert.ok(await overflowX(page) <= 1, 'Horizontaler Überlauf im Familienbereich');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('Startseite kompakt: Hinweis, acht Schnellzugriffe, „Heute in Verl“ vor den Meldungen; Verkehr unter Service', async () => {
+  const {context, page, errors} = await open(PROFILES[0]);
+  try {
+    const main = page.locator('main');
+    const credit = await main.locator('.home-project-credit').innerText();
+    assert.ok(credit.includes('Johann Klass') && credit.includes('Kein offizielles Angebot der Stadt Verl.'), 'Hinweis auf Betreiber und Unabhängigkeit fehlt');
+    const tiles = await main.locator('.home-direct button').allInnerTexts();
+    assert.equal(tiles.length, 8, 'Es sollen acht Schnellzugriffe sein');
+    const top = async selector => main.locator(selector).first().evaluate(el => el.getBoundingClientRect().top + window.scrollY);
+    assert.ok(await top('.today-overview') < await top('.home-local-news'), '„Heute in Verl“ steht nicht vor „Aktuell in Verl“');
+    assert.ok(await top('.today-overview') < page.viewportSize().height, '„Heute in Verl“ beginnt nicht auf dem ersten Bildschirm');
+    assert.equal(await page.locator('.bottom-banner').count(), 1, 'Hinweis „Als App speichern“ fehlt auf der Startseite');
+    // "Termine heute" opens the events with the period "Heute".
+    await main.locator('.home-direct button', {hasText: 'Termine'}).click();
+    await page.getByRole('button', {name: 'Heute', exact: true}).waitFor({timeout: 8000});
+    assert.equal(await page.getByRole('button', {name: 'Heute', exact: true}).getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('.bottom-banner').count(), 0, 'Werbeblock soll nicht auf jeder Seite stehen');
+    // Bus & Verkehr now lives under Service.
+    await page.goto(base + '?bereich=mobility', {waitUntil: 'networkidle'});
+    assert.equal(await navButton(page, 'Service').getAttribute('aria-current'), 'page', 'Bus & Verkehr gehört zu Service');
+    await go(page, 'Service');
+    assert.ok(await main.locator('.service-shortcuts').getByText('Bus & Verkehr').isVisible(), 'Service verlinkt Bus & Verkehr nicht');
+    await go(page, 'Mehr');
+    const more = await main.locator('.more-list').innerText();
+    assert.ok(more.includes('Verl von A bis Z') && !more.includes('Bus & Verkehr'), 'Mehr-Übersicht nicht aktualisiert');
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
