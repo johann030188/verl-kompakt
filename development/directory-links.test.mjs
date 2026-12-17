@@ -62,3 +62,33 @@ test('all directory source pages are checked once, and a lasting failure marks t
   assert.ok(rows.filter(x => x.sourceIssue).length >= 1);
   assert.equal(openingDirectory(read('opening-hours'), read('restaurants')).filter(x => x.sourceIssue).length, 0);
 });
+
+test('Notdienste: Telefonnummer wird auf der offiziellen Seite gefunden, auch mit Leerzeichen oder Schrägstrich', async () => {
+  const {phonePattern, confirmedPhones, checkPhones} = await import('../directory-links-source.mjs');
+  const html = '<p>Notruf <strong>112</strong></p><p>Giftnotruf: 0228&nbsp;19240</p><p>Krisendienst 05241 / 53 13 00</p><p>Bereitschaft 116117</p>';
+  assert.deepEqual(confirmedPhones(html, ['112', '0228 19240', '05241 531300', '0800 1110111']), ['022819240', '05241531300', '112']);
+  // 112 steckt nicht in längeren Nummern wie 0112345 oder 116117.
+  assert.equal(phonePattern('112').test('Tel. 0112345'), false);
+  assert.equal(phonePattern('112').test('116117'), false);
+  assert.equal(phonePattern('12'), null);
+  assert.deepEqual(await checkPhones('https://example.org/', ['112'], async () => ({status: 200, text: async () => html})), ['112']);
+  assert.equal(await checkPhones('https://example.org/', ['112'], async () => ({status: 404, text: async () => ''})), null);
+  assert.equal(await checkPhones('https://example.org/', ['112'], async () => { throw new Error('offline'); }), null);
+});
+
+test('Notdienste: bestätigte Nummern bleiben mit ihrer Prüfzeit erhalten, die App nutzt nur passende Nummern', async () => {
+  const {phoneConfirmedAt} = await import('./opening-directory.mjs');
+  const url = 'https://example.org/notfall';
+  const first = nextLinkState({}, {[url]: {status: 'ok', code: 200, phones: ['112']}}, new Date('2027-01-02T08:00:00Z'));
+  assert.deepEqual(first.links[url].phones, ['112']);
+  assert.equal(first.links[url].phonesAt, '2027-01-02T08:00:00.000Z');
+  // Fällt der Inhaltsabruf einmal aus, bleibt die letzte Bestätigung mit ihrer alten Zeit stehen.
+  const second = nextLinkState(first, {[url]: {status: 'ok', code: 200}}, new Date('2027-01-03T08:00:00Z'));
+  assert.equal(second.links[url].phonesAt, '2027-01-02T08:00:00.000Z');
+  assert.equal(phoneConfirmedAt(second, url, '112'), '2027-01-02T08:00:00.000Z');
+  assert.equal(phoneConfirmedAt(second, url, '116117'), null);
+  assert.equal(phoneConfirmedAt(second, 'https://example.org/anders', '112'), null);
+  // Ist die Nummer nicht mehr auf der Seite, gibt es keine Bestätigung.
+  const third = nextLinkState(second, {[url]: {status: 'ok', code: 200, phones: []}}, new Date('2027-01-04T08:00:00Z'));
+  assert.equal(phoneConfirmedAt(third, url, '112'), null);
+});

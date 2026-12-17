@@ -102,6 +102,12 @@ export const CATEGORY_TERMS={
 // directory-links.json (daily reachability check of each source page, see refresh-directory-links.mjs):
 // a hint only after the page has been gone or failing for several days, so short outages stay silent.
 export const LINK_WARN_DAYS=3;
+// Zeitpunkt, zu dem die tägliche Prüfung die Telefonnummer auf der offiziellen Seite gefunden hat (oder null).
+export function phoneConfirmedAt(state,url,phone){
+ let key=String(url||'');try{key=new URL(key).href}catch{}
+ const l=state?.links?.[key]||state?.links?.[url],d=String(phone||'').replace(/\D/g,'');
+ return d&&Array.isArray(l?.phones)&&l.phones.includes(d)&&Number.isFinite(Date.parse(l.phonesAt||''))?l.phonesAt:null;
+}
 export function linkIssue(state,url,now=new Date()){
  let key=String(url||'');try{key=new URL(key).href}catch{}
  const l=state?.links?.[key]||state?.links?.[url];

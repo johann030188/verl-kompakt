@@ -536,7 +536,7 @@ test('Auf einen Blick: Ortskarte mit Sonderzeiten, Termin mit Preis, Kurs mit Ka
 });
 
 // Notdienste und Ausflugsfinder mit angepassten Prüfdaten (relativ zu heute).
-test('Notdienste: von Hand geprüfte Angaben gelten 30 Tage; Ausflugsfinder ohne feste Altersstufen', async () => {
+test('Notdienste: Angaben gelten 30 Tage, bestätigte Nummern zählen als frisch geprüft; Ausflugsfinder ohne feste Altersstufen', async () => {
   const profile = PROFILES[1];
   const engine = browsers[profile.engine] ? profile.engine : 'chromium';
   const {defaultBrowserType, ...device} = profile.device;
@@ -545,20 +545,26 @@ test('Notdienste: von Hand geprüfte Angaben gelten 30 Tage; Ausflugsfinder ohne
   let withAge = false;
   await context.route('**/family-guide.json*', async route => {
     const data = await (await route.fetch({url: base + 'family-guide.json?t=' + Date.now()})).json();
-    data.help = data.help.map((x, i) => ({...x, checkedAt: i === 0 ? daysAgo(10) : i === 1 ? daysAgo(40) : x.checkedAt}));
+    const age = {'notruf-112': 10, 'aerztlicher-bereitschaftsdienst': 40, 'apothekennotdienst': 40};
+    data.help = data.help.map(x => age[x.id] ? {...x, checkedAt: daysAgo(age[x.id])} : x);
     data.outings = data.outings.map((x, i) => ({...x, minAge: withAge && i === 0 ? 6 : null, maxAge: null}));
     return route.fulfill({status:200, contentType:'application/json', body:JSON.stringify(data)});
   });
+  // Die tägliche Prüfung hat die Nummer 116117 heute auf der offiziellen Seite gefunden.
+  await context.route('**/directory-links.json*', route => route.fulfill({status:200, contentType:'application/json', body:JSON.stringify({checkedAt:daysAgo(0), links:{'https://www.116117.de/de/aerztlicher-bereitschaftsdienst.php': {status:'ok', code:200, lastOkAt:daysAgo(0), phones:['116117'], phonesAt:daysAgo(0)}}})}));
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   try {
     await page.goto(base + '?bereich=help', {waitUntil:'networkidle'});
-    const cards = page.locator('main .help-guide .local-place-card');
-    await cards.first().waitFor({timeout:8000});
-    assert.match(await cards.nth(0).locator('.local-source-note').innerText(), /Offizielle Angaben geprüft/);
-    assert.equal(await cards.nth(0).locator('.local-source-note.warn').count(), 0, 'Vor 10 Tagen geprüfte Angabe als veraltet markiert');
-    assert.match(await cards.nth(1).locator('.local-source-note').innerText(), /Älterer oder eingeschränkter Stand/);
+    const card = title => page.locator('main .help-guide .local-place-card').filter({hasText: title}).first();
+    await card('112').waitFor({timeout:8000});
+    const note = async title => (await card(title).locator('.local-source-note').innerText()).replace(/\s+/g, ' ');
+    assert.match(await note('112: Lebensbedrohlicher Notfall'), /Offizielle Angaben geprüft/);
+    assert.equal(await card('112: Lebensbedrohlicher Notfall').locator('.local-source-note.warn').count(), 0, 'Vor 10 Tagen geprüfte Angabe als veraltet markiert');
+    assert.match(await note('116117'), /Nummer auf der offiziellen Seite bestätigt/);
+    assert.equal(await card('116117').locator('.local-source-note.warn').count(), 0, 'Heute bestätigte Nummer als veraltet markiert');
+    assert.match(await note('Apothekennotdienst'), /Älterer oder eingeschränkter Stand/);
 
     // Ohne bestätigte Altersgrenzen gibt es keine Altersauswahl, und nie die festen Stufen „7“ und „10“.
     await page.goto(base + '?bereich=outings', {waitUntil:'networkidle'});
