@@ -4,6 +4,7 @@ on:
     branches: [main]
   schedule:
     # Stündlicher Quellenabruf (Vorgabe vom 14.12.2026); Minute 20 entlastet die volle Stunde.
+    # GitHub-Zeitpläne können sich verzögern; die App zeigt immer den Zeitpunkt des letzten erfolgreichen Abrufs.
     - cron: '20 * * * *'
   workflow_dispatch:
 permissions:
