@@ -38,23 +38,39 @@ export const POOL_URLS={indoor:'https://www.verl.de/freizeit-kultur/sport/hallen
 const poolDays=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 const poolMonths=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 export function poolRanges(s){return [...s.matchAll(/(\d{1,2})(?:[.:](\d{2}))?\s*(?:bis|–|-)\s*(\d{1,2})(?:[.:](\d{2}))?\s*Uhr/g)].map(m=>[`${m[1].padStart(2,'0')}:${m[2]||'00'}`,`${m[3].padStart(2,'0')}:${m[4]||'00'}`]).filter(([a,b])=>a<b&&b<='24:00');}
-function poolDate(s,year){const m=s.match(new RegExp('(\\d{1,2})\\.\\s*('+poolMonths.join('|')+')(?:\\s+(20\\d{2}))?'));if(!m)return null;const d=`${m[3]||year}-${String(poolMonths.indexOf(m[2])+1).padStart(2,'0')}-${m[1].padStart(2,'0')}`;const weekday=poolDays.find(x=>s.includes(x));if(weekday&&poolDays[(new Date(d+'T12:00:00Z').getUTCDay()+6)%7]!==weekday)return null;return d;}
+// refMonth: month of the check date; a date without year lies within half a year of it („9. Januar“ read in December is next year).
+function poolDate(s,year,refMonth=0){const m=s.match(new RegExp('(\\d{1,2})\\.\\s*('+poolMonths.join('|')+')(?:\\s+(20\\d{2}))?'));if(!m)return null;if(!m[3]&&refMonth){const mm=poolMonths.indexOf(m[2])+1;if(mm-refMonth>6)year--;else if(refMonth-mm>6)year++;}const d=`${m[3]||year}-${String(poolMonths.indexOf(m[2])+1).padStart(2,'0')}-${m[1].padStart(2,'0')}`;const weekday=poolDays.find(x=>s.includes(x));if(weekday&&poolDays[(new Date(d+'T12:00:00Z').getUTCDay()+6)%7]!==weekday)return null;return d;}
+// Closure periods written as a sentence, e.g. „Hallenbad vom 23. Dezember bis 6. Januar geschlossen“.
+// Without a year the period is placed next to the check date (a December text read in January belongs to the old year).
+export function poolClosures(texts,checkedAt){
+ const months=poolMonths.join('|'),re=new RegExp('(\\d{1,2})\\.\\s*(?:('+months+')(?:\\s+(20\\d{2}))?)?\\s*(?:bis(?:\\s+(?:zum|einschließlich))?|–|-)\\s*(\\d{1,2})\\.\\s*('+months+')(?:\\s+(20\\d{2}))?\\s+(?:\\S+\\s+){0,3}?geschlossen');
+ const checked=checkedAt.slice(0,10),year=+checked.slice(0,4),month=+checked.slice(5,7),out=[];
+ const day=(y,m,d)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+ for(const s of texts){const m=s.match(re);if(!m)continue;
+  const em=poolMonths.indexOf(m[5])+1,sm=m[2]?poolMonths.indexOf(m[2])+1:em;let sy=m[3]?+m[3]:year;
+  if(!m[3]){if(sm-month>6)sy--;else if(month-sm>6)sy++;}
+  const ey=m[6]?+m[6]:em<sm?sy+1:sy,from=day(sy,sm,+m[1]),to=day(ey,em,+m[4]);
+  const valid=d=>{const x=new Date(d+'T12:00:00Z');return !isNaN(x)&&x.toISOString().slice(0,10)===d;};
+  if(!valid(from)||!valid(to)||to<from||(Date.parse(to)-Date.parse(from))/864e5>120||to<checked)continue;
+  if(!out.some(c=>c.from===from&&c.to===to))out.push({from,to,title:'Geschlossen'});}
+ return out;
+}
 export function parsePool(html,id,checkedAt=new Date().toISOString()){
- const r=dom(html),year=+checkedAt.slice(0,4),tables=all(r,n=>n.tag==='table');
+ const r=dom(html),year=+checkedAt.slice(0,4),refMonth=+checkedAt.slice(5,7),tables=all(r,n=>n.tag==='table');
  const table=tables.find(n=>/Tag Uhrzeit/.test(txt(n)));if(!table)throw new Error('Öffnungszeiten des Bades nicht auswertbar');
  const week=all(table,n=>n.tag==='tr').map(tr=>all(tr,n=>n.tag==='td'||n.tag==='th').map(txt)).filter(c=>poolDays.includes(c[0])).map(([day,hours])=>({day,ranges:poolRanges(hours.replace(/\([^)]*\)/g,'')),restricted:/(?<!\*)\*(?!\*)/.test(hours.replace(/\*\*/g,''))}));
  if(week.length!==7||week.some(d=>!d.ranges.length))throw new Error('Unvollständige öffentliche Badezeiten');
  const ps=all(r,n=>n.tag==='p').map(txt),lis=all(r,n=>n.tag==='li').map(txt).filter(t=>t.length<500);
  const cards=tables.flatMap(t=>all(t,n=>n.tag==='tr').map(tr=>all(tr,n=>n.tag==='td').map(txt))).filter(c=>/^(Einzelkarte|Kombi-12er Karte|Kombi-Jahreskarte|Saisonkarte) \(/.test(c[0]||'')).map(([s])=>({name:s.split(' (')[0],indoor:/für Freibad und Hallenbad/.test(s),outdoor:/Freibad|Freibad und Hallenbad/.test(s),personal:/personalisiert/.test(s)}));
  if(cards.length!==4)throw new Error('Kartengültigkeit nicht eindeutig auswertbar');
- const notices=[];for(const s of lis.filter(t=>/Badebetrieb|geschlossen/.test(t))){const date=poolDate(s,year);if(date){const ranges=poolRanges(s),until=s.match(/nur bis (\d{1,2})(?:[.:](\d{2}))? Uhr/);notices.push({date,title:'Geänderte öffentliche Badezeit',ranges:ranges.length?ranges:null,until:until?`${until[1].padStart(2,'0')}:${until[2]||'00'}`:null,closed:/geschlossen/.test(s)&&!ranges.length&&!until});}}
+ const notices=[];for(const s of lis.filter(t=>/Badebetrieb|geschlossen/.test(t))){const date=poolDate(s,year,refMonth);if(date){const ranges=poolRanges(s),until=s.match(/nur bis (\d{1,2})(?:[.:](\d{2}))? Uhr/);notices.push({date,title:'Geänderte öffentliche Badezeit',ranges:ranges.length?ranges:null,until:until?`${until[1].padStart(2,'0')}:${until[2]||'00'}`:null,closed:/geschlossen/.test(s)&&!ranges.length&&!until});}}
  const foot=ps.find(s=>s.startsWith('*Von '))||'',restriction=foot.match(/Von (\d{1,2}[.:]\d{2}) bis (\d{1,2}) Uhr.*?(zwei|\d+) von (fünf|\d+) Bahnen/);
  const multi=foot.match(/Wassertiefe von ([\d,]+) m freitags ab (\d{1,2}) Uhr, samstags ab (\d{1,2}[.:]\d{2}) Uhr sowie sonntags/);
  const play=ps.find(s=>s.startsWith('Wasserparcours im Hallenbad'));
- const playRanges=poolRanges(play||'');const playDates=play?lis.filter(s=>/^\d{1,2}\. (November|Dezember|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober)(?: \d{4})?$/.test(s)).map(s=>poolDate(s,year)).filter(d=>d&&new Date(d+'T12:00:00Z').getUTCDay()===6):[];
+ const playRanges=poolRanges(play||'');const playDates=play?lis.filter(s=>/^\d{1,2}\. (November|Dezember|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober)(?: \d{4})?$/.test(s)).map(s=>poolDate(s,year,refMonth)).filter(d=>d&&new Date(d+'T12:00:00Z').getUTCDay()===6):[];
  const season=ps.find(s=>/Freibadsaison.*beendet/.test(s));let closedSince=null;if(season){const seasonYear=+(season.match(/Freibadsaison (20\d{2})/)?.[1]||year);closedSince=poolDate(season,seasonYear);}
  const seasonOpen=ps.find(s=>/Saison.*(?:startet|beginnt|öffnet)|(?:Freibad|Freibadsaison).*ab.*(?:geöffnet|startet)/.test(s));const opensOn=seasonOpen?poolDate(seasonOpen,year):null;
- return {id,name:id==='indoor'?'Hallenbad Verl':'Freibad Verl',address:id==='indoor'?'Kühlmannplatz 1, 33415 Verl':'Zum Meierhof 91, 33415 Verl',sourceURL:POOL_URLS[id],checkedAt,week,cards,notices,restriction:restriction?{from:restriction[1].replace('.',':'),to:restriction[2].padStart(2,'0')+':00',publicLanes:restriction[3]==='zwei'?2:+restriction[3],totalLanes:restriction[4]==='fünf'?5:+restriction[4]}:null,multi:multi?{depth:multi[1],friday:multi[2].padStart(2,'0')+':00',saturday:multi[3].replace('.',':')}:null,play:playDates.map(date=>({date,ranges:playRanges})),season:id==='outdoor'?{closedSince,opensOn,status:closedSince&&!opensOn?'closed':'unconfirmed'}:null,lastEntryMinutes:id==='outdoor'&&ps.some(s=>/Letzter Einlass.*halbe Stunde/.test(s))?30:null};
+ return {id,name:id==='indoor'?'Hallenbad Verl':'Freibad Verl',address:id==='indoor'?'Kühlmannplatz 1, 33415 Verl':'Zum Meierhof 91, 33415 Verl',sourceURL:POOL_URLS[id],checkedAt,week,cards,notices,closures:poolClosures(ps,checkedAt),restriction:restriction?{from:restriction[1].replace('.',':'),to:restriction[2].padStart(2,'0')+':00',publicLanes:restriction[3]==='zwei'?2:+restriction[3],totalLanes:restriction[4]==='fünf'?5:+restriction[4]}:null,multi:multi?{depth:multi[1],friday:multi[2].padStart(2,'0')+':00',saturday:multi[3].replace('.',':')}:null,play:playDates.map(date=>({date,ranges:playRanges})),season:id==='outdoor'?{closedSince,opensOn,status:closedSince&&!opensOn?'closed':'unconfirmed'}:null,lastEntryMinutes:id==='outdoor'&&ps.some(s=>/Letzter Einlass.*halbe Stunde/.test(s))?30:null};
 }
 export async function poolIndoor(){return parsePool(await getText(POOL_URLS.indoor),'indoor');}
 export async function poolOutdoor(){return parsePool(await getText(POOL_URLS.outdoor),'outdoor');}

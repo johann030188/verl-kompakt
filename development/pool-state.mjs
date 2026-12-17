@@ -7,6 +7,7 @@ export function berlinNow(now=new Date()){
 export function publicHours(pool,date,day){
  const base=pool?.week?.find(d=>d.day===day)?.ranges||[];
  if(pool?.season?.status==='closed'&&date>=pool.season.closedSince)return [];
+ if(pool?.closures?.some(c=>date>=c.from&&date<=c.to))return [];
  const notice=pool?.notices?.find(n=>n.date===date);
  if(notice?.closed)return [];if(notice?.ranges)return notice.ranges;
  if(notice?.until)return base.filter(([a])=>a<notice.until).map(([a,b])=>[a,b<notice.until?b:notice.until]);return base;
