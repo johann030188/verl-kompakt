@@ -16,7 +16,7 @@ for(const name of ['Dashboard.tsx','LocalWeather.tsx','clear-navigation.css','di
 }
 fs.copyFileSync(path.join(source,'city-search.mjs'),path.join(root,'city-search.mjs'));
 const read=name=>JSON.parse(fs.readFileSync(path.join(root,name+'.json'),'utf8'));
-const initial={...read('live'),weather:fs.existsSync(path.join(root,'weather.json'))?read('weather'):null,departures:read('departures'),articles:read('articles'),openingHours:read('opening-hours'),restaurants:read('restaurants'),familyGuide:read('family-guide'),eventPrices:read('event-prices'),eventTips:read('event-tips'),lastDigestAt:read('digest').checkedAt};
+const initial={...read('live'),weather:fs.existsSync(path.join(root,'weather.json'))?read('weather'):null,directoryLinks:fs.existsSync(path.join(root,'directory-links.json'))?read('directory-links'):null,departures:read('departures'),articles:read('articles'),openingHours:read('opening-hours'),restaurants:read('restaurants'),familyGuide:read('family-guide'),eventPrices:read('event-prices'),eventTips:read('event-tips'),lastDigestAt:read('digest').checkedAt};
 fs.writeFileSync(path.join(temp,'initial.json'),JSON.stringify(initial));
 await build({configFile:false,root:temp,publicDir:false,base,plugins:[react()],build:{outDir:out,emptyOutDir:true}});
 for(const name of fs.readdirSync(path.join(out,'assets')))fs.copyFileSync(path.join(out,'assets',name),path.join(root,name));

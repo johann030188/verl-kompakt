@@ -166,11 +166,33 @@ test('„ewims“ öffnet die Karte von Evim’s und zeigt sie im sichtbaren Ber
   } finally { await context.close(); }
 });
 
+test('News: Zeitraumfilter grenzt ein, bleibt ohne Überlauf, Quellenhinweis nennt den stündlichen Abruf', async () => {
+  const {context, page, errors} = await open(PROFILES[1]);
+  try {
+    await go(page, 'News');
+    const cards = () => page.locator('.news-grid > *').count();
+    const period = page.locator('select.news-period');
+    assert.ok(await period.isVisible(), 'Zeitraumauswahl fehlt');
+    const all = await cards();
+    await period.selectOption('30');
+    const month = await cards();
+    await period.selectOption('7');
+    const week = await cards();
+    assert.ok(all > 0 && week <= month && month <= all, `Zeitraum grenzt nicht ein (${all}/${month}/${week})`);
+    assert.ok(await overflowX(page) <= 1, 'seitlicher Überlauf mit Zeitraumfilter');
+    await period.selectOption('Alle');
+    assert.equal(await cards(), all);
+    assert.match(await mainText(page), /stündlich automatisch übernommen/);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 test('keine Treffer: verständliche Meldung und Suche zurücksetzen', async () => {
   const {context, page} = await open(PROFILES[2]);
   try {
     await search(page, 'xyzqqq');
     assert.match(await mainText(page), /Keine passenden Inhalte gefunden/);
+    assert.equal(await page.locator('.city-no-results a[href="https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis.html"]').count(), 1, 'Hinweis auf das Branchenverzeichnis der Stadt fehlt');
     await page.getByRole('button', {name: 'Suche zurücksetzen'}).first().click();
     assert.equal(await page.locator('#global-search-input').inputValue(), '');
   } finally { await context.close(); }

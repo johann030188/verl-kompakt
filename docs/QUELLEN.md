@@ -1,0 +1,39 @@
+# Quellenregister von Verl kompakt
+
+Stand: 17.12.2026. Dieses Register listet alle Quellen, die automatisch abgerufen werden. Zu jeder Quelle steht, was übernommen wird, wie oft und durch welches Skript. Die Grundregeln stehen in `README.md` im Abschnitt „Regeln für die öffentliche Inhaltsfassung“ und in `public-data-policy.mjs`.
+
+Für alle Quellen gilt:
+
+- **Fakten mit Link statt fremder Texte.** Übernommen werden Titel, Datum, Uhrzeit, Ort, Öffnungszeiten, Preise und Abfahrtszeiten, jeweils mit Link zur Originalseite. Fremde Fließtexte, Fotos, Logos und Grafiken werden nicht übernommen.
+- **Ehrlicher Stand.** Jede Quelle hat einen Prüfzeitpunkt. Schlägt ein Abruf fehl, bleibt der letzte bestätigte Stand erhalten und wird als älter gekennzeichnet. Nichts wird erfunden oder simuliert.
+- **Wenige Anfragen.** Der Abruf läuft stündlich auf GitHub (`.github/workflows/pages.yml`), die Linkprüfung höchstens einmal täglich. Die gemeinsame Abruffunktion in `sources.mjs` kennzeichnet ihre Anfragen als `VerlKompakt/1.0`.
+- **Nutzungsbedingungen.** Wo ein Anbieter Bedingungen veröffentlicht, sind sie unten genannt. Steht dort „nicht gesondert geprüft“, beschränkt sich die Nutzung auf Fakten mit Link. Bei Einwänden eines Anbieters wird die Quelle entfernt.
+
+| Bereich | Quelle | Übernommen | Rhythmus | Skript |
+|---|---|---|---|---|
+| Nachrichten | Stadt Verl, Aktuelles (`www.verl.de/aktuelles.html`) | Titel, Veröffentlichungsdatum, Link | stündlich | `refresh-news.mjs` / `news-source.mjs` |
+| Nachrichten | Bibliothek Verl, Meldungen (`www.bibliothek.verl.de`) | Titel, Datum, Link | stündlich | `refresh-news.mjs` |
+| Nachrichten | TV Verl, RSS-Feed (`tv-verl.de/feed/`) | Titel, Datum, Link | stündlich | `refresh-news.mjs` |
+| Nachrichten (redaktionell) | u. a. Stadt Verl, SC Verl, Radio Gütersloh, Kreis Gütersloh, lokale Presse | eigene Kurzhinweise mit Link, keine Volltexte | bei redaktioneller Pflege | `articles.json` |
+| Polizei | Presseportal, Polizei Gütersloh (`www.presseportal.de`) | nur Meldungen mit Verl-Bezug als neutraler, befristeter Link, keine Personen- oder Tatdetails | stündlich | `police-source.mjs` |
+| Termine | Veranstaltungskalender der Stadt Verl (einschließlich Ostwestfalenhalle) | Titel, Datum, Uhrzeit, Ort, Link | stündlich | `refresh-data.mjs` / `sources.mjs` |
+| Termine | FLY Verl (`www.fly-verl.de`) | Donnerstagsprogramm und Ausflüge: Titel, Datum, Link | stündlich | `fly-source.mjs` |
+| Termine | Veranstalterseiten (Flohmarkt mit Flair, marktcom, Juke-In 50s Club) | Termine mit Verl-Bezug, Link | stündlich | `venue-events-source.mjs` |
+| Familie & Kurse | Droste-Haus (`www.droste-haus.de`) | Kurstitel, Alter, Termine, Anmeldestatus, Link | stündlich | `family-sources.mjs` |
+| Familie & Kurse | TV Verl, Kursbuchung über yolawo (`tv-verl.de`, `api.yolawo.de`) | Kinderkurse: Titel, Alter, Zeiten, Link | stündlich | `tv-kids-source.mjs` |
+| Ferien | Schulministerium NRW (`www.schulministerium.nrw`) | Ferientermine | stündlich | `family-sources.mjs` |
+| Bäder | Hallenbad/Freibad der Stadt Verl, Bäderportal (`baeder.verl.de`) | Badezeiten, Kurse, Link | stündlich | `sources.mjs` |
+| SC Verl | DFB-Datencenter (`datencenter.dfb.de`), SC Verl (`www.sportclub-verl.de`) | Tabelle, Spielplan, Ticket-Link | stündlich | `sources.mjs` |
+| Abfall | Umwelt- und Abfallkalender der Stadt Verl | Abfuhrbezirke und Termine | stündlich | `sources.mjs` |
+| Öffnungszeiten | Betreiberseiten (u. a. ALDI Nord, EDEKA, Lidl, sb Lüning, Rossmann, Apotheken, Bäckereien, Bibliothek, Pro Arbeit, Coworking Verl, Starp, Wittkemper) | reguläre und abweichende Öffnungszeiten, Link | stündlich | `refresh-opening-hours.mjs` / `opening-hours-source.mjs` |
+| Orte-Verzeichnis | einzeln geprüfte Betreiber- und Stadtseiten (`development/directory-extras.json`, `restaurants.json`) | Adresse, Öffnungszeiten, Kontakt laut Quelle; nur Einzeleinträge, kein Komplettverzeichnis | redaktionell; Erreichbarkeit täglich | `refresh-directory-links.mjs` |
+| Bus | VRR-Haltestellenmonitor (`haltestellenmonitor.vrr.de`) | Abfahrten an vier Verler Haltestellen | stündlich | `refresh-departures.mjs` / `departures-source.mjs` |
+| Verkehr | go.on Gütersloh (`www.go-on-gbs.de`), Stadt Verl | Fahrplan- und Umleitungshinweise, Link | stündlich | `mobility-source.mjs` |
+| Wetter | Open-Meteo (`api.open-meteo.com`) | Vorhersage für Verl; Lizenz CC BY 4.0, Quelle in der App genannt | stündlich | `refresh-weather.mjs` |
+| Übersetzung | Argos-Translate-Modelle, lokal auf GitHub ausgeführt | maschinelle Übersetzung neuer Inhalte (Russisch, Englisch); keine Übermittlung an Übersetzungsdienste | stündlich, nur bei neuen Texten | `translate-languages.py` |
+
+Nicht aufgenommen:
+
+- **SC-Verl-Nachrichten.** Die Seiten nennen kein Veröffentlichungsdatum.
+- **Anzeigen-, Karten- und Bewertungsplattformen.** Ihre Verzeichnisse werden nicht kopiert.
+- **Die städtische Website-Suche.** Sie wird nur verlinkt; Suchbegriffe werden erst beim Öffnen dieses Links übertragen.

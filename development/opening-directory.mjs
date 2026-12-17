@@ -63,13 +63,60 @@ export function directoryHomepage(item){
  if(CONFIRMED_HOMEPAGE_HOSTS.has(domain))return url.origin+'/';
  return null;
 }
-function contactDirectoryItem(x){
- const contact=contacts[x.id]||x.contact||null;
- return {...x,contact,homepageURL:directoryHomepage(x),callHref:contact?.phoneConfirmed===false?null:telephoneHref(contact?.phone)};
+// Everyday words people type for a whole branch ("Supermarkt", "Bäcker"), so entries are found without their
+// own aliases. Only generic words that are true for every entry of the group; nothing about single offers.
+export const CATEGORY_TERMS={
+ 'Lebensmittel':'Supermarkt Lebensmittelmarkt Discounter Einkaufen Getränke',
+ 'Bäckereien & Cafés':'Bäcker Bäckerei Brötchen Brot Kuchen Café Kaffee',
+ 'Fleischereien & Werksverkauf':'Metzger Metzgerei Fleischerei Fleisch Wurst',
+ 'Eisdielen':'Eis Eiscafé Eisdiele',
+ 'Drogerie & Gesundheit':'Drogerie Drogeriemarkt',
+ 'Apotheken':'Apotheke Medikamente Arzneimittel',
+ 'Hausarztpraxen':'Arzt Ärztin Hausarzt Hausärztin Allgemeinmedizin Arztpraxis',
+ 'Orthopädie':'Arzt Orthopäde Orthopädin',
+ 'Hautarztpraxen':'Arzt Hautarzt Hautärztin Dermatologie',
+ 'Augenärzte':'Arzt Augenarzt Augenärztin',
+ 'Kinderärzte':'Arzt Kinderarzt Kinderärztin Kinderheilkunde',
+ 'Frauenärzte':'Arzt Frauenarzt Frauenärztin Gynäkologie',
+ 'HNO':'Arzt HNO-Arzt Hals Nasen Ohren',
+ 'Neurologie & Psychotherapie':'Neurologe Neurologin Psychotherapeut Psychotherapeutin',
+ 'Zahnärzte & Kieferorthopädie':'Zahnarzt Zahnärztin Zahnarztpraxis Kieferorthopäde',
+ 'Physiotherapie':'Physiotherapeut Krankengymnastik Physio',
+ 'Optiker':'Optiker Brille Brillen Kontaktlinsen',
+ 'Hörakustik':'Hörgeräte Hörakustiker',
+ 'Bekleidung':'Kleidung Mode Bekleidung',
+ 'Elektro & Technik':'Elektronik Elektrogeräte Technik',
+ 'Möbel & Wohnen':'Möbel Einrichtung Wohnen',
+ 'Tier & Garten':'Tierbedarf Tierfutter Garten',
+ 'Buch & Schreibwaren':'Buchhandlung Bücher Schreibwaren',
+ 'Secondhand & Schnäppchen':'Second Hand gebraucht',
+ 'Friseure':'Friseur Frisör Haare Haarschnitt',
+ 'Banken':'Bank Konto Filiale',
+ 'Versicherungen':'Versicherung',
+ 'Rechtsanwälte & Notare':'Anwalt Rechtsanwalt Notar',
+ 'Post & Paket':'Post Paket Paketshop Briefmarken',
+ 'Tankstellen':'Tankstelle tanken',
+ 'Reisebüros':'Reisebüro',
+ 'Sport & Fitness':'Sport Fitness Fitnessstudio'
+};
+// directory-links.json (daily reachability check of each source page, see refresh-directory-links.mjs):
+// a hint only after the page has been gone or failing for several days, so short outages stay silent.
+export const LINK_WARN_DAYS=3;
+export function linkIssue(state,url,now=new Date()){
+ let key=String(url||'');try{key=new URL(key).href}catch{}
+ const l=state?.links?.[key]||state?.links?.[url];
+ if(!(l?.status==='gone'||l?.status==='error')||!l.failingSince)return null;
+ const since=Date.parse(l.failingSince);
+ if(!Number.isFinite(since)||now.getTime()-since<LINK_WARN_DAYS*86400000)return null;
+ return {status:l.status,since:l.failingSince.slice(0,10)};
 }
-export function openingDirectory(data={},restaurants={}){
+function contactDirectoryItem(x,links,now){
+ const contact=contacts[x.id]||x.contact||null,terms=CATEGORY_TERMS[x.category];
+ return {...x,sourceIssue:links?linkIssue(links,x.sourceURL,now):null,aliases:[x.aliases,terms].filter(Boolean).join(' ')||x.aliases,contact,homepageURL:directoryHomepage(x),callHref:contact?.phoneConfirmed===false?null:telephoneHref(contact?.phone)};
+}
+export function openingDirectory(data={},restaurants={},links=null,now=new Date()){
  const entries=[...extras,...(data?.items||[]).map(x=>({...x,category:adaptCategory(x)})),...(restaurants?.items||[]).map(x=>({...x,category:'Restaurants'}))];
- return [...new Map(entries.filter(x=>x.title&&x.id&&safeDirectoryURL(x.sourceURL)).map(x=>[x.id,contactDirectoryItem(x)])).values()];
+ return [...new Map(entries.filter(x=>x.title&&x.id&&safeDirectoryURL(x.sourceURL)).map(x=>[x.id,contactDirectoryItem(x,links,now)])).values()];
 }
 export function findDirectoryPlaces(items,{group='Alle',query=''}={}){
  const raw=String(query||'').trim();

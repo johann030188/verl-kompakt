@@ -53,3 +53,8 @@ test('rentals and food use the shared directory without duplicate restaurant res
  assert.equal(searchApp('Saal mieten',data)[0].id,'rooms-directory');
  assert.equal(searchApp('Hühnerstall',data).find(r=>r.id==='huehnerstall').section,'rooms');
 });
+
+test('a match at the start of a word ranks above one inside a word', () => {
+  assert.ok(searchScore('Laub', 'Laub und Rasenschnitt') > searchScore('Laub', 'Reisebüro Urlaub'));
+  assert.equal(searchScore('Laub', 'Laub und Rasenschnitt'), 80);
+});
