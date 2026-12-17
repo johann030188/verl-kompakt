@@ -19,7 +19,7 @@ export default function Pools({data,offline=false}:any){
  const seasonClosed=pool?.season?.status==='closed'&&today.date>=pool.season.closedSince;
  const sessions=nextSessions(courses,now).filter((s:any)=>filter==='Alle'||s.name===filter);
  const types=(courses?.courses||[]).map((c:any)=>c.name);
- const notices=(pool?.notices||[]).filter((n:any)=>n.date>=today.date);
+ const notices=(pool?.notices||[]).filter((n:any)=>n.date>=today.date);const closures=(pool?.closures||[]).filter((c:any)=>c.to>=today.date);const closedNow=closures.find((c:any)=>c.from<=today.date);
  const play=(pool?.play||[]).filter((p:any)=>p.date>=today.date);
  const selectedCard=pool?.cards?.find((c:any)=>c.name===card);
  return <div className="pools">
@@ -32,7 +32,7 @@ export default function Pools({data,offline=false}:any){
      <h2>{pool.name}</h2><p className="pool-address"><MapPin size={17}/>{pool.address}</p>
      <span className="eyebrow">{seasonClosed?'Saisonpause':stale?'Gespeicherter Wochenplan':'Heute · '+today.day}</span>
      <h3 className="pool-today-time">{seasonClosed?'Freibad geschlossen':which==='outdoor'?'Saisonstatus prüfen':ranges(publicHours(pool,today.date,today.day))}</h3>
-     <p>{seasonClosed?`Die Saison ${pool.season.closedSince.slice(0,4)} ist seit dem ${date(pool.season.closedSince)} beendet. Ein neuer Saisonbeginn ist in diesem Abruf nicht bestätigt.`:which==='outdoor'?'Die veröffentlichten Saisonzeiten allein bestätigen keinen heutigen Badebetrieb. Bitte die aktuelle Saisonmeldung der Stadt prüfen.':'Öffentliches Schwimmen nach dem veröffentlichten Plan. Sonderregelungen stehen direkt darunter.'}</p>
+     <p>{seasonClosed?`Die Saison ${pool.season.closedSince.slice(0,4)} ist seit dem ${date(pool.season.closedSince)} beendet. Ein neuer Saisonbeginn ist in diesem Abruf nicht bestätigt.`:which==='outdoor'?'Die veröffentlichten Saisonzeiten allein bestätigen keinen heutigen Badebetrieb. Bitte die aktuelle Saisonmeldung der Stadt prüfen.':closedNow?<><span>Laut Stadt Verl geschlossen bis einschließlich</span> <time data-no-translate dateTime={closedNow.to}>{date(closedNow.to)}</time></>:'Öffentliches Schwimmen nach dem veröffentlichten Plan. Sonderregelungen stehen direkt darunter.'}</p>
      {link(pool.sourceURL,'Offizielle Badseite',true)}
     </section>
     <section className="pool-card-check">
@@ -43,7 +43,7 @@ export default function Pools({data,offline=false}:any){
      <p className="small">Eine gültige Karte ermöglicht den Eintritt während der öffentlichen Badezeiten. Kurse sind gesondert zu buchen. Außerhalb der öffentlichen Zeiten gibt es keinen freien Badebetrieb mit der Karte.</p>
     </section>
    </div>
-   {(notices.length>0||play.length>0)&&<section className="pool-notices"><h2>Änderungen & besondere Termine</h2>{notices.map((n:any)=><div key={n.date}><CalendarDays size={21}/><p><strong>{date(n.date)} · {n.title}</strong><br/>{n.closed?'Kein öffentlicher Badebetrieb.':n.ranges?ranges(n.ranges):n.until?'Öffentlicher Badebetrieb nur bis '+n.until+' Uhr.':'Details bitte bei der Stadt prüfen.'}</p></div>)}{play.length>0&&<div><Waves size={21}/><p><strong>Wasserparcours · {ranges(play[0].ranges)}</strong><br/>{play.map((p:any)=>date(p.date)).join(' · ')}<br/>Der Parcours belegt einen großen Teil des Schwimmerbeckens. Reguläres Schwimmen ist eingeschränkt.</p></div>}</section>}
+   {(closures.length>0||notices.length>0||play.length>0)&&<section className="pool-notices"><h2>Änderungen & besondere Termine</h2>{closures.map((c:any)=><div className="pool-closure" key={c.from}><CalendarDays size={21}/><p><strong><span data-no-translate>{date(c.from)} – {date(c.to)}</span><span aria-hidden="true"> · </span><span>Geschlossen</span></strong><br/>Kein öffentlicher Badebetrieb.</p></div>)}{notices.map((n:any)=><div key={n.date}><CalendarDays size={21}/><p><strong>{date(n.date)} · {n.title}</strong><br/>{n.closed?'Kein öffentlicher Badebetrieb.':n.ranges?ranges(n.ranges):n.until?'Öffentlicher Badebetrieb nur bis '+n.until+' Uhr.':'Details bitte bei der Stadt prüfen.'}</p></div>)}{play.length>0&&<div><Waves size={21}/><p><strong>Wasserparcours · {ranges(play[0].ranges)}</strong><br/>{play.map((p:any)=>date(p.date)).join(' · ')}<br/>Der Parcours belegt einen großen Teil des Schwimmerbeckens. Reguläres Schwimmen ist eingeschränkt.</p></div>}</section>}
    <div className="pool-info-grid">
     <section className="pool-panel"><div className="section-heading"><div><span className="eyebrow">{which==='outdoor'?'Nur während der geöffneten Saison':'Öffentliches Schwimmen'}</span><h2>{which==='outdoor'?'Veröffentlichte Saisonzeiten':'Reguläre Öffnungszeiten'}</h2></div><Clock size={24}/></div>
      <div className="pool-hours">{pool.week.map((d:any)=><div key={d.day} className={!seasonClosed&&d.day===today.day?'is-today':''}><strong>{d.day}{!seasonClosed&&d.day===today.day&&<small>Heute</small>}</strong><span>{ranges(d.ranges)}</span></div>)}</div>
