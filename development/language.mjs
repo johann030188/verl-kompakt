@@ -38,10 +38,10 @@ export function countText(n,kind){
  const forms={articles:['статья','статьи','статей'],offers:['предложение','предложения','предложений'],results:['результат','результата','результатов'],events:['мероприятие','мероприятия','мероприятий']};return `${n} ${plural(n,...(forms[kind]||[kind,kind,kind]))}`;}
 export function russianText(value){
  const s=clean(value);if(!s)return value;
- {let m;if((m=s.match(/^(\d+)\s*[–-]\s*(\d+) Jahre$/)))return `${m[1]}–${m[2]} лет`;if((m=s.match(/^(\d+) Jahre$/)))return `${m[1]} ${plural(m[1],'год','года','лет')}`;if((m=s.match(/^Für (\d+) Jahre? bestätigt$/)))return `Подтверждено для возраста ${m[1]} ${plural(m[1],'год','года','лет')}`;}
+ {let m;if((m=s.match(/^(\d+)\s*[–-]\s*(\d+) Jahre?$/)))return `${m[1]}–${m[2]} лет`;if((m=s.match(/^(\d+) Jahre?$/)))return `${m[1]} ${plural(m[1],'год','года','лет')}`;if((m=s.match(/^Für (\d+) Jahre? bestätigt$/)))return `Подтверждено для возраста ${m[1]} ${plural(m[1],'год','года','лет')}`;}
  if(Object.hasOwn(dictionary,s))return (String(value).match(/^\s*/)?.[0]||'')+dictionary[s]+(String(value).match(/\s*$/)?.[0]||'');
  let m;if((m=s.match(/^(\d+) Jahre$/)))return `${m[1]} ${plural(m[1],'год','года','лет')}`;
- if((m=s.match(/^Nur (\d+) Jahre$/)))return `Только для возраста ${m[1]} ${plural(m[1],'год','года','лет')}`;
+ if((m=s.match(/^Nur (\d+) Jahre?$/)))return `Только для возраста ${m[1]} ${plural(m[1],'год','года','лет')}`;
  if((m=s.match(/^(\d+)[–-](\d+) Jahre$/)))return `${m[1]}–${m[2]} лет`;
  if((m=s.match(/^(\d+)\+ Jahre$/)))return `От ${m[1]} лет`;
  if((m=s.match(/^(\d+) oder (\d+) Jahre$/)))return `${m[1]} или ${m[2]} ${plural(m[2],'год','года','лет')}`;
@@ -85,7 +85,7 @@ export function otherText(value){
  if((m=s.match(/^(\d+) Jahre?$/)))return r.years(m[1]);
  if((m=s.match(/^Für (\d+) Jahre? bestätigt$/)))return r.confirmed(m[1]);
  const hit=lookup(value,s);if(hit!==null)return hit;
- if((m=s.match(/^Nur (\d+) Jahre$/)))return r.only(m[1]);
+ if((m=s.match(/^Nur (\d+) Jahre?$/)))return r.only(m[1]);
  if((m=s.match(/^(\d+)\+ Jahre$/)))return r.plus(m[1]);
  if((m=s.match(/^(\d+) oder (\d+) Jahre$/)))return r.or(m[1],m[2]);
  if((m=s.match(/^Alle (\d+) (Angebote|Termine|Treffer|Meldungen)(?: anzeigen| zeigen)?$/)))return r.all(m[1],m[2]);
