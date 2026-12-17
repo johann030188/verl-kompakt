@@ -1275,7 +1275,8 @@
       ],
       "checkedAt": "2026-12-17T06:04:16.864Z",
       "status": "ok",
-      "attemptedAt": "2026-12-17T06:04:16.864Z"
+      "attemptedAt": "2026-12-17T06:04:16.864Z",
+      "aliases": "Recyclinghof Wertstoffe Entsorgung Abfall"
     },
     {
       "id": "gartenabfallannahme-marienstrasse",
@@ -1356,7 +1357,8 @@
           "status": "ok",
           "attemptedAt": "2026-12-17T06:04:17.149Z"
         }
-      ]
+      ],
+      "aliases": "Kompost Kompostabgabe Grünabfall Grünschnitt Rasenschnitt Gartenabfall Laub"
     },
     {
       "id": "coworking-verl-hauptstrasse",

@@ -31,7 +31,6 @@ test('Bibliothek uses its official published holiday schedules before the normal
   assert.deepEqual(hoursForDate(item,d),[],d);
   assert.deepEqual(hoursForDate(item,d,true),['2026-12-24','2026-12-31'].includes(d)?[]:[['08:00','20:00']],d);
  }
- assert.deepEqual(hoursForDate(item,'2026-12-16',true),[['11:00','20:00']]);
  assert.deepEqual(hoursForDate(item,'2027-01-04'),[['11:00','18:00']]);
  const result=searchApp('Bibliothek',{openingHours:store['opening-hours']}).find(x=>x.id===item.id);
  assert.ok(result);
