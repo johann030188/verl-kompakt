@@ -26,7 +26,7 @@ LANGUAGES = {
     'tr': {'output': 'turkish.json', 'reviewed': 'ui-tr.json', 'chain': ['translate-de_en-1_3', 'translate-en_tr-1_5'], 'auto': False},
     'ar': {'output': 'arabic.json', 'reviewed': 'ui-ar.json', 'chain': ['translate-de_en-1_3', 'translate-en_ar-1_0'], 'auto': False},
 }
-TEXT_KEYS = {'title','summary','paragraphs','imageCaption','category','credit','label','day','weekday','note','notice','bookingNotice','membershipInfo','seasonLabel','programLabel','scheduleNotice','ageLabel','feeLabel','period','description','sport','name','location','source','type','notes','audience','assessment','caution','cuisine','setting','sourceLabel','availabilityLabel','eventTitle'}
+TEXT_KEYS = {'title','summary','paragraphs','relevance','imageCaption','category','credit','label','day','weekday','note','notice','bookingNotice','membershipInfo','seasonLabel','programLabel','scheduleNotice','ageLabel','feeLabel','period','description','sport','name','location','source','type','notes','audience','assessment','caution','cuisine','setting','sourceLabel','availabilityLabel','eventTitle'}
 SKIP_KEYS = {'streets','stops','urls','team','home','away','teamURL','address','stationName','direction','provider','place','organizer'}
 NAMES = {'Verl kompakt','Stadt Verl','TV Verl','SC Verl','Sportclub Verl','Droste-Haus','Radio Gütersloh','Schulministerium NRW','Polizei Gütersloh / Presseportal'}
 def clean(s): return re.sub(r'\s+', ' ', str(s)).strip()

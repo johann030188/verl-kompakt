@@ -1,4 +1,8 @@
 import {PUBLIC_WASTE_FORMAT,parsePublicWaste} from './development/waste-directory.mjs';
+import fs from 'node:fs';
+// Eigene, belegte Kurzinfos zu einzelnen Meldungen (news-editorial.json), auch mit „Warum für Verl“ bei Meldungen von außerhalb.
+const EDITORIAL=(()=>{try{return JSON.parse(fs.readFileSync(new URL('./news-editorial.json',import.meta.url),'utf8')).items||{}}catch{return {}}})();
+const httpsURL=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:null}catch{return null}};
 const POLICE_ORIGIN='https://www.presseportal.de';
 const SAFE_POLICE_PATH=/^\/blaulicht\/pm\/23127\/\d+$/;
 const PERSONAL_POLICE=/vermisst|fahndung|\bfoto|\blichtbild|\bidenti[tf]|minderjährig|\bkind(?:er|es)?\b|\bjugendlich|\d+[- ]jährig/i;
@@ -18,10 +22,16 @@ export function publicArticles(input=[]){
   if(!a?.id||!a.title||!a.source||!validDate(a.publishedAt))return [];
   let url;try{url=new URL(a.sourceURL)}catch{return []}
   if(url.protocol!=='https:'||url.username||url.password||url.origin===POLICE_ORIGIN||/polizei|staatsanwaltschaft/i.test(a.source)||EDITORIAL_SENSITIVE.test(a.title))return [];
-  const original=TOPIC_BY_ID[a.id]||(a.source==='Stadt Verl'||a.source==='Bibliothek Verl'?TOPICS.find(([match])=>match.test(a.title))?.[1]:undefined);
+  const editorial=EDITORIAL[a.id];
+  const original=TOPIC_BY_ID[a.id]||(typeof editorial?.summary==='string'&&editorial.summary.trim()?editorial.summary.trim():undefined)||(a.source==='Stadt Verl'||a.source==='Bibliothek Verl'?TOPICS.find(([match])=>match.test(a.title))?.[1]:undefined);
   const summary=typeof original==='string'?original:'Weitere Informationen stehen beim verlinkten Anbieter.';
-  const {id,title,category,source,publishedAt,checkedAt}=a;
-  return [{id,title,category,source,sourceURL:url.href,publishedAt,checkedAt,kind:original?'editorial-fact':'source-link',summary,paragraphs:[summary]}];
+  const {id,category,source,publishedAt,checkedAt}=a;
+  // Überschrift nur ersetzen, wenn die Quelle eine Angabe im Titel nicht trägt (z. B. Zahl berichtigt).
+  const title=typeof editorial?.title==='string'&&editorial.title.trim()?editorial.title.trim():a.title;
+  const row={id,title,category,source,sourceURL:url.href,publishedAt,checkedAt,kind:original?'editorial-fact':'source-link',summary,paragraphs:[summary]};
+  // Warum für Verl: nur zusammen mit einer eigenen Kurzinfo; Beleg-Link nur als https.
+  if(original&&typeof editorial?.relevance==='string'&&editorial.relevance.trim()){row.relevance=editorial.relevance.trim();const proof=httpsURL(editorial.relevanceURL);if(proof)row.relevanceURL=proof;}
+  return [row];
  });
 }
 export function policeTopic(title){

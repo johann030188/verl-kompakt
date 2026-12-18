@@ -681,6 +681,48 @@ test('Nachrichten: gelöschte Originalmeldung wird ehrlich gekennzeichnet statt 
   } finally { await context.close(); }
 });
 
+test('Nachrichten: eigene Kurzinfo mit „Warum für Verl“ und Beleg-Link (iPhone SE, große Schrift)', async () => {
+  const profile = PROFILES[1];
+  const engine = browsers[profile.engine] ? profile.engine : 'chromium';
+  const {defaultBrowserType, ...device} = profile.device;
+  const context = await browsers[engine].newContext({...device, locale:'de-DE', timezoneId:'Europe/Berlin', serviceWorkers:'block'});
+  const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin'}).format(new Date());
+  const SRC = 'https://www.verl.de/aktuelles/testmeldung-verl-kompakt-kreis.html';
+  const PROOF = 'https://www.verl.de/serviceportal/testbeleg-verl-kompakt.html';
+  const summary = 'Der Kreis Gütersloh ändert eine Testregel für Verl kompakt.';
+  const relevance = 'Testbegründung: Auch Verler Haushalte sind von dieser Regel betroffen.';
+  const json = (route, data) => route.fulfill({status:200, contentType:'application/json', body:JSON.stringify(data)});
+  await context.route('**/articles.json*', async route => {
+    const data = await (await route.fetch({url: base + 'articles.json?t=' + Date.now()})).json();
+    return json(route, [{id:'test-relevanz', title:'Testmeldung Verl kompakt aus dem Kreis', category:'Kreis', source:'Kreis Gütersloh', sourceURL:SRC, publishedAt:today, checkedAt:new Date().toISOString(), kind:'editorial-fact', summary, paragraphs:[summary], relevance, relevanceURL:PROOF}, ...data]);
+  });
+  await context.addInitScript(() => { try { localStorage.setItem('verl-large', 'true'); } catch {} });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  try {
+    await page.goto(base + '?bereich=news', {waitUntil:'networkidle'});
+    const card = page.locator('main .news-card').filter({hasText:'Testmeldung Verl kompakt aus dem Kreis'}).first();
+    await card.waitFor({timeout:8000});
+    const text = (await card.innerText()).replace(/\s+/g, ' ');
+    assert.ok(text.includes(summary), 'eigene Kurzinfo fehlt');
+    assert.ok(text.includes('Warum für Verl: ' + relevance), 'Verl-Bezug fehlt auf der Karte');
+    assert.ok(await overflowX(page) <= 1, 'seitlicher Überlauf in der Liste');
+    await card.getByRole('button', {name:'Beitrag lesen'}).click();
+    const box = page.locator('dialog[open] .news-relevance-reading');
+    await box.waitFor({timeout:5000});
+    assert.match((await box.innerText()).replace(/\s+/g, ' '), /Warum für Verl Testbegründung: Auch Verler Haushalte/);
+    const proof = box.getByRole('link', {name:'Beleg ansehen'});
+    assert.equal(await proof.getAttribute('href'), PROOF);
+    const h = (await proof.boundingBox()).height;
+    assert.ok(h >= 44, 'Beleg-Link zu klein: ' + h);
+    assert.equal(await page.locator(`dialog[open] a.source-box[href="${SRC}"]`).count(), 1, 'Originalquelle fehlt');
+    assert.ok(await overflowX(page) <= 1, 'seitlicher Überlauf im Beitrag');
+    await page.keyboard.press('Escape');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 test('Offline-Modus: Service Worker aktiv, zuletzt geladene App startet ohne Netz', async () => {
   const {context, page} = await open(PROFILES[2]);
   try {
