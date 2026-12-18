@@ -19,12 +19,19 @@ export function directoryLinkURLs(extras=[],restaurants={}){
  return [...urls].sort();
 }
 
+// Umleitung einer Unterseite auf die Startseite derselben Website (oder einer anderen Startseite).
+export function landsOnStartPage(url,finalURL){
+ try{const from=new URL(url),to=new URL(finalURL||url);const root=u=>u.pathname.replace(/\/(index\.(html?|php))?$/,'')===''&&!u.search;return !root(from)&&root(to)}catch{return false}
+}
+
 export async function checkLink(url,fetchImpl=fetch){
  const request=method=>fetchImpl(url,{method,redirect:'follow',headers:{'User-Agent':'VerlKompakt/1.0 (Linkpruefung)'},signal:AbortSignal.timeout(10000)});
  try{
   let r=await request('HEAD');
   // Manche Server beantworten HEAD nicht oder anders als GET.
   if(r.status===403||r.status===405||r.status===501||r.status>=500)r=await request('GET');
+  // Leitet eine Unterseite auf die Startseite um, ist der verlinkte Inhalt nicht mehr da.
+  if(classify(r.status)==='ok'&&landsOnStartPage(url,r.url))return {status:'gone',code:r.status,landing:true};
   return {status:classify(r.status),code:r.status};
  }catch(e){return {status:'error',error:(e?.name==='TimeoutError'?'Zeitüberschreitung':String(e?.cause?.code||e?.message||e)).slice(0,120)}}
 }
@@ -54,6 +61,7 @@ export function nextLinkState(previous={},results={},now=new Date()){
   const old=previous?.links?.[url];
   const row={status:r.status};
   if(r.code)row.code=r.code;
+  if(r.landing)row.landing=true;
   const lastOkAt=r.status==='ok'?at:old?.lastOkAt;
   if(lastOkAt)row.lastOkAt=lastOkAt;
   if(failing(r))row.failingSince=failing(old)&&old.failingSince?old.failingSince:at;

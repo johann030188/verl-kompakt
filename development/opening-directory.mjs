@@ -116,6 +116,14 @@ export function linkIssue(state,url,now=new Date()){
  if(!Number.isFinite(since)||now.getTime()-since<LINK_WARN_DAYS*86400000)return null;
  return {status:l.status,since:l.failingSince.slice(0,10)};
 }
+// Nachrichten: Eine gelöschte Seite (404/410) oder eine Umleitung auf die Startseite ist endgültig und wird gleich
+// gezeigt; Server- oder Netzwerkfehler erst nach mehreren Tagen. Blockierte Abrufe (403/429) gelten nicht als Fehler.
+export function articleLinkIssue(state,url,now=new Date()){
+ let key=String(url||'');try{key=new URL(key).href}catch{}
+ const l=state?.links?.[key]||state?.links?.[url];
+ if(l?.status==='gone'&&Number.isFinite(Date.parse(l.failingSince||'')))return {status:'gone',since:l.failingSince.slice(0,10),landing:!!l.landing};
+ return linkIssue(state,url,now);
+}
 function contactDirectoryItem(x,links,now){
  const contact=contacts[x.id]||x.contact||null,terms=CATEGORY_TERMS[x.category];
  return {...x,sourceIssue:links?linkIssue(links,x.sourceURL,now):null,aliases:[x.aliases,terms].filter(Boolean).join(' ')||x.aliases,contact,homepageURL:directoryHomepage(x),callHref:contact?.phoneConfirmed===false?null:telephoneHref(contact?.phone)};
