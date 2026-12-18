@@ -141,3 +141,27 @@
     padding:.35rem .6rem;
   }
 }
+
+/* Etappe 8d (Live-Test 18.12.): "Heute in Verl" on the first screen of small phones.
+   Weather moves under the heading as a short line; active warnings stay in it, full size. */
+.app .today-overview>.local-now{margin:.4rem 0 .7rem}
+.app .local-now.local-now-compact{display:flex;flex-direction:column;align-items:stretch;gap:.25rem}
+.app .local-now-compact .local-now-row{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem 1rem}
+.app .local-now-compact .local-now-row>span{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.3rem}
+.app .local-now-compact .local-now-row strong{font-weight:700}
+.app .local-now-compact>.local-warnings-none,.app .local-now-compact>.local-warnings-stale{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem}
+.app .local-now-compact .local-now-source{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .6rem;font-size:.78em;color:#45594f}
+.app .local-now-compact .local-now-source small{font-size:inherit}
+.app .event-tools-save.event-tools-save-compact{flex:none;width:44px;min-width:44px;min-height:44px;margin:0;padding:0;justify-content:center;border-radius:.75rem}
+.app .home-news-all{min-height:44px;margin-top:.3rem}
+.app .today-overview .text-button{min-height:44px}
+@media (max-width:720px){
+  .app main:has(.home-direct){padding-top:.35rem}
+  .app .home-direct{margin-bottom:.4rem}
+  .app .home-direct-eight ~ .today-overview{margin-top:.55rem}
+  .app .today-overview>.section-heading{margin:0;gap:0}
+  .app .today-overview h2{margin:0}
+  .app .overview-event{display:flex;align-items:center;gap:.5rem}
+  .app .overview-event>button:first-child{flex:1;min-width:0}
+  .app .overview-event .event-tools-save.event-tools-save-compact{margin:0}
+}

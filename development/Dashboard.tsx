@@ -14,6 +14,7 @@ import {combinedEvents,matchesEventTopic,matchesEventPeriod,matchesEventAge,matc
 import {EventFilters,FlyPanel,EventSourceLinks} from './EventBrowser';
 import TodayOverview,{ChangeNotice} from './TodayOverview';
 import LocalWeather from './LocalWeather';
+import {warningState} from './weather-warnings.mjs';
 import {openingState} from './local-guide-utils.mjs';
 import {LocalPhotoTeaser} from './LocalPhotos';
 import {FamilyGuide,HelpGuide} from './LocalPlaces';
@@ -122,6 +123,10 @@ export default function Dashboard({initial}:any){
  const leadingNews=frontArticles[0];
  const leadingPress=frontArticles.find((a:any)=>a.id!==leadingNews?.id&&localPress(a));
  const frontHeadlines=[leadingNews,leadingPress||frontArticles[1]].filter(Boolean);
+ // Start page: the two newest items (city, local press or police); everything else under "Alle Meldungen".
+ // Active DWD warning: the weather box stays directly below the shortcuts, before "Heute in Verl".
+ const weatherWarning=warningState(data.weather?.warnings,Date.now()).items.length>0;
+ const homeNews=[...frontHeadlines,...newestPublicPolice.map((a:any)=>({...a,police:true}))].sort((a:any,b:any)=>String(b.publishedAt).localeCompare(String(a.publishedAt))).slice(0,2);
  const filtered=articles.filter((a:any)=>(newsMode!=='press'||localPress(a))&&(category==='Alle'||a.category===category)&&(!savedOnly||saved.includes(a.id))&&(archiveMonth==='Alle'||tab!=='archive'||a.publishedAt.startsWith(archiveMonth))&&(newsPeriod==='Alle'||tab!=='news'||!!search||a.publishedAt>=periodStart(today,+newsPeriod))&&(!search||matchesSearch(search,a.title+' '+a.paragraphs.join(' '))));
  const upcoming=(data.sports?.matches||[]).filter((m:any)=>m.date>=today);const scStanding=data.sports?.standings.find((s:any)=>s.team==='SC Verl');
  const waste=(data.waste||[]).filter((w:any)=>w.district===district&&w.date>=today&&(rhythm===2||!w.extra));const nextWaste=waste[0];const nextWasteGroup=waste.filter((w:any)=>w.date===nextWaste?.date);
@@ -150,20 +155,20 @@ export default function Dashboard({initial}:any){
    </>}
    <CitySearch query={search} onQuery={(value:string)=>{setSearch(value);setSearchResultsOpen(true)}} showResults={searchResultsOpen} data={data} offline={offline} favorites={favorites} onToggleFavorite={toggleFavorite} showExamples={false} includeOfficial={tab==='services'} onNews={tab!=='news'?()=>{const q=search;navigateTo('news',q)}:undefined} onSelectApp={selectAppResult} today={today}/>
    {tab==='today'&&!search&&<div className="home-direct home-direct-eight" role="group" aria-label="Direkt in Verl finden">{([['Abfall',Trash2,()=>navigate('waste')],['Bus',BusFront,()=>navigate('mobility')],['Termine heute',CalendarDays,()=>navigate('events',{zeitraum:'heute'})],['Öffnungs\u00adzeiten',Clock,()=>navigate('openings')],['Notdienst',Heart,()=>navigate('help')],['Bibliothek',BookOpen,showLibrary],['Bäder',Waves,()=>navigate('pools')],['SC Verl',Trophy,()=>navigate('sc')]] as any[]).map(([label,Icon,go])=><button key={label} onClick={go}><Icon size={21} aria-hidden="true"/><span>{label}</span></button>)}</div>}
-   {tab==='today'&&<LocalWeather weather={data.weather}/>}
+   {tab==='today'&&(weatherWarning||!(newsMode==='all'&&!search))&&<LocalWeather weather={data.weather}/>}
    <section className={'intro '+(tab==='sc'?'sc-intro':tab==='today'?'home-intro':tab==='news'||tab==='archive'||tab==='more'||['openings','rooms','restaurants','abc'].includes(tab)?'compact-intro':'')}><div><div className="intro-kicker"><span className="live-dot"/>{fmt(today,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div><h1>{TITLES[tab]?.[0]}</h1>{!['today','news','archive','more','openings','abc'].includes(tab)&&<p>{TITLES[tab]?.[1]}</p>}</div><button className={'refresh-button '+(busy?'is-loading':'')} onClick={()=>refresh()} disabled={busy}><RefreshCw size={18}/><span>{busy?'Wird geprüft …':'Aktualisieren'}</span></button></section>
 
    {(tab==='news'||tab==='archive')&&<NewsFreshness hidePanel compact={tab!=='archive'} base={BASE} checkedAt={data.lastDigestAt} onFeed={(feed:any)=>{mergeNewsFeed(data,feed);setData((previous:any)=>{try{const next=mergeNewsFeed(previous,feed);safeStore('verl-offline-v2',next);return next;}catch{return previous;}});}}/>}
    {['openings','rooms','restaurants'].includes(tab)&&<>{libraryFocus&&<section className="library-focus"><h2>Bibliothek Verl</h2>{library&&<p>{openingState(library).label}</p>}<div className="filter-row"><a className="primary-button" href={LIBRARY.catalog} target="_blank" rel="noreferrer">Bibliothekskatalog <ArrowUpRight size={16}/></a><a className="outline-button" href={LIBRARY.home} target="_blank" rel="noreferrer">Offizielle Website <ArrowUpRight size={16}/></a></div></section>}<OpeningHours key={tab} data={data.openingHours} restaurants={data.restaurants} links={data.directoryLinks} query={libraryFocus?'Bibliothek Verl':search} initialGroup={directoryGroup} initialView={directoryView} onGroupChange={(g:string,v:any)=>{setDirectoryGroup(g);setDirectoryView(v)}} onViewChange={setDirectoryView}/>{libraryFocus&&<button className="text-button" onClick={()=>navigate('openings')}>Alle Öffnungszeiten <ArrowRight size={16}/></button>}</>}
    {tab==='market'&&<Market query={search}/>}
-   {tab==='today'&&newsMode==='all'&&!search&&<><TodayOverview data={{...calendarData,events:relevantEvents,waste:wasteSource.data?.dates||[]}} today={today} district={wasteDistrict} street={wasteLabel} rhythm={wasteChoice?.rhythm==='4'?4:2} onChooseStreet={showWasteForm} favorites={favorites} savedEvents={currentSavedEvents} onToggleSaved={toggleSavedEvent} onNavigate={navigateTo}/></>}
+   {tab==='today'&&newsMode==='all'&&!search&&<><TodayOverview data={{...calendarData,events:relevantEvents,waste:wasteSource.data?.dates||[]}} today={today} district={wasteDistrict} street={wasteLabel} rhythm={wasteChoice?.rhythm==='4'?4:2} onChooseStreet={showWasteForm} favorites={favorites} savedEvents={currentSavedEvents} onToggleSaved={toggleSavedEvent} onNavigate={navigateTo} weather={weatherWarning?null:<LocalWeather weather={data.weather}/>}/></>}
    {tab==='today'&&!search&&<section className="home-local-news" aria-labelledby="home-local-news-title">
-    <div className="home-news-title"><h2 id="home-local-news-title">Aktuell in Verl</h2><button className="text-button" onClick={()=>openNews()}>Alle Meldungen <ArrowRight size={16}/></button></div>
+    <div className="home-news-title"><h2 id="home-local-news-title">Aktuell in Verl</h2></div>
     <div className="home-news-doors" role="group" aria-label="Wichtige Verler Themen"><button onClick={()=>openNews('police')}><Shield size={18}/>Polizei</button><button onClick={()=>openNews('press')}><Newspaper size={18}/>Lokale Presse</button><button onClick={()=>navigate('sc')}><Trophy size={18}/>SC Verl</button></div>
     <div className="home-local-headlines">
-     {newestPublicPolice.map((a:any)=><a key={a.id} href={a.sourceURL} target="_blank" rel="noreferrer"><small>Polizei · <time data-no-translate>{fmt(a.publishedAt,{day:'2-digit',month:'2-digit'})}</time></small><strong>{a.title}</strong><ArrowUpRight size={16}/></a>)}
-     {frontHeadlines.map((a:any)=><button key={a.id} onClick={()=>openArticle(a)}><small><span>{a.source}</span> · <time data-no-translate>{fmt(a.publishedAt,{day:'2-digit',month:'2-digit'})}</time></small><strong>{a.title}</strong><ArrowRight size={16}/></button>)}
+     {homeNews.map((a:any)=>a.police?<a key={a.id} href={a.sourceURL} target="_blank" rel="noreferrer"><small>Polizei · <time data-no-translate>{fmt(a.publishedAt,{day:'2-digit',month:'2-digit'})}</time></small><strong>{a.title}</strong><ArrowUpRight size={16}/></a>:<button key={a.id} onClick={()=>openArticle(a)}><small><span>{a.source}</span> · <time data-no-translate>{fmt(a.publishedAt,{day:'2-digit',month:'2-digit'})}</time></small><strong>{a.title}</strong><ArrowRight size={16}/></button>)}
     </div>
+    <button className="text-button home-news-all" onClick={()=>openNews()}>Alle Meldungen <ArrowRight size={16}/></button>
    </section>}
    {tab==='outings'&&<FamilyGuide data={data.familyGuide} query={search} favorites={favorites} onToggleFavorite={toggleFavorite}/>}
    {tab==='help'&&<HelpGuide data={data.familyGuide} links={data.directoryLinks}/>}
