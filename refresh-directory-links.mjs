@@ -1,4 +1,4 @@
-// Tägliche Erreichbarkeitsprüfung der Quellenseiten im Orte-Verzeichnis; schreibt directory-links.json.
+// Tägliche Erreichbarkeitsprüfung der Quellenseiten (Orte-Verzeichnis, Notdienste, Verl A–Z, Verl früher, Nachrichten); schreibt directory-links.json.
 // Läuft im stündlichen Ablauf mit, fragt die Anbieter aber höchstens etwa einmal täglich an.
 import fs from 'node:fs';
 import {directoryLinkURLs,checkLink,checkPhones,nextLinkState,shouldRecheck} from './directory-links-source.mjs';
@@ -13,7 +13,9 @@ const help=read(new URL('./family-guide.json',import.meta.url)).help||[];
 const abc=(read(new URL('./verl-abc.json',import.meta.url)).items||[]).flatMap(x=>(x.links||[]).map(l=>({sourceURL:l.url})));
 // Verl früher: Stadtchronik, Stadtrundgang, Stadtarchiv, Archivportal und digitalisierte Zeitung.
 const history=(read(new URL('./development/history-guide.json',import.meta.url)).links||[]).map(l=>({sourceURL:l.url}));
-const urls=directoryLinkURLs([...read(new URL('./development/directory-extras.json',import.meta.url)),...help,...abc,...history],read(new URL('./restaurants.json',import.meta.url)));
+// Nachrichten und Archiv: Ist die Originalmeldung noch online? (Gelöschte Seiten zeigt die App als nicht mehr abrufbar.)
+const news=read(new URL('./articles.json',import.meta.url)).map(a=>({sourceURL:a.sourceURL}));
+const urls=directoryLinkURLs([...read(new URL('./development/directory-extras.json',import.meta.url)),...help,...abc,...history,...news],read(new URL('./restaurants.json',import.meta.url)));
 const results={};
 // Höchstens acht Anfragen gleichzeitig; fast alle Quellen liegen auf verschiedenen Servern.
 for(let i=0;i<urls.length;i+=8)await Promise.all(urls.slice(i,i+8).map(async url=>{results[url]=await checkLink(url)}));

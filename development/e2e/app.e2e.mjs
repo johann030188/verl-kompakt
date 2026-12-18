@@ -645,6 +645,42 @@ test('Verl früher: Suche nach Stadtarchiv führt zu Stationen, Glocke-Link und 
   } finally { await context.close(); }
 });
 
+test('Nachrichten: gelöschte Originalmeldung wird ehrlich gekennzeichnet statt ins Leere zu verlinken (iPhone SE, große Schrift)', async () => {
+  const profile = PROFILES[1];
+  const engine = browsers[profile.engine] ? profile.engine : 'chromium';
+  const {defaultBrowserType, ...device} = profile.device;
+  const context = await browsers[engine].newContext({...device, locale:'de-DE', timezoneId:'Europe/Berlin', serviceWorkers:'block'});
+  const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin'}).format(new Date());
+  const GONE = 'https://www.verl.de/aktuelles/testmeldung-verl-kompakt-geloescht.html';
+  const placeholder = 'Weitere Informationen stehen beim verlinkten Anbieter.';
+  const json = (route, data) => route.fulfill({status:200, contentType:'application/json', body:JSON.stringify(data)});
+  await context.route('**/articles.json*', async route => {
+    const data = await (await route.fetch({url: base + 'articles.json?t=' + Date.now()})).json();
+    return json(route, [{id:'test-geloescht', title:'Testmeldung Verl kompakt ohne Originalseite', category:'Rathaus', source:'Stadt Verl', sourceURL:GONE, publishedAt:today, checkedAt:new Date().toISOString(), kind:'source-link', summary:placeholder, paragraphs:[placeholder]}, ...data]);
+  });
+  await context.route('**/directory-links.json*', route => json(route, {checkedAt:new Date().toISOString(), links:{[GONE]:{status:'gone', code:404, failingSince:new Date().toISOString()}}}));
+  await context.addInitScript(() => { try { localStorage.setItem('verl-large', 'true'); } catch {} });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  try {
+    await page.goto(base + '?bereich=news', {waitUntil:'networkidle'});
+    const card = page.locator('main .news-card').filter({hasText:'Testmeldung Verl kompakt ohne Originalseite'}).first();
+    await card.waitFor({timeout:8000});
+    assert.match(await card.innerText(), /Die Originalmeldung ist beim Anbieter nicht mehr abrufbar\./);
+    assert.doesNotMatch(await card.innerText(), /Weitere Informationen stehen beim verlinkten Anbieter/);
+    assert.equal(await card.locator(`a[href="${GONE}"]`).count(), 0, 'toter Link wird nicht angeboten');
+    await card.getByRole('button', {name:'Beitrag lesen'}).click();
+    const note = page.locator('dialog[open] .source-box-gone');
+    await note.waitFor({timeout:5000});
+    assert.match((await note.innerText()).replace(/\s+/g, ' '), /Originalquelle: Stadt Verl Die Seite ist beim Anbieter nicht mehr abrufbar\. Festgestellt am \d{2}\.\d{2}\.\d{4}/);
+    assert.equal(await page.locator(`dialog[open] a[href="${GONE}"]`).count(), 0);
+    assert.ok(await overflowX(page) <= 1, 'seitlicher Überlauf');
+    await page.keyboard.press('Escape');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 test('Offline-Modus: Service Worker aktiv, zuletzt geladene App startet ohne Netz', async () => {
   const {context, page} = await open(PROFILES[2]);
   try {
