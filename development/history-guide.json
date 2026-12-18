@@ -1,0 +1,67 @@
+{
+ "checkedAt": "2026-12-18",
+ "note": "Kurzfassung in eigenen Worten. Jahreszahlen, Orte und Ereignisse stammen aus der Stadtchronik der Stadt Verl; es werden keine fremden Texte oder Bilder übernommen.",
+ "chronicle": {
+  "title": "Stadtchronik der Stadt Verl",
+  "url": "https://www.verl.de/stadt-zukunft/stadtportraet/stadtgeschichte.html"
+ },
+ "stations": [
+  {
+   "id": "st-anna",
+   "year": "1577",
+   "approx": true,
+   "place": "St.-Anna-Kirche im Ortskern",
+   "text": "Die St.-Anna-Kapelle wurde Pfarrkirche, und um sie herum wuchs das Dorf Verl. Die heutige Kirche entstand 1792 bis 1801."
+  },
+  {
+   "id": "kaunitz",
+   "year": "1746–1748",
+   "place": "Kirche St. Maria Immaculata in Kaunitz",
+   "text": "Die Bauerschaften Österwiehe und Liemke bekamen eine eigene Kirche. Um sie herum entwickelte sich das Dorf Kaunitz."
+  },
+  {
+   "id": "bahn",
+   "year": "1903",
+   "place": "Bahnstrecke Gütersloh–Verl–Kaunitz–Hövelhof",
+   "text": "Ab April 1903 verband die Teutoburger-Wald-Eisenbahn das Amt Verl mit der wichtigen Bahnlinie zwischen Ruhrgebiet und Hannover."
+  }
+ ],
+ "links": [
+  {
+   "id": "chronik",
+   "title": "Stadtchronik",
+   "text": "Verler Geschichte von 1088 bis heute, mit Beiträgen aus dem Stadtarchiv",
+   "source": "Stadt Verl",
+   "url": "https://www.verl.de/stadt-zukunft/stadtportraet/stadtgeschichte.html"
+  },
+  {
+   "id": "rundgang",
+   "title": "Historischer Stadtrundgang",
+   "text": "Tafeln mit Fotos und Texten an 24 Standorten im Stadtkern, mit Karte",
+   "source": "Stadt Verl",
+   "url": "https://www.verl.de/freizeit-kultur/verl-entdecken/historischer-stadtrundgang.html"
+  },
+  {
+   "id": "stadtarchiv",
+   "title": "Stadtarchiv Verl",
+   "text": "Akten, Protokolle, Fotos, Karten und Pläne. Beratung und Einsicht nach Vereinbarung",
+   "source": "Stadt Verl",
+   "url": "https://www.verl.de/stadt-zukunft/stadtportraet/tradition-engagement/stadtarchiv.html"
+  },
+  {
+   "id": "archivportal",
+   "title": "Archivportal NRW",
+   "text": "Bestandsübersicht und Online-Findbücher des Stadtarchivs Verl",
+   "source": "Landesarchiv NRW",
+   "url": "https://www.archive.nrw.de/stadtarchiv-verl"
+  },
+  {
+   "id": "glocke",
+   "title": "Historische Zeitung: Die Glocke",
+   "text": "Digitalisierte Ausgaben von 1885 bis 1945. Heimatzeitung aus Oelde für die Kreise Beckum, Warendorf und Wiedenbrück; zum Kreis Wiedenbrück gehörte damals auch Verl.",
+   "source": "ULB Münster (zeit.punktNRW)",
+   "regional": true,
+   "url": "https://zeitpunkt.nrw/ulbms/periodical/titleinfo/7040749"
+  }
+ ]
+}
