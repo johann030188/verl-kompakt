@@ -796,6 +796,64 @@ test('Startseite kompakt: Hinweis, acht Schnellzugriffe, „Heute in Verl“ vor
   } finally { await context.close(); }
 });
 
+test('Startseite iPhone SE (3. Gen., Safari-Ansicht): „Heute in Verl“ auf dem ersten Bildschirm, je zwei Termine und Meldungen, Warnung bleibt sichtbar', async () => {
+  // 375 × 548: sichtbare Fläche des iPhone SE (3. Gen.) in Safari mit Adress- und Symbolleiste.
+  const engine = browsers.webkit ? 'webkit' : 'chromium';
+  const {defaultBrowserType, ...device} = devices['iPhone SE (3rd gen)'];
+  const now = Date.now(), iso = t => new Date(t).toISOString();
+  for (const [large, warn] of [[false, false], [true, false], [false, true]]) {
+    const context = await browsers[engine].newContext({...device, viewport:{width:375, height:548}, locale:'de-DE', timezoneId:'Europe/Berlin', serviceWorkers:'block'});
+    if (large) await context.addInitScript(() => { try { localStorage.setItem('verl-large', 'true'); } catch {} });
+    if (warn) await context.route('**/weather.json*', route => route.fulfill({contentType:'application/json', body:JSON.stringify({temperature:1, code:3, observedAt:iso(now - 900000), warnings:{status:'ok', checkedAt:iso(now - 600000), page:'https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl', items:[{id:'test-glatt', event:'GLÄTTE', severity:'Minor', level:1, headline:'Amtliche WARNUNG vor GLÄTTE', onset:iso(now - 3600000), expires:iso(now + 5 * 3600000)}]}})}));
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(String(e)));
+    const label = `${large ? 'große Schrift' : 'normale Schrift'}${warn ? ', mit Warnung' : ''}`;
+    try {
+      await page.goto(base, {waitUntil:'networkidle'});
+      const fold = (await page.locator('nav.mobile-main-nav').boundingBox()).y;
+      const bottom = async locator => { const b = await locator.boundingBox(); return b.y + b.height; };
+      assert.ok(await bottom(page.locator('#global-search-input')) <= fold, 'Suche nicht ohne Scrollen sichtbar: ' + label);
+      const tiles = page.locator('.home-direct button');
+      assert.equal(await tiles.count(), 8);
+      for (let i = 0; i < 8; i++) {
+        const box = await tiles.nth(i).boundingBox();
+        assert.ok(box.height >= 44 && box.y + box.height <= fold, `Schnellzugriff ${i + 1} nicht ohne Scrollen sichtbar (${label})`);
+      }
+      const heading = page.getByRole('heading', {name:'Heute in Verl', level:2});
+      if (warn) {
+        const summary = page.locator('.local-warning summary');
+        assert.ok(await bottom(summary) <= fold, 'Aktive Warnung nicht auf dem ersten Bildschirm');
+        assert.ok((await summary.boundingBox()).y < (await heading.boundingBox()).y, 'Warnung steht nicht vor „Heute in Verl“');
+      } else {
+        assert.ok(await bottom(heading) <= fold, '„Heute in Verl“ nicht auf dem ersten Bildschirm: ' + label);
+        assert.equal(await page.locator('.today-overview .local-now').count(), 1, 'Wetterzeile gehört unter „Heute in Verl“');
+        assert.match((await page.locator('.today-overview .local-now').innerText()).replace(/\s+/g, ' '), /\d{2}:\d{2}/);
+      }
+      assert.ok(await page.locator('.local-now').getByText('Uhrzeit in Verl').count() === 1, 'Beschriftung für Screenreader fehlt');
+      // Zwei Termine mit 44-px-Merkknopf und klarer Weg zur Liste.
+      const events = page.locator('.today-overview .overview-event');
+      assert.ok(await events.count() <= 2, 'mehr als zwei Termine auf der Startseite');
+      for (let i = 0; i < await events.count(); i++) {
+        const save = events.nth(i).getByRole('button', {name:/In der App (merken|gemerkt)/});
+        const box = await save.boundingBox();
+        assert.ok(box.width >= 44 && box.height >= 44, 'Merkknopf zu klein');
+      }
+      assert.ok((await page.getByRole('button', {name:'Alle Termine'}).boundingBox()).height >= 44);
+      // Zwei aktuelle Meldungen, dann „Alle Meldungen“.
+      assert.ok(await page.locator('.home-local-headlines > *').count() <= 2, 'mehr als zwei Meldungen auf der Startseite');
+      const all = page.locator('.home-local-news').getByRole('button', {name:'Alle Meldungen'});
+      assert.ok((await all.boundingBox()).height >= 44);
+      assert.ok(await overflowX(page) <= 1, 'seitlicher Überlauf: ' + label);
+      if (!large && !warn) {
+        await all.click();
+        await page.waitForURL(url => url.searchParams.get('bereich') === 'news');
+      }
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
+});
+
 test('Handystart: Suche und vier Alltagsziele stehen vor dem Wetter und führen ans Ziel', async () => {
   for (const profile of [PROFILES[0], PROFILES[1], PROFILES[2]]) {
     const {context, page, errors} = await open(profile);
