@@ -118,6 +118,7 @@ const SEARCHES = [
   ['Laub', 'Gartenabfallannahme Marienstraße'], ['Abfallkalender', 'Abfallkalender'], ['Wertstoffhof', 'Wertstoffhof Verl'],
   ['Apotheke', 'Apotheke'], ['Friseur', 'Friseur'], ['Räume mieten', 'Räume & Säle mieten'], ['Secondhand', 'Secondhand'],
   ['FLY', /fly/i], ['SC Verl', 'Tabelle, Spielplan'], ['Hallenbad', 'Hallenbad & Freibad'], ['Freibad', 'Hallenbad & Freibad'],
+  ['Stadtarchiv', 'Verl früher: Stadtgeschichte & Stadtarchiv'], ['Stadtgeschichte', 'Verl früher: Stadtgeschichte & Stadtarchiv'],
 ];
 async function search(page, term) {
   const input = page.locator('#global-search-input');
@@ -581,6 +582,65 @@ test('Notdienste: Angaben gelten 30 Tage, bestätigte Nummern zählen als frisch
     assert.equal(options.length, 19, `Altersauswahl: ${options.join(', ')}`);
     assert.ok(!options.some(o => /7 und 10/.test(o)));
     assert.ok(await overflowX(page) <= 1, 'Ausflugsfinder: seitlicher Überlauf');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('Verl früher: Suche nach Stadtarchiv führt zu Stationen, Glocke-Link und ehrlichem Prüfstand (frisches Profil, iPhone SE, große Schrift, Tastatur)', async () => {
+  const profile = PROFILES[1];
+  const engine = browsers[profile.engine] ? profile.engine : 'chromium';
+  const {defaultBrowserType, ...device} = profile.device;
+  const context = await browsers[engine].newContext({...device, locale:'de-DE', timezoneId:'Europe/Berlin', serviceWorkers:'block'});
+  await context.addInitScript(() => { try { localStorage.setItem('verl-large', 'true'); } catch {} });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  const GLOCKE = 'https://zeitpunkt.nrw/ulbms/periodical/titleinfo/7040749';
+  try {
+    await page.goto(base, {waitUntil:'networkidle'});
+    for (const term of ['Stadtarchiv', 'Stadtgeschichte', 'Verl früher', 'historischer Stadtrundgang']) {
+      await search(page, term);
+      const top = await page.locator('.app-search-results .app-search-grid > *').first().innerText();
+      assert.match(top, /Verl früher: Stadtgeschichte & Stadtarchiv/, `${term}: erster Treffer`);
+    }
+    // Tastatur: Treffer fokussieren und mit Enter öffnen; der Bereich öffnet ohne alten Suchbegriff.
+    await search(page, 'Stadtarchiv');
+    await page.locator('.app-search-results button').filter({hasText: 'Verl früher: Stadtgeschichte & Stadtarchiv'}).first().focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(800);
+    assert.match(page.url(), /bereich=history/);
+    assert.equal(await page.locator('#global-search-input').inputValue(), '');
+    // Vorlese-Struktur: benannter Bereich mit Liste von drei Stationen (Jahr, Ort, eigener Satz).
+    const stations = page.getByRole('region', {name: 'Stationen der Stadtgeschichte'});
+    await stations.waitFor({timeout:8000});
+    const items = stations.getByRole('listitem');
+    assert.equal(await items.count(), 3);
+    for (let i = 0; i < 3; i++) assert.match((await items.nth(i).innerText()).replace(/\s+/g, ' '), /\d{4}.+\S.+\./);
+    assert.equal(await stations.getByRole('link', {name: 'Stadtchronik der Stadt Verl'}).getAttribute('href'), 'https://www.verl.de/stadt-zukunft/stadtportraet/stadtgeschichte.html');
+    // Historische Zeitungen: direkt zur digitalisierten Glocke, als regionale Quelle gekennzeichnet.
+    const glocke = page.getByRole('link', {name: /Historische Zeitung: Die Glocke/});
+    assert.equal(await glocke.getAttribute('href'), GLOCKE);
+    assert.match(await glocke.innerText(), /Regionale Quelle/);
+    assert.equal(await page.locator('main a[href="https://zeitpunkt.nrw/"]').count(), 0);
+    // Kein widersprüchliches „Quelle geprüft: Noch nicht bestätigt“ mehr.
+    let text = await mainText(page);
+    assert.doesNotMatch(text, /Noch nicht bestätigt/);
+    assert.match(text, /Links (automatisch geprüft|von Hand geprüft am)/);
+    assert.ok(await overflowX(page) <= 1, 'seitlicher Überlauf');
+    // Mit der Tab-Taste erreichbar.
+    let reached = false;
+    for (let i = 0; i < 80 && !reached; i++) { await page.keyboard.press('Tab'); reached = await page.evaluate(u => document.activeElement?.getAttribute('href') === u, GLOCKE); }
+    assert.ok(reached, 'Glocke-Link per Tab nicht erreichbar');
+    // Tägliche Linkprüfung kennt alle Links: automatische Prüfzeit; ein seit Tagen fehlender Link wird markiert.
+    const urls = await page.locator('.history-links a').evaluateAll(as => as.map(a => a.href));
+    const since = new Date(Date.now() - 5 * 86400000).toISOString();
+    await context.route('**/directory-links.json*', route => route.fulfill({status:200, contentType:'application/json', body:JSON.stringify({checkedAt:new Date().toISOString(), links:Object.fromEntries(urls.map(u => [u, u === GLOCKE ? {status:'gone', code:404, failingSince:since} : {status:'ok', code:200, lastOkAt:new Date().toISOString()}]))})}));
+    await page.reload({waitUntil:'networkidle'});
+    await page.getByRole('region', {name: 'Stationen der Stadtgeschichte'}).waitFor({timeout:8000});
+    text = await mainText(page);
+    assert.match(text, /Links automatisch geprüft:/);
+    assert.match(await page.getByRole('link', {name: /Historische Zeitung: Die Glocke/}).innerText(), /Seite derzeit nicht auffindbar/);
+    assert.ok(await overflowX(page) <= 1, 'seitlicher Überlauf mit Hinweis');
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });

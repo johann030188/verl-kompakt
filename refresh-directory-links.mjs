@@ -11,7 +11,9 @@ if(!shouldRecheck(previous,now)){console.log('Quellenlinks zuletzt geprüft '+pr
 const help=read(new URL('./family-guide.json',import.meta.url)).help||[];
 // Verl von A bis Z: alle Links der Einträge.
 const abc=(read(new URL('./verl-abc.json',import.meta.url)).items||[]).flatMap(x=>(x.links||[]).map(l=>({sourceURL:l.url})));
-const urls=directoryLinkURLs([...read(new URL('./development/directory-extras.json',import.meta.url)),...help,...abc],read(new URL('./restaurants.json',import.meta.url)));
+// Verl früher: Stadtchronik, Stadtrundgang, Stadtarchiv, Archivportal und digitalisierte Zeitung.
+const history=(read(new URL('./development/history-guide.json',import.meta.url)).links||[]).map(l=>({sourceURL:l.url}));
+const urls=directoryLinkURLs([...read(new URL('./development/directory-extras.json',import.meta.url)),...help,...abc,...history],read(new URL('./restaurants.json',import.meta.url)));
 const results={};
 // Höchstens acht Anfragen gleichzeitig; fast alle Quellen liegen auf verschiedenen Servern.
 for(let i=0;i<urls.length;i+=8)await Promise.all(urls.slice(i,i+8).map(async url=>{results[url]=await checkLink(url)}));
