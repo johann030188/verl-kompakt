@@ -8,3 +8,10 @@
 .source-box.source-box-gone{background:#fff4e5;color:#7a4b00}
 .source-box.source-box-gone>div>span{font-size:13px;line-height:1.45;color:#7a4b00}
 .source-box.source-box-gone>div>span span,.source-box.source-box-gone time{display:inline;font-size:inherit;color:inherit;margin:0}
+/* Nachrichten: „Warum für Verl“ bei Meldungen von außerhalb */
+.news-relevance{margin:-4px 0 12px;padding:8px 12px;border-left:3px solid #229cc4;background:#eef7fa;border-radius:0 8px 8px 0;font-size:14px;line-height:1.45;color:#2f4650}
+.news-relevance strong{color:#14607a}
+.news-relevance-reading{margin:4px 0 22px;padding:14px 16px}
+.news-relevance-reading strong{display:block;margin-bottom:4px}
+.news-relevance-reading p{margin:0 0 6px;font-size:15px}
+.news-relevance-reading a{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:700;color:#14607a;text-decoration:underline;text-underline-offset:2px}
