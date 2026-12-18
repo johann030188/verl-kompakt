@@ -7,3 +7,20 @@ html[dir=rtl] .lucide-arrow-left,html[dir=rtl] .lucide-arrow-right,html[dir=rtl]
 html[lang=ar] body{line-height:1.6}html[lang=ar] .language-modal p{line-height:1.9}
 @media(max-width:650px){.language-label{display:none}.language-more{font-size:13px;max-width:112px;padding:6px 4px}}@media(max-width:400px){.language-inner{padding:6px 10px;gap:6px}.language-inner>span{display:none}.language-choice button{padding:8px 9px}.language-choice{gap:2px}}
 html[dir=rtl] :is(p,h1,h2,h3,h4,li,dd,dt,figcaption,summary,blockquote,label,small,strong,input,textarea,option){unicode-bidi:plaintext}
+
+/* Availability of the translation stays discoverable without pushing the mobile start page down. */
+@media(max-width:720px){
+ .language-tools .translation-notice{display:none}
+ .language-tools .translation-info-button{min-width:44px;min-height:44px}
+}
+/* Size columns to complete Russian labels instead of wrapping a lone last letter. */
+@media(max-width:720px){
+ html[lang=ru] .app .mobile-main-nav{grid-template-columns:repeat(6,minmax(max-content,1fr))}
+ html[lang=ru] .app .mobile-main-nav .nav-item{overflow-wrap:normal;word-break:normal;white-space:nowrap}
+}
+@media(max-width:420px){
+ .language-tools .language-inner>span{display:none}
+ .language-tools .language-choice{min-width:0}
+ .language-tools .language-more{min-width:0;flex:0 1 auto}
+ .language-tools .translation-info-button{flex:none}
+}
