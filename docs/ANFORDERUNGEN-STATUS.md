@@ -1,5 +1,7 @@
 # Verl kompakt – Anforderungen und Status
 
+Die Ämter-Karten berücksichtigen für 24.12.2026–03.01.2027 die veröffentlichte Schließzeit. Das Ausnahmefenster des Standesamts ist kein Publikumsbetrieb.
+
 Stand: 17.12.2026. Grundlage: Master-Prompt des Betreibers vom 16.12.2026 (Abschnitte 1–24). Bei Konflikten gilt die jüngere konkrete Vorgabe.
 Diese Datei ist die gepflegte Status-Checkliste. Private Angaben des Betreibers und seiner Familie gehören nicht hierher.
 
