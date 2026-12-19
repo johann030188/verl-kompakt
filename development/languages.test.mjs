@@ -82,3 +82,13 @@ test('search in another language still finds German content and Turkish/Arabic q
  assert.equal(matchesSearch('مكتبة','مكتبة فيرل'),true);
  use('de');
 });
+
+test('reviewed Russian Christmas event title overrides machine mistranslation',()=>{
+ const title='Verler Weihnachtstreff';
+ const discovery=JSON.parse(readFileSync(new URL('./discovery-ru.json',import.meta.url),'utf8'));
+ use('ru',{[title]:'Сочельник',...pack('ru'),...discovery});
+ assert.equal(translateText(title),'Verler Weihnachtstreff (рождественская встреча в Верле)');
+ assert.equal(translateText('Heiligabend'),'Сочельник');
+ use('de');
+ assert.equal(translateText(title),title);
+});

@@ -292,7 +292,13 @@ for (const lang of MORE_LANGUAGES) {
       assert.equal(await page.evaluate(() => document.documentElement.dir), lang.dir);
       await page.waitForFunction(t => document.body.innerText.includes(t), lang.notice, {timeout: 8000});
       // Türkisch/Arabisch: Vorschau-Hinweis, Inhalte bleiben deutsch (kein maschinelles Inhaltspaket).
-      if (lang.preview) assert.ok((await page.locator('.translation-notice').innerText()).includes(lang.preview), `${lang.code}: Vorschau-Hinweis fehlt`);
+      if (lang.preview) {
+        await page.locator('.translation-info-button').click();
+        const dialog = page.locator('.language-modal-backdrop[open]');
+        await dialog.waitFor();
+        assert.ok((await dialog.innerText()).includes(lang.preview), `${lang.code}: Vorschau-Hinweis fehlt`);
+        await dialog.locator('.language-close').click();
+      }
       for (const [i, label] of lang.nav.entries()) {
         await go(page, label);
         assert.ok((await mainText(page)).trim().length > 80, `${lang.code}/${SECTIONS[i]}: Inhalt fehlt (${engine})`);
@@ -927,5 +933,63 @@ test('Restaurants: neue Lokale über die Suche auffindbar, Karte mit Speisekarte
       assert.ok(await overflowX(page) <= 1, `${name}: seitlicher Überlauf`);
     }
     assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('Mobil: große Aа-Schrift greift bei Suche, Nachrichten und Wetterquellen', async () => {
+  const pro = {engine:'webkit', device:{...PROFILES[0].device, viewport:{width:402,height:745}}};
+  const {context,page} = await open(pro);
+  try {
+    const selectors = ['#global-search-input','.home-local-headlines strong','.local-now-source a'];
+    const sizes = () => Promise.all(selectors.map(s => page.locator(s).first().evaluate(e => parseFloat(getComputedStyle(e).fontSize))));
+    const normal = await sizes();
+    const aa = page.getByRole('button',{name:'Schriftgröße ändern'});
+    await aa.click();
+    assert.equal(await aa.getAttribute('aria-pressed'),'true');
+    const large = await sizes();
+    for (const [i,s] of selectors.entries()) assert.ok(large[i]>normal[i], `${s}: ${normal[i]} -> ${large[i]}`);
+    assert.ok(await overflowX(page)<=1);
+  } finally { await context.close(); }
+});
+
+test('Russisch mobil: Hinweis im Dialog und Navigationswörter auf einer Zeile', async () => {
+  const compact = {engine:'webkit',device:{...PROFILES[1].device,viewport:{width:320,height:640}}};
+  const {context,page} = await open(compact);
+  try {
+    await page.getByRole('button',{name:'Schriftgröße ändern'}).click();
+    await page.getByRole('button',{name:'Русский',exact:true}).click();
+    await navButton(page,'События').waitFor();
+    assert.equal(await page.locator('.translation-notice').isVisible(),false);
+    assert.ok(await overflowX(page)<=1);
+    const labels = await page.locator('.mobile-main-nav .nav-item > span').evaluateAll(elements => elements.map(el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return [el.textContent,range.getClientRects().length,range.getBoundingClientRect().width,el.parentElement.getBoundingClientRect().width];
+    }));
+    for (const [label,lines,width,buttonWidth] of labels) {
+      assert.equal(lines,1,label);
+      assert.ok(width<=buttonWidth+1,label);
+    }
+    await page.getByRole('button',{name:'Об этом переводе'}).click();
+    const dialog = page.getByRole('dialog',{name:'Русский перевод'});
+    await dialog.waitFor();
+    assert.ok(await dialog.getByText('Новые данные переводятся автоматически', {exact:false}).first().isVisible());
+    await dialog.getByRole('button',{name:'Немецкий оригинал'}).click();
+    await navButton(page,'Termine').waitFor();
+  } finally { await context.close(); }
+});
+
+test('Startseite: Abfall-Link führt ohne freigeschaltete Straßendaten zur Stadt', async () => {
+  const {context,page} = await openWaste(PROFILES[1], {available:false});
+  try {
+    await page.goto(base,{waitUntil:'networkidle'});
+    const overview = page.locator('.overview-waste-actions');
+    const link = overview.getByRole('link',{name:'Abfallkalender der Stadt'});
+    await link.waitFor();
+    assert.match(await link.getAttribute('href'),/^https:\/\/www\.verl\.de\/.*umwelt-und-abfallkalender\.html$/);
+    assert.equal(await overview.getByRole('button',{name:'Straße wählen'}).count(),0);
+    await page.locator('.home-direct').getByRole('button',{name:'Abfall',exact:true}).click();
+    await page.getByText('Abfuhrtermine noch nicht in der App',{exact:true}).waitFor();
+    assert.equal(await page.locator('#waste-street-input').count(),0);
   } finally { await context.close(); }
 });
