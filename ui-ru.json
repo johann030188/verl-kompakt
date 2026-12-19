@@ -3090,5 +3090,18 @@
   "Festgestellt am": "Установлено",
   "Warum für Verl:": "Почему это важно для Верля:",
   "Warum für Verl": "Почему это важно для Верля",
-  "Beleg ansehen": "Посмотреть подтверждение"
+  "Beleg ansehen": "Посмотреть подтверждение",
+  "Stand der Abfahrten:": "Данные об отправлениях на:",
+  "Echtzeit": "Реальное время",
+  "Fahrplan": "Расписание",
+  "Prognose des Anbieters zu diesem Stand": "прогноз перевозчика на это время",
+  "ohne Echtzeitdaten": "без данных в реальном времени",
+  "Dieser Stand ist älter als zehn Minuten. Deshalb stehen hier nur Fahrplanzeiten, ohne Verspätungen und Ausfälle.": "Эти данные старше десяти минут. Поэтому здесь показано только время по расписанию, без опозданий и отмен.",
+  "Aktuelle Abfahrten siehst du beim Anbieter.": "Актуальные отправления смотрите у перевозчика.",
+  "Für diese Haltestelle liegt noch kein bestätigter Abfahrtsstand vor. Bitte prüfe die aktuelle Fahrt in der offiziellen Auskunft.": "Для этой остановки ещё нет подтверждённых данных. Проверьте рейс в официальной справочной службе.",
+  "Im gespeicherten Stand sind keine weiteren bevorstehenden Fahrten enthalten.": "В сохранённых данных больше нет предстоящих рейсов.",
+  "Plan": "По плану",
+  "Busabfahrten nach Fahrplan": "Отправления автобусов по расписанию",
+  "Busabfahrten": "Отправления автобусов",
+  "Erklärung": "Пояснение"
 }
