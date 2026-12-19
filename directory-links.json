@@ -1,175 +1,167 @@
 {
- "checkedAt": "2026-12-18T13:57:22.627Z",
+ "checkedAt": "2026-12-19T13:35:17.449Z",
  "links": {
   "https://bellinipizzeria.de/contact": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://agentur.lvm.de/brockbals/1": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://agentur.lvm.de/bischoff/1": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://augenoptik-cords.de/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://backhaus-liening.de/filialen": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://beteiligung.nrw.de/portal/verl/beteiligung/themen/1034329": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://beteiligung.nrw.de/portal/verl/beteiligung/themen/1034443": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://augenoptik-cords.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://backhaus-liening.de/filialen": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://agentur.lvm.de/brockbals/1": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://agentur.barmeniagothaer.de/verl/siedenhans": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://agentur.lvm.de/bischoff/1": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://buermanns-hof.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://cdu-verl.de/miniblog/lokal/175/Antraege-der-CDU-Fraktion-im-Rat-der-Stadt-Verl-Beschraenkung-der-Durchfahrt-von-LKWs-ueber-35-t-in-der-Hauptstrasse-und-in-der-Poststrasse.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://coworking-verl.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://buergerverein-bornholte.de/vermietung/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://dermar.de/kontakt/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://everly.dental/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://dreiaugenaerzte.de/verl/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://bistro-lecoq.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://dreiaugenaerzte.de/verl/": {
+   "status": "error",
+   "lastOkAt": "2026-12-18T13:57:22.627Z",
+   "failingSince": "2026-12-19T13:35:17.449Z"
   },
   "https://filialen.gerland.de/verl/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://frauenarzt-verl.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://gelateria-laluna.de/filialen/verl/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://find.shell.com/de/fuel/10025832-verl-guetersloherstr-143/de_DE": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://fordkort.de/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://genesis-fitness.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://gesundheitszentrum-verl.de/arzt-zentrum/kontakt/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://grillathen-verl.com/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://havixbeck-handball.de/19-20-12/": {
+  "https://gelateria-laluna.de/filialen/verl/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://kochwerk-verl.de/": {
+  "https://find.shell.com/de/fuel/10025832-verl-guetersloherstr-143/de_DE": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://hoerakustik-vollbach.de/verl/": {
+  "https://fordkort.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://gesundheitszentrum-verl.de/arzt-zentrum/kontakt/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://heimatverein-verl.de/events/veranstaltung-heimatverein-3/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://heimatverein-verl.de/events/arbeitsgruppe-forum-demokratie-2026-11-25/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://kochwerk-verl.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://hoerakustik-vollbach.de/verl/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://kampwirth.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://koetterhaus-cafe.de/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://markt-apotheke-verl.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://havixbeck-handball.de/19-20-12/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://koetterhaus-cafe.de/": {
+   "status": "error",
+   "lastOkAt": "2026-12-18T13:57:22.627Z",
+   "failingSince": "2026-12-19T13:35:17.449Z"
   },
   "https://ratsblick.de/document/3690162": {
-   "status": "blocked",
-   "code": 403
-  },
-  "https://ratsblick.de/document/3720630": {
-   "status": "blocked",
-   "code": 403
-  },
-  "https://ratsblick.de/document/3728524": {
    "status": "blocked",
    "code": 403
   },
@@ -181,72 +173,78 @@
    "status": "blocked",
    "code": 403
   },
+  "https://ratsblick.de/document/3720630": {
+   "status": "blocked",
+   "code": 403
+  },
+  "https://ratsblick.de/document/3728524": {
+   "status": "blocked",
+   "code": 403
+  },
   "https://moebel-beckhoff.de/kontakt/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://praxis-overkamp.com/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://pwa.prooptik.de/optik-zentrum/verl": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://ted.europa.eu/de/notice/825355-2026/html": {
+  "https://praxis-overkamp.com/": {
    "status": "ok",
-   "code": 202,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://ratsblick.de/gemeente/stadt-verl": {
-   "status": "blocked",
-   "code": 403
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://ratsblick.de/document/3728526": {
    "status": "blocked",
    "code": 403
   },
-  "https://stadiro.com/teams/handball/germany/tv-verl/": {
-   "status": "gone",
-   "code": 404,
-   "failingSince": "2026-12-18T13:57:22.627Z"
+  "https://ratsblick.de/gemeente/stadt-verl": {
+   "status": "blocked",
+   "code": 403
   },
-  "https://reisebuerolohmann.de/": {
+  "https://ted.europa.eu/de/notice/825355-2026/html": {
+   "status": "ok",
+   "code": 202,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://stadiro.com/teams/handball/germany/tv-verl/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://tv-verl.de/6-verler-aikidoka-besuchen-takemusu-aikido-seminar-in-zirndorf/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://tv-verl.de/elli-surenheide-spendenmarathon-der-tv-macht-mit/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://tv-verl.de/andreas-samp-und-thomas-von-der-massen-legen-pruefung-fuer-den-3-dan-aikido-ab/": {
    "status": "ok",
    "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://reisebuerolohmann.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://tv-verl.de/frisbee-fieber-an-der-marienschule/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://verl.ratsinfomanagement.net/webservice/oparl/v1.1/body/1/files/download/UGhVM0hpd2NXNFdFcExjZSEnsjJVd3JTwFStiCS_FRJeajNcYodpRpuj0clPXc1o/Beschlussvorschlagsvorlage_376-2026.pdf": {
+   "status": "blocked",
+   "code": 429,
    "lastOkAt": "2026-12-18T13:57:22.627Z"
   },
-  "https://tv-verl.de/elli-surenheide-spendenmarathon-der-tv-macht-mit/": {
-   "status": "gone",
-   "code": 404,
-   "failingSince": "2026-12-18T13:57:22.627Z"
-  },
   "https://verl.ratsinfomanagement.net/webservice/oparl/v1.1/body/1/files/download/UGhVM0hpd2NXNFdFcExjZSaGd_f4zIyxX_s_jD3l5TDiK6xLoqUSk2AyqH2bKVlU/Beschlussvorschlagsvorlage_365-2026.pdf": {
-   "status": "blocked",
-   "code": 429
-  },
-  "https://verl.ratsinfomanagement.net/webservice/oparl/v1.1/body/1/files/download/UGhVM0hpd2NXNFdFcExjZY-mWbiR4pBVPpY7VhFcjA3YaWEtuYtEyNTCQQguh6SM/Beschlussvorschlagsvorlage_381-2026.pdf": {
-   "status": "blocked",
-   "code": 429
-  },
-  "https://verl.ratsinfomanagement.net/webservice/oparl/v1.1/body/1/files/download/UGhVM0hpd2NXNFdFcExjZRHUOZZtb7SI2tjW4tHuz0RP3aE5-5T82Vuo6Bx4MqfZ/Beschlussvorschlagsvorlage_368-2026.pdf": {
-   "status": "blocked",
-   "code": 429
-  },
-  "https://verl.ratsinfomanagement.net/webservice/oparl/v1.1/body/1/files/download/UGhVM0hpd2NXNFdFcExjZQyyiB12CJnqHsG32yKXKRFuIoV24O45r2rVdWQ5QoTe/Beschlussvorschlagsvorlage_364-2026.pdf": {
    "status": "blocked",
    "code": 429
   },
@@ -254,294 +252,298 @@
    "status": "blocked",
    "code": 429
   },
+  "https://verl.ratsinfomanagement.net/webservice/oparl/v1.1/body/1/files/download/UGhVM0hpd2NXNFdFcExjZQyyiB12CJnqHsG32yKXKRFuIoV24O45r2rVdWQ5QoTe/Beschlussvorschlagsvorlage_364-2026.pdf": {
+   "status": "blocked",
+   "code": 429
+  },
   "https://verl.ratsinfomanagement.net/webservice/oparl/v1.1/body/1/files/download/UGhVM0hpd2NXNFdFcExjZTBYyt_LAgG5SlWVoc_OxEZUco72nASVbXluFmzdNOaN/Beschlussvorschlagsvorlage_-ABW_Verl-_386-2026.pdf": {
-   "status": "ok",
-   "code": 200,
+   "status": "blocked",
+   "code": 429,
    "lastOkAt": "2026-12-18T13:57:22.627Z"
   },
-  "https://verl.ratsinfomanagement.net/webservice/oparl/v1.1/body/1/files/download/UGhVM0hpd2NXNFdFcExjZSEnsjJVd3JTwFStiCS_FRJeajNcYodpRpuj0clPXc1o/Beschlussvorschlagsvorlage_376-2026.pdf": {
+  "https://verl.ratsinfomanagement.net/webservice/oparl/v1.1/body/1/files/download/UGhVM0hpd2NXNFdFcExjZY-mWbiR4pBVPpY7VhFcjA3YaWEtuYtEyNTCQQguh6SM/Beschlussvorschlagsvorlage_381-2026.pdf": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://tv-verl.de/frisbee-fieber-an-der-marienschule/": {
+  "https://verl.ratsinfomanagement.net/webservice/oparl/v1.1/body/1/files/download/UGhVM0hpd2NXNFdFcExjZRHUOZZtb7SI2tjW4tHuz0RP3aE5-5T82Vuo6Bx4MqfZ/Beschlussvorschlagsvorlage_368-2026.pdf": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://wunnerswat.de/veranstaltungen/feiern/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.116117.de/de/aerztlicher-bereitschaftsdienst.php": {
+  "https://verl.ratsinfomanagement.net/webservice/oparl/v1.1/body/1/files/download/UGhVM0hpd2NXNFdFcExjZawuBAXVBFNG2OimD2k7hvbMOTcEl7eC7XN2RUl2N0pG/Beschlussvorschlagsvorlage_342-2026.pdf": {
    "status": "ok",
    "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.archive.nrw.de/stadtarchiv-verl": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://verl.ratsinfomanagement.net/webservice/oparl/v1.1/body/1/files/download/UGhVM0hpd2NXNFdFcExjZYjIRr67rfPJfVsgakWBOdntsW1d9RqHJF4OCu7iPp4-/Mitteilungsvorlage_-OWH-_392-2026.pdf": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://verler-neuropraxis.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.akwl.de/notdienstkalendar/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.arztpraxis-schlewing.de/Sprechzeiten": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.116117.de/de/aerztlicher-bereitschaftsdienst.php": {
+   "status": "error",
    "lastOkAt": "2026-12-18T13:57:22.627Z",
+   "failingSince": "2026-12-19T13:35:17.449Z",
    "phones": [
     "116117"
    ],
    "phonesAt": "2026-12-18T13:57:22.627Z"
   },
-  "https://verl.ratsinfomanagement.net/webservice/oparl/v1.1/body/1/files/download/UGhVM0hpd2NXNFdFcExjZawuBAXVBFNG2OimD2k7hvbMOTcEl7eC7XN2RUl2N0pG/Beschlussvorschlagsvorlage_342-2026.pdf": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://verl.ratsinfomanagement.net/webservice/oparl/v1.1/body/1/files/download/UGhVM0hpd2NXNFdFcExjZYjIRr67rfPJfVsgakWBOdntsW1d9RqHJF4OCu7iPp4-/Mitteilungsvorlage_-OWH-_392-2026.pdf": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://verler-neuropraxis.de/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.akwl.de/notdienstkalendar/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.arztpraxis-schlewing.de/Sprechzeiten": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.archive.nrw.de/stadtarchiv-verl": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
   "https://www.austerschmidt.com/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.baeckerei-buesch.de/fachgeschaefte": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.beckhoff-td.de/standorte-und-offnungszeiten": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.baeckerei-thiesbrummel.de/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.bibliothek.verl.de/de/aktuelles/meldungen/vormittags_keine_open-library_2026-11-25-Kopie.php": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.bibliothek.verl.de/de/aktuelles/meldungen/Open-Libray-nachmittags-geschlossen-02-12-2026.php": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.bibliothek.verl.de/de/aktuelles/meldungen/weihnachts-schliesszeit.php": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.bibliothek.verl.de/de/aktuelles/meldungen/vormittags_keine_open-library_2026-11-25-Kopie.php": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.bibliothek.verl.de/de/aktuelles/meldungen/Open-Libray-nachmittags-geschlossen-02-12-2026.php": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.baeckerei-thiesbrummel.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.beckhoff-td.de/standorte-und-offnungszeiten": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.avia.de/privatkunden/tanken/tankstellensuche/tankstellen-details?facilityID=1452": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.cv-recht.de/kontakt": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.dentalteam-kaunitz.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.combi.de/marktauswahl/Verl": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.dhl.de/de/privatkunden/dhl-standorte-finden.html?address=33415%3A250&locationType=packstationen": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.deutsches-haus-verl.de/feiern.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.co-medic.de/kontakt/standort-verl-kaunitz/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.dhl.de/de/privatkunden/dhl-standorte-finden.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.deutsches-haus-verl.de/feiern.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.combi.de/marktauswahl/Verl": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.die-glocke.de/kreis-guetersloh/guetersloh/artikel/wahl-in-wiedenbrueck-kaunitzer-wird-stellvertretender-bezirksbundesmeister-1795347604": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/abfall-in-verl-wertstoffmenge-steigt-sondermuell-nimmt-zu-1795194005": {
+  "https://www.co-medic.de/kontakt/standort-verl-kaunitz/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/abverkauf-laeuft-nach-fast-30-jahren-schliesst-das-verler-gartenland-grossebrummel-1795612204": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/cross-wm-in-abu-dhabi-verler-triathlet-gerhard-schlueter-holt-zweimal-gold-1795623305": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/drk-verl-zwei-helfer-ausgezeichnet-fast-8000-ehrenamtsstunden-1795346105": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/ehrenamt-in-verl-stadt-verleiht-ehrennadeln-und-heimatpreise-1796559905": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/gefluegelschau-in-kaunitz-1011-tiere-in-der-ostwestfalenhalle-1795003204": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/gesamtschule-in-verl-moderner-innenraum-soll-nach-den-osterferien-fertig-sein-1795621508": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/ehrenamt-in-verl-stadt-verleiht-ehrennadeln-und-heimatpreise-1796559905": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/gefluegelschau-in-kaunitz-1011-tiere-in-der-ostwestfalenhalle-1795003204": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/drk-verl-zwei-helfer-ausgezeichnet-fast-8000-ehrenamtsstunden-1795346105": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/abfall-in-verl-wertstoffmenge-steigt-sondermuell-nimmt-zu-1795194005": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/gefluegelschau-in-kaunitz-1011-tiere-und-viel-nachwuchs-1795365913": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/jahreszeitenkonzert-in-verl-stehende-ovationen-fuer-mozart-und-schubert-1796049909": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/lkw-verbot-in-verl-rat-entscheidet-ueber-haupt-und-poststrasse-1795773304": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/hitzeschutz-in-verl-malinowsky-platz-soll-kuehler-werden-1795178109": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/katholische-stiftung-unterstuetzt-verler-kolping-jugendliche-mit-1000-euro-1795600504": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/klimaneutralitaet-in-verl-buergerin-hakt-bei-verl2029-nach-1795177808": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/novemberlichter-in-verl-basar-stimmt-auf-die-weihnachtszeit-ein-1795366204": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/schuelerticket-in-verl-fdp-zieht-antrag-nach-kritik-zurueck-1795791313": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/hitzeschutz-in-verl-malinowsky-platz-soll-kuehler-werden-1795178109": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/reportage-beim-drk-wie-rettungshunde-vermisste-personen-aufspueren-1795699507": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/stadt-verl-ruestet-sechs-turnhallen-mit-defibrillatoren-aus-1795788307": {
+  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/lkw-verbot-in-verl-rat-entscheidet-ueber-haupt-und-poststrasse-1795773304": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/thekenquiz-in-verl-die-ahnungslosen-holen-zum-dritten-mal-den-sieg-1795445704": {
+  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/klimaneutralitaet-in-verl-buergerin-hakt-bei-verl2029-nach-1795177808": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/jahreszeitenkonzert-in-verl-stehende-ovationen-fuer-mozart-und-schubert-1796049909": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/novemberlichter-in-verl-basar-stimmt-auf-die-weihnachtszeit-ein-1795366204": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/weihnachtsmaerkte-in-verl-bornholte-und-suerenheide-ziehen-hunderte-an-1795963803": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/weihnachtsmarkt-in-verl-dorfmuehle-laedt-an-vier-wochenenden-ein-1795780507": {
+  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/thekenquiz-in-verl-die-ahnungslosen-holen-zum-dritten-mal-den-sieg-1795445704": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/weihnachtssingen-in-verl-sc-verl-lockt-4000-besucher-ins-stadion-1796656808": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/weihnachtsmarkt-in-verl-dorfmuehle-laedt-an-vier-wochenenden-ein-1795780507": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.die-glocke.de/lokalsport/kreis-guetersloh/artikel/krisen-gipfel-bei-preussen-muenster-keine-jobgarantie-fuer-verls-trainer-orest-shala-1795695607": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.die-glocke.de/lokalsport/kreis-guetersloh/artikel/sc-verl-ii-peilt-an-der-poststrasse-gegen-hiltrup-drei-punkte-an-1795793702": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.die-glocke.de/lokalsport/kreis-guetersloh/artikel/dlrg-ortsgruppen-guetersloh-und-verl-raeumen-im-muenchener-olympiabad-ab-1794487805": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.die-glocke.de/lokalsport/kreis-guetersloh/artikel/sc-verl-plant-ausbau-des-trainingsgelaendes-an-der-poststrasse-1796133934": {
+  "https://www.die-glocke.de/lokalsport/kreis-guetersloh/artikel/sc-verl-ii-peilt-an-der-poststrasse-gegen-hiltrup-drei-punkte-an-1795793702": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.die-glocke.de/lokalsport/kreis-guetersloh/artikel/schlusslicht-fc-kaunitz-will-beim-sc-herford-punkten-1795707307": {
+  "https://www.die-glocke.de/kreis-guetersloh/verl/artikel/stadt-verl-ruestet-sechs-turnhallen-mit-defibrillatoren-aus-1795788307": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.die-glocke.de/lokalsport/kreis-guetersloh/artikel/tv-verl-will-derbybilanz-bei-der-hsg-union-halle-aufbessern-1795778107": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.die-glocke.de/lokalsport/kreis-guetersloh/artikel/tv-verl-heimspiel-gegen-havixbeck-wird-wegen-grippewelle-verlegt-1795792804": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.elektro-beckhoff.de/verl": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.die-glocke.de/lokalsport/kreis-guetersloh/artikel/schlusslicht-fc-kaunitz-will-beim-sc-herford-punkten-1795707307": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.die-glocke.de/lokalsport/kreis-guetersloh/artikel/sc-verl-plant-ausbau-des-trainingsgelaendes-an-der-poststrasse-1796133934": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.die-glocke.de/lokalsport/kreis-guetersloh/artikel/tv-verl-will-derbybilanz-bei-der-hsg-union-halle-aufbessern-1795778107": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.die-glocke.de/lokalsport/kreis-guetersloh/artikel/tv-verl-heimspiel-gegen-havixbeck-wird-wegen-grippewelle-verlegt-1795792804": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.dr-obermeier.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.die-weberei.de/event/weihnachtssingen-rumaenisch-deutsch/": {
    "status": "gone",
@@ -551,245 +553,246 @@
   "https://www.dorfgemeinschaftsen.de/dorfgemeinschaftshaus/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.fraubeckhoff.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.evimsrestaurant.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.ev-kirche-verl.de/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.ev-kirche-verl.de/gottesdienste": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.fussball.de/mgc.newsdetail/-/article-uuid/032RR3Q7H4000000VS5489C0VVRITTP7": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.fussball.de/spiel/sv-spexard-sc-verl/-/spiel/031NKGT0VG000000VS5489BTVV1LNS7C": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.ev-kirche-verl.de/gottesdienste": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.ev-kirche-verl.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.fussball.de/spiel/sc-verl-sc-wiedenbrueck/-/spiel/031MNLBAH0000000VS5489BTVV1LNS7C": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.genesis-fitness.de/physiotherapie/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.hairdesignjohanna.com/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.haarteam.de/team/wilhelmstrasse/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.goeken-backen.de/filialien/goeken-backen-combi-verl/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.hairdesignjohanna.com/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.haarteam.de/team/wilhelmstrasse/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.handball.net/team/86658": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.guetersloh.de/de/rathaus/presseportal/news/meldungen/verler-starsse-stadteinwaerts-gesperrt.php": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.haus-ohlmeyer.de/festsaal-bielefeld.php": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.haus-ohlmeyer.de/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.haus-henkenjohann.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.haus-ohlmeyer.de/festsaal-bielefeld.php": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.guetersloh.de/de/rathaus/presseportal/news/meldungen/verler-starsse-stadteinwaerts-gesperrt.php": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.haus-ohlmeyer.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.hausaerzte-verl.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.kinderarztpraxis-weeg.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.kleinemas-moden.de/modehaus/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.kleinemas.de/de/direktverkauf.php": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.kanzlei-cords.de/": {
+  "https://www.kleinemas-moden.de/modehaus/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.kreis-guetersloh.de/aktuelles/amtsblaetter/aktuelle-amtsblaetter/amtsblatt-nr-1032-vom-23-11-2026.pdf?cid=1tmd": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.kanzlei-cords.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.kreis-guetersloh.de/aktuelles/presse-und-oeffentlichkeitsarbeit/pressemitteilungen/01-12-2026-haushaltseinbringung/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.klinikum-guetersloh.de/kliniken/zentrale-notaufnahme": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.lsb.nrw/medien/news/artikel/boxzentrum-muenster-ev-mit-grossem-stern-in-silber-2026-als-landessieger-ausgezeichnet": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.kreis-guetersloh.de/aktuelles/presse-und-oeffentlichkeitsarbeit/pressemitteilungen/13-11-2026-fuehrerscheinstelle-erreichbarkeit/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.kreis-guetersloh.de/aktuelles/presse-und-oeffentlichkeitsarbeit/pressemitteilungen/25-11-2026-erreichbarkeit-schwerbehindertenangelegenheiten/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.kreis-guetersloh.de/aktuelles/presse-und-oeffentlichkeitsarbeit/pressemitteilungen/18-11-2026-kreisstrassenbauprogramm/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.kreis-guetersloh.de/aktuelles/presse-und-oeffentlichkeitsarbeit/pressemitteilungen/20-11-2026-durchstarten/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.mein-zahnarzt.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.kreis-guetersloh.de/aktuelles/presse-und-oeffentlichkeitsarbeit/pressemitteilungen/25-11-2026-erreichbarkeit-schwerbehindertenangelegenheiten/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.kreis-guetersloh.de/aktuelles/presse-und-oeffentlichkeitsarbeit/pressemitteilungen/20-11-2026-durchstarten/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.kreis-guetersloh.de/aktuelles/presse-und-oeffentlichkeitsarbeit/pressemitteilungen/13-11-2026-fuehrerscheinstelle-erreichbarkeit/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.lsb.nrw/medien/news/artikel/boxzentrum-muenster-ev-mit-grossem-stern-in-silber-2026-als-landessieger-ausgezeichnet": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.kreis-guetersloh.de/aktuelles/presse-und-oeffentlichkeitsarbeit/pressemitteilungen/25-11-2026-kontrollen-private-trinkwasserbrunnen/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.kreis-guetersloh.de/aktuelles/presse-und-oeffentlichkeitsarbeit/pressemitteilungen/27-11-2026-erreichbarkeit-sachgebiet-fahrerlaubnisse/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.kreis-guetersloh.de/aktuelles/presse-und-oeffentlichkeitsarbeit/pressemitteilungen/18-11-2026-kreisstrassenbauprogramm/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.mkv-verl.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.news.de/auto/860206576/verkehrsmeldung-nw-verl-guetersloh-zur-verkehrsstoerung-wegen-einschraenkung-am-23-11-2026-beschraenkungen-im-verkehr-nordrhein-westfalen-staugefahr-in-suerenheide-auf-a2/1/": {
+  "https://www.oeffnungszeitenbuch.de/filiale/Verl-Super-Schnaeppchen%252C%2520Inh.%2520A.%2520Vinnemeier-2358393I.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.ndr.de/sport/ergebnisse/spielstatistik-7952.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.pr-am-oelbach.de/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.pfarrei-deutschland.de/pfarrbrief/?pariCode=LKQNGFUG": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.oeffnungszeitenbuch.de/filiale/Verl-Super-Schnaeppchen%252C%2520Inh.%2520A.%2520Vinnemeier-2358393I.html": {
-   "status": "blocked",
-   "code": 403
+  "https://www.news.de/auto/860206576/verkehrsmeldung-nw-verl-guetersloh-zur-verkehrsstoerung-wegen-einschraenkung-am-23-11-2026-beschraenkungen-im-verkehr-nordrhein-westfalen-staugefahr-in-suerenheide-auf-a2/1/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.pr-am-oelbach.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.nw.de/lokal/kreis_guetersloh/verl/24464820_Verler-See-soll-attraktiver-werden-Das-koennte-sich-dort-veraendern.html": {
    "status": "blocked",
    "code": 403
   },
+  "https://www.ndr.de/sport/ergebnisse/spielstatistik-7952.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
   "https://www.moden-kleinemas.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.proarbeit.info/p%C3%A4dagogische-projekte/beratung/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.radioguetersloh.de/nachrichten/kreis-guetersloh/guetersloh-verzoegerung-bei-kanalreparatur-an-der-verler-strasse.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.q1.eu/de/tankstellen/verl-bergstrasse-tankstelle-bornholte": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.prowi-gt.de/wettbewerb": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.radioguetersloh.de/nachrichten/kreis-guetersloh/endspiele-im-jugend-kreispokal-beim-tus-friedrichsdorf.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.radioguetersloh.de/nachrichten/kreis-guetersloh/verl-erstes-tageshospiz-in-owl-eroeffnet.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.radioguetersloh.de/nachrichten/kreis-guetersloh/kreis-guetersloh-muellentsorgung-wird-teurer.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.radioguetersloh.de/nachrichten/kreis-guetersloh/verl-will-kita-plaetze-abbauen.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.radioguetersloh.de/nachrichten/kreis-guetersloh/kreis-guetersloh-muellentsorgung-wird-teurer.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.radioguetersloh.de/nachrichten/kreis-guetersloh/endspiele-im-jugend-kreispokal-beim-tus-friedrichsdorf.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.radioguetersloh.de/nachrichten/kreis-guetersloh/verl-erstes-tageshospiz-in-owl-eroeffnet.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.radioguetersloh.de/nachrichten/kreis-guetersloh/guetersloh-verzoegerung-bei-kanalreparatur-an-der-verler-strasse.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.rotascore.com/de/match/verl-ii-hiltrup/1l4rjnhn6vjgm7v": {
    "status": "blocked",
@@ -798,157 +801,157 @@
   "https://www.robin-schumacher.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.radioguetersloh.de/nachrichten/kreis-guetersloh/wiese-in-verl-sorgt-fuer-unstimmigkeiten-stadt-laesst-bagger-anruecken.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.schuelerhilfe.de/nachhilfe/verl/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.radioguetersloh.de/service/veranstaltungstipps/132967": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.salonpollmeier.de/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.sankt-elisabeth-hospital.de/de/medizin/fachbereiche/notaufnahme.php": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.radioguetersloh.de/nachrichten/kreis-guetersloh/wiese-in-verl-sorgt-fuer-unstimmigkeiten-stadt-laesst-bagger-anruecken.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.salonpollmeier.de/": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.radioguetersloh.de/service/veranstaltungstipps/132967": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.schroeder-doc.de/orthopaedie-unfallchirurgie-in-verl/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.sparkasse.de/standorte/filialen/kreissparkasse-halle-wiedenbrueck-beratungs-center-verl-16611": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.sportclub-verl.de/artikel/116017/heimspiel-gegen-rot-weiss-essen": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.sportclub-verl.de/artikel/116572/neu-der-sportclub-verl-geschenkgutschein": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.sportclub-verl.de/artikel/116573/weihnachtslieder-aus-mehr-als-3000-kehlen": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.sportclub-verl.de/artikel/116139/anna-maria-kommt-in-die-sportclub-arena": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.sportclub-verl.de/artikel/116523/tickets-fuer-das-heimspiel-gegen-rot-weiss-essen": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.sportclub-verl.de/artikel/116573/weihnachtslieder-aus-mehr-als-3000-kehlen": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.sportclub-verl.de/artikel/116584/mika-clausen-faellt-vorerst-mit-muskelfaserriss-aus": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.sportclub-verl.de/artikel/116572/neu-der-sportclub-verl-geschenkgutschein": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.sportclub-verl.de/artikel/116645/die-linie-24-ist-wieder-unterwegs": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.sportclub-verl.de/artikel/116757/vorverkaufsinfos-fuer-die-letzten-heimspiele-2026": {
+  "https://www.sportclub-verl.de/artikel/116139/anna-maria-kommt-in-die-sportclub-arena": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.sportclub-verl.de/artikel/116882/ein-ball-fuer-den-guten-zweck": {
+  "https://www.sportclub-verl.de/artikel/116017/heimspiel-gegen-rot-weiss-essen": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.sportclub-verl.de/artikel/117423/zehn-heimspiele-ein-gemeinsames-ziel": {
+  "https://www.sparkasse.de/standorte/filialen/kreissparkasse-halle-wiedenbrueck-beratungs-center-verl-16611": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.sportclub-verl.de/artikel/116925/wunschbaum-fuer-strahlende-kinderaugen": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.sportclub-verl.de/artikel/116872/black-week-beim-sportclub-verl": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.sportclub-verl.de/artikel/116814/verletzungsupdate": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.sportclub-verl.de/artikel/116963/mitgliederversammlung-2026": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.sportclub-verl.de/artikel/116757/vorverkaufsinfos-fuer-die-letzten-heimspiele-2026": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.sportclub-verl.de/artikel/116814/verletzungsupdate": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.sportclub-verl.de/artikel/116872/black-week-beim-sportclub-verl": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.sportclub-verl.de/artikel/117099/trikot-sale-beim-sportclub": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.tiega.de/": {
+  "https://www.sportclub-verl.de/artikel/117423/zehn-heimspiele-ein-gemeinsames-ziel": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.sportclub-verl.de/spielbericht/117308/spaeter-heimsieg-gegen-ingolstadt": {
+  "https://www.sportclub-verl.de/artikel/116882/ein-ball-fuer-den-guten-zweck": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.sportclub-verl.de/spielbericht/117573/punkteteilung-erkaempftes-remis-in-rostock": {
+  "https://www.sportclub-verl.de/artikel/116925/wunschbaum-fuer-strahlende-kinderaugen": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.sportclub-verl.de/vorbericht/116560/matchfacts-scvrwe": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.sportclub-verl.de/spielbericht/116334/intensives-testspiel-beim-vfl-bochum": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.sportclub-verl.de/artikel/93270/eiscafe-venezia-neu-im-partner-netzwerk": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.tvverl.de/index.php?catid=25&id=438:glocke-19-11-2026-verls-c-maedchen-belegen-mit-topspiel-coup-enormes-potenzial&view=article": {
+  "https://www.tiega.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.sportclub-verl.de/spielbericht/117573/punkteteilung-erkaempftes-remis-in-rostock": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.sportclub-verl.de/spielbericht/116334/intensives-testspiel-beim-vfl-bochum": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.sportclub-verl.de/spielbericht/117308/spaeter-heimsieg-gegen-ingolstadt": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.torten-pralinen-verl.de/kontakt/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.tvverl.de/index.php?catid=25&id=438:glocke-19-11-2026-verls-c-maedchen-belegen-mit-topspiel-coup-enormes-potenzial&view=article": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/aktuelles/18-november-sprechstunde-der-awo-wohnberatung-im-rathaus.html": {
    "status": "gone",
@@ -960,40 +963,51 @@
    "code": 404,
    "failingSince": "2026-12-18T13:57:22.627Z"
   },
+  "https://www.verl.de/aktuelles/brotautomaten-aufgestellt-frische-backwaren-fuer-bornholte-bahnhof.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
   "https://www.verl.de/aktuelles/arbeiten-an-mobilfunkstandort-der-telekom.html": {
    "status": "gone",
    "code": 404,
    "failingSince": "2026-12-18T13:57:22.627Z"
   },
-  "https://www.verl.de/aktuelles/christian-pelkmann-ab-1-januar-neuer-kaemmerer-der-stadt-verl.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
   "https://www.verl.de/aktuelles/beratungszentrum-an-der-hauptstrasse-15-viele-angebote-unter-einem-dach.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/aktuelles/dritte-foerderrunde-des-foerderprogramms-nachhaltigkeit-startet-am-7-januar.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/aktuelles/ein-blick-zurueck-und-nach-vorn-weihnachtsgruss-des-buergermeisters.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.verl.de/aktuelles/brotautomaten-aufgestellt-frische-backwaren-fuer-bornholte-bahnhof.html": {
+  "https://www.verl.de/aktuelles/dritte-foerderrunde-des-foerderprogramms-nachhaltigkeit-startet-am-7-januar.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/aktuelles/christian-pelkmann-ab-1-januar-neuer-kaemmerer-der-stadt-verl.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/aktuelles/gespraechskreis-fuer-pflegende-angehoerige-macht-pause.html": {
+   "status": "gone",
+   "code": 404,
+   "lastOkAt": "2026-12-18T13:57:22.627Z",
+   "failingSince": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/aktuelles/gartenabfallannahme-zusaetzliche-zeiten-und-kostenlose-laubabgabe.html": {
    "status": "gone",
    "code": 404,
    "failingSince": "2026-12-18T13:57:22.627Z"
+  },
+  "https://www.verl.de/aktuelles/hallenbad-in-den-ferien-geschlossen-spielenachmittag-am-19-dezember.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/aktuelles/naechster-hobbymarkt-am-5-dezember.html": {
    "status": "gone",
@@ -1005,42 +1019,22 @@
    "code": 404,
    "failingSince": "2026-12-18T13:57:22.627Z"
   },
-  "https://www.verl.de/aktuelles/lueckenschluss-neuer-geh-und-radweg-an-der-k-42.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
   "https://www.verl.de/aktuelles/haushaltsplan-fuer-2027-einstimmig-vom-rat-verabschiedet.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/aktuelles/elternbeitraege-angaben-zum-einkommen-jetzt-auch-digital-moeglich.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.verl.de/aktuelles/hallenbad-in-den-ferien-geschlossen-spielenachmittag-am-19-dezember.html": {
+  "https://www.verl.de/aktuelles/lueckenschluss-neuer-geh-und-radweg-an-der-k-42.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/aktuelles/gespraechskreis-fuer-pflegende-angehoerige-macht-pause.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/aktuelles/stadt-verl-schafft-weitere-arbeitsgelegenheiten-fuer-asylbewerberinnen-und-asylbewerber.html": {
-   "status": "gone",
-   "code": 404,
-   "failingSince": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/aktuelles/uebersicht-ueber-aktuelle-baustellen-im-stadtgebiet.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/aktuelles/trinkwasser-geruchs-und-geschmacksveraenderungen-moeglich.html": {
    "status": "gone",
    "code": 404,
    "failingSince": "2026-12-18T13:57:22.627Z"
@@ -1048,27 +1042,52 @@
   "https://www.verl.de/aktuelles/neues-leben-im-ehemaligen-steakhaus-kulturverein-resonanz-zieht-ein.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/aktuelles/rathaus-vom-24-dezember-bis-zum-3-januar-geschlossen.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/aktuelles/siegerentwurf-fuer-den-verler-bahnhofsplatz-steht-fest.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/aktuelles/sportlerehrung-vorschlaege-fuer-2026-noch-bis-jahresende-moeglich.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/aktuelles/trinkwasser-geruchs-und-geschmacksveraenderungen-moeglich.html": {
+   "status": "gone",
+   "code": 404,
+   "failingSince": "2026-12-18T13:57:22.627Z"
   },
   "https://www.verl.de/aktuelles/standortportal-bietet-ueberblick-ueber-gewerbeimmobilien-in-verl.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/aktuelles/uebersicht-ueber-aktuelle-baustellen-im-stadtgebiet.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/aktuelles/siegerentwurf-fuer-den-verler-bahnhofsplatz-steht-fest.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/aktuelles/rathaus-vom-24-dezember-bis-zum-3-januar-geschlossen.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/freizeit-kultur/ehrenamtskoordination/ehrenamtskoordination.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/freizeit-kultur/ehrenamtskoordination/ehrenamtskarte.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/aktuelles/weitermachen-nach-der-krise-lesung-von-bestseller-autor-tim-proese.html": {
+   "status": "gone",
+   "code": 404,
+   "failingSince": "2026-12-18T13:57:22.627Z"
   },
   "https://www.verl.de/aktuelles/wasserparcours-laedt-zum-klettern-und-balancieren-ein.html": {
    "status": "gone",
@@ -1080,346 +1099,331 @@
    "code": 404,
    "failingSince": "2026-12-18T13:57:22.627Z"
   },
-  "https://www.verl.de/aktuelles/weitermachen-nach-der-krise-lesung-von-bestseller-autor-tim-proese.html": {
-   "status": "gone",
-   "code": 404,
-   "failingSince": "2026-12-18T13:57:22.627Z"
+  "https://www.verl.de/aktuelles/wechsel-in-der-leitung-der-freiwilligen-feuerwehr-verl.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/aktuelles/umweltkalender-fuer-das-jahr-2027.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/aktuelles/verler-familienkino-geht-im-neuen-jahr-weiter.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.verl.de/freizeit-kultur/ehrenamtskoordination/ehrenamtskoordination.html": {
+  "https://www.verl.de/service/abfallentsorgung/altglas-altkleider.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.verl.de/aktuelles/wechsel-in-der-leitung-der-freiwilligen-feuerwehr-verl.html": {
+  "https://www.verl.de/freizeit-kultur/sport/sportstaetten.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.verl.de/freizeit-kultur/ehrenamtskoordination/ehrenamtskarte.html": {
+  "https://www.verl.de/freizeit-kultur/vereine.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.verl.de/freizeit-kultur/ostwestfalenhalle.html": {
+  "https://www.verl.de/freizeit-kultur/verl-entdecken/historischer-stadtrundgang.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/freizeit-kultur/musik-und-kulturverband.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/freizeit-kultur/ehrenamtskoordination/volumap.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/freizeit-kultur/musik-und-kulturverband.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/freizeit-kultur/veranstaltungskalender/veranstaltung/bornholter-advent-27-11-2026.html": {
    "status": "gone",
    "code": 404,
    "failingSince": "2026-12-18T13:57:22.627Z"
   },
-  "https://www.verl.de/freizeit-kultur/sport/sportstaetten.html": {
+  "https://www.verl.de/freizeit-kultur/ostwestfalenhalle.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/freizeit-kultur/vereine.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/service/abfallentsorgung/altglas-altkleider.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/freizeit-kultur/verl-entdecken/historischer-stadtrundgang.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=184": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=198": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=45": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=62": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=210": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=92": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=195": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/service/hilfe-im-notfall/notfallnummern.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z",
+   "lastOkAt": "2026-12-19T13:35:17.449Z",
    "phones": [
     "022819240",
     "05241531300",
     "08001110111",
     "112"
    ],
-   "phonesAt": "2026-12-18T13:57:22.627Z"
+   "phonesAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.verl.de/serviceportal?ansicht=terminvereinbarung": {
+  "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=92": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.verl.de/stadt-zukunft/stadtentwicklung/bauprojekt-gesamtschule-und-hallenbad.html": {
+  "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=184": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.verl.de/stadt-zukunft/mobilitaet/flex-mein-oepnv-taxi.html": {
+  "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=45": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.verl.de/stadt-zukunft/stadtportraet/stadtgeschichte.html": {
+  "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=195": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.verl.de/stadt-zukunft/strassenbaustellen.html": {
+  "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=198": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=62": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=210": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/stadt-zukunft/stadtportraet/tradition-engagement/stadtarchiv.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/stadt-zukunft/mobilitaet/flex-mein-oepnv-taxi.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/stadt-zukunft/strassenbaustellen.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/stadt-zukunft/stadtportraet/stadtgeschichte.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/stadt-zukunft/stadtentwicklung/bauprojekt-gesamtschule-und-hallenbad.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/serviceportal?ansicht=terminvereinbarung": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/stadt-zukunft/mobilitaet/ladesaeulen-fuer-e-fahrzeuge.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/das-duo-hairdesign.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/baeckerei-konditorei-kammertoens-bauer.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/friseur-ambiente-studio-zwo.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/dodt-optikerei.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/elegance-hair-emrah-eyibil.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/friseur-kosmetik-sabine-pesenecker.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/handwerk-friseure.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/das-duo-hairdesign.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/friseur-kosmetik-sabine-pesenecker.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/dodt-optikerei.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/friseur-ambiente-studio-zwo.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/goldschmiede-meier-to-krax.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.verl.de/wohnen-leben/bildung/kitas-mehr.html": {
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/elegance-hair-emrah-eyibil.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
-  "https://www.verl.de/wohnen-leben/aelter-werden-in-verl.html": {
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/baeckerei-konditorei-kammertoens-bauer.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/schreibwaren-feuerborn.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/salon-stilo.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/wohnen-leben/bildung/schulen/betreuungsmoeglichkeiten-an-den-grundschulen.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/wohnen-leben/bildung/kitas-mehr/aufnahmekriterien-der-kitas.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/wohnen-leben/aelter-werden-in-verl/seniorenwegweiser.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/wohnen-leben/bildung/kitas-mehr/aufnahmekriterien-der-kitas.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/schreibwaren-feuerborn.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/wohnen-leben/bildung/kitas-mehr.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/wohnen-leben/bildung/schulen/betreuungsmoeglichkeiten-an-den-grundschulen.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/wohnen-leben/aelter-werden-in-verl.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/salon-stilo.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/wohnen-leben/bildung/kitas-mehr/anmeldeportal-little-bird.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/wohnen-leben/bildung/volkshochschule.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/wohnen-leben/pflege.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/wohnen-leben/gesundheit/apotheken-in-verl.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/wohnen-leben/verl-fuer-neubuergerinnen-und-neubuerger.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.verl.de/wohnen-leben/bildung/schulen/schulanmeldungen.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/wohnen-leben/pflege/heimfinder-nrw.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/wohnen-leben/bildung/schulen/schulanmeldungen.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/wohnen-leben/gesundheit/aerztinnen-und-aerzte-in-verl.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.verl.de/wohnen-leben/pflege.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.verl.de/wohnen-leben/bildung/schulen/ueberblick-der-schulen.html": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.xn--bttes-jua.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.volksbank-dr.de/meine-bank/filialen/filialen-uebersicht/geschaeftsstelle-kaunitz.html": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://www.vhs-vhs.de/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.zahnaerzte-wl.de/notdienstsuche": {
    "status": "error",
    "failingSince": "2026-12-18T13:57:22.627Z"
   },
-  "https://www.volksbankinostwestfalen.de/meine-bank/filialen/geschaeftsstellen-und-ansprechpartner/geschaeftsstelle-verl.html": {
+  "https://www.vhs-vhs.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.volksbank-dr.de/meine-bank/filialen/filialen-uebersicht/geschaeftsstelle-kaunitz.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.zahnarztpraxis-esken.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.zahnspange-verl.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www.volksbankinostwestfalen.de/meine-bank/filialen/geschaeftsstellen-und-ansprechpartner/geschaeftsstelle-verl.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www.xn--praxis-kleinerschkamp-mic.de/kontakt/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://xn--hausarzt-srenheide-v6b.de/": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://www1.wdr.de/sport/fussball/dritte-liga/audiostream-preussen-muenster-gegen-sc-verl-100.html": {
    "status": "gone",
    "code": 410,
    "failingSince": "2026-12-18T13:57:22.627Z"
   },
-  "https://www1.wdr.de/sport/fussball/dritte-liga/spielbericht-sc-verl-rw-essen-100.html": {
+  "https://xn--hausarzt-srenheide-v6b.de/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
-  },
-  "https://zeitpunkt.nrw/ulbms/periodical/titleinfo/7040749": {
-   "status": "ok",
-   "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   },
   "https://zahn-zentrum-verl.de/kontakt/": {
    "status": "ok",
    "code": 200,
-   "lastOkAt": "2026-12-18T13:57:22.627Z"
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://zeitpunkt.nrw/ulbms/periodical/titleinfo/7040749": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
+  },
+  "https://www1.wdr.de/sport/fussball/dritte-liga/spielbericht-sc-verl-rw-essen-100.html": {
+   "status": "ok",
+   "code": 200,
+   "lastOkAt": "2026-12-19T13:35:17.449Z"
   }
  }
 }
