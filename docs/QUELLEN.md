@@ -1,5 +1,7 @@
 # Quellenregister von Verl kompakt
 
+Die [Verler Weihnachtsschließzeit (09.12.2026)](https://www.verl.de/aktuelles/rathaus-vom-24-dezember-bis-zum-3-januar-geschlossen.html) ergänzt die regulären Zeiten von Rathaus, Bürgerservice und Standesamt. Das Sonderfenster für Bestattungsunternehmen wird nicht als allgemeine Öffnungszeit angezeigt.
+
 Stand: 17.12.2026. Dieses Register listet alle Quellen, die automatisch abgerufen werden. Zu jeder Quelle steht, was übernommen wird, wie oft und durch welches Skript. Die Grundregeln stehen in `README.md` im Abschnitt „Regeln für die öffentliche Inhaltsfassung“ und in `public-data-policy.mjs`.
 
 Für alle Quellen gilt:
