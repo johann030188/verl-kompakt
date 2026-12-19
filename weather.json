@@ -1,14 +1,14 @@
 {
-  "temperature": 6.5,
-  "code": 3,
-  "observedAt": "2026-12-19T00:45:00.000Z",
+  "temperature": 6.1,
+  "code": 2,
+  "observedAt": "2026-12-19T02:15:00.000Z",
   "warnings": {
     "source": "Deutscher Wetterdienst",
     "area": "Stadt Verl",
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
     "status": "ok",
-    "checkedAt": "2026-12-19T00:54:13.620Z",
+    "checkedAt": "2026-12-19T02:16:07.456Z",
     "items": []
   }
 }
