@@ -72,13 +72,13 @@
         "Die aktuelle Restaurantwebsite nennt täglich 18:00–22:00 Uhr. Der städtische Eintrag enthält für Sonntag eine abweichende Anfangszeit.",
         "Eine Reservierungsanfrage wird erst nach Bestätigung des Restaurants verbindlich."
       ],
-      "checkedAt": "2026-12-20T06:26:50.776Z",
+      "checkedAt": "2026-12-20T18:29:06.791Z",
       "status": "ok",
       "hoursCheck": {
-        "lastRunAt": "2026-12-20T06:26:50.776Z",
+        "lastRunAt": "2026-12-20T18:29:06.791Z",
         "status": "same",
         "fingerprint": "8ee81662a5ef5c087448",
-        "confirmedAt": "2026-12-20T06:26:50.776Z"
+        "confirmedAt": "2026-12-20T18:29:06.791Z"
       }
     },
     {
@@ -169,13 +169,13 @@
         "Die Restaurantwebsite und das städtische Verzeichnis nennen unterschiedliche Zeiten. Hier stehen die Angaben der Restaurantwebsite.",
         "Die Außer-Haus-Karte enthält unter anderem Grillgerichte, Salate und Pizza."
       ],
-      "checkedAt": "2026-12-20T06:26:50.776Z",
+      "checkedAt": "2026-12-20T18:29:06.791Z",
       "status": "ok",
       "hoursCheck": {
-        "lastRunAt": "2026-12-20T06:26:50.776Z",
+        "lastRunAt": "2026-12-20T18:29:06.791Z",
         "status": "same",
         "fingerprint": "0310a59f740cccdd4116",
-        "confirmedAt": "2026-12-20T06:26:50.776Z"
+        "confirmedAt": "2026-12-20T18:29:06.791Z"
       }
     },
     {
@@ -245,13 +245,13 @@
         "Separate Küchen- oder Lieferzeiten sind nicht bestätigt.",
         "Die bebilderte Speisekarte enthält unter anderem Holzkohlegrillgerichte, Pide, Lahmacun und Pizza."
       ],
-      "checkedAt": "2026-12-20T06:26:50.776Z",
+      "checkedAt": "2026-12-20T18:29:06.791Z",
       "status": "ok",
       "hoursCheck": {
-        "lastRunAt": "2026-12-20T06:26:50.776Z",
+        "lastRunAt": "2026-12-20T18:29:06.791Z",
         "status": "same",
         "fingerprint": "c882cd64f8f8d600ed00",
-        "confirmedAt": "2026-12-20T06:26:50.776Z"
+        "confirmedAt": "2026-12-20T18:29:06.791Z"
       }
     },
     {
@@ -368,13 +368,13 @@
         "Die bestätigten Zeiten betreffen Lieferung und Abholung. Eine davon getrennte Restaurantöffnungszeit ist nicht veröffentlicht.",
         "Die auf der Bestellseite sichtbare Rabattaktion mit Ende 31.08.2026 ist abgelaufen und wird hier nicht als gültiges Angebot übernommen."
       ],
-      "checkedAt": "2026-12-20T06:26:50.776Z",
+      "checkedAt": "2026-12-20T18:29:06.791Z",
       "status": "ok",
       "hoursCheck": {
-        "lastRunAt": "2026-12-20T06:26:50.776Z",
+        "lastRunAt": "2026-12-20T18:29:06.791Z",
         "status": "same",
         "fingerprint": "fc7ee4cea91ef3f78b18",
-        "confirmedAt": "2026-12-20T06:26:50.776Z"
+        "confirmedAt": "2026-12-20T18:29:06.791Z"
       }
     },
     {
@@ -442,7 +442,7 @@
         "Reservierungsanfragen sind erst nach Bestätigung verbindlich. Für denselben Tag bittet das Restaurant um telefonische Reservierung.",
         "Die Adventskarte gilt laut Restaurant vom 27. November bis 19. Dezember 2026. Eine ganze Gans wird ab vier Personen auf Vorbestellung für 42,50 € pro Person angeboten."
       ],
-      "checkedAt": "2026-12-20T06:26:50.776Z",
+      "checkedAt": "2026-12-20T18:29:06.791Z",
       "status": "ok",
       "specialHours": [
         {
@@ -507,10 +507,10 @@
         }
       ],
       "hoursCheck": {
-        "lastRunAt": "2026-12-20T06:26:50.776Z",
+        "lastRunAt": "2026-12-20T18:29:06.791Z",
         "status": "same",
         "fingerprint": "77031ecc9fc90e9d1a66",
-        "confirmedAt": "2026-12-20T06:26:50.776Z"
+        "confirmedAt": "2026-12-20T18:29:06.791Z"
       }
     },
     {
@@ -580,10 +580,11 @@
       "checkedAt": "2026-12-20T06:26:50.776Z",
       "status": "ok",
       "hoursCheck": {
-        "lastRunAt": "2026-12-20T06:26:50.776Z",
-        "status": "same",
+        "lastRunAt": "2026-12-20T18:29:06.791Z",
+        "status": "error",
         "fingerprint": "0fcc2d8574a39c15fafa",
-        "confirmedAt": "2026-12-20T06:26:50.776Z"
+        "confirmedAt": "2026-12-20T06:26:50.776Z",
+        "error": "Kein Zeiten-Abschnitt auf der Restaurantseite erkennbar"
       }
     },
     {
@@ -644,13 +645,13 @@
         "Die Website zeigt eine Auswahl saisonaler Gerichte. Eine vollständige Tageskarte mit verbindlichen Preisen ist dort nicht ausgewiesen.",
         "Reservierungen werden laut Website ausschließlich telefonisch angenommen."
       ],
-      "checkedAt": "2026-12-20T06:26:50.776Z",
+      "checkedAt": "2026-12-20T18:29:06.791Z",
       "status": "ok",
       "hoursCheck": {
-        "lastRunAt": "2026-12-20T06:26:50.776Z",
+        "lastRunAt": "2026-12-20T18:29:06.791Z",
         "status": "same",
         "fingerprint": "60aba4c10319997abb3c",
-        "confirmedAt": "2026-12-20T06:26:50.776Z"
+        "confirmedAt": "2026-12-20T18:29:06.791Z"
       }
     },
     {
@@ -723,13 +724,13 @@
         "Laut Website gibt es eine Billard- und Clublounge für Gruppen bis zu 14 Personen.",
         "Eine Online-Reservierung wird erst nach Bestätigung des Bistros verbindlich."
       ],
-      "checkedAt": "2026-12-20T06:26:50.776Z",
+      "checkedAt": "2026-12-20T18:29:06.791Z",
       "status": "ok",
       "hoursCheck": {
         "fingerprint": "033babc6b94c0bff5565",
         "status": "same",
-        "confirmedAt": "2026-12-20T06:26:50.776Z",
-        "lastRunAt": "2026-12-20T06:26:50.776Z"
+        "confirmedAt": "2026-12-20T18:29:06.791Z",
+        "lastRunAt": "2026-12-20T18:29:06.791Z"
       }
     },
     {
@@ -804,13 +805,13 @@
         "Der städtische Eintrag nennt abweichende Zeiten bis 1:00 Uhr an mehreren Tagen. Maßgeblich ist hier die Website der Gaststätte.",
         "Die Speisekarte 2026 ist auf der Website als PDF veröffentlicht. Tischreservierungen laut Website telefonisch."
       ],
-      "checkedAt": "2026-12-20T06:26:50.776Z",
+      "checkedAt": "2026-12-20T18:29:06.791Z",
       "status": "ok",
       "hoursCheck": {
         "fingerprint": "da3192b26e74a1097d3d",
         "status": "same",
-        "confirmedAt": "2026-12-20T06:26:50.776Z",
-        "lastRunAt": "2026-12-20T06:26:50.776Z"
+        "confirmedAt": "2026-12-20T18:29:06.791Z",
+        "lastRunAt": "2026-12-20T18:29:06.791Z"
       }
     },
     {
@@ -865,13 +866,13 @@
         "Der städtische Eintrag nennt abweichend Mittwoch bis Sonntag. Maßgeblich ist hier die Website des Restaurants.",
         "Reservierungen nimmt das Restaurant laut Website telefonisch an. Für Veranstaltungen steht das Haus nach eigener Angabe auch an anderen Tagen zur Verfügung."
       ],
-      "checkedAt": "2026-12-20T06:26:50.776Z",
+      "checkedAt": "2026-12-20T18:29:06.791Z",
       "status": "ok",
       "hoursCheck": {
         "fingerprint": "d64e6b9984f747537271",
         "status": "same",
-        "confirmedAt": "2026-12-20T06:26:50.776Z",
-        "lastRunAt": "2026-12-20T06:26:50.776Z"
+        "confirmedAt": "2026-12-20T18:29:06.791Z",
+        "lastRunAt": "2026-12-20T18:29:06.791Z"
       }
     },
     {
@@ -1031,7 +1032,7 @@
         "fingerprint": "74a75e2a000c0397ed8e",
         "status": "changed",
         "confirmedAt": "2026-12-19T13:36:57.167Z",
-        "lastRunAt": "2026-12-20T06:26:50.776Z",
+        "lastRunAt": "2026-12-20T18:29:06.791Z",
         "changedAt": "2026-12-20T06:26:50.776Z",
         "candidate": {
           "hash": "5655e4fa1478bef3fa73",
@@ -1107,9 +1108,10 @@
       "status": "ok",
       "hoursCheck": {
         "fingerprint": "9354e3c510a61f9c3b4b",
-        "status": "same",
+        "status": "error",
         "confirmedAt": "2026-12-20T06:26:50.776Z",
-        "lastRunAt": "2026-12-20T06:26:50.776Z"
+        "lastRunAt": "2026-12-20T18:29:06.791Z",
+        "error": "fetch failed"
       }
     }
   ],
