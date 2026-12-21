@@ -36,6 +36,20 @@ export const ACCESS_URL='https://www.verl.de/aktuelles/uebersicht-ueber-aktuelle
 export const LIBRARY_NOTICE_URL='https://www.bibliothek.verl.de/de/aktuelles/meldungen/vormittags_keine_open-library_2026-11-25-Kopie.php';
 export const LIBRARY_HOLIDAY_URL='https://www.bibliothek.verl.de/de/aktuelles/meldungen/weihnachts-schliesszeit.php';
 
+export const CIVIC_HOLIDAY_URL='https://www.verl.de/aktuelles/rathaus-vom-24-dezember-bis-zum-3-januar-geschlossen.html';
+const CIVIC_HOLIDAY_END='2027-01-03';
+const CIVIC_HOLIDAY_OFFICES=new Set(['rathaus-verl','buergerservice-verl','standesamt-verl']);
+
+export function parseCivicHoliday(html){
+ const text=txt(dom(html)).replace(/\s+/g,' ');
+ if(!/09\.12\.2026/.test(text)||
+    !/Stadtverwaltung und der Bürgerservice bleiben vom 24\. Dezember bis einschließlich 3\. Januar geschlossen/.test(text)||
+    !/29\. Dezember, von 9 bis 12 Uhr geöffnet.{0,220}ausschließlich Sterbefallanzeigen von Bestattern/.test(text))
+   throw Error('Städtische Weihnachtsschließzeit nicht eindeutig bestätigt');
+ const dates=Array.from({length:11},(_,i)=>new Date(Date.UTC(2026,11,24+i)).toISOString().slice(0,10));
+ return dates.map(date=>({date,ranges:[],reason:'published-closure'}));
+}
+
 export function timeRanges(value=''){
  const out=[];
  for(const m of value.matchAll(/(\d{1,2})(?:[.:](\d{2}))?\s*(?:bis|–|—|-)\s*(\d{1,2})(?:[.:](\d{2}))?/g)){
@@ -335,6 +349,38 @@ export async function refreshOpeningHours(previous={},fetchText=getText){
   }catch(e){return {...(old||{...identity,week:blankWeek(),specialHours:[],notes:[]}),status:'error',error:String(e.message),checkedAt:old?.checkedAt||null,attemptedAt:new Date().toISOString()};}
  }));
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date());
+ if(today<=CIVIC_HOLIDAY_END){
+  const kind='specialHours',sourceURL=CIVIC_HOLIDAY_URL;
+  const notice=await (async()=>{
+   try{
+    const specialHours=parseCivicHoliday(await get(sourceURL)),checkedAt=new Date().toISOString();
+    return {specialHours,checkedAt,status:'ok'};
+   }catch(e){return {status:'error',error:String(e.message)};}
+  })();
+  for(const item of items.filter(x=>CIVIC_HOLIDAY_OFFICES.has(x.id))){
+   const oldExtra=oldItems.find(x=>x.id===item.id)?.extraSources?.find(x=>x.sourceURL===sourceURL);
+   const extra={...oldExtra,...notice,kind,sourceURL,
+    title:'Weihnachtsschließzeit der Stadt Verl',
+    notes:[
+     'Vom 24. Dezember 2026 bis einschließlich 3. Januar 2027 für den Publikumsverkehr geschlossen.',
+     ...(item.id==='standesamt-verl'?['Am 29. Dezember von 9 bis 12 Uhr ausschließlich Sterbefallanzeigen durch Bestattungsunternehmen.']:[])
+    ],
+    attemptedAt:new Date().toISOString()
+   };
+   item.extraSources=[...(item.extraSources||[]).filter(x=>x.sourceURL!==sourceURL),extra];
+   const days=new Set(extra.specialHours?.map(x=>x.date));
+   item.specialHours=[...(item.specialHours||[]).filter(x=>!days.has(x.date)),...(extra.specialHours||[])];
+  }
+ }else{
+  // Also remove the expired notice when the regular source could not be refreshed.
+  for(const item of items.filter(x=>CIVIC_HOLIDAY_OFFICES.has(x.id))){
+   const prior=item.extraSources?.find(x=>x.sourceURL===CIVIC_HOLIDAY_URL);
+   if(!prior)continue;
+   const days=new Set(prior.specialHours?.map(x=>x.date));
+   item.extraSources=item.extraSources.filter(x=>x.sourceURL!==CIVIC_HOLIDAY_URL);
+   item.specialHours=(item.specialHours||[]).filter(x=>!days.has(x.date));
+  }
+ }
  for(const item of items.filter(x=>x.id==='gartenabfallannahme-marienstrasse'))for(const source of item.extraSources||[]){
   if(source.kind==='specialHours'&&source.notesValidUntil&&today>source.notesValidUntil){
    // Avoid mutating an existing snapshot when the underlying source was unavailable.
