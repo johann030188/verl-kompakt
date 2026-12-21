@@ -36,7 +36,12 @@ export function publicArticles(input=[]){
 }
 export function policeTopic(title){
  const value=String(title||'');if(PERSONAL_POLICE.test(value))return null;
- if(/\beinbruch|\beinbrüche/i.test(value))return 'Einbruch in Verl';
+ // Neutral labels only; never carry over an original headline or incident details.
+ if(/\b(?:firmen|betriebs)einbr(?:uch|üche)\b/i.test(value))return 'Firmeneinbruch in Verl';
+ if(/\beinbr(?:uch|üche)\b/i.test(value)){
+  if(/\bweihnachtsmarkt(?:stand|stände)?\b/i.test(value))return 'Einbruch an einem Weihnachtsmarktstand in Verl';
+  return 'Einbruch in Verl';
+ }
  if(/\bunfall|\bverkehrsunfall|\bunfallflucht/i.test(value))return 'Verkehrsmeldung aus Verl';
  if(/\bdiebstahl/i.test(value))return 'Diebstahl in Verl';
  if(/\bfahrradprüfung|\bradfahrprüfung/i.test(value))return 'Verkehrsprävention in Verl';

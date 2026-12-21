@@ -53,3 +53,5 @@ Nicht aufgenommen:
 - **Die städtische Website-Suche.** Sie wird nur verlinkt; Suchbegriffe werden erst beim Öffnen dieses Links übertragen.
 
 **Restaurantprüfung 21.12.2026:** [Kampwirth-Startseite](https://kampwirth.de/) und [Speisekartenseite](https://kampwirth.de/speisenkarte/) widersprechen sich zum Dienstag; Schließzeit siehe Startseite. [Kochwerk-Startseite](https://kochwerk-verl.de/) bestätigt die regulären Zeiten; die [Weihnachtskiste](https://kochwerk-verl.de/weihnachtskiste/) ist ein separates Abholangebot.
+
+Polizei: Der [Hinweis zum Weihnachtsmarktstand](https://www.presseportal.de/blaulicht/pm/23127/6414315) und der [Hinweis zum Firmeneinbruch](https://www.presseportal.de/blaulicht/pm/23127/6414336) belegen die Unterscheidung der neutralen Titel. Beide können über die lokale Suche als offizielle Original-Links gefunden werden; keine Straßen- oder Tatdetails werden übernommen.
