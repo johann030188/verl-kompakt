@@ -2,8 +2,8 @@ name: Zeitgeber für den stündlichen Datenabruf
 # GitHub startet die Zeitplan-Läufe von pages.yml seit dem 04.12.2026 nicht mehr (auch nicht nach
 # Aus- und Einschalten am 17.12.2026). Dieser Workflow startet „Verl aktualisieren und veröffentlichen“
 # deshalb stündlich selbst, aber nur, wenn in den letzten 40 Minuten kein Lauf begonnen hat.
-# Er ändert keine Dateien und veröffentlicht nichts selbst. Läuft der Zeitplan von pages.yml wieder
-# zuverlässig, kann diese Datei ersatzlos gelöscht werden.
+# Seit dem 21.12.2026 startet er außerdem den Stundentakt (stundentakt.yml) neu, falls dessen Kette abgerissen ist.
+# Er ändert keine Dateien und veröffentlicht nichts selbst.
 on:
   schedule:
     - cron: '40 * * * *'
@@ -31,4 +31,16 @@ jobs:
           else
             gh workflow run pages.yml --ref main
             echo "Datenabruf gestartet."
+          fi
+      - name: Stundentakt wieder anstoßen, falls er nicht läuft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          active=$(gh run list --workflow stundentakt.yml --limit 5 --json status --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$active" -gt 0 ]; then
+            echo "Stundentakt läuft."
+          else
+            gh workflow run stundentakt.yml --ref main
+            echo "Stundentakt neu gestartet."
           fi

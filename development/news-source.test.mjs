@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseCityNewsList,parseCityNewsDate,parseLibraryNews,parseRSS,mergeNews,sameTopic,newsCategory,collectNews} from '../news-source.mjs';
+import {parseCityNewsList,parseCityNewsDate,parseLibraryNews,parseRSS,parseRadioNews,parseClubNews,namesPerson,VERL_PLACE,sourceSince,mergeNews,sameTopic,newsCategory,collectNews} from '../news-source.mjs';
 
 const CITY_LIST=`<div class="swiper-slide"><a class="newscard" href="/aktuelles/rathaus-vom-24-dezember-bis-zum-3-januar-geschlossen.html"><div class="newscard-head"><img alt="Schild"/></div><div class="newscard-body"><h3 class="newscard-text h3">Rathaus vom 24. Dezember bis zum 3. Januar geschlossen</h3><div class="more"><span>weiterlesen</span></div></div></a></div>
 <div class="swiper-slide"><a class="newscard" href="/aktuelles/neue-ampel-an-der-hauptstrasse.html"><div class="newscard-body"><h3 class="newscard-text h3">Neue Ampel an der Hauptstra&szlig;e</h3></div></a></div>
@@ -77,12 +77,77 @@ test('topic matching and categories',()=>{
  assert.equal(newsCategory('Neue Musik zum Ausleihen','Bibliothek Verl'),'Stadtleben');
 });
 
+const RADIO=`<div class="news-list-view localNews"><div class="article local articletype-0" itemscope="itemscope"><div class="header"><span class="news-list-date"><time itemprop="datePublished" datetime="2026-12-21"> 21.12.2026 </time></span><h3><a itemprop="url" title="SC Verl überwintert" href="/nachrichten/kreis-guetersloh/sc-verl-ueberwintert-auf-nichtabstiegsplatz.html"><span itemprop="headline">SC Verl überwintert auf Nichtabstiegsplatz</span></a></h3></div></div>
+<div class="article local articletype-0"><div class="header"><time itemprop="datePublished" datetime="2026-12-21">21.12.2026</time><h3><a itemprop="url" href="/nachrichten/kreis-guetersloh/rietberg-neue-bruecke.html"><span itemprop="headline">Rietberg bekommt eine neue Brücke</span></a></h3></div></div>
+<div class="article local articletype-0"><div class="header"><h3><a itemprop="url" href="/nachrichten/kreis-guetersloh/ohne-datum.html"><span itemprop="headline">Verl ohne Datum</span></a></h3></div></div></div>`;
+const CLUB=`<div class="swiper-slide"><a class="article-teaser" aria-label="Spielbericht vom 20.12.2026: Torreicher Heimsieg zum Jahresabschluss - Fremder Anrisstext" href="/spielbericht/117813/torreicher-heimsieg-zum-jahresabschluss"><img alt=""/><div class="text-box"><h3 class="Lf3j6a_title article-teaser-title">Torreicher Heimsieg zum Jahresabschluss</h3><div class="article-meta"><span class="teaser-type-date">Spielbericht vom 20.12.2026</span></div></div></a></div>
+<a class="article-teaser" aria-label="Spielankündigung vom 18.12.2026: Matchfacts #SCVHAV - Text" href="/vorbericht/117632/matchfacts-scvhav"><h3 class="article-teaser-title">Matchfacts #SCVHAV</h3><span class="teaser-type-date">Spielankündigung vom 18.12.2026</span></a>
+<a class="article-teaser" href="/artikel/117451/mihra-wird-neuer-partner-des-sportclub-verl"><h3 class="article-teaser-title">MIHRA wird neuer Partner des Sportclub Verl</h3><span class="teaser-type-date">Artikel vom 16.12.2026</span></a>
+<a class="article-teaser" href="https://shop.example.org/artikel/1/x"><h3 class="article-teaser-title">Fremder Shop</h3><span class="teaser-type-date">Artikel vom 16.12.2026</span></a>`;
+const GLOCKE=`<?xml version="1.0" encoding="UTF-8" ?><rss version="2.0"><channel><title>Glocke online</title>
+<item><title>Polarexpress lässt in Verl viele Kinderaugen leuchten</title><link>
+  https://www.die-glocke.de/kreis-guetersloh/verl/artikel/polarexpress-laesst-in-verl-viele-kinderaugen-leuchten-1797851421
+ </link><description>Fremder Anrisstext</description><pubDate>Mon, 21 Dec 2026 13:47:00 +0100</pubDate></item>
+<item><title>Einbrecher schlitzen Plane von Weihnachtsmarktstand in Verl auf</title><link>https://www.die-glocke.de/kreis-guetersloh/verl/artikel/einbrecher-1</link><pubDate>Mon, 21 Dec 2026 12:02:00 +0100</pubDate></item>
+<item><title>Gerda Ackermann spendet Verler Taler-Hauptgewinn an Warenkorb der Caritas</title><link>https://www.die-glocke.de/kreis-guetersloh/verl/artikel/spende-1</link><pubDate>Thu, 17 Dec 2026 18:00:00 +0100</pubDate></item>
+</channel></rss>`;
+
+test('Radio Gütersloh: dated headlines only; only titles that name Verl or a Verl district are taken',()=>{
+ const rows=parseRadioNews(RADIO);
+ assert.deepEqual(rows,[
+  {title:'SC Verl überwintert auf Nichtabstiegsplatz',url:'https://www.radioguetersloh.de/nachrichten/kreis-guetersloh/sc-verl-ueberwintert-auf-nichtabstiegsplatz.html',publishedAt:'2026-12-21'},
+  {title:'Rietberg bekommt eine neue Brücke',url:'https://www.radioguetersloh.de/nachrichten/kreis-guetersloh/rietberg-neue-bruecke.html',publishedAt:'2026-12-21'},
+ ]);
+ assert.deepEqual(rows.filter(r=>VERL_PLACE.test(r.title)).map(r=>r.title),['SC Verl überwintert auf Nichtabstiegsplatz']);
+ for(const t of ['Verler Weihnachtstreff','Kaunitzer Geschichtspfad','Neues aus Sürenheide','Bornholte feiert'])assert.ok(VERL_PLACE.test(t),t);
+ for(const t of ['Verlag stellt Buch vor','Straße wird verlegt','Spiel verloren','Vertrag verlängert'])assert.ok(!VERL_PLACE.test(t),t);
+});
+
+test('SC Verl: dated teasers with own title and club link; match facts and foreign links are left out, no teaser text',()=>{
+ assert.deepEqual(parseClubNews(CLUB),[
+  {title:'Torreicher Heimsieg zum Jahresabschluss',url:'https://www.sportclub-verl.de/spielbericht/117813/torreicher-heimsieg-zum-jahresabschluss',publishedAt:'2026-12-20'},
+  {title:'MIHRA wird neuer Partner des Sportclub Verl',url:'https://www.sportclub-verl.de/artikel/117451/mihra-wird-neuer-partner-des-sportclub-verl',publishedAt:'2026-12-16'},
+ ]);
+});
+
+test('Die Glocke: Verl feed gives title, link and Verl date; reports about crimes or naming private persons are not taken over',()=>{
+ const rows=parseRSS(GLOCKE);
+ assert.equal(rows[0].url,'https://www.die-glocke.de/kreis-guetersloh/verl/artikel/polarexpress-laesst-in-verl-viele-kinderaugen-leuchten-1797851421');
+ assert.equal(rows[0].publishedAt,'2026-12-21');
+ const found=rows.map(r=>({...r,source:'Die Glocke',prefix:'glocke'}));
+ const {added}=mergeNews([],found,new Date('2026-12-21T14:00:00Z'));
+ assert.deepEqual(added.map(a=>[a.title,a.category,a.kind,a.summary]),[['Polarexpress lässt in Verl viele Kinderaugen leuchten','Familie','source-link','Weitere Informationen stehen beim verlinkten Anbieter.']]);
+ assert.ok(!JSON.stringify(added).includes('Fremder Anrisstext'));
+});
+
+test('names of persons: common first names and a role followed by a name; saints in place names do not count',()=>{
+ for(const t of ['Gerda Ackermann spendet Verler Taler-Hauptgewinn','Sparkasse in Verl gratuliert Marcus Hano zum Gewinn','Kaunitzer Zahnarzt Hennig und Zahntechniker Bokel hören auf','Familie Meier eröffnet Café','Franz-Josef Beispiel wird geehrt'])assert.equal(namesPerson(t),true,t);
+ for(const t of ['Grundschule St. Georg feiert Jubiläum','Sankt Elisabeth Hospital erweitert Notaufnahme','Mit unserem Kapitän in die Zukunft','Bürgermeister lädt zum Neujahrsempfang','Familienzentrum Verl lädt ein','Trainer des SC Verl verlängert','Polarexpress lässt in Verl viele Kinderaugen leuchten'])assert.equal(namesPerson(t),false,t);
+});
+
+test('window per source: from the last successful check minus two days; a new source starts with seven days',()=>{
+ const now=new Date('2026-12-21T14:00:00Z'),digest={sources:[{id:'stadt',status:'ok',checkedAt:'2026-12-21T13:00:00Z'},{id:'tv',status:'error',checkedAt:'2026-12-15T08:00:00Z'},{id:'radio',status:'error'}]};
+ assert.equal(sourceSince(digest,'stadt',now),'2026-12-19');
+ assert.equal(sourceSince(digest,'tv',now),'2026-12-13');
+ assert.equal(sourceSince(digest,'radio',now),'2026-12-14');
+ assert.equal(sourceSince(digest,'glocke',now),'2026-12-14');
+ assert.equal(sourceSince(null,'glocke',now),'2026-12-14');
+});
+
 test('collect: one failing source does not stop the others; known city links are not fetched again',async()=>{
  const calls=[];
- const getText=async url=>{calls.push(url);if(url.includes('bibliothek'))throw Error('HTTP 503');if(url.endsWith('aktuelles.html'))return CITY_LIST;if(url.includes('/aktuelles/'))return CITY_DETAIL;return RSS;};
+ const getText=async url=>{calls.push(url);if(url.includes('bibliothek'))throw Error('HTTP 503');if(url.endsWith('aktuelles.html'))return CITY_LIST;if(url.includes('/aktuelles/'))return CITY_DETAIL;if(url.includes('radioguetersloh'))return RADIO;if(url.includes('sportclub-verl'))return CLUB;if(url.includes('die-glocke'))return GLOCKE;return RSS;};
  const known=new Set(['https://www.verl.de/aktuelles/rathaus-vom-24-dezember-bis-zum-3-januar-geschlossen.html']);
  const {rows,statuses}=await collectNews(getText,known);
- assert.deepEqual(statuses.map(s=>s.id+':'+s.status),['stadt:ok','bibliothek:error','tv:ok']);
+ assert.deepEqual(statuses.map(s=>s.id+':'+s.status),['stadt:ok','bibliothek:error','tv:ok','glocke:ok','radio:ok','scverl:ok']);
  assert.ok(!calls.includes('https://www.verl.de/aktuelles/rathaus-vom-24-dezember-bis-zum-3-januar-geschlossen.html'));
- assert.deepEqual(rows.map(r=>r.source+':'+r.title),['Stadt Verl:Neue Ampel an der Hauptstraße','TV Verl:Treffnix Verl – 2.Saisonsieg']);
+ assert.deepEqual(rows.map(r=>r.sourceId+':'+r.source+':'+r.title),[
+  'stadt:Stadt Verl:Neue Ampel an der Hauptstraße','tv:TV Verl:Treffnix Verl – 2.Saisonsieg',
+  'glocke:Die Glocke:Polarexpress lässt in Verl viele Kinderaugen leuchten','glocke:Die Glocke:Einbrecher schlitzen Plane von Weihnachtsmarktstand in Verl auf','glocke:Die Glocke:Gerda Ackermann spendet Verler Taler-Hauptgewinn an Warenkorb der Caritas',
+  'radio:Radio Gütersloh:SC Verl überwintert auf Nichtabstiegsplatz',
+  'scverl:SC Verl:Torreicher Heimsieg zum Jahresabschluss','scverl:SC Verl:MIHRA wird neuer Partner des Sportclub Verl',
+ ]);
+ assert.equal(newsCategory('SC Verl überwintert auf Nichtabstiegsplatz','Radio Gütersloh'),'Sport');
+ assert.equal(newsCategory('MIHRA wird neuer Partner des Sportclub Verl','SC Verl'),'Sport');
+ assert.equal(newsCategory('Evim’s in Verl plant Imbiss mit Lieferdienst an der Gütersloher Straße','Die Glocke'),'Stadtleben');
 });
