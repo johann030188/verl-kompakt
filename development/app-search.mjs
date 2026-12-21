@@ -9,6 +9,13 @@ const clean=s=>String(s||'').toLocaleLowerCase('de').normalize('NFD').replace(/[
 export function appSearchRecords(data={},today=''){
  const out=[];const add=(kind,section,x,description='',aliases='')=>{if(!x.title||excludedService([x.title,description,x.url,x.sourceURL,aliases].join(' '))||!relevantToAudience(x))return;out.push({key:kind+':'+(x.id||x.title),kind,section,id:x.id,title:x.title,date:x.date,description,url:x.url||x.sourceURL||'',aliases,article:kind==='Nachrichten'});};
  for(const x of data.articles||[])add('Nachrichten','today',x,x.summary);
+ // The feed contains only short-lived, neutral labels and official original links.
+ for(const x of data.police?.items||[]){
+  const link=x.sourceURL;
+  if(!/^https:\/\/www\.presseportal\.de\/blaulicht\/pm\/23127\/\d+$/.test(link||''))continue;
+  const aliases=x.title==='Firmeneinbruch in Verl'?'Einbruch Betrieb Firma Firmeneinbruch':'';
+  add('Polizeimeldung','services',x,'Offizielle Polizeimitteilung','Polizei '+aliases);
+ }
  for(const x of openingDirectory(data.openingHours,data.restaurants)){const rooms=x.category==='Räume & Säle mieten', food=x.category==='Restaurants';add(rooms?'Räume mieten':food?'Restaurants':'Öffnungszeiten',rooms?'rooms':food?'restaurants':'openings',x,[x.cuisine,x.address].filter(Boolean).join(' · '),'Öffnungszeiten geöffnet wann '+(x.category||'')+' '+(x.aliases||'')+' '+(food?'Restaurant Essen Speisekarte Lieferung Lieferdienst Abholung ':'')+(x.title.includes('Marienstraße')?'Abfallhof Müllhof Gartenabfälle Laub':'')+(x.title.includes('Wertstoffhof')?' Abfallhof Müllhof Recycling Sperrmüll':''));}
  for(const x of combinedEvents(data))if(!today||x.date>=today)add('Veranstaltungen','events',x,[x.date,x.time,x.location].filter(Boolean).join(' · '),'Termine '+(x.provider||'')+' '+(x.ageLabel||'')+' '+(x.description||''));
  for(const x of data.eventTips?.items||[])if(!x.validUntil||!today||x.validUntil>=today)add('Veranstaltungen','events',x,x.description,'besondere Termine');

@@ -49,3 +49,5 @@ Nicht aufgenommen:
 - **SC-Verl-Nachrichten.** Die Seiten nennen kein Veröffentlichungsdatum.
 - **Anzeigen-, Karten- und Bewertungsplattformen.** Ihre Verzeichnisse werden nicht kopiert.
 - **Die städtische Website-Suche.** Sie wird nur verlinkt; Suchbegriffe werden erst beim Öffnen dieses Links übertragen.
+
+Polizei: Der [Hinweis zum Weihnachtsmarktstand](https://www.presseportal.de/blaulicht/pm/23127/6414315) und der [Hinweis zum Firmeneinbruch](https://www.presseportal.de/blaulicht/pm/23127/6414336) belegen die Unterscheidung der neutralen Titel. Beide können über die lokale Suche als offizielle Original-Links gefunden werden; keine Straßen- oder Tatdetails werden übernommen.
