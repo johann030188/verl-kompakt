@@ -1,4 +1,4 @@
-import {searchScore} from './search-utils.mjs';
+import {searchNormal,searchScore} from './search-utils.mjs';
 import {excludedService} from './city-search.mjs';
 import {openingDirectory,directoryTerm} from './opening-directory.mjs';
 import {LIBRARY} from './discovery.mjs';
@@ -7,7 +7,7 @@ import {matchesSearch,citySearchTerm} from './language.mjs';
 import {relevantToAudience} from './local-guide-utils.mjs';
 const clean=s=>String(s||'').toLocaleLowerCase('de').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss');
 export function appSearchRecords(data={},today=''){
- const out=[];const add=(kind,section,x,description='',aliases='')=>{if(!x.title||excludedService([x.title,description,x.url,x.sourceURL,aliases].join(' '))||!relevantToAudience(x))return;out.push({key:kind+':'+(x.id||x.title),kind,section,id:x.id,title:x.title,description,url:x.url||x.sourceURL||'',aliases,article:kind==='Nachrichten'});};
+ const out=[];const add=(kind,section,x,description='',aliases='')=>{if(!x.title||excludedService([x.title,description,x.url,x.sourceURL,aliases].join(' '))||!relevantToAudience(x))return;out.push({key:kind+':'+(x.id||x.title),kind,section,id:x.id,title:x.title,date:x.date,description,url:x.url||x.sourceURL||'',aliases,article:kind==='Nachrichten'});};
  for(const x of data.articles||[])add('Nachrichten','today',x,x.summary);
  for(const x of openingDirectory(data.openingHours,data.restaurants)){const rooms=x.category==='Räume & Säle mieten', food=x.category==='Restaurants';add(rooms?'Räume mieten':food?'Restaurants':'Öffnungszeiten',rooms?'rooms':food?'restaurants':'openings',x,[x.cuisine,x.address].filter(Boolean).join(' · '),'Öffnungszeiten geöffnet wann '+(x.category||'')+' '+(x.aliases||'')+' '+(food?'Restaurant Essen Speisekarte Lieferung Lieferdienst Abholung ':'')+(x.title.includes('Marienstraße')?'Abfallhof Müllhof Gartenabfälle Laub':'')+(x.title.includes('Wertstoffhof')?' Abfallhof Müllhof Recycling Sperrmüll':''));}
  for(const x of combinedEvents(data))if(!today||x.date>=today)add('Veranstaltungen','events',x,[x.date,x.time,x.location].filter(Boolean).join(' · '),'Termine '+(x.provider||'')+' '+(x.ageLabel||'')+' '+(x.description||''));
@@ -40,8 +40,11 @@ export function appSearchRecords(data={},today=''){
 }
 export function searchApp(query,data,today){
  const q=String(query||'').trim();if(q.length<2||excludedService(q))return [];
+ // The visible shortcut's label is also a search intent, even when no event title contains it.
+ const todayQuery=!!today&&/^(?:(?:termine|veranstaltungen|events) heute(?: in verl)?|was ist heute(?: in verl)? los)$/.test(searchNormal(q));
  const term=directoryTerm(q);const intent=clean(term).trim().replace(/[^a-z]/g,'');const primary=['mull','abfall','mullabfuhr','abfallkalender','restmull'].includes(intent)?'waste':['bibliothek','bucherei','stadtbucherei'].includes(intent)?'bibliothek-verl':['bus','busabfahrten','haltestelle'].includes(intent)?'mobility':['rathaus','stadtverwaltung'].includes(intent)?'rathaus-verl':['burgerburo','burgerservice','burgeramt'].includes(intent)?'buergerservice-verl':intent==='standesamt'?'standesamt-verl':intent==='offnungszeiten'?'hours-directory':['hallenbad','freibad','schwimmbad','schwimmbader','bader'].includes(intent)?'pools':['saalmieten','raummieten','mietraume'].includes(intent)?'rooms-directory':['stadtarchiv','stadtgeschichte','verlfruher','fruher','stadtchronik','chronik','historischerstadtrundgang','stadtrundgang','heimatgeschichte','geschichte','familienforschung','ahnenforschung'].includes(intent)?'history':'';
  return appSearchRecords(data,today).map(r=>{
+  if(todayQuery)return {...r,score:r.kind==='Veranstaltungen'&&r.date===today?1200:0,approximate:false};
   const heading=searchScore(term,r.title),context=searchScore(term,[r.title,r.description,r.kind,r.aliases].join(' '));
   const translated=matchesSearch(q,[r.title,r.description,r.aliases].join(' '));
   return {...r,score:(r.id===primary?1200:0)+heading*3+context+(translated?10:0)+(context&&r.kind!=='Nachrichten'?150:0)+(r.kind==='Suchbereich'&&heading>=80?100:0),approximate:context>0&&context<50};

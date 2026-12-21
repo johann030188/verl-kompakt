@@ -17,6 +17,13 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 | Nachladen in der offenen App | ✅ | News, Termine und Busabfahrten laden stündlich nach (vorher drei Stunden). |
 | ChatGPT-Site (`*.chatgpt.site`) | ℹ️ | Technisch getrennt und nicht an den stündlichen GitHub-Abruf angeschlossen. Ihr Datenstand ist vom 08.–14.12. |
 
+## Gezielte Mobilprüfung vom 18.12.2026
+
+- Öffentliche GitHub-Pages-Seite: die Wege zu heutigen Veranstaltungen, Müllabfuhr und Personalausweis jeweils ab Start über sichtbare Navigation und danach Suche geprüft, bei 375 × 548 und 390 × 844 mit normaler und per „Aa“ vergrößerter Schrift. Simulierte iPhone-Ansicht in Chromium, kein echtes iPhone; WebKit konnte hier wegen fehlender Systembibliotheken nicht starten.
+- Wichtigste Hürde: „Termine heute“ zeigte über den Schnellzugriff zwei Veranstaltungen, als Suchbegriff jedoch keine Treffer. Die Suche erkennt jetzt diesen Tageswunsch sowie „Was ist heute in Verl los?“ und zeigt ausschließlich vorhandene datierte Veranstaltungen des heutigen Tages. Vier Regressionstests sichern auch ergänzende Kalenderquellen und Tage ohne Termine ab.
+- Prüfung der Korrektur: 138 Unit-Tests, Build, 38 vorhandene Browsertests in Chromium und acht gezielte mobile Such-Nachtests erfolgreich. Nach Abgleich mit `main` erneut gebaut sowie Unit-Tests und die acht Such-Nachtests wiederholt; kein seitlicher Überlauf und keine JavaScript-Fehler im geprüften Weg.
+- Abfall: offizieller Kalender über Abfall/Suche erreichbar; das irreführende „Straße wählen“ auf Start und die unvollständige Schriftvergrößerung bleiben Gegenstand von PR #33. Keine Abfuhr-, Straßen- oder Bezirksdaten übernommen. Personalausweis über Service → Rathaus & Termine → Stadtportal-Suche sowie über den offiziellen App-Suchtreffer erreichbar; keine zusätzliche Änderung daran. PRs #32 und #34 ebenfalls geprüft und unangetastet gelassen.
+
 ## Checkliste nach Abschnitten
 
 | # | Bereich | Status | Befund |
@@ -72,3 +79,9 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 8d. ✅ Startseite auf kleinen Handys (Live-Test 18.12.): Auf dem iPhone SE (3. Gen.) in Safari (sichtbar 375 × 548) stehen Suche, alle acht Schnellzugriffe und die Überschrift „Heute in Verl“ ohne Scrollen auf dem ersten Bildschirm, auch mit großer Schrift. Die Wetterzeile ist kürzer und steht unter „Heute in Verl“ (Uhrzeit, Temperatur, Warnstatus, Quellen); eine aktive DWD-Warnung steht dagegen direkt unter den Schnellzugriffen und zuerst im Wetterkasten. Die Startseite zeigt die nächsten zwei Termine (Merkknopf 44 × 44 px) und die zwei neuesten Meldungen, darunter „Alle Termine“ bzw. „Alle Meldungen“. Schriftgrößen und Tippflächen wurden nicht verkleinert. Offen: In Russisch und den Vorschausprachen schiebt der Übersetzungshinweis oben die Kacheln auf dem iPhone SE teilweise unter den Bildschirmrand.
 8e. ✅ Bus (Live-Test 18.12.): Ein Zeitstand „Stand der Abfahrten“ in lesbarer Größe statt zwei kleiner Zeitangaben. Jede Fahrt trägt „Echtzeit“ oder „Fahrplan“; bei einer Echtzeitprognose mit Abweichung steht die Planzeit darunter. Ist der Stand älter als zehn Minuten, zeigt die App weiter die restlichen Fahrten, aber nur mit Fahrplanzeit und dem Hinweis, dass Verspätungen und Ausfälle fehlen (vorher war die Liste dann leer). Logik in `development/departures.mjs` mit Unit-Tests, Browsertest auf iPhone SE mit großer Schrift.
 6. Feedback-Kanal nach Freigabe von Impressum und Datenschutz.
+
+### Mobiler Nachtest am 18.12.2026
+- Auf kleinen Bildschirmen stehen Übersetzungsstatus und deutscher Originalaufruf im Info-Dialog. Die russische Navigationsleiste bemisst ihre Spalten nach den ungetrennten Beschriftungen.
+- Die russische Oberfläche behält beim Verler Weihnachtstreff den Veranstaltungsnamen und ergänzt eine richtige russische Beschreibung. Das gilt auch bei älteren oder maschinell übersetzten Daten.
+- „Aa“ vergrößert auch Suchfeld, Startseiten-Schlagzeilen und Wetterquellen. Die Wetterwarnungen und die Reihenfolge der Startseite bleiben unverändert.
+- Fehlen Abfuhrdaten, führt die Startseite direkt zum Abfallkalender der Stadt. Wenn Daten verfügbar sind, bleibt die Straßenauswahl in der App möglich. Die Veröffentlichungsfreigabe bleibt unverändert.
