@@ -1091,25 +1091,72 @@
         "checkedAt": "2026-12-17T19:15:00.000Z"
       },
       "notes": [
+        "Winterpause laut Website: ab 27. Dezember 2026 geschlossen, ab 6. Januar 2027 wieder wie gewohnt geöffnet.",
         "Die Website nennt Mittwoch bis Freitag 9:00–13:00 Uhr sowie Samstag, Sonntag und Feiertag 9:00–18:00 Uhr. Für einzelne Feiertage zeigt die App keine eigene Zusage.",
         "Vormittags gibt es laut Website ein Frühstücksbuffet, für das eine Tischreservierung ausdrücklich erbeten wird. Nachmittags gibt es Kuchen.",
         "Auf dem Gelände gibt es laut Website einen Garten und einen Spielplatz.",
         "Der städtische Eintrag enthält noch Sommerzeiten aus 2024. Maßgeblich ist hier die Website des Cafés."
       ],
-      "checkedAt": "2026-12-20T06:26:50.776Z",
-      "status": "changed",
+      "checkedAt": "2026-12-21T21:45:32.710Z",
+      "status": "ok",
       "hoursCheck": {
-        "fingerprint": "9354e3c510a61f9c3b4b",
-        "status": "changed",
-        "confirmedAt": "2026-12-20T06:26:50.776Z",
-        "lastRunAt": "2026-12-21T21:05:01.535Z",
-        "changedAt": "2026-12-21T21:05:01.535Z",
-        "candidate": {
-          "hash": "82979743c9d46d33b0b0",
-          "tokens": "28:08 geschlossen 29:08 17:00 mittwoch freitag 09:00 13:00 samstag sonntag feiertag 09:00 18:00 27:12 freitag",
-          "seenAt": "2026-12-21T21:05:01.535Z"
+        "fingerprint": "82979743c9d46d33b0b0",
+        "status": "same",
+        "confirmedAt": "2026-12-21T21:45:32.710Z",
+        "lastRunAt": "2026-12-21T21:05:01.535Z"
+      },
+      "specialHours": [
+        {
+          "date": "2026-12-27",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-28",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-29",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-30",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-31",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-01",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-02",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-03",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-04",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-05",
+          "ranges": [],
+          "reason": "published-closure"
         }
-      }
+      ]
     }
   ],
   "checkedAt": "2026-12-17T19:15:00.000Z"
