@@ -156,6 +156,29 @@ test('Hauptsuche zeigt passende Stadtthemen kompakt unter den App-Treffern', asy
   } finally { await context.close(); }
 });
 
+test('Reisepass-Checkliste ist über Service und die mobile Suche erreichbar', async () => {
+  const {context, page, errors} = await open(PROFILES[1]);
+  try {
+    await go(page, 'Service');
+    const card = page.locator('#service-passport');
+    const toggle = page.locator('details').filter({has: card}).locator('summary');
+    await toggle.click();
+    assert.ok(await card.isVisible());
+    assert.match(await card.innerText(), /keine Kinderreisepässe mehr ausgestellt oder verlängert/);
+    for (const id of ['44','17']) {
+      assert.equal(await card.locator('a[href="https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag='+id+'"]').count(), 1);
+    }
+    assert.ok(await overflowX(page) <= 1);
+    await page.goto(base, {waitUntil:'networkidle'});
+    await search(page, 'Kinderreisepass');
+    assert.ok(await page.locator('#search-passport').isVisible());
+    assert.equal(await page.locator('#search-id-card').count(), 0);
+    await search(page, 'Familienpass');
+    assert.equal(await page.locator('#search-passport').count(), 0);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 test('Verl von A bis Z: Suchtreffer öffnet den Eintrag, Mehr verlinkt die Übersicht', async () => {
   const {context, page, errors} = await open(PROFILES[0]);
   try {

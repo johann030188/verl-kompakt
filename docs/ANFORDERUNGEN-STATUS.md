@@ -1,5 +1,7 @@
 # Verl kompakt – Anforderungen und Status
 
+- Reisepass-Checkliste: über „Service“ und Suche nach „Reisepass“ oder „Kinderreisepass“. Der frühere Kinderreisepass kann nicht mehr ausgestellt oder verlängert werden. Antrag und Termin bleiben bei der Stadt; keine Erfassung von Daten, kein neuer Abruf.
+
 Die Ämter-Karten berücksichtigen für 24.12.2026–03.01.2027 die veröffentlichte Schließzeit. Das Ausnahmefenster des Standesamts ist kein Publikumsbetrieb.
 
 Stand: 17.12.2026. Grundlage: Master-Prompt des Betreibers vom 16.12.2026 (Abschnitte 1–24). Bei Konflikten gilt die jüngere konkrete Vorgabe.
@@ -86,3 +88,9 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 - Die russische Oberfläche behält beim Verler Weihnachtstreff den Veranstaltungsnamen und ergänzt eine richtige russische Beschreibung. Das gilt auch bei älteren oder maschinell übersetzten Daten.
 - „Aa“ vergrößert auch Suchfeld, Startseiten-Schlagzeilen und Wetterquellen. Die Wetterwarnungen und die Reihenfolge der Startseite bleiben unverändert.
 - Fehlen Abfuhrdaten, führt die Startseite direkt zum Abfallkalender der Stadt. Wenn Daten verfügbar sind, bleibt die Straßenauswahl in der App möglich. Die Veröffentlichungsfreigabe bleibt unverändert.
+
+**Restaurantabgleich (21.12.2026):** Kampwirths reguläre Zeiten bleiben Mittwoch bis Sonntag ab 17 Uhr; Dienstag bleibt wegen widersprüchlicher Betreiberangaben unbestätigt. Weihnachtsferien 23.12.–03.01. bleiben eingetragen; der abgelaufene Adventshinweis entfällt. Kochwerk: Dienstag bis Samstag ab 18 Uhr erneut auf der Originalseite bestätigt, Fingerabdruck unverändert. Ein gezielter neuer Abruf bestätigt den zuvor vom automatischen Abruf nicht erkannten Zeitenabschnitt.
+
+### Polizeimeldungen: Erkennung und Auffindbarkeit
+
+- „Firmeneinbruch“ und „Betriebseinbruch“ werden als neutraler Polizei-Hinweis übernommen. Einbruch an einem Weihnachtsmarktstand erhält einen unterscheidbaren, sachlichen Titel. Die App-Suche öffnet direkt die offizielle Meldung. Keine Doppelveröffentlichung im allgemeinen Nachrichtenfeed und keine Änderung am Abrufplan.
