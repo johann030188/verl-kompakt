@@ -50,3 +50,5 @@ Nicht aufgenommen:
 - **SC-Verl-Nachrichten.** Die Seiten nennen kein Veröffentlichungsdatum.
 - **Anzeigen-, Karten- und Bewertungsplattformen.** Ihre Verzeichnisse werden nicht kopiert.
 - **Die städtische Website-Suche.** Sie wird nur verlinkt; Suchbegriffe werden erst beim Öffnen dieses Links übertragen.
+
+**Restaurantprüfung 21.12.2026:** [Kampwirth-Startseite](https://kampwirth.de/) und [Speisekartenseite](https://kampwirth.de/speisenkarte/) widersprechen sich zum Dienstag; Schließzeit siehe Startseite. [Kochwerk-Startseite](https://kochwerk-verl.de/) bestätigt die regulären Zeiten; die [Weihnachtskiste](https://kochwerk-verl.de/weihnachtskiste/) ist ein separates Abholangebot.

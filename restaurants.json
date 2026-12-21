@@ -439,11 +439,10 @@
         "Weihnachtsferien im Restaurant: 23. Dezember 2026 bis einschließlich 3. Januar 2027.",
         "Die Startseite nennt Restaurantbetrieb von Mittwoch bis Sonntag ab 17:00 Uhr sowie Montag und Dienstag als Ruhetage. Eine Schlusszeit ist nicht angegeben.",
         "Auf der Speisekartenseite steht zusätzlich eine abweichende Angabe ab Dienstag. Den Dienstagsbetrieb deshalb vor dem Besuch direkt prüfen.",
-        "Reservierungsanfragen sind erst nach Bestätigung verbindlich. Für denselben Tag bittet das Restaurant um telefonische Reservierung.",
-        "Die Adventskarte gilt laut Restaurant vom 27. November bis 19. Dezember 2026. Eine ganze Gans wird ab vier Personen auf Vorbestellung für 42,50 € pro Person angeboten."
+        "Reservierungsanfragen sind erst nach Bestätigung verbindlich. Für denselben Tag bittet das Restaurant um telefonische Reservierung."
       ],
-      "checkedAt": "2026-12-20T18:29:06.791Z",
-      "status": "changed",
+      "checkedAt": "2026-12-21T14:27:00.358Z",
+      "status": "ok",
       "specialHours": [
         {
           "date": "2026-12-23",
@@ -508,15 +507,9 @@
       ],
       "hoursCheck": {
         "lastRunAt": "2026-12-21T09:00:47.624Z",
-        "status": "changed",
-        "fingerprint": "77031ecc9fc90e9d1a66",
-        "confirmedAt": "2026-12-20T18:29:06.791Z",
-        "changedAt": "2026-12-21T09:00:47.624Z",
-        "candidate": {
-          "hash": "970c49d3ab79ae469be6",
-          "tokens": "mittwoch sonntag 17:00 09:00 12:00 15:00 23:12 03:01 mittwoch sonntag 17:00 09:00 12:00 15:00 23:12 03:01 mittwoch sonntag 17:00 09:00 12:00 15:00 23:12 03:01 mittwoch sonntag 17:00 montag dienstag ruhetag 23:12 03:01 mittwoch sonntag 15:00 montag dienstag",
-          "seenAt": "2026-12-21T09:00:47.624Z"
-        }
+        "status": "same",
+        "fingerprint": "970c49d3ab79ae469be6",
+        "confirmedAt": "2026-12-21T14:27:00.358Z"
       }
     },
     {
@@ -583,14 +576,13 @@
         "Veranstaltungen und Catering außerhalb der regulären Zeiten sind nur nach Vereinbarung angekündigt.",
         "Die Weihnachtskisten sind ein separates Angebot zur Vorbestellung. Die veröffentlichte Abholzeit ist Mittwoch, 23. Dezember 2026, von 18:00 bis 20:00 Uhr am Restaurant. Eine reguläre Abholzeit ergibt sich daraus nicht."
       ],
-      "checkedAt": "2026-12-20T06:26:50.776Z",
+      "checkedAt": "2026-12-21T14:28:10.728Z",
       "status": "ok",
       "hoursCheck": {
-        "lastRunAt": "2026-12-21T09:00:47.624Z",
-        "status": "error",
+        "lastRunAt": "2026-12-21T14:28:10.728Z",
+        "status": "same",
         "fingerprint": "0fcc2d8574a39c15fafa",
-        "confirmedAt": "2026-12-20T06:26:50.776Z",
-        "error": "Kein Zeiten-Abschnitt auf der Restaurantseite erkennbar"
+        "confirmedAt": "2026-12-21T14:28:10.728Z"
       }
     },
     {
