@@ -8,7 +8,7 @@ Für alle Quellen gilt:
 
 - **Fakten mit Link statt fremder Texte.** Übernommen werden Titel, Datum, Uhrzeit, Ort, Öffnungszeiten, Preise und Abfahrtszeiten, jeweils mit Link zur Originalseite. Fremde Fließtexte, Fotos, Logos und Grafiken werden nicht übernommen.
 - **Ehrlicher Stand.** Jede Quelle hat einen Prüfzeitpunkt. Schlägt ein Abruf fehl, bleibt der letzte bestätigte Stand erhalten und wird als älter gekennzeichnet. Nichts wird erfunden oder simuliert.
-- **Wenige Anfragen.** Der Abruf läuft stündlich auf GitHub (`.github/workflows/pages.yml`), die Linkprüfung höchstens einmal täglich. Die gemeinsame Abruffunktion in `sources.mjs` kennzeichnet ihre Anfragen als `VerlKompakt/1.0`.
+- **Wenige Anfragen.** Der Abruf läuft stündlich auf GitHub (`.github/workflows/pages.yml`, angestoßen vom Stundentakt `stundentakt.yml`), die Linkprüfung höchstens einmal täglich. Die gemeinsame Abruffunktion in `sources.mjs` kennzeichnet ihre Anfragen als `VerlKompakt/1.0`.
 - **Nutzungsbedingungen.** Wo ein Anbieter Bedingungen veröffentlicht, sind sie unten genannt. Steht dort „nicht gesondert geprüft“, beschränkt sich die Nutzung auf Fakten mit Link. Bei Einwänden eines Anbieters wird die Quelle entfernt.
 
 | Bereich | Quelle | Übernommen | Rhythmus | Skript |
@@ -16,7 +16,10 @@ Für alle Quellen gilt:
 | Nachrichten | Stadt Verl, Aktuelles (`www.verl.de/aktuelles.html`) | Titel, Veröffentlichungsdatum, Link | stündlich | `refresh-news.mjs` / `news-source.mjs` |
 | Nachrichten | Bibliothek Verl, Meldungen (`www.bibliothek.verl.de`) | Titel, Datum, Link | stündlich | `refresh-news.mjs` |
 | Nachrichten | TV Verl, RSS-Feed (`tv-verl.de/feed/`) | Titel, Datum, Link | stündlich | `refresh-news.mjs` |
-| Nachrichten (redaktionell) | u. a. Stadt Verl, SC Verl, Radio Gütersloh, Kreis Gütersloh, lokale Presse | eigene Kurzhinweise mit Link, keine Volltexte | bei redaktioneller Pflege | `articles.json` |
+| Nachrichten | Die Glocke, RSS-Feed des Lokalteils Verl (`www.die-glocke.de/rss/verl`) | Titel, Datum, Link; kein Anrisstext. Nicht übernommen werden Überschriften mit Unfällen, Straftaten oder Polizeieinsätzen und Überschriften, die eine Person nennen (Vorname oder z. B. „Zahnarzt Name“) | stündlich | `refresh-news.mjs` / `news-source.mjs` |
+| Nachrichten | Radio Gütersloh, Nachrichten Kreis Gütersloh (`www.radioguetersloh.de`) | nur Überschriften, die Verl oder einen Ortsteil nennen: Titel, Datum, Link; dieselben Filter wie bei der Glocke | stündlich | `refresh-news.mjs` |
+| Nachrichten | SC Verl, Startseite (`www.sportclub-verl.de`) | Artikel, Spielberichte und Vorberichte mit Datum: Titel, Datum, Link; ohne „Matchfacts“ | stündlich | `refresh-news.mjs` |
+| Nachrichten (redaktionell) | u. a. Stadt Verl, SC Verl, Radio Gütersloh, Kreis Gütersloh, lokale Presse (eigene Kurzinfos zu einzelnen Meldungen) | eigene Kurzhinweise mit Link, keine Volltexte | bei redaktioneller Pflege | `articles.json` |
 | Polizei | Presseportal, Polizei Gütersloh (`www.presseportal.de`) | nur Meldungen mit Verl-Bezug als neutraler, befristeter Link, keine Personen- oder Tatdetails | stündlich | `police-source.mjs` |
 | Termine | Veranstaltungskalender der Stadt Verl (einschließlich Ostwestfalenhalle) | Titel, Datum, Uhrzeit, Ort, Link | stündlich | `refresh-data.mjs` / `sources.mjs` |
 | Termine | FLY Verl (`www.fly-verl.de`) | Donnerstagsprogramm und Ausflüge: Titel, Datum, Link | stündlich | `fly-source.mjs` |

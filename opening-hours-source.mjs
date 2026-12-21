@@ -295,8 +295,11 @@ export function attachLibraryRoomHours(items){
  const rooms=items.find(x=>x.id==='besprechungsraeume-bibliothek-verl');
  const library=items.find(x=>x.id==='bibliothek-verl');
  if(!rooms||rooms.status!=='ok')return items;
- const staffed=library?.status==='ok'&&Array.isArray(library.week)?groupedWeek(library.week):'';
- const unstaffed=library?.status==='ok'&&Array.isArray(library.openLibraryWeek)?groupedWeek(library.openLibraryWeek):'';
+ // Scheitert ein einzelner Abruf der Bibliotheksseite, gelten die zuletzt bestätigten Regelzeiten weiter (die Bibliothek
+ // selbst zeigt dann ihren Prüfstand); ohne je bestätigten Stand bleiben die Regelzeiten weg.
+ const confirmed=library?.status==='ok'||!!library?.checkedAt;
+ const staffed=confirmed&&Array.isArray(library.week)?groupedWeek(library.week):'';
+ const unstaffed=confirmed&&Array.isArray(library.openLibraryWeek)?groupedWeek(library.openLibraryWeek):'';
  if(staffed&&unstaffed){
   rooms.notes.push('Regulär ohne Ausweis (Servicezeiten): '+staffed+' Uhr.');
   rooms.notes.push('Regulär mit Open-Library-Ausweis: '+unstaffed+' Uhr.');

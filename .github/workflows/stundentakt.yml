@@ -1,0 +1,53 @@
+name: Stundentakt für den Datenabruf
+# GitHub startet die Zeitplan-Läufe (schedule) dieses Repositorys nur unregelmäßig, im Dezember 2026 etwa alle
+# 1 bis 7 Stunden. Dieser Workflow hält deshalb selbst einen Stundentakt (Auftrag des Betreibers vom 21.12.2026:
+# Neuigkeiten stündlich automatisch einpflegen):
+#   1. Er wartet über die Umgebung „stundentakt“. Ihre Wartezeit (55 Minuten) trägt der Betreiber einmal in den
+#      Repository-Einstellungen ein (Settings → Environments → stundentakt → Wait timer). Während der Wartezeit
+#      läuft keine Maschine und es entstehen keine Kosten.
+#   2. Danach startet er „Verl aktualisieren und veröffentlichen“, falls in den letzten 40 Minuten kein Lauf begann.
+#   3. Zuletzt startet er sich selbst neu. Bricht die Kette ab, startet der Zeitgeber (zeitgeber.yml) sie wieder.
+# Ohne eingetragene Wartezeit läuft der Takt nur einmal und hält dann an (keine Dauerschleife).
+# Er ändert keine Dateien und veröffentlicht nichts selbst.
+on:
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: verl-stundentakt
+  cancel-in-progress: false
+jobs:
+  takt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: stundentakt
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Wartezeit prüfen
+        id: wait
+        run: |
+          created=$(gh api "repos/$GH_REPO/actions/runs/${{ github.run_id }}" --jq .created_at)
+          waited=$(( $(date +%s) - $(date -d "$created" +%s) ))
+          if [ "$waited" -ge 2700 ]; then
+            echo "Nach $((waited / 60)) Minuten Wartezeit gestartet."
+            echo "chain=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Die Umgebung „stundentakt“ hat noch keine Wartezeit (gewartet: $waited s). Der Takt hält nach diesem Lauf an. Bitte unter Settings → Environments → stundentakt eine Wartezeit von 55 Minuten eintragen."
+            echo "chain=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Datenabruf starten, falls er zuletzt nicht lief
+        run: |
+          since=$(date -u -d '-40 minutes' +%Y-%m-%dT%H:%M:%SZ)
+          recent=$(gh run list --workflow pages.yml --branch main --limit 10 --json createdAt --jq "[.[] | select(.createdAt >= \"$since\")] | length")
+          if [ "$recent" -gt 0 ]; then
+            echo "Datenabruf lief bereits seit $since – nichts zu tun."
+          else
+            gh workflow run pages.yml --ref main
+            echo "Datenabruf gestartet."
+          fi
+      - name: Nächsten Takt starten
+        if: steps.wait.outputs.chain == 'true'
+        run: gh workflow run stundentakt.yml --ref main
