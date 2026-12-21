@@ -86,3 +86,5 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 - Die russische Oberfläche behält beim Verler Weihnachtstreff den Veranstaltungsnamen und ergänzt eine richtige russische Beschreibung. Das gilt auch bei älteren oder maschinell übersetzten Daten.
 - „Aa“ vergrößert auch Suchfeld, Startseiten-Schlagzeilen und Wetterquellen. Die Wetterwarnungen und die Reihenfolge der Startseite bleiben unverändert.
 - Fehlen Abfuhrdaten, führt die Startseite direkt zum Abfallkalender der Stadt. Wenn Daten verfügbar sind, bleibt die Straßenauswahl in der App möglich. Die Veröffentlichungsfreigabe bleibt unverändert.
+
+**Restaurantabgleich (21.12.2026):** Kampwirths reguläre Zeiten bleiben Mittwoch bis Sonntag ab 17 Uhr; Dienstag bleibt wegen widersprüchlicher Betreiberangaben unbestätigt. Weihnachtsferien 23.12.–03.01. bleiben eingetragen; der abgelaufene Adventshinweis entfällt. Kochwerk: Dienstag bis Samstag ab 18 Uhr erneut auf der Originalseite bestätigt, Fingerabdruck unverändert. Ein gezielter neuer Abruf bestätigt den zuvor vom automatischen Abruf nicht erkannten Zeitenabschnitt.
