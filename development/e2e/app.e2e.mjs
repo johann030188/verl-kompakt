@@ -854,6 +854,46 @@ test('Startseite iPhone SE (3. Gen., Safari-Ansicht): „Heute in Verl“ auf de
   }
 });
 
+test('Bus: Zeitstand und Unterschied Echtzeit/Fahrplan bleiben klar, älterer Stand zeigt nur Fahrplan (iPhone SE, große Schrift)', async () => {
+  const profile = PROFILES[1];
+  const engine = browsers[profile.engine] ? profile.engine : 'chromium';
+  const {defaultBrowserType, ...device} = profile.device;
+  const iso = t => new Date(t).toISOString();
+  const fixture = (checked) => ({attemptedAt: iso(checked), source:'moBiel / VRR Haltestellenmonitor', stations:[{stationId:23006753, stationName:'Verl, Bahnhof', status:'ok', checkedAt:iso(checked), sourceTime:iso(checked), sourceURL:'https://haltestellenmonitor.vrr.de/vu/mobiel?station=23006753#/index', rows:[
+    {id:'t1', line:'S18', direction:'Bielefeld, Europa Platz/Hbf', departureAt:iso(Date.now() + 9 * 60000), scheduledAt:iso(Date.now() + 9 * 60000), hasRealtime:false, delayMinutes:null, platform:'', supplement:''},
+    {id:'t2', line:'85', direction:'Schloß Holte, Bahnhof', departureAt:iso(Date.now() + 23 * 60000), scheduledAt:iso(Date.now() + 20 * 60000), hasRealtime:true, delayMinutes:3, platform:'', supplement:''}]}]});
+  for (const [label, checked] of [['frisch', Date.now() - 2 * 60000], ['älter', Date.now() - 40 * 60000]]) {
+    const context = await browsers[engine].newContext({...device, locale:'de-DE', timezoneId:'Europe/Berlin', serviceWorkers:'block'});
+    await context.addInitScript(() => { try { localStorage.setItem('verl-large', 'true'); } catch {} });
+    await context.route('**/departures.json*', route => route.fulfill({contentType:'application/json', body:JSON.stringify(fixture(checked))}));
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(String(e)));
+    try {
+      await page.goto(base + '?bereich=mobility', {waitUntil:'networkidle'});
+      const board = page.locator('.departure-board');
+      const stamp = board.locator('.departure-stamp');
+      await stamp.waitFor({timeout:8000});
+      assert.match((await stamp.innerText()).replace(/\s+/g, ' '), /Stand der Abfahrten: \d{2}\.\d{2}\., \d{2}:\d{2}/);
+      const rows = board.locator('.departure-row');
+      assert.equal(await rows.count(), 2, 'zwei bevorstehende Fahrten: ' + label);
+      const second = (await rows.nth(1).innerText()).replace(/\s+/g, ' ');
+      if (label === 'frisch') {
+        assert.match(await board.locator('.departure-legend').innerText(), /Echtzeit[\s\S]*Fahrplan/);
+        assert.match((await rows.nth(0).innerText()).replace(/\s+/g, ' '), /Fahrplan/);
+        assert.match(second, /Echtzeit Plan \d{2}:\d{2}/, 'Echtzeitfahrt zeigt Planzeit nicht');
+      } else {
+        assert.match(await board.locator('.departure-old-note').innerText(), /älter als zehn Minuten[\s\S]*nur Fahrplanzeiten/);
+        assert.equal(await board.locator('.departure-row .departure-tag-realtime').count(), 0, 'alte Prognose als Echtzeit gezeigt');
+        assert.match(second, /Fahrplan/);
+        assert.doesNotMatch(second, /Plan \d/);
+      }
+      assert.ok(await overflowX(page) <= 1, 'seitlicher Überlauf: ' + label);
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
+});
+
 test('Handystart: Suche und vier Alltagsziele stehen vor dem Wetter und führen ans Ziel', async () => {
   for (const profile of [PROFILES[0], PROFILES[1], PROFILES[2]]) {
     const {context, page, errors} = await open(profile);
