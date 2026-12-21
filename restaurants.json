@@ -1027,24 +1027,18 @@
         "checkedAt": "2026-12-17T19:15:00.000Z"
       },
       "notes": [
-        "Feiertage laut Website: am 1. Weihnachtstag mittags 11:30–14:30 Uhr mit Weihnachtsbuffet (laut Website ausgebucht), am 29. und 30. Dezember ab 17:00 Uhr geöffnet. Geschlossen am 22. bis 24., 26. und 27. Dezember sowie am 31. Dezember und 1. Januar.",
+        "Feiertage laut Website: am 1. Weihnachtstag mittags 11:30–14:30 Uhr mit weihnachtlichem Buffet (laut Website 64,90 € pro Person einschließlich ausgewählter Getränke), am 29. und 30. Dezember ab 17:00 Uhr geöffnet. Geschlossen am 22. bis 24., 26. und 27. Dezember sowie am 31. Dezember und 1. Januar.",
         "Regulär: Montag sowie Donnerstag bis Samstag ab 17:00 Uhr, warme Küche ab 18:00 Uhr. Dienstag ab 17:00 Uhr und Sonntag 12:00–14:00 Uhr nur auf Anfrage. Mittwoch Ruhetag. Eine Schlusszeit ist nicht angegeben.",
         "Für Gruppen ab 30 Personen öffnet das Haus nach eigener Angabe auch außerhalb der Öffnungszeiten.",
         "Laut Website keine Kreditkarten, nur EC-Karten ab 20 Euro."
       ],
-      "checkedAt": "2026-12-19T13:36:57.167Z",
-      "status": "changed",
+      "checkedAt": "2026-12-21T13:05:51.000Z",
+      "status": "ok",
       "hoursCheck": {
-        "fingerprint": "74a75e2a000c0397ed8e",
-        "status": "changed",
-        "confirmedAt": "2026-12-19T13:36:57.167Z",
-        "lastRunAt": "2026-12-21T09:00:47.624Z",
-        "changedAt": "2026-12-20T06:26:50.776Z",
-        "candidate": {
-          "hash": "5655e4fa1478bef3fa73",
-          "tokens": "montag dienstag donnerstag freitag samstag 17:00 dienstag 17:00 sonntag 12:00 14:00 anfrage mittwoch ruhetag feiertag geschlossen 11:30 14:30 sonntag 20:12 geschlossen montag 21:12 17:00 dienstag 22:12 mittwoch 23:12 donnerstag 24:12 geschlossen freitag 25:12 samstag 26:12 sonntag 27:12 geschlossen montag 28:12 17:00 dienstag 29:12 17:00 mittwoch 30:12 17:00 donnerstag 31:12 freitag 01:01 geschlossen samstag 02:01 17:00",
-          "seenAt": "2026-12-20T06:26:50.776Z"
-        }
+        "fingerprint": "5655e4fa1478bef3fa73",
+        "status": "same",
+        "confirmedAt": "2026-12-21T13:05:51.000Z",
+        "lastRunAt": "2026-12-21T09:00:47.624Z"
       }
     },
     {
