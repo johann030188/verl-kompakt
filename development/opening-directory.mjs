@@ -5,13 +5,13 @@ import {citySearchTerm,matchesSearch} from './language.mjs';
 
 export const DIRECTORY_SECTIONS=[
  {title:'Gesundheit',groups:['Hausarztpraxen','Orthopädie','Hautarztpraxen','Augenärzte','Kinderärzte','Frauenärzte','HNO','Neurologie & Psychotherapie','Zahnärzte & Kieferorthopädie','Apotheken','Optiker','Hörakustik','Drogerie & Gesundheit','Physiotherapie']},
- {title:'Einkaufen & Genuss',groups:['Lebensmittel','Bäckereien & Cafés','Fleischereien & Werksverkauf','Eisdielen','Restaurants','Bekleidung','Elektro & Technik','Möbel & Wohnen','Tier & Garten','Secondhand & Schnäppchen','Buch & Schreibwaren','Non-Food']},
- {title:'Dienstleistungen',groups:['Friseure','Banken','Versicherungen','Rechtsanwälte & Notare','Coworking','Post & Paket','Tankstellen','Rad & Mobilität','Reisebüros']},
+ {title:'Einkaufen & Genuss',groups:['Lebensmittel','Getränkemärkte','Bäckereien & Cafés','Fleischereien & Werksverkauf','Eisdielen','Restaurants','Imbisse','Bekleidung','Elektro & Technik','Möbel & Wohnen','Tier & Garten','Secondhand & Schnäppchen','Buch & Schreibwaren','Non-Food']},
+ {title:'Dienstleistungen',groups:['Friseure','Banken','Versicherungen','Rechtsanwälte & Notare','Coworking','Post & Paket','Tankstellen','Autohäuser','Waschanlagen','Rad & Mobilität','Bestatter','Fotostudios','Reisebüros']},
  {title:'Freizeit & Räume',groups:['Räume & Säle mieten','Sport & Fitness','Bildung & Beratung']},
  {title:'Stadt & Service',groups:['Ämter','Bibliothek','Entsorgung']}
 ];
 export const FOOD_GROUP='Essen & Trinken';
-export const FOOD_CATEGORIES=['Restaurants','Bäckereien & Cafés','Eisdielen','Fleischereien & Werksverkauf','Lebensmittel'];
+export const FOOD_CATEGORIES=['Restaurants','Imbisse','Bäckereien & Cafés','Eisdielen','Fleischereien & Werksverkauf','Getränkemärkte','Lebensmittel'];
 export const DIRECTORY_GROUPS=['Alle',FOOD_GROUP,...DIRECTORY_SECTIONS.flatMap(x=>x.groups)];
 const adaptCategory=x=>x.id==='proarbeit-secondhand-verl'?'Secondhand & Schnäppchen':x.id==='besprechungsraeume-bibliothek-verl'?'Räume & Säle mieten':/apothek/i.test(x.title)?'Apotheken':x.id==='modehaus-starp'?'Bekleidung':x.category==='Einkaufen'?(/rossmann|drogerie/i.test(x.title)?'Drogerie & Gesundheit':'Lebensmittel'):x.category;
 export function safeDirectoryURL(value){
@@ -67,9 +67,11 @@ export function directoryHomepage(item){
 // own aliases. Only generic words that are true for every entry of the group; nothing about single offers.
 export const CATEGORY_TERMS={
  'Lebensmittel':'Supermarkt Lebensmittelmarkt Discounter Einkaufen Getränke',
+ 'Getränkemärkte':'Getränkemarkt Getränke Getränkefachhandel Kisten Leergut',
  'Bäckereien & Cafés':'Bäcker Bäckerei Brötchen Brot Kuchen Café Kaffee',
  'Fleischereien & Werksverkauf':'Metzger Metzgerei Fleischerei Fleisch Wurst',
- 'Eisdielen':'Eis Eiscafé Eisdiele',
+ 'Eisdielen':'Eis Eiscafé Eisdiele Eissalon Gelateria',
+ 'Imbisse':'Imbiss Schnellimbiss Schnellrestaurant Snack',
  'Drogerie & Gesundheit':'Drogerie Drogeriemarkt',
  'Apotheken':'Apotheke Medikamente Arzneimittel',
  'Hausarztpraxen':'Arzt Ärztin Hausarzt Hausärztin Allgemeinmedizin Arztpraxis',
@@ -90,12 +92,17 @@ export const CATEGORY_TERMS={
  'Tier & Garten':'Tierbedarf Tierfutter Garten',
  'Buch & Schreibwaren':'Buchhandlung Bücher Schreibwaren',
  'Secondhand & Schnäppchen':'Second Hand gebraucht',
- 'Friseure':'Friseur Frisör Haare Haarschnitt',
- 'Banken':'Bank Konto Filiale',
+ 'Friseure':'Friseur Frisör Friseursalon Haare Haarschnitt',
+ 'Banken':'Bank Bankfiliale Konto Filiale',
  'Versicherungen':'Versicherung',
  'Rechtsanwälte & Notare':'Anwalt Rechtsanwalt Notar',
- 'Post & Paket':'Post Paket Paketshop Briefmarken',
- 'Tankstellen':'Tankstelle tanken',
+ 'Post & Paket':'Post Paket Paketshop Paketstelle Paketdienst Briefmarken',
+ 'Tankstellen':'Tankstelle Tanke tanken',
+ 'Autohäuser':'Autohaus Autohandel Autohändler Autokauf Gebrauchtwagen',
+ 'Waschanlagen':'Waschanlage Autowäsche Waschstraße Waschpark',
+ 'Rad & Mobilität':'Fahrrad Fahrradladen Fahrradgeschäft Fahrradwerkstatt Zweirad',
+ 'Bestatter':'Bestatter Bestattung Bestattungsinstitut Trauerfall',
+ 'Fotostudios':'Fotostudio Fotografie Fotograf Fotografin',
  'Reisebüros':'Reisebüro',
  'Sport & Fitness':'Sport Fitness Fitnessstudio'
 };
@@ -124,9 +131,15 @@ export function articleLinkIssue(state,url,now=new Date()){
  if(l?.status==='gone'&&Number.isFinite(Date.parse(l.failingSince||'')))return {status:'gone',since:l.failingSince.slice(0,10),landing:!!l.landing};
  return linkIssue(state,url,now);
 }
+const ENTRY_SEARCH_TERMS={
+ 'edeka-luening-suerenheide':'Elli Markt Elli-Markt Lüning Sürenheide',
+ 'sb-luening-verl':'SB Lüning SBLüning Lüning Kaufhaus'
+};
+// Additional categories are only assigned when the source explicitly confirms the second service.
+export const hasDirectoryCategory=(item,category)=>item.category===category||item.alsoCategories?.includes(category)===true;
 function contactDirectoryItem(x,links,now){
- const contact=contacts[x.id]||x.contact||null,terms=CATEGORY_TERMS[x.category];
- return {...x,sourceIssue:links?linkIssue(links,x.sourceURL,now):null,aliases:[x.aliases,terms].filter(Boolean).join(' ')||x.aliases,contact,homepageURL:directoryHomepage(x),callHref:contact?.phoneConfirmed===false?null:telephoneHref(contact?.phone)};
+ const contact=contacts[x.id]||x.contact||null,terms=[x.category,...(x.alsoCategories||[])].map(category=>CATEGORY_TERMS[category]);
+ return {...x,sourceIssue:links?linkIssue(links,x.sourceURL,now):null,aliases:[x.aliases,ENTRY_SEARCH_TERMS[x.id],...terms].filter(Boolean).join(' ')||x.aliases,contact,homepageURL:directoryHomepage(x),callHref:contact?.phoneConfirmed===false?null:telephoneHref(contact?.phone)};
 }
 export function openingDirectory(data={},restaurants={},links=null,now=new Date()){
  const entries=[...extras,...(data?.items||[]).map(x=>({...x,category:adaptCategory(x)})),...(restaurants?.items||[]).map(x=>({...x,category:'Restaurants'}))];
@@ -135,7 +148,7 @@ export function openingDirectory(data={},restaurants={},links=null,now=new Date(
 export function findDirectoryPlaces(items,{group='Alle',query=''}={}){
  const raw=String(query||'').trim();
  const term=directoryTerm(raw);
- const selected=items.filter(x=>group==='Alle'||x.category===group||(group==='Coworking'&&x.id==='besprechungsraeume-bibliothek-verl')||(group===FOOD_GROUP&&FOOD_CATEGORIES.includes(x.category)));
+ const selected=items.filter(x=>group==='Alle'||hasDirectoryCategory(x,group)||(group==='Coworking'&&x.id==='besprechungsraeume-bibliothek-verl')||(group===FOOD_GROUP&&FOOD_CATEGORIES.includes(x.category)));
  if(!raw){const order=group===FOOD_GROUP?FOOD_CATEGORIES:DIRECTORY_GROUPS;return selected.sort((a,b)=>order.indexOf(a.category)-order.indexOf(b.category)||a.title.localeCompare(b.title,'de'));}
  return selected.map(x=>({x,score:searchScore(term,x.title||'')*3+searchScore(term,[x.title,x.address,x.category,x.aliases,x.cuisine].filter(Boolean).join(' '))+(matchesSearch(raw,[x.title,x.address,x.category,x.aliases].filter(Boolean).join(' '))?10:0)})).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).map(r=>r.x);
 }

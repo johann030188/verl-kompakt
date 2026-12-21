@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {Clock,ArrowUpRight,Bookmark,Info,Phone,Mail,Copy} from 'lucide-react';
 import {appLocale} from './language.mjs';
-import {DIRECTORY_SECTIONS,FOOD_GROUP,FOOD_CATEGORIES,openingDirectory,findDirectoryPlaces,safeDirectoryURL,directoryMailOptions} from './opening-directory.mjs';
+import {DIRECTORY_SECTIONS,FOOD_GROUP,FOOD_CATEGORIES,openingDirectory,findDirectoryPlaces,hasDirectoryCategory,safeDirectoryURL,directoryMailOptions} from './opening-directory.mjs';
 import {DeliveryStatus} from './LocalPlaces';
 import {DAYS,openingState,formatHourRanges,upcomingDeviations} from './local-guide-utils.mjs';
 const ranges=(rs:any)=>formatHourRanges(rs,appLocale());
@@ -72,7 +72,7 @@ export default function OpeningHours({data,restaurants,links,query='',initialGro
  };
  useEffect(()=>{const t=setInterval(()=>setNow(new Date()),60000);return()=>clearInterval(t)},[]);
  const toggle=(id:string)=>{const n=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];setFavorites(n);try{localStorage.setItem('verl-opening-favorites',JSON.stringify(n))}catch{}};
- const entries=openingDirectory(data,restaurants,links),groups=DIRECTORY_SECTIONS.map(s=>({...s,groups:s.groups.filter(g=>entries.some(x=>x.category===g))})).filter(s=>s.groups.length);
+ const entries=openingDirectory(data,restaurants,links),groups=DIRECTORY_SECTIONS.map(s=>({...s,groups:s.groups.filter(g=>entries.some(x=>hasDirectoryCategory(x,g)))})).filter(s=>s.groups.length);
  const isFood=group===FOOD_GROUP||group==='Restaurants';
  const cuisines=[...new Set(entries.filter((x:any)=>x.category==='Restaurants').map((x:any)=>x.cuisine).filter(Boolean))].sort() as string[];
  const items=findDirectoryPlaces(entries,{group,query}).filter((x:any)=>(!onlyFavorites||favorites.includes(x.id))&&(!isFood||(cuisine==='Alle'||x.cuisine===cuisine)&&(foodService==='Alle'||foodService==='delivery'&&x.delivery?.available===true||foodService==='pickup'&&x.pickup?.available===true)));

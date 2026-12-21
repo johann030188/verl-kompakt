@@ -34,10 +34,10 @@
     "category": "Eisdielen",
     "aliases": "Eiscafé Eis Eisbecher Gelateria",
     "sourceURL": "https://gelateria-laluna.de/filialen/verl/",
-    "checkedAt": "2026-12-03T15:19:29Z",
+    "checkedAt": "2026-12-21T14:26:53Z",
     "status": "ok",
     "notes": [
-      "Der Betreiber nennt eine Winterpause ab 1. Dezember. Ein Datum für die Wiedereröffnung ist nicht bestätigt."
+      "Der Betreiber nennt eine Winterpause bis Februar, aber kein genaues Wiedereröffnungsdatum."
     ],
     "availabilityLabel": "Winterpause · Wiedereröffnung nicht bestätigt"
   },
@@ -1141,7 +1141,7 @@
     "category": "Optiker",
     "address": "Wilhelmstraße 10, 33415 Verl",
     "sourceURL": "https://pwa.prooptik.de/optik-zentrum/verl",
-    "checkedAt": "2026-12-04T10:27:00Z",
+    "checkedAt": "2026-12-21T14:26:53Z",
     "status": "ok",
     "week": [
       null,
@@ -1193,7 +1193,10 @@
       ],
       []
     ],
-    "aliases": "Hörakustik Hörgerät Akustiker"
+    "aliases": "Hörakustik Hörgerät Akustiker",
+    "alsoCategories": [
+      "Hörakustik"
+    ]
   },
   {
     "id": "gerland-verl",
@@ -2682,11 +2685,66 @@
     "title": "Dodt Optikerei",
     "category": "Optiker",
     "address": "Paderborner Straße 21, 33415 Verl",
-    "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/dodt-optikerei.html",
-    "checkedAt": "2026-12-04T10:27:00Z",
+    "sourceURL": "https://www.optikerei.dodt.de/standorte/filiale-verl/",
+    "checkedAt": "2026-12-21T14:26:53Z",
     "status": "ok",
     "sourceLabel": "Offizieller Eintrag der Stadt Verl",
-    "noRoute": true
+    "noRoute": true,
+    "week": [
+      [
+        [
+          "14:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:30",
+          "13:30"
+        ],
+        [
+          "14:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:30",
+          "13:30"
+        ],
+        [
+          "14:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:30",
+          "13:30"
+        ],
+        [
+          "14:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:30",
+          "13:30"
+        ],
+        [
+          "14:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:30",
+          "13:30"
+        ]
+      ],
+      []
+    ]
   },
   {
     "id": "vernekohl-notar-verl",
@@ -2869,9 +2927,43 @@
     "address": "Thaddäusstraße 33, 33415 Verl",
     "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/das-duo-hairdesign.html",
     "aliases": "Friseur Sürenheide",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2026-12-21T14:26:53Z",
     "notes": [],
-    "sourceLabel": "Eintrag der Stadt Verl"
+    "sourceLabel": "Eintrag der Stadt Verl",
+    "week": [
+      [],
+      [
+        [
+          "08:30",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:30",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:30",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:30",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "13:00"
+        ]
+      ],
+      null
+    ]
   },
   {
     "id": "elegance-hair-verl",
@@ -2891,9 +2983,43 @@
     "address": "Bahnhofstraße 14, 33415 Verl",
     "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/salon-stilo.html",
     "aliases": "Friseur",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2026-12-21T14:26:53Z",
     "notes": [],
-    "sourceLabel": "Eintrag der Stadt Verl"
+    "sourceLabel": "Eintrag der Stadt Verl",
+    "week": [
+      [],
+      [
+        [
+          "08:30",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:30",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:30",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:30",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "13:00"
+        ]
+      ],
+      []
+    ]
   },
   {
     "id": "huehnerstall",
@@ -3071,5 +3197,683 @@
     "aliases": "Brautmode Abendmode Hochzeitskleid Kleinemas",
     "checkedAt": "2026-12-04",
     "notes": []
+  },
+  {
+    "id": "bestattungen-kipshagen-kaunitz",
+    "title": "Bestattungen Kipshagen · Kaunitz",
+    "address": "Fürstenstraße 10, 33415 Verl",
+    "category": "Bestatter",
+    "aliases": "Bestattung Trauerfall Kaunitz",
+    "sourceURL": "https://www.kipshagen.de/bestattungen-kipshagen-verl/",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok"
+  },
+  {
+    "id": "bestattungen-hollenhorst-verl",
+    "title": "Hollenhorst Bestattungen",
+    "address": "Bielefelder Straße 43, 33415 Verl",
+    "category": "Bestatter",
+    "aliases": "Bestattung Trauerfall",
+    "sourceURL": "https://www.hollenhorst-verl.de/",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok",
+    "week": [
+      [
+        [
+          "08:00",
+          "17:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "17:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "17:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "17:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "17:00"
+        ]
+      ],
+      [],
+      []
+    ],
+    "notes": [
+      "Die Wochenzeiten gelten für das Büro, nicht für die Grabmalausstellung."
+    ]
+  },
+  {
+    "id": "edeka-luening-kaunitz",
+    "title": "EDEKA LÜNING Kaunitz",
+    "address": "Paderborner Straße 414, 33415 Verl",
+    "category": "Lebensmittel",
+    "aliases": "Elli Markt Elli-Markt Lüning Kaunitz",
+    "sourceURL": "https://www.edeka.de/maerkte/802161/",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok",
+    "week": [
+      [
+        [
+          "07:00",
+          "21:00"
+        ]
+      ],
+      [
+        [
+          "07:00",
+          "21:00"
+        ]
+      ],
+      [
+        [
+          "07:00",
+          "21:00"
+        ]
+      ],
+      [
+        [
+          "07:00",
+          "21:00"
+        ]
+      ],
+      [
+        [
+          "07:00",
+          "21:00"
+        ]
+      ],
+      [
+        [
+          "07:00",
+          "21:00"
+        ]
+      ],
+      []
+    ],
+    "specialHours": [
+      {
+        "date": "2026-12-25",
+        "ranges": [],
+        "reason": "published-closure"
+      },
+      {
+        "date": "2026-12-26",
+        "ranges": [],
+        "reason": "published-closure"
+      },
+      {
+        "date": "2027-01-01",
+        "ranges": [],
+        "reason": "published-closure"
+      }
+    ]
+  },
+  {
+    "id": "trinkgut-verl",
+    "title": "trinkgut Getränkemarkt",
+    "address": "Westfalenweg 11–13, 33415 Verl",
+    "category": "Getränkemärkte",
+    "aliases": "Trinkgut Niederschulte Getränke Getränkemarkt",
+    "sourceURL": "https://www.trinkgut.de/markt/j.-niederschulte",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok",
+    "week": [
+      [
+        [
+          "08:00",
+          "20:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "20:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "20:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "20:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "20:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "20:00"
+        ]
+      ],
+      []
+    ]
+  },
+  {
+    "id": "schroeder-team-verl",
+    "title": "Schröder Team Verl",
+    "address": "Nickelstraße 6, 33415 Verl",
+    "category": "Autohäuser",
+    "aliases": "Autohaus Autohändler Autokauf Gebrauchtwagen Volkswagen VW Hyundai",
+    "sourceURL": "https://www.schroeder-teams.de/kontakte/standorte/schroeder-team-verl",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok",
+    "week": [
+      [
+        [
+          "08:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "13:00"
+        ]
+      ],
+      []
+    ],
+    "notes": [
+      "Die Wochenzeiten gelten für den Verkauf. Werkstattzeiten stehen auf der Originalseite."
+    ]
+  },
+  {
+    "id": "zweirad-krax-verl",
+    "title": "2Rad Krax",
+    "address": "Oesterwieher Straße 95–97, 33415 Verl",
+    "category": "Rad & Mobilität",
+    "aliases": "2 Rad Krax Zweirad Krax Fahrradladen Fahrradgeschäft Fahrradwerkstatt",
+    "sourceURL": "https://2rad-krax-verl.de/",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok",
+    "week": [
+      [
+        [
+          "09:00",
+          "12:30"
+        ],
+        [
+          "14:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "12:30"
+        ],
+        [
+          "14:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "12:30"
+        ],
+        [
+          "14:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "12:30"
+        ],
+        [
+          "14:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "12:30"
+        ],
+        [
+          "14:30",
+          "18:30"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "14:00"
+        ]
+      ],
+      []
+    ]
+  },
+  {
+    "id": "westerbarkei-waschpark-verl",
+    "title": "Westerbarkei · Waschpark",
+    "address": "Wiedenbrücker Straße 33, 33415 Verl",
+    "category": "Waschanlagen",
+    "aliases": "Autowäsche Waschpark Waschstraße Autowaschanlage SB Waschbox Waschhalle",
+    "sourceURL": "https://www.awesterbarkei.de/leistungen/waschpark",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok",
+    "notes": [
+      "Für die SB-Waschhalle nennt der Anbieter Montag bis Samstag 07:00–19:00 Uhr."
+    ]
+  },
+  {
+    "id": "star-tankstelle-verl",
+    "title": "star Tankstelle · Paderborner Straße",
+    "address": "Paderborner Straße 19, 33415 Verl",
+    "category": "Tankstellen",
+    "aliases": "Star Tanke Kraftstoff",
+    "sourceURL": "https://standorte.star.de/nordrhein-westfalen/verl/paderborner-str.-19/139",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok",
+    "week": [
+      [
+        [
+          "05:00",
+          "22:00"
+        ]
+      ],
+      [
+        [
+          "05:00",
+          "22:00"
+        ]
+      ],
+      [
+        [
+          "05:00",
+          "22:00"
+        ]
+      ],
+      [
+        [
+          "05:00",
+          "22:00"
+        ]
+      ],
+      [
+        [
+          "05:00",
+          "22:00"
+        ]
+      ],
+      [
+        [
+          "07:00",
+          "22:00"
+        ]
+      ],
+      [
+        [
+          "08:00",
+          "22:00"
+        ]
+      ]
+    ],
+    "alsoCategories": [
+      "Waschanlagen"
+    ]
+  },
+  {
+    "id": "westerbarkei-tankstelle-verl",
+    "title": "Westerbarkei · Tankstelle",
+    "address": "Wiedenbrücker Straße 33, 33415 Verl",
+    "category": "Tankstellen",
+    "aliases": "Tankautomat Tanke Diesel Benzin Tankstelle",
+    "sourceURL": "https://www.awesterbarkei.de/leistungen/tankstelle",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok",
+    "week": [
+      [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pm-service-hermes-verl",
+    "title": "Hermes PaketShop · PM Service",
+    "address": "Poststraße 1, 33415 Verl",
+    "category": "Post & Paket",
+    "aliases": "Hermes Paketabgabe Paketannahme Retoure Schlüssel",
+    "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/wirtschaft/gewerbetreibende-in-verlpm-service-gmbh.html",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok"
+  },
+  {
+    "id": "dpd-paketshop-bornholte",
+    "title": "DPD-Paketdienst · Tankstelle Bornholte",
+    "address": "Bergstraße 16, 33415 Verl",
+    "category": "Post & Paket",
+    "aliases": "DPD GLS Paketshop Paketannahme Paketabgabe Bornholte",
+    "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/tankstelle-bornholte.html",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok"
+  },
+  {
+    "id": "dhl-kaunitz-702",
+    "title": "DHL Packstation 702 · Kaunitz",
+    "address": "Fürst-Wenzel-Platz 4, 33415 Verl",
+    "category": "Post & Paket",
+    "aliases": "Post DHL Packstation Paketautomat Paket Retoure Kaunitz AVIA",
+    "sourceURL": "https://www.dhl.de/de/privatkunden/dhl-standorte-finden.html?address=33415%3A702&locationType=packstationen",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok",
+    "week": [
+      [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "doenerwerk-verl",
+    "title": "Dönerwerk Verl",
+    "address": "Hauptstraße 10, 33415 Verl",
+    "category": "Imbisse",
+    "aliases": "Döner Kebab Imbiss",
+    "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/doenerwerk-verl.html",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok",
+    "week": [
+      [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      [
+        [
+          "12:00",
+          "22:00"
+        ]
+      ],
+      [
+        [
+          "12:00",
+          "22:00"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "verler-grillhouse",
+    "title": "Verler Grillhouse",
+    "address": "Hauptstraße 23, 33415 Verl",
+    "category": "Imbisse",
+    "aliases": "Burger Grill Imbiss",
+    "sourceURL": "https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/verler-grillhouse.html",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok",
+    "week": [
+      [
+        [
+          "10:00",
+          "14:00"
+        ],
+        [
+          "17:00",
+          null
+        ]
+      ],
+      [],
+      [],
+      [
+        [
+          "10:00",
+          "14:00"
+        ],
+        [
+          "17:00",
+          null
+        ]
+      ],
+      [
+        [
+          "10:00",
+          "14:00"
+        ],
+        [
+          "17:00",
+          null
+        ]
+      ],
+      [
+        [
+          "10:00",
+          "14:00"
+        ],
+        [
+          "17:00",
+          null
+        ]
+      ],
+      [
+        [
+          "17:00",
+          null
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "sparkasse-sb-suerenheide",
+    "title": "Sparkasse · SB-Standort Sürenheide",
+    "address": "Thaddäusstraße 80, 33415 Verl",
+    "category": "Banken",
+    "aliases": "Sparkasse SB Geldautomat Bank Sürenheide",
+    "sourceURL": "https://www.sparkasse.de/standorte/filialen/kreissparkasse-halle-wiedenbrueck-sb-standort-suerenheide-177671",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok"
+  },
+  {
+    "id": "fotostudio-verl",
+    "title": "Fotostudio Verl · früher Fotoline",
+    "address": "Wilhelmstraße 6, 33415 Verl",
+    "category": "Fotostudios",
+    "aliases": "Fotografie Fotograf Fotografin Fotoshooting Fotostudio Fotoline Passbilder Passfoto Passfotografie",
+    "sourceURL": "https://maxgrote.de/studio/",
+    "checkedAt": "2026-12-21T14:26:53Z",
+    "status": "ok",
+    "week": [
+      null,
+      [
+        [
+          "10:00",
+          "13:00"
+        ],
+        [
+          "14:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "10:00",
+          "13:00"
+        ],
+        [
+          "14:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "10:00",
+          "13:00"
+        ],
+        [
+          "14:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "10:00",
+          "13:00"
+        ],
+        [
+          "14:00",
+          "18:00"
+        ]
+      ],
+      [
+        [
+          "09:00",
+          "13:00"
+        ]
+      ],
+      []
+    ],
+    "notes": [
+      "Montags nach Vereinbarung."
+    ]
   }
 ]
