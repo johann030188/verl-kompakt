@@ -1,5 +1,7 @@
 # Verl kompakt – Anforderungen und Status
 
+- Reisepass-Checkliste: über „Service“ und Suche nach „Reisepass“ oder „Kinderreisepass“. Der frühere Kinderreisepass kann nicht mehr ausgestellt oder verlängert werden. Antrag und Termin bleiben bei der Stadt; keine Erfassung von Daten, kein neuer Abruf.
+
 Die Ämter-Karten berücksichtigen für 24.12.2026–03.01.2027 die veröffentlichte Schließzeit. Das Ausnahmefenster des Standesamts ist kein Publikumsbetrieb.
 
 Stand: 17.12.2026. Grundlage: Master-Prompt des Betreibers vom 16.12.2026 (Abschnitte 1–24). Bei Konflikten gilt die jüngere konkrete Vorgabe.
