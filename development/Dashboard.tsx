@@ -30,6 +30,7 @@ import LanguageTools from './LanguageTools';
 import {initialLanguage,setLanguage,appLocale,countText,displayText,matchesSearch} from './language.mjs';
 import CitySearch from './CitySearch';
 import IdCardGuide from './IdCardGuide';
+import PassportGuide from './PassportGuide';
 import Family from './Family';
 import VerlABC from './VerlABC';
 import Mobility from './Mobility';
@@ -223,6 +224,7 @@ export default function Dashboard({initial}:any){
    {tab==='services'&&<>
     <div className="service-shortcuts" role="group" aria-label="Direkt zum Service">{['openings','mobility','waste','help','rooms','restaurants'].map(id=>{const n=NAV.find(x=>x.id===id)!;return <button key={id} onClick={()=>navigate(id)}><n.icon size={22} aria-hidden="true"/><span>{n.label}</span></button>})}</div>
     <details className="id-card-details"><summary><ListChecks size={20} aria-hidden="true"/><span>Personalausweis beantragen: Checkliste</span></summary><IdCardGuide check={data.idCard} onOpenHours={()=>navigateTo('openings','Bürgerbüro')} headingLevel={3} id="service-id-card"/></details>
+    <details className="id-card-details"><summary><ListChecks size={20} aria-hidden="true"/><span>Reisepass beantragen: Checkliste</span></summary><PassportGuide onOpenHours={()=>navigateTo('openings','Bürgerbüro')} headingLevel={3} id="service-passport"/></details>
     <div className="link-cards service-report-link"><a href={data.urls.report} target="_blank" rel="noreferrer"><Flag size={20}/><div><strong>Mängelmelder der Stadt</strong><span>Schlaglöcher, defekte Laternen oder wilden Müll direkt der Stadt melden.</span></div><ArrowUpRight size={17}/></a></div>
     <div className="link-cards library-links"><a href={LIBRARY.home} target="_blank" rel="noreferrer"><BookOpen/><div><strong>Bibliothek Verl</strong><span>Offizielle Website, Öffnungszeiten und Angebote</span></div><ArrowUpRight/></a><a href={LIBRARY.catalog} target="_blank" rel="noreferrer"><Search/><div><strong>Bibliothekskatalog</strong><span>Bücher, Spiele und weitere Medien finden</span></div><ArrowUpRight/></a></div>
     <Favorites favorites={favorites} onToggle={toggleFavorite}/>
