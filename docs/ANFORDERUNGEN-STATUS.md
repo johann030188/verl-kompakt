@@ -17,6 +17,13 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 | Nachladen in der offenen App | ✅ | News, Termine und Busabfahrten laden stündlich nach (vorher drei Stunden). |
 | ChatGPT-Site (`*.chatgpt.site`) | ℹ️ | Technisch getrennt und nicht an den stündlichen GitHub-Abruf angeschlossen. Ihr Datenstand ist vom 08.–14.12. |
 
+## Gezielte Mobilprüfung vom 18.12.2026
+
+- Öffentliche GitHub-Pages-Seite: die Wege zu heutigen Veranstaltungen, Müllabfuhr und Personalausweis jeweils ab Start über sichtbare Navigation und danach Suche geprüft, bei 375 × 548 und 390 × 844 mit normaler und per „Aa“ vergrößerter Schrift. Simulierte iPhone-Ansicht in Chromium, kein echtes iPhone; WebKit konnte hier wegen fehlender Systembibliotheken nicht starten.
+- Wichtigste Hürde: „Termine heute“ zeigte über den Schnellzugriff zwei Veranstaltungen, als Suchbegriff jedoch keine Treffer. Die Suche erkennt jetzt diesen Tageswunsch sowie „Was ist heute in Verl los?“ und zeigt ausschließlich vorhandene datierte Veranstaltungen des heutigen Tages. Vier Regressionstests sichern auch ergänzende Kalenderquellen und Tage ohne Termine ab.
+- Prüfung der Korrektur: 138 Unit-Tests, Build, 38 vorhandene Browsertests in Chromium und acht gezielte mobile Such-Nachtests erfolgreich. Nach Abgleich mit `main` erneut gebaut sowie Unit-Tests und die acht Such-Nachtests wiederholt; kein seitlicher Überlauf und keine JavaScript-Fehler im geprüften Weg.
+- Abfall: offizieller Kalender über Abfall/Suche erreichbar; das irreführende „Straße wählen“ auf Start und die unvollständige Schriftvergrößerung bleiben Gegenstand von PR #33. Keine Abfuhr-, Straßen- oder Bezirksdaten übernommen. Personalausweis über Service → Rathaus & Termine → Stadtportal-Suche sowie über den offiziellen App-Suchtreffer erreichbar; keine zusätzliche Änderung daran. PRs #32 und #34 ebenfalls geprüft und unangetastet gelassen.
+
 ## Checkliste nach Abschnitten
 
 | # | Bereich | Status | Befund |
