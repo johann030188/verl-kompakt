@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T13:02:03.376Z",
+  "checkedAt": "2026-12-21T13:11:08.954Z",
   "automatic": true,
   "sources": [
     {
@@ -7,15 +7,16 @@
       "label": "Stadt Verl · Aktuelles",
       "url": "https://www.verl.de/aktuelles.html",
       "status": "ok",
-      "found": 3,
-      "checkedAt": "2026-12-21T13:02:03.376Z"
+      "found": 2,
+      "checkedAt": "2026-12-21T13:11:08.955Z"
     },
     {
       "id": "bibliothek",
       "label": "Bibliothek Verl · Meldungen",
       "url": "https://www.bibliothek.verl.de/de/aktuelles/meldungen.php",
-      "status": "ok",
-      "found": 5,
+      "status": "error",
+      "error": "fetch failed",
+      "attemptedAt": "2026-12-21T13:11:08.955Z",
       "checkedAt": "2026-12-21T13:02:03.376Z"
     },
     {
@@ -24,7 +25,7 @@
       "url": "https://tv-verl.de/feed/",
       "status": "ok",
       "found": 10,
-      "checkedAt": "2026-12-21T13:02:03.376Z"
+      "checkedAt": "2026-12-21T13:11:08.955Z"
     }
   ]
 }
