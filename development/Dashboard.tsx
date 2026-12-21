@@ -29,6 +29,7 @@ import './local-guide.css';
 import LanguageTools from './LanguageTools';
 import {initialLanguage,setLanguage,appLocale,countText,displayText,matchesSearch} from './language.mjs';
 import CitySearch from './CitySearch';
+import IdCardGuide from './IdCardGuide';
 import Family from './Family';
 import VerlABC from './VerlABC';
 import Mobility from './Mobility';
@@ -36,7 +37,7 @@ import Police from './Police';
 import Favorites,{favoriteKey} from './Favorites';
 import {HistoryGuide} from './HistoryGuide';
 import {articleLinkIssue} from './opening-directory.mjs';
-import {ArrowLeft,ArrowRight,ArrowUpRight,Bookmark,CalendarDays,Check,ChevronLeft,ChevronRight,Clock,Download,ExternalLink,Flag,History,Home,Info,MapPin,Newspaper,RefreshCw,Search,Settings2,Share2,ShieldCheck,Ticket,Trash2,Trophy,WifiOff,X,BookOpen,Landmark,Heart,Menu,Bell,Waves,Users,BusFront,Shield,Compass} from 'lucide-react';
+import {ArrowLeft,ArrowRight,ArrowUpRight,Bookmark,CalendarDays,Check,ChevronLeft,ChevronRight,Clock,Download,ExternalLink,Flag,History,Home,Info,MapPin,Newspaper,RefreshCw,Search,Settings2,Share2,ShieldCheck,Ticket,Trash2,Trophy,WifiOff,X,BookOpen,Landmark,Heart,Menu,Bell,Waves,Users,BusFront,Shield,Compass,ListChecks} from 'lucide-react';
 
 const NAV=[{id:'today',label:'Start',icon:Home,color:'orange'},{id:'news',label:'News',icon:Newspaper,color:'orange'},{id:'family',label:'Familie & Kurse',icon:Users,color:'purple'},{id:'mobility',label:'Bus & Verkehr',icon:BusFront,color:'blue'},{id:'events',label:'Veranstaltungen',icon:CalendarDays,color:'purple'},{id:'waste',label:'Abfallkalender',icon:Trash2,color:'green'},{id:'pools',label:'Hallenbad & Freibad',icon:Waves,color:'blue'},{id:'sc',label:'SC Verl',icon:Trophy,color:'dark'},{id:'history',label:'Verl früher',icon:History,color:'blue'},{id:'archive',label:'Nachrichtenarchiv',icon:BookOpen,color:'yellow'},{id:'services',label:'Stadt & Service',icon:Landmark,color:'orange'}];
 const GROUPS=[{label:'Start',default:'today',ids:['today'],icon:Home},{label:'News',default:'news',ids:['news','archive'],icon:Newspaper},{label:'Termine',default:'events',ids:['events','saved-events'],icon:CalendarDays},{label:'Familie',default:'family',ids:['family','outings','pools','sc'],icon:Users},{label:'Service',default:'services',ids:['services','openings','mobility','waste','help','rooms','restaurants'],icon:Landmark},{label:'Mehr',default:'more',ids:['more','abc','market','history'],icon:Menu}];
@@ -153,7 +154,7 @@ export default function Dashboard({initial}:any){
      <p><span>Ein privates Herzensprojekt von</span> <span data-no-translate>Johann Klass</span><span aria-hidden="true"> · </span><span className="home-project-independence">Kein offizielles Angebot der Stadt Verl.</span></p>
     </div>
    </>}
-   <CitySearch query={search} onQuery={(value:string)=>{setSearch(value);setSearchResultsOpen(true)}} showResults={searchResultsOpen} data={data} offline={offline} favorites={favorites} onToggleFavorite={toggleFavorite} showExamples={false} includeOfficial={tab==='services'} onNews={tab!=='news'?()=>{const q=search;navigateTo('news',q)}:undefined} onSelectApp={selectAppResult} today={today}/>
+   <CitySearch query={search} onQuery={(value:string)=>{setSearch(value);setSearchResultsOpen(true)}} showResults={searchResultsOpen} data={data} offline={offline} favorites={favorites} onToggleFavorite={toggleFavorite} showExamples={false} includeOfficial={tab==='services'} onNews={tab!=='news'?()=>{const q=search;navigateTo('news',q)}:undefined} onSelectApp={selectAppResult} today={today} onOpenHours={()=>navigateTo('openings','Bürgerbüro')}/>
    {tab==='today'&&!search&&<div className="home-direct home-direct-eight" role="group" aria-label="Direkt in Verl finden">{([['Abfall',Trash2,()=>navigate('waste')],['Bus',BusFront,()=>navigate('mobility')],['Termine heute',CalendarDays,()=>navigate('events',{zeitraum:'heute'})],['Öffnungs\u00adzeiten',Clock,()=>navigate('openings')],['Notdienst',Heart,()=>navigate('help')],['Bibliothek',BookOpen,showLibrary],['Bäder',Waves,()=>navigate('pools')],['SC Verl',Trophy,()=>navigate('sc')]] as any[]).map(([label,Icon,go])=><button key={label} onClick={go}><Icon size={21} aria-hidden="true"/><span>{label}</span></button>)}</div>}
    {tab==='today'&&(weatherWarning||!(newsMode==='all'&&!search))&&<LocalWeather weather={data.weather}/>}
    <section className={'intro '+(tab==='sc'?'sc-intro':tab==='today'?'home-intro':tab==='news'||tab==='archive'||tab==='more'||['openings','rooms','restaurants','abc'].includes(tab)?'compact-intro':'')}><div><div className="intro-kicker"><span className="live-dot"/>{fmt(today,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div><h1>{TITLES[tab]?.[0]}</h1>{!['today','news','archive','more','openings','abc'].includes(tab)&&<p>{TITLES[tab]?.[1]}</p>}</div><button className={'refresh-button '+(busy?'is-loading':'')} onClick={()=>refresh()} disabled={busy}><RefreshCw size={18}/><span>{busy?'Wird geprüft …':'Aktualisieren'}</span></button></section>
@@ -221,6 +222,7 @@ export default function Dashboard({initial}:any){
    </>}
    {tab==='services'&&<>
     <div className="service-shortcuts" role="group" aria-label="Direkt zum Service">{['openings','mobility','waste','help','rooms','restaurants'].map(id=>{const n=NAV.find(x=>x.id===id)!;return <button key={id} onClick={()=>navigate(id)}><n.icon size={22} aria-hidden="true"/><span>{n.label}</span></button>})}</div>
+    <details className="id-card-details"><summary><ListChecks size={20} aria-hidden="true"/><span>Personalausweis beantragen: Checkliste</span></summary><IdCardGuide check={data.idCard} onOpenHours={()=>navigateTo('openings','Bürgerbüro')} headingLevel={3} id="service-id-card"/></details>
     <div className="link-cards service-report-link"><a href={data.urls.report} target="_blank" rel="noreferrer"><Flag size={20}/><div><strong>Mängelmelder der Stadt</strong><span>Schlaglöcher, defekte Laternen oder wilden Müll direkt der Stadt melden.</span></div><ArrowUpRight size={17}/></a></div>
     <div className="link-cards library-links"><a href={LIBRARY.home} target="_blank" rel="noreferrer"><BookOpen/><div><strong>Bibliothek Verl</strong><span>Offizielle Website, Öffnungszeiten und Angebote</span></div><ArrowUpRight/></a><a href={LIBRARY.catalog} target="_blank" rel="noreferrer"><Search/><div><strong>Bibliothekskatalog</strong><span>Bücher, Spiele und weitere Medien finden</span></div><ArrowUpRight/></a></div>
     <Favorites favorites={favorites} onToggle={toggleFavorite}/>
