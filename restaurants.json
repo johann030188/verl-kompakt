@@ -72,13 +72,13 @@
         "Die aktuelle Restaurantwebsite nennt täglich 18:00–22:00 Uhr. Der städtische Eintrag enthält für Sonntag eine abweichende Anfangszeit.",
         "Eine Reservierungsanfrage wird erst nach Bestätigung des Restaurants verbindlich."
       ],
-      "checkedAt": "2026-12-21T09:00:47.624Z",
+      "checkedAt": "2026-12-21T21:05:01.535Z",
       "status": "ok",
       "hoursCheck": {
-        "lastRunAt": "2026-12-21T09:00:47.624Z",
+        "lastRunAt": "2026-12-21T21:05:01.535Z",
         "status": "same",
         "fingerprint": "8ee81662a5ef5c087448",
-        "confirmedAt": "2026-12-21T09:00:47.624Z"
+        "confirmedAt": "2026-12-21T21:05:01.535Z"
       }
     },
     {
@@ -169,13 +169,13 @@
         "Die Restaurantwebsite und das städtische Verzeichnis nennen unterschiedliche Zeiten. Hier stehen die Angaben der Restaurantwebsite.",
         "Die Außer-Haus-Karte enthält unter anderem Grillgerichte, Salate und Pizza."
       ],
-      "checkedAt": "2026-12-21T09:00:47.624Z",
+      "checkedAt": "2026-12-21T21:05:01.535Z",
       "status": "ok",
       "hoursCheck": {
-        "lastRunAt": "2026-12-21T09:00:47.624Z",
+        "lastRunAt": "2026-12-21T21:05:01.535Z",
         "status": "same",
         "fingerprint": "0310a59f740cccdd4116",
-        "confirmedAt": "2026-12-21T09:00:47.624Z"
+        "confirmedAt": "2026-12-21T21:05:01.535Z"
       }
     },
     {
@@ -245,13 +245,13 @@
         "Separate Küchen- oder Lieferzeiten sind nicht bestätigt.",
         "Die bebilderte Speisekarte enthält unter anderem Holzkohlegrillgerichte, Pide, Lahmacun und Pizza."
       ],
-      "checkedAt": "2026-12-21T09:00:47.624Z",
+      "checkedAt": "2026-12-21T21:05:01.535Z",
       "status": "ok",
       "hoursCheck": {
-        "lastRunAt": "2026-12-21T09:00:47.624Z",
+        "lastRunAt": "2026-12-21T21:05:01.535Z",
         "status": "same",
         "fingerprint": "c882cd64f8f8d600ed00",
-        "confirmedAt": "2026-12-21T09:00:47.624Z"
+        "confirmedAt": "2026-12-21T21:05:01.535Z"
       }
     },
     {
@@ -368,13 +368,13 @@
         "Die bestätigten Zeiten betreffen Lieferung und Abholung. Eine davon getrennte Restaurantöffnungszeit ist nicht veröffentlicht.",
         "Die auf der Bestellseite sichtbare Rabattaktion mit Ende 31.08.2026 ist abgelaufen und wird hier nicht als gültiges Angebot übernommen."
       ],
-      "checkedAt": "2026-12-21T09:00:47.624Z",
+      "checkedAt": "2026-12-21T21:05:01.535Z",
       "status": "ok",
       "hoursCheck": {
-        "lastRunAt": "2026-12-21T09:00:47.624Z",
+        "lastRunAt": "2026-12-21T21:05:01.535Z",
         "status": "same",
         "fingerprint": "fc7ee4cea91ef3f78b18",
-        "confirmedAt": "2026-12-21T09:00:47.624Z"
+        "confirmedAt": "2026-12-21T21:05:01.535Z"
       }
     },
     {
@@ -441,7 +441,7 @@
         "Auf der Speisekartenseite steht zusätzlich eine abweichende Angabe ab Dienstag. Den Dienstagsbetrieb deshalb vor dem Besuch direkt prüfen.",
         "Reservierungsanfragen sind erst nach Bestätigung verbindlich. Für denselben Tag bittet das Restaurant um telefonische Reservierung."
       ],
-      "checkedAt": "2026-12-21T14:27:00.358Z",
+      "checkedAt": "2026-12-21T21:05:01.535Z",
       "status": "ok",
       "specialHours": [
         {
@@ -506,10 +506,10 @@
         }
       ],
       "hoursCheck": {
-        "lastRunAt": "2026-12-21T09:00:47.624Z",
+        "lastRunAt": "2026-12-21T21:05:01.535Z",
         "status": "same",
         "fingerprint": "970c49d3ab79ae469be6",
-        "confirmedAt": "2026-12-21T14:27:00.358Z"
+        "confirmedAt": "2026-12-21T21:05:01.535Z"
       }
     },
     {
@@ -643,13 +643,13 @@
         "Die Website zeigt eine Auswahl saisonaler Gerichte. Eine vollständige Tageskarte mit verbindlichen Preisen ist dort nicht ausgewiesen.",
         "Reservierungen werden laut Website ausschließlich telefonisch angenommen."
       ],
-      "checkedAt": "2026-12-21T09:00:47.624Z",
+      "checkedAt": "2026-12-21T21:05:01.535Z",
       "status": "ok",
       "hoursCheck": {
-        "lastRunAt": "2026-12-21T09:00:47.624Z",
+        "lastRunAt": "2026-12-21T21:05:01.535Z",
         "status": "same",
         "fingerprint": "60aba4c10319997abb3c",
-        "confirmedAt": "2026-12-21T09:00:47.624Z"
+        "confirmedAt": "2026-12-21T21:05:01.535Z"
       }
     },
     {
@@ -722,13 +722,13 @@
         "Laut Website gibt es eine Billard- und Clublounge für Gruppen bis zu 14 Personen.",
         "Eine Online-Reservierung wird erst nach Bestätigung des Bistros verbindlich."
       ],
-      "checkedAt": "2026-12-21T09:00:47.624Z",
+      "checkedAt": "2026-12-21T21:05:01.535Z",
       "status": "ok",
       "hoursCheck": {
         "fingerprint": "033babc6b94c0bff5565",
         "status": "same",
-        "confirmedAt": "2026-12-21T09:00:47.624Z",
-        "lastRunAt": "2026-12-21T09:00:47.624Z"
+        "confirmedAt": "2026-12-21T21:05:01.535Z",
+        "lastRunAt": "2026-12-21T21:05:01.535Z"
       }
     },
     {
@@ -803,13 +803,13 @@
         "Der städtische Eintrag nennt abweichende Zeiten bis 1:00 Uhr an mehreren Tagen. Maßgeblich ist hier die Website der Gaststätte.",
         "Die Speisekarte 2026 ist auf der Website als PDF veröffentlicht. Tischreservierungen laut Website telefonisch."
       ],
-      "checkedAt": "2026-12-21T09:00:47.624Z",
+      "checkedAt": "2026-12-21T21:05:01.535Z",
       "status": "ok",
       "hoursCheck": {
         "fingerprint": "da3192b26e74a1097d3d",
         "status": "same",
-        "confirmedAt": "2026-12-21T09:00:47.624Z",
-        "lastRunAt": "2026-12-21T09:00:47.624Z"
+        "confirmedAt": "2026-12-21T21:05:01.535Z",
+        "lastRunAt": "2026-12-21T21:05:01.535Z"
       }
     },
     {
@@ -864,13 +864,13 @@
         "Der städtische Eintrag nennt abweichend Mittwoch bis Sonntag. Maßgeblich ist hier die Website des Restaurants.",
         "Reservierungen nimmt das Restaurant laut Website telefonisch an. Für Veranstaltungen steht das Haus nach eigener Angabe auch an anderen Tagen zur Verfügung."
       ],
-      "checkedAt": "2026-12-21T09:00:47.624Z",
+      "checkedAt": "2026-12-21T21:05:01.535Z",
       "status": "ok",
       "hoursCheck": {
         "fingerprint": "d64e6b9984f747537271",
         "status": "same",
-        "confirmedAt": "2026-12-21T09:00:47.624Z",
-        "lastRunAt": "2026-12-21T09:00:47.624Z"
+        "confirmedAt": "2026-12-21T21:05:01.535Z",
+        "lastRunAt": "2026-12-21T21:05:01.535Z"
       }
     },
     {
@@ -1024,13 +1024,13 @@
         "Für Gruppen ab 30 Personen öffnet das Haus nach eigener Angabe auch außerhalb der Öffnungszeiten.",
         "Laut Website keine Kreditkarten, nur EC-Karten ab 20 Euro."
       ],
-      "checkedAt": "2026-12-21T13:05:51.000Z",
+      "checkedAt": "2026-12-21T21:05:01.535Z",
       "status": "ok",
       "hoursCheck": {
         "fingerprint": "5655e4fa1478bef3fa73",
         "status": "same",
-        "confirmedAt": "2026-12-21T13:05:51.000Z",
-        "lastRunAt": "2026-12-21T09:00:47.624Z"
+        "confirmedAt": "2026-12-21T21:05:01.535Z",
+        "lastRunAt": "2026-12-21T21:05:01.535Z"
       }
     },
     {
@@ -1097,13 +1097,18 @@
         "Der städtische Eintrag enthält noch Sommerzeiten aus 2024. Maßgeblich ist hier die Website des Cafés."
       ],
       "checkedAt": "2026-12-20T06:26:50.776Z",
-      "status": "ok",
+      "status": "changed",
       "hoursCheck": {
         "fingerprint": "9354e3c510a61f9c3b4b",
-        "status": "error",
+        "status": "changed",
         "confirmedAt": "2026-12-20T06:26:50.776Z",
-        "lastRunAt": "2026-12-21T09:00:47.624Z",
-        "error": "fetch failed"
+        "lastRunAt": "2026-12-21T21:05:01.535Z",
+        "changedAt": "2026-12-21T21:05:01.535Z",
+        "candidate": {
+          "hash": "82979743c9d46d33b0b0",
+          "tokens": "28:08 geschlossen 29:08 17:00 mittwoch freitag 09:00 13:00 samstag sonntag feiertag 09:00 18:00 27:12 freitag",
+          "seenAt": "2026-12-21T21:05:01.535Z"
+        }
       }
     }
   ],
