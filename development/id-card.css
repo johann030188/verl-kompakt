@@ -1,0 +1,25 @@
+/* Personalausweis-Checkliste: mobil zuerst, große Schrift bricht sauber um. */
+.id-card-guide{border:1px solid #cfe0ea;border-radius:16px;background:#f7fbfd;padding:1rem;margin:0 0 1.1rem;min-width:0}
+.id-card-head{display:flex;gap:.75rem;align-items:center;margin-bottom:.5rem}
+.id-card-head h2,.id-card-head h3{font-size:1.35rem;margin:0;overflow-wrap:anywhere}
+.id-card-head .eyebrow{display:block}
+.id-card-lead{margin:.25rem 0 .75rem}
+.id-card-alert{display:flex;gap:.5rem;align-items:flex-start;background:#fff4e5;border:1px solid #f0c27a;border-radius:10px;padding:.6rem .75rem;color:#6b3e00;font-weight:650}
+.id-card-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem 1.25rem}
+.id-card-groups h3,.id-card-groups h4{font-size:1.05rem;margin:.25rem 0 .4rem;letter-spacing:0}
+.id-card-groups ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.id-card-groups li{display:flex;gap:.5rem;align-items:flex-start;line-height:1.4;min-width:0}
+.id-card-groups li svg{color:#2f7d4f;margin-top:.15em}
+.id-card-groups li span{overflow-wrap:anywhere;min-width:0}
+.id-card-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 .5rem}
+.id-card-actions>*{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;max-width:100%}
+.id-card-actions span{overflow-wrap:anywhere}
+.id-card-source{display:flex;gap:.4rem;align-items:flex-start;font-size:.88rem;color:#46606b;margin:0}
+.id-card-source-warn{color:#6b3e00}
+.id-card-details{border:1px solid #d6e2d9;border-radius:12px;background:white;margin:0 0 1.1rem}
+.id-card-details>summary{display:flex;align-items:center;gap:.5rem;min-height:48px;padding:.65rem .85rem;font-weight:700;cursor:pointer;color:#254437;list-style:none}
+.id-card-details>summary::-webkit-details-marker{display:none}
+.id-card-details>summary::after{content:'+';content:'+' / '';margin-left:auto;font-size:1.3rem;line-height:1}
+.id-card-details[open]>summary::after{content:'–';content:'–' / ''}
+.id-card-details>.id-card-guide{margin:0;border:0;border-top:1px solid #d6e2d9;border-radius:0 0 12px 12px}
+@media(max-width:600px){.id-card-guide{padding:.85rem}.id-card-actions>*{flex:1 1 100%;justify-content:center}}

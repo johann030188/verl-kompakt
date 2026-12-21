@@ -4,8 +4,10 @@ import {ArrowUpRight,Landmark,LoaderCircle,Search,ShieldCheck,WifiOff,X} from 'l
 import {FavoriteButton} from './Favorites';
 import {searchApp} from './app-search.mjs';
 import {rankTopics,normalize,excludedService,officialSearchURL,CITY_PORTAL} from './city-search.mjs';
+import IdCardGuide from './IdCardGuide';
+import {wantsIdCardGuide} from './id-card.mjs';
 const time=(s:string)=>s?new Date(s).toLocaleString(appLocale(),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'})+' Uhr':'nicht bestätigt';
-export default function CitySearch({query,onQuery,data,offline=false,onNews,showExamples=false,includeOfficial=false,showResults=true,favorites=[],onToggleFavorite=()=>{},onSelectApp=()=>{},today=''}:any){
+export default function CitySearch({query,onQuery,data,offline=false,onNews,showExamples=false,includeOfficial=false,showResults=true,favorites=[],onToggleFavorite=()=>{},onSelectApp=()=>{},today='',onOpenHours}:any){
  const [expanded,setExpanded]=useState(false);
  const input=useRef<HTMLInputElement>(null);
  const serviceQuery=citySearchTerm(query);
@@ -33,6 +35,7 @@ export default function CitySearch({query,onQuery,data,offline=false,onNews,show
   {active&&localResults.some((r:any)=>r.approximate)&&<p className="city-search-hint" role="status">Auch ähnliche Schreibweisen werden berücksichtigt.</p>}
   {active&&excluded&&<p className="city-no-results">Keine passenden Inhalte in dieser App gefunden.</p>}
   {active&&exact&&<article className="city-result-wrap exact-city-result"><a className="city-result" href={exact.url} target="_blank" rel="noreferrer"><span className="circle-icon blue"><Landmark size={21}/></span><span><small>Direkter Treffer · Stadt Verl</small><strong>{exact.title}</strong><span>www.verl.de</span></span><ArrowUpRight size={21}/></a><FavoriteButton item={exact} favorites={favorites} onToggle={onToggleFavorite}/></article>}
+  {active&&!excluded&&(wantsIdCardGuide(query)||wantsIdCardGuide(serviceQuery))&&<IdCardGuide check={data.idCard} onOpenHours={onOpenHours} id="search-id-card"/>}
   {active&&localResults.length>0&&<section className="app-search-results"><div className="section-heading"><div><span className="eyebrow">In dieser App</span><h2>Direkt zum passenden Inhalt</h2></div></div><div className="app-search-grid">{localResults.slice(0,localExpanded?30:8).map((r:any)=>r.section==='services'&&r.url?<a className="app-search-link" key={r.key} href={r.url} target="_blank" rel="noreferrer"><span className="tag tag-green">{r.kind}</span><strong>{r.title}</strong><small>{r.description}</small><ArrowUpRight size={18}/></a>:<button key={r.key} onClick={()=>onSelectApp(r)}><span className="tag tag-green">{r.kind}</span><strong>{r.title}</strong><small>{r.description}</small><ArrowUpRight size={18}/></button>)}</div>{localResults.length>8&&<button className="text-button" onClick={()=>setLocalExpanded(!localExpanded)}>{localExpanded?'Weniger App-Treffer':'Weitere App-Treffer'}</button>}</section>}
   {showCity&&<div className={'city-search-results'+(includeOfficial?'':' city-search-results-compact')}>
    <div className="city-results-heading"><div><span className="eyebrow">Offizielle Angebote</span><h2>Bei der Stadt Verl</h2></div><span className="city-result-count">{countText(otherResults.length,'results')}</span></div>
