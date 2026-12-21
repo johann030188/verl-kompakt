@@ -165,3 +165,12 @@
   .app .overview-event>button:first-child{flex:1;min-width:0}
   .app .overview-event .event-tools-save.event-tools-save-compact{margin:0}
 }
+
+/* The Aa setting should also enlarge search, front-page headlines and weather source text. */
+.app.font-large #global-search-input{font-size:1.125rem}
+.app.font-large .home-local-headlines > *{font-size:1.12rem}
+.app.font-large .home-local-headlines strong{display:block;-webkit-line-clamp:unset;overflow:visible}
+.app.font-large .local-now-compact .local-now-source,
+.app.font-large .local-now-compact .local-now-source a,
+.app.font-large .local-now-compact :is(.local-warnings-none,.local-warnings-stale) a{font-size:.875rem}
+.app .overview-waste-actions a.text-button{display:inline-flex;align-items:center;gap:.45rem;min-height:44px}
