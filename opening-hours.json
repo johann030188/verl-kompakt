@@ -56,9 +56,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-21T09:43:26.360Z",
+      "checkedAt": "2026-12-21T13:02:08.053Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:26.360Z"
+      "attemptedAt": "2026-12-21T13:02:08.053Z"
     },
     {
       "id": "schumacher-cafe-kaunitz",
@@ -116,9 +116,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-21T09:43:26.379Z",
+      "checkedAt": "2026-12-21T13:02:08.061Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:26.379Z"
+      "attemptedAt": "2026-12-21T13:02:08.061Z"
     },
     {
       "id": "schumacher-backerei-am-netto",
@@ -176,9 +176,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-21T09:43:26.386Z",
+      "checkedAt": "2026-12-21T13:02:08.033Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:26.386Z"
+      "attemptedAt": "2026-12-21T13:02:08.033Z"
     },
     {
       "id": "schumacher-backerei-gutersloher-strasse",
@@ -231,9 +231,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-21T09:43:26.368Z",
+      "checkedAt": "2026-12-21T13:02:08.042Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:26.368Z"
+      "attemptedAt": "2026-12-21T13:02:08.042Z"
     },
     {
       "id": "rathaus-verl",
@@ -292,11 +292,137 @@
         [],
         []
       ],
-      "specialHours": [],
+      "specialHours": [
+        {
+          "date": "2026-12-24",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-25",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-26",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-27",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-28",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-29",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-30",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-31",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-01",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-02",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-03",
+          "ranges": [],
+          "reason": "published-closure"
+        }
+      ],
       "notes": [],
-      "checkedAt": "2026-12-21T09:43:26.899Z",
+      "checkedAt": "2026-12-21T13:02:08.580Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:26.899Z"
+      "attemptedAt": "2026-12-21T13:02:08.580Z",
+      "extraSources": [
+        {
+          "specialHours": [
+            {
+              "date": "2026-12-24",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-25",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-26",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-27",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-28",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-29",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-30",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-31",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2027-01-01",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2027-01-02",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2027-01-03",
+              "ranges": [],
+              "reason": "published-closure"
+            }
+          ],
+          "checkedAt": "2026-12-21T13:02:12.183Z",
+          "status": "ok",
+          "kind": "specialHours",
+          "sourceURL": "https://www.verl.de/aktuelles/rathaus-vom-24-dezember-bis-zum-3-januar-geschlossen.html",
+          "title": "Weihnachtsschließzeit der Stadt Verl",
+          "notes": [
+            "Vom 24. Dezember 2026 bis einschließlich 3. Januar 2027 für den Publikumsverkehr geschlossen."
+          ],
+          "attemptedAt": "2026-12-21T13:02:12.183Z"
+        }
+      ]
     },
     {
       "id": "buergerservice-verl",
@@ -360,13 +486,139 @@
         ],
         []
       ],
-      "specialHours": [],
+      "specialHours": [
+        {
+          "date": "2026-12-24",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-25",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-26",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-27",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-28",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-29",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-30",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-31",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-01",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-02",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-03",
+          "ranges": [],
+          "reason": "published-closure"
+        }
+      ],
       "notes": [
         "Außerhalb der veröffentlichten Zeiten sind laut Stadt Terminvereinbarungen möglich."
       ],
-      "checkedAt": "2026-12-21T09:43:26.912Z",
+      "checkedAt": "2026-12-21T13:02:08.589Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:26.912Z"
+      "attemptedAt": "2026-12-21T13:02:08.589Z",
+      "extraSources": [
+        {
+          "specialHours": [
+            {
+              "date": "2026-12-24",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-25",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-26",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-27",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-28",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-29",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-30",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-31",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2027-01-01",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2027-01-02",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2027-01-03",
+              "ranges": [],
+              "reason": "published-closure"
+            }
+          ],
+          "checkedAt": "2026-12-21T13:02:12.183Z",
+          "status": "ok",
+          "kind": "specialHours",
+          "sourceURL": "https://www.verl.de/aktuelles/rathaus-vom-24-dezember-bis-zum-3-januar-geschlossen.html",
+          "title": "Weihnachtsschließzeit der Stadt Verl",
+          "notes": [
+            "Vom 24. Dezember 2026 bis einschließlich 3. Januar 2027 für den Publikumsverkehr geschlossen."
+          ],
+          "attemptedAt": "2026-12-21T13:02:12.183Z"
+        }
+      ]
     },
     {
       "id": "standesamt-verl",
@@ -393,13 +645,140 @@
         [],
         []
       ],
-      "specialHours": [],
+      "specialHours": [
+        {
+          "date": "2026-12-24",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-25",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-26",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-27",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-28",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-29",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-30",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2026-12-31",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-01",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-02",
+          "ranges": [],
+          "reason": "published-closure"
+        },
+        {
+          "date": "2027-01-03",
+          "ranges": [],
+          "reason": "published-closure"
+        }
+      ],
       "notes": [
         "Montag, Dienstag, Mittwoch und Freitag nennt die Stadt nur telefonische Erreichbarkeit. Die Anzeige zeigt den Besuch vor Ort."
       ],
-      "checkedAt": "2026-12-21T09:43:26.919Z",
+      "checkedAt": "2026-12-21T13:02:08.598Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:26.919Z"
+      "attemptedAt": "2026-12-21T13:02:08.598Z",
+      "extraSources": [
+        {
+          "specialHours": [
+            {
+              "date": "2026-12-24",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-25",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-26",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-27",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-28",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-29",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-30",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2026-12-31",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2027-01-01",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2027-01-02",
+              "ranges": [],
+              "reason": "published-closure"
+            },
+            {
+              "date": "2027-01-03",
+              "ranges": [],
+              "reason": "published-closure"
+            }
+          ],
+          "checkedAt": "2026-12-21T13:02:12.183Z",
+          "status": "ok",
+          "kind": "specialHours",
+          "sourceURL": "https://www.verl.de/aktuelles/rathaus-vom-24-dezember-bis-zum-3-januar-geschlossen.html",
+          "title": "Weihnachtsschließzeit der Stadt Verl",
+          "notes": [
+            "Vom 24. Dezember 2026 bis einschließlich 3. Januar 2027 für den Publikumsverkehr geschlossen.",
+            "Am 29. Dezember von 9 bis 12 Uhr ausschließlich Sterbefallanzeigen durch Bestattungsunternehmen."
+          ],
+          "attemptedAt": "2026-12-21T13:02:12.183Z"
+        }
+      ]
     },
     {
       "id": "edeka-luening-suerenheide",
@@ -496,9 +875,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-21T09:43:27.204Z",
+      "checkedAt": "2026-12-21T13:02:09.345Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:27.204Z"
+      "attemptedAt": "2026-12-21T13:02:09.345Z"
     },
     {
       "id": "proarbeit-secondhand-verl",
@@ -547,7 +926,7 @@
       ],
       "checkedAt": "2026-12-04T08:45:11.767Z",
       "status": "error",
-      "attemptedAt": "2026-12-21T09:43:26.669Z",
+      "attemptedAt": "2026-12-21T13:02:08.731Z",
       "error": "Zeiten bei Pro Arbeit nicht eindeutig gefunden"
     },
     {
@@ -641,9 +1020,9 @@
       "notes": [
         "Die Zeiten gelten für das Ladengeschäft, nicht für den Verkaufsautomaten."
       ],
-      "checkedAt": "2026-12-21T09:43:30.460Z",
+      "checkedAt": "2026-12-21T13:02:11.910Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:30.460Z"
+      "attemptedAt": "2026-12-21T13:02:11.910Z"
     },
     {
       "id": "baeren-apotheke-verl",
@@ -695,9 +1074,9 @@
       "notes": [
         "Reguläre Öffnungszeiten; Apotheken-Notdienst separat prüfen."
       ],
-      "checkedAt": "2026-12-21T09:43:27.677Z",
+      "checkedAt": "2026-12-21T13:02:08.773Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:27.677Z"
+      "attemptedAt": "2026-12-21T13:02:08.773Z"
     },
     {
       "id": "fuerst-wenzel-apotheke",
@@ -760,9 +1139,9 @@
       "notes": [
         "Reguläre Öffnungszeiten; Apotheken-Notdienst separat prüfen."
       ],
-      "checkedAt": "2026-12-21T09:43:28.429Z",
+      "checkedAt": "2026-12-21T13:02:09.941Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:28.429Z"
+      "attemptedAt": "2026-12-21T13:02:09.941Z"
     },
     {
       "id": "wittkemper-verl",
@@ -834,9 +1213,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-21T09:43:27.797Z",
+      "checkedAt": "2026-12-21T13:02:09.182Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:27.797Z"
+      "attemptedAt": "2026-12-21T13:02:09.182Z"
     },
     {
       "id": "modehaus-starp",
@@ -883,9 +1262,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-21T09:43:28.920Z",
+      "checkedAt": "2026-12-21T13:02:10.139Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:28.920Z"
+      "attemptedAt": "2026-12-21T13:02:10.139Z"
     },
     {
       "id": "aldi-verl-westfalenweg",
@@ -973,9 +1352,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-21T09:43:28.572Z",
+      "checkedAt": "2026-12-21T13:02:09.503Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:28.572Z"
+      "attemptedAt": "2026-12-21T13:02:09.503Z"
     },
     {
       "id": "lidl-verl-westring",
@@ -1028,7 +1407,7 @@
       ],
       "checkedAt": "2026-11-30T10:06:34.055Z",
       "status": "error",
-      "attemptedAt": "2026-12-21T09:43:27.865Z",
+      "attemptedAt": "2026-12-21T13:02:08.853Z",
       "error": "fetch failed"
     },
     {
@@ -1080,9 +1459,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-21T09:43:27.434Z",
+      "checkedAt": "2026-12-21T13:02:09.009Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:27.434Z"
+      "attemptedAt": "2026-12-21T13:02:09.009Z"
     },
     {
       "id": "rossmann-verl-westfalenweg",
@@ -1162,7 +1541,7 @@
       ],
       "checkedAt": "2026-12-19T02:16:03.536Z",
       "status": "error",
-      "attemptedAt": "2026-12-21T09:43:28.071Z",
+      "attemptedAt": "2026-12-21T13:02:09.146Z",
       "error": "Öffnungszeiten nicht ausreichend bestätigt"
     },
     {
@@ -1259,9 +1638,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-21T09:43:27.818Z",
+      "checkedAt": "2026-12-21T13:02:09.389Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:27.818Z"
+      "attemptedAt": "2026-12-21T13:02:09.389Z"
     },
     {
       "id": "wertstoffhof-verl",
@@ -1288,9 +1667,9 @@
       "notes": [
         "Für Abfälle aus Verler Privathaushalten. Gültigen Personalausweis mitbringen. An gesetzlichen Feiertagen geschlossen. Annahmearten und mögliche Gebühren bitte im Original prüfen."
       ],
-      "checkedAt": "2026-12-21T09:43:28.276Z",
+      "checkedAt": "2026-12-21T13:02:09.376Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:28.276Z"
+      "attemptedAt": "2026-12-21T13:02:09.376Z"
     },
     {
       "id": "gartenabfallannahme-marienstrasse",
@@ -1331,9 +1710,9 @@
       "notes": [
         "Annahme für Verler Bürgerinnen und Bürger; gültigen Personalausweis mitbringen. Andere Gartenabfälle sind nicht pauschal kostenlos."
       ],
-      "checkedAt": "2026-12-21T09:43:28.221Z",
+      "checkedAt": "2026-12-21T13:02:09.365Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:28.221Z",
+      "attemptedAt": "2026-12-21T13:02:09.365Z",
       "extraSources": [
         {
           "kind": "specialHours",
@@ -1357,7 +1736,7 @@
           "notes": [],
           "checkedAt": "2026-12-04T08:45:13.930Z",
           "status": "error",
-          "attemptedAt": "2026-12-21T09:43:28.434Z",
+          "attemptedAt": "2026-12-21T13:02:09.529Z",
           "error": "Quelle antwortet mit HTTP 404"
         },
         {
@@ -1366,9 +1745,9 @@
           "notes": [
             "Während der Marienstraßenarbeiten bleibt die Gartenabfallannahme laut Stadt zu den Öffnungszeiten über die gewohnten An- und Abfahrtswege erreichbar. Die Vollsperrung wird dafür jeweils aufgehoben."
           ],
-          "checkedAt": "2026-12-21T09:43:29.309Z",
+          "checkedAt": "2026-12-21T13:02:09.790Z",
           "status": "ok",
-          "attemptedAt": "2026-12-21T09:43:29.309Z"
+          "attemptedAt": "2026-12-21T13:02:09.790Z"
         }
       ]
     },
@@ -1396,9 +1775,9 @@
         "Mit eigenem Zugang täglich rund um die Uhr. Das sind keine öffentlichen Besuchszeiten.",
         "Sprechzeiten: Mo–Fr 08:00–18:00 Uhr. Für Besuche und Probearbeit vorher beim Anbieter nachfragen."
       ],
-      "checkedAt": "2026-12-21T09:43:29.932Z",
+      "checkedAt": "2026-12-21T13:02:10.102Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:29.932Z"
+      "attemptedAt": "2026-12-21T13:02:10.102Z"
     },
     {
       "id": "coworking-verl-paderborner",
@@ -1424,9 +1803,9 @@
         "Mit eigenem Zugang täglich rund um die Uhr. Das sind keine öffentlichen Besuchszeiten.",
         "Sprechzeiten: Mo–Fr 08:00–18:00 Uhr. Für Besuche und Probearbeit vorher beim Anbieter nachfragen."
       ],
-      "checkedAt": "2026-12-21T09:43:29.938Z",
+      "checkedAt": "2026-12-21T13:02:10.108Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:29.938Z"
+      "attemptedAt": "2026-12-21T13:02:10.108Z"
     },
     {
       "id": "besprechungsraeume-bibliothek-verl",
@@ -1454,9 +1833,9 @@
         "Regulär mit Open-Library-Ausweis: Mo/Di/Fr 08:00–11:00 und 18:00–20:00; Mi/So 08:00–20:00; Do 08:00–10:00 und 19:00–20:00; Sa 08:00–10:00 und 14:00–20:00 Uhr.",
         "Freie Termine und abweichende Zeiten stehen im offiziellen Buchungskalender."
       ],
-      "checkedAt": "2026-12-21T09:43:28.434Z",
+      "checkedAt": "2026-12-21T13:02:09.604Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:28.434Z"
+      "attemptedAt": "2026-12-21T13:02:09.604Z"
     },
     {
       "id": "bibliothek-verl",
@@ -1611,9 +1990,9 @@
       "notes": [
         "Open Library: Zugang ohne Personal nur mit freigeschaltetem Open-Library-Ausweis für Erwachsene. Die Zustimmung zu den Nutzungsbedingungen ist erforderlich."
       ],
-      "checkedAt": "2026-12-21T09:43:28.682Z",
+      "checkedAt": "2026-12-21T13:02:09.638Z",
       "status": "ok",
-      "attemptedAt": "2026-12-21T09:43:28.682Z",
+      "attemptedAt": "2026-12-21T13:02:09.638Z",
       "extraSources": [
         {
           "kind": "openLibrarySpecialHours",
@@ -1761,9 +2140,9 @@
             "Vom 25. bis 30. Dezember und vom 1. bis 3. Januar: Open Library von 8 bis 20 Uhr, nur mit freigeschaltetem Ausweis. Am 24. und 31. Dezember geschlossen.",
             "Der Rückgabekasten ist am 31. Dezember und 1. Januar geschlossen."
           ],
-          "checkedAt": "2026-12-21T09:43:29.777Z",
+          "checkedAt": "2026-12-21T13:02:10.653Z",
           "status": "ok",
-          "attemptedAt": "2026-12-21T09:43:29.777Z"
+          "attemptedAt": "2026-12-21T13:02:10.653Z"
         }
       ],
       "openLibrarySpecialHours": [
@@ -1859,6 +2238,6 @@
       ]
     }
   ],
-  "checkedAt": "2026-12-21T09:43:30.460Z",
-  "attemptedAt": "2026-12-21T09:43:30.468Z"
+  "checkedAt": "2026-12-21T13:02:11.910Z",
+  "attemptedAt": "2026-12-21T13:02:12.183Z"
 }
