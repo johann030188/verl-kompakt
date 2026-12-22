@@ -65,3 +65,4 @@
 }
 /* Lange Wörter wie „Gebrauchtwarenkaufhaus“ umbrechen statt die Seite zu verbreitern. */
 .market-provider-grid>*{min-width:0}.market-provider h3>span{min-width:0;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
+.directory-actions{display:flex;flex-wrap:wrap;gap:.45rem;padding:4px 10px 10px}.directory-actions .outline-button{display:inline-flex;align-items:center;gap:.4rem;min-height:44px}

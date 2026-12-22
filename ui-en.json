@@ -1409,5 +1409,21 @@
  "Höchstwert": "High",
  "Tiefstwert": "Low",
  "Gemessen an der Station": "Measured at the station",
- "Temperatur berechnet, gerade keine Messung": "Calculated temperature, no measurement right now"
+ "Temperatur berechnet, gerade keine Messung": "Calculated temperature, no measurement right now",
+ "Telefon": "Phone",
+ "Route": "Directions",
+ "Website": "Website",
+ "Quelle": "Source",
+ "Massage": "Massage",
+ "Kneipen & Clubs": "Pubs & clubs",
+ "Blumen & Garten": "Flowers & garden",
+ "Garten- & Landschaftsbau": "Gardening & landscaping",
+ "Fahrschulen": "Driving schools",
+ "Handy- & PC-Reparatur": "Phone & PC repair",
+ "Anwaltssuche (amtliches Verzeichnis)": "Find a lawyer (official register)",
+ "Notarsuche (Bundesnotarkammer)": "Find a notary (Federal Chamber of Notaries)",
+ "Schule für Selbstverteidigung. Trainingszeiten beim Anbieter.": "Self-defence school. Ask the provider for training times.",
+ "Vereinssport in der Sporthalle der Grundschule Am Bühlbusch, für Kinder und Erwachsene. Trainingszeiten auf der Vereinsseite.": "Club sport in the gym of Am Bühlbusch primary school, for children and adults. Training times on the club website.",
+ "Dienstag, Donnerstag und Samstag 9.30–13 Uhr nur nach Terminabsprache.": "Tuesday, Thursday and Saturday 9:30–13:00 by appointment only.",
+ "Gaststätte": "Inn"
 }

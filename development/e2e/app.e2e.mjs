@@ -269,6 +269,24 @@ const PROFILES = [
   {name:'Desktop breit', device:{viewport:{width:1440,height:900}}, engine:'chromium'},
 ];
 
+test('Orte: Anrufen, Route und Website stehen unter Name und Adresse, ohne Dopplung', async () => {
+  const profile = {...PROFILES[0], device:{...PROFILES[0].device, viewport:{width:320, height:700}}};
+  const {context, page, errors} = await open(profile);
+  try {
+    await page.locator('#global-search-input').fill('Zweirad Heier');
+    await page.locator('.app-search-grid button', {hasText:'Zweirad Heier'}).first().click();
+    const card = page.locator('[data-place="zweirad-heier-verl"]');
+    await card.waitFor();
+    if (!await card.locator('details.opening-entry').first().evaluate(d => d.open)) await card.locator('summary').first().click();
+    assert.deepEqual((await card.locator('.directory-actions a').allInnerTexts()).map(x => x.trim()), ['Anrufen', 'Route', 'Website']);
+    assert.equal(await card.locator('a[href^="tel:"]:visible').count(), 1);
+    assert.match(await card.locator('.directory-actions a').nth(1).getAttribute('href'), /^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=G%C3%BCtersloher/);
+    assert.equal(await page.locator('iframe').count(), 0);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 async function open(profile, url = base, options = {}) {
   const engine = browsers[profile.engine] ? profile.engine : 'chromium';
   const {defaultBrowserType, ...device} = profile.device;
