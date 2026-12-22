@@ -7,7 +7,7 @@ const source=name=>fs.readFileSync(new URL(name,import.meta.url),'utf8');
 
 test('Finden & Teilen: keine Kleinanzeigen, Auto- oder Immobiliensuche mehr',()=>{
  for(const name of ['Market.tsx','discovery.mjs','app-search.mjs','Dashboard.tsx'])
-  assert.doesNotMatch(source(name),/kleinanzeigen\.de|immobilienscout|immowelt|autoscout|mobile\.de|market-utils/i,name);
+  assert.doesNotMatch(source(name),/kleinanzeigen\.de|immobilienscout|immowelt|autoscout|mobile\.de|market-utils|gebraucht kaufen/i,name);
  for(const q of ['Kleinanzeigen','Mietwohnung','Gebrauchtwagen','Immobilien','Autos'])
   assert.deepEqual(searchApp(q,{},'2026-12-22').filter(x=>x.section==='market'),[],q);
 });
