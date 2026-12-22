@@ -287,6 +287,40 @@ test('Orte: Anrufen, Route und Website stehen unter Name und Adresse, ohne Doppl
   } finally { await context.close(); }
 });
 
+test('Suchvorschläge: höchstens fünf, per Tippen und Tastatur, mit großer Schrift auf schmalem Handy', async () => {
+  const profile = {...PROFILES[0], device:{...PROFILES[0].device, viewport:{width:320, height:700}}};
+  const {context, page, errors} = await open(profile);
+  try {
+    await page.evaluate(() => localStorage.setItem('verl-large', 'true'));
+    await page.reload({waitUntil:'networkidle'});
+    const input = page.locator('#global-search-input'), options = page.locator('#search-suggestions [role="option"]');
+    await input.fill('B');
+    assert.equal(await options.count(), 0);
+    await input.fill('Ba');
+    assert.equal(await options.count(), 5);
+    assert.equal(await input.getAttribute('aria-expanded'), 'true');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0);
+    await input.press('Escape');
+    assert.equal(await options.count(), 0);
+    assert.equal(await input.inputValue(), 'Ba');
+    // Antippen eines Betriebs öffnet den Eintrag.
+    await input.fill('Elektrob');
+    assert.match(await options.first().innerText(), /Elektro Beckhoff/);
+    await options.first().click();
+    const card = page.locator('[data-place="elektro-beckhoff-verl"]');
+    await card.locator('details.opening-entry[open]').first().waitFor({timeout:10000});
+    // Tastatur: Pfeil und Eingabe wählen die Kategorie und öffnen die Übersicht.
+    await page.goto(base, {waitUntil:'networkidle'});
+    await input.fill('Fahrsch');
+    await input.press('ArrowDown');
+    assert.equal(await input.getAttribute('aria-activedescendant'), 'search-suggestion-0');
+    await input.press('Enter');
+    await page.locator('[data-place="fahrschule-riewenherm-verl"]').waitFor();
+    assert.equal(await page.locator('.directory-controls select').first().inputValue(), 'Fahrschulen');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 async function open(profile, url = base, options = {}) {
   const engine = browsers[profile.engine] ? profile.engine : 'chromium';
   const {defaultBrowserType, ...device} = profile.device;
