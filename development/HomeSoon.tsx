@@ -6,16 +6,16 @@ import './home-soon.css';
 
 const day=(d:string)=>new Date(d+'T12:00:00').toLocaleDateString(appLocale(),{weekday:'short',day:'2-digit',month:'2-digit'});
 
-export default function HomeSoon({data,today,onNavigate}:any){
+export default function HomeSoon({data,today,onNavigate,onNotice}:any){
  const notices=soonNotices(data,today),weekend=weekendEvents(data,today);
  return <>
   {notices.length>0&&<section className="home-soon" aria-labelledby="home-soon-heading">
    <h2 id="home-soon-heading"><Info size={20} aria-hidden="true"/><span>Bald wichtig</span></h2>
-   <ul>{notices.map((row:any)=><li key={row.id}><button onClick={()=>onNavigate(row.view,row.view==='openings'?row.title:row.view==='events'?row.label:'')}>
+   <ul>{notices.map((row:any)=>{const Tag:any=row.url?'a':'button';return <li key={row.id}><Tag href={row.url} target={row.url?'_blank':undefined} rel={row.url?'noreferrer':undefined} onClick={row.url?undefined:()=>onNotice?onNotice(row):onNavigate(row.view,row.view==='openings'?row.title:row.view==='events'?row.label:'')}>
     <strong>{row.label}</strong>
     {row.entries.map((e:any)=><span className="home-soon-line" key={e.from}><time dateTime={e.from} data-no-translate>{day(e.from)}{e.to!==e.from?' – '+day(e.to):''}</time>{row.note?<span>{row.note}</span>:e.ranges.length?<b data-no-translate>{formatHourRanges(e.ranges,appLocale())}</b>:<span>Geschlossen</span>}</span>)}
     {row.extra&&<span>{row.extra}</span>}
-   </button></li>)}</ul>
+   </Tag></li>})}</ul>
   </section>}
   {weekend&&<section className="home-soon" aria-labelledby="home-weekend-heading">
    <h2 id="home-weekend-heading"><CalendarDays size={20} aria-hidden="true"/><span>Am Wochenende in Verl</span></h2>

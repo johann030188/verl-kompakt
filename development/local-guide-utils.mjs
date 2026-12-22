@@ -8,7 +8,8 @@ const EASTER_DAYS=[[-2,'Karfreitag'],[1,'Ostermontag'],[39,'Christi Himmelfahrt'
 // Public holidays in NRW plus Christmas Eve and New Year's Eve, on which many places change their hours.
 export function holidayName(date) {if(FIXED_DAYS[date.slice(5)])return FIXED_DAYS[date.slice(5)];const easter=easterSunday(+date.slice(0,4)).toISOString().slice(0,10);return EASTER_DAYS.find(([n])=>addDays(easter,n)===date)?.[1]||'';}
 export function holiday(date) {return !!holidayName(date)&&!['12-24','12-31'].includes(date.slice(5));}
-export function hoursForDate(item,date,library=false) {const special=library?item.openLibrarySpecialHours?.find(x=>x.date===date):item.specialHours?.find(x=>x.date===date);if(special)return special.ranges; if(holiday(date))return item.id==='wertstoffhof-verl'?[]:null;if(['12-24','12-31'].includes(date.slice(5)))return null;return (library?item.openLibraryWeek:item.week)?.[dayIndex(date)]??null;}
+const disposalDay={'wertstoffhof-verl':5,'gartenabfallannahme-marienstrasse':4};
+export function hoursForDate(item,date,library=false) {const special=library?item.openLibrarySpecialHours?.find(x=>x.date===date):item.specialHours?.find(x=>x.date===date);if(special)return special.ranges;if(!library&&Object.hasOwn(disposalDay,item.id)&&dayIndex(date)!==disposalDay[item.id])return []; if(holiday(date))return item.id==='wertstoffhof-verl'?[]:null;if(['12-24','12-31'].includes(date.slice(5)))return null;return (library?item.openLibraryWeek:item.week)?.[dayIndex(date)]??null;}
 export function formatHourRanges(ranges,locale='de-DE') {
  if(!Array.isArray(ranges))return locale==='ru-RU'?'Не подтверждено':'Nicht bestätigt';
  if(!ranges.length)return locale==='ru-RU'?'Закрыто':'Geschlossen';
@@ -25,6 +26,7 @@ export function openingState(item,now=new Date(),library=false) {
  const specialSource=item.extraSources?.find(x=>x.kind===(library?'openLibrarySpecialHours':'specialHours')&&(library?x.openLibrarySpecialHours:x.specialHours)?.some(s=>s.date===date));
  const stale=!item.checkedAt||now-new Date(item.checkedAt)>72*3600000||specialSource&&(specialSource.status==='error'||!specialSource.checkedAt||now-new Date(specialSource.checkedAt)>72*3600000);
  let label=!ranges?'Sonderzeiten oder Öffnung nicht bestätigt':!ranges.length?'Heute regulär geschlossen':ranges.some(([a,b])=>b&&time>=a&&time<b)?'Laut Wochenplan jetzt geöffnet':partial?'Öffnungsbeginn bestätigt · Schlusszeit unbekannt':'Laut Wochenplan jetzt geschlossen';
+ if(!library&&!special&&Object.hasOwn(disposalDay,item.id)&&!ranges?.length)label=item.id==='wertstoffhof-verl'?'Heute geschlossen · regulär samstags':'Heute geschlossen · regulär freitags';
  if(stale||item.status==='error'||item.status==='changed')label='Aktuellen Stand bitte prüfen';
  if(publishedClosure&&item.status!=='error')label='Laut veröffentlichtem Sonderplan geschlossen';
  let next=null;

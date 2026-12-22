@@ -14,6 +14,55 @@ import {fileURLToPath} from 'node:url';
 import {chromium, webkit, devices} from 'playwright';
 import {wasteFixture} from '../waste-fixture.mjs';
 
+test('Erstnutzer 22.12.: Tipps zählen in Wochenende, Heute und gewähltem Kalendertag',async()=>{
+ const {context,page}=await open(PROFILES[1]);
+ try{
+  await page.clock.install({time:new Date('2026-12-22T11:00:00+01:00')});
+  await page.goto(base+'?bereich=events',{waitUntil:'networkidle'});
+  await page.getByRole('button',{name:'Dieses Wochenende',exact:true}).click();
+  const appointments=page.locator('.events-appointments');
+  await appointments.getByRole('heading',{name:'Spielzeugmarkt',exact:true}).waitFor();
+  assert.ok(!(await appointments.innerText()).includes('0 Termine'));
+  assert.equal(await appointments.locator('.event-card').count(),1);
+  await page.getByRole('button',{name:'Heute',exact:true}).click();
+  assert.ok((await appointments.locator('.event-card').allTextContents()).every(t=>t.includes('22.12.')));
+  await page.locator('.calendar-toggle > summary').click();
+  await page.getByRole('button',{name:/27\. Dezember/}).click();
+  await appointments.getByRole('heading',{name:'Spielzeugmarkt',exact:true}).waitFor();
+  assert.equal(await appointments.locator('.event-card').count(),1);
+ }finally{await context.close()}
+});
+
+test('Erstnutzer: Notruf zuerst, bekannte Suchziele und direkte Sonderzeiten',async()=>{
+ const {context,page}=await open(PROFILES[1]);
+ try{
+  await page.clock.install({time:new Date('2026-12-22T11:00:00+01:00')});
+  await page.goto(base+'?bereich=help',{waitUntil:'networkidle'});
+  const calls=page.locator('.help-urgent a.primary-button');
+  assert.equal(await calls.nth(0).getAttribute('href'),'tel:112');
+  assert.equal(await calls.nth(1).getAttribute('href'),'tel:116117');
+  for(const [term,title] of [['Schule','Schulen'],['arzt','Ärzte & Apotheken'],['bibiliothek','Bibliothek Verl'],['bus','Bus & Verkehr'],['garbage','Dein Abfallkalender']]){
+   await page.goto(base,{waitUntil:'networkidle'});await search(page,term);
+   assert.ok((await page.locator('.app-search-grid > *').first().innerText()).includes(title),term);
+  }
+  for(const term of ['toilette','silvester']){
+   await page.goto(base,{waitUntil:'networkidle'});await search(page,term);
+   assert.ok(await page.getByRole('link',{name:'Offizielle Suche der Stadt Verl',exact:true}).isVisible());
+  }
+  await page.goto(base,{waitUntil:'networkidle'});
+  assert.equal(await page.locator('.home-soon a[href*="wochenmarkt-zweimal-dienstags"]').count(),1);
+  await page.locator('.home-soon button').filter({hasText:'Bibliothek · Service'}).click();
+  const card=page.locator('[data-place="bibliothek-verl"] details[open]');await card.waitFor();
+  await card.getByRole('heading',{name:'Service mit Personal',exact:true}).waitFor();
+  assert.ok((await card.innerText()).includes('Open Library · ohne Personal'));
+  await page.goto(base,{waitUntil:'networkidle'});
+  await page.locator('.home-soon button').filter({hasText:'Hallenbad'}).click();
+  const closure=page.locator('.pool-notices');await closure.waitFor();
+  await page.waitForTimeout(300);const box=await closure.boundingBox();
+  assert.ok(box.y>=0&&box.y<page.viewportSize().height*.7,'Schließzeit nicht direkt sichtbar');
+ }finally{await context.close()}
+});
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const TYPES = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8'};
 
@@ -63,6 +112,7 @@ async function open(profile, url = base, options = {}) {
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   await page.goto(url, {waitUntil:'networkidle'});
+  await page.locator('main[aria-busy="false"]').waitFor();
   return {context, page, errors, engine};
 }
 const mainText = page => page.evaluate(() => document.querySelector('main')?.innerText || '');
@@ -70,6 +120,26 @@ const mainText = page => page.evaluate(() => document.querySelector('main')?.inn
 // device width rather than window.innerWidth.
 const overflowX = page => page.evaluate(vw => Math.max(document.documentElement.scrollWidth, window.innerWidth) - vw, page.viewportSize().width);
 const SECTIONS = ['Start','News','Termine','Familie','Service','Mehr'];
+test('Abnahme: 375/402 px, Deutsch/Russisch und Aa ohne Seitenüberbreite',async()=>{
+ for(const width of [375,402])for(const language of ['de','ru'])for(const large of [false,true]){
+  const profile={...PROFILES[0],device:{...PROFILES[0].device,viewport:{width,height:width===375?667:874}}};
+  // This matrix measures rendered routes; real menu clicks and offline startup have separate tests.
+  const {context,page,errors}=await open(profile,base+'?lang='+language,{serviceWorkers:'block'});
+  try{
+   if(large)await page.locator('.header-actions .font-size-icon').click();
+   for(const area of ['today','events','help','openings','pools','family','outings','services','more','news','archive']){
+    await page.evaluate(area=>{history.replaceState(null,'','?bereich='+area+'&lang='+document.documentElement.lang);dispatchEvent(new PopStateEvent('popstate'));},area);
+    await page.locator('main[data-area="'+area+'"]').waitFor();
+    await page.locator('main[aria-busy="false"]').waitFor();
+    await page.waitForLoadState('networkidle');
+    await page.locator('html[lang="'+language+'"]').waitFor();
+    assert.equal(await page.locator('.app.font-large').count(),large?1:0);
+    assert.ok(await overflowX(page)<=1,`${width} ${language} Aa=${large} ${area}`);
+   }
+   assert.deepEqual(errors,[]);
+  }finally{await context.close()}
+ }
+});
 const navButton = (page, label) => page.locator('nav.mobile-main-nav:visible, nav.main-nav:visible').first().getByRole('button', {name: label, exact: true});
 // Emulated mobile browsers resize the viewport while scrolling (collapsing address bar), which can make
 // clicks on the fixed bottom bar miss. Real taps hit where the user sees the button, so tap at the top.

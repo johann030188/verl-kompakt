@@ -1299,5 +1299,12 @@
  "statt freitags": "بدلاً من الجمعة",
  "Für das kommende Wochenende ist noch nichts eingetragen.": "لا يوجد بعد ما هو مسجل لنهاية الأسبوع القادمة.",
  "Open Library mit Ausweis zeitweise offen": "المكتبة المفتوحة Open Library متاحة بالبطاقة في أوقات محددة",
- "Mehr Termine": "مزيد من الفعاليات"
+ "Mehr Termine": "مزيد من الفعاليات",
+  "Heute geschlossen · regulär samstags": "مغلق اليوم · يفتح عادةً أيام السبت",
+  "Heute geschlossen · regulär freitags": "مغلق اليوم · يفتح عادةً أيام الجمعة",
+  "Sperrmüll anmelden": "طلب جمع النفايات كبيرة الحجم",
+  "Anmeldung und Bedingungen bei der Stadt Verl.": "الطلب والشروط على موقع مدينة فيرل.",
+  "Hier liegen keine geprüften Angaben zu deiner Suche vor. Bitte prüfe die offizielle Suche der Stadt Verl.": "لا توجد هنا معلومات موثّقة لهذا البحث. يرجى استخدام البحث الرسمي لمدينة فيرل.",
+  "Offizielle Suche der Stadt Verl": "البحث الرسمي لمدينة فيرل",
+  "Service mit Personal": "خدمة بوجود الموظفين"
 }

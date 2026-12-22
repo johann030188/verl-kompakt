@@ -1,5 +1,13 @@
 # Verl kompakt – Anforderungen und Status
 
+## Erstnutzer-Auftrag vom 22.12.2026 – Teil 1
+
+- Bestätigt: Wochenendzähler ohne datierten Spielzeugmarkt-Tipp, falsche Suchprioritäten, unbekannte Nicht-Öffnungstage bei den zwei Entsorgungsorten und Umwege aus „Bald wichtig“.
+- Einheitliche datierte Terminliste einschließlich geprüfter Tipps; dieselben Datensätze für Wochenende, Heute und Kalendertag, ohne doppelte Termine. Erläuterungen und Einschränkungen der Tipps bleiben an den Terminen erhalten.
+- 112 und 116117 zuerst, Anrufen vor Erklärung und Quellenlink. Für Wertstoffhof/Gartenabfall bekannte geschlossene andere Wochentage mit regulärem Öffnungstag; datierte Sonderöffnungen bleiben vorrangig.
+- Direkte Sprünge zu Bibliotheks-Sonderzeiten (Personal/Open Library getrennt) und Hallenbad-Schließzeit; Wochenmarkt führt zur geprüften Stadtmeldung. Suche priorisiert Schulen-/Ärzteübersicht und Bibliothek, vermeidet Büsch bei „bus“, versteht „аптека“ und „garbage“ und bietet bei fehlenden Angaben die offizielle Suche. Sperrmüllanmeldung nur über den vorhandenen geprüften Stadtlink.
+- Daten-JSONs, Abfallfreigabe, Workflows und Veröffentlichungsweg unverändert. Neue Texte in allen vier Sprachpaketen.
+
 - Reisepass-Checkliste: über „Service“ und Suche nach „Reisepass“ oder „Kinderreisepass“. Der frühere Kinderreisepass kann nicht mehr ausgestellt oder verlängert werden. Antrag und Termin bleiben bei der Stadt; keine Erfassung von Daten, kein neuer Abruf.
 
 Die Ämter-Karten berücksichtigen für 24.12.2026–03.01.2027 die veröffentlichte Schließzeit. Das Ausnahmefenster des Standesamts ist kein Publikumsbetrieb.

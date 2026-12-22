@@ -1299,5 +1299,12 @@
  "statt freitags": "cuma yerine",
  "Für das kommende Wochenende ist noch nichts eingetragen.": "Önümüzdeki hafta sonu için henüz bir etkinlik girilmedi.",
  "Open Library mit Ausweis zeitweise offen": "Open Library kartla bazı saatlerde açık",
- "Mehr Termine": "Daha fazla etkinlik"
+ "Mehr Termine": "Daha fazla etkinlik",
+  "Heute geschlossen · regulär samstags": "Bugün kapalı · normalde cumartesi günleri",
+  "Heute geschlossen · regulär freitags": "Bugün kapalı · normalde cuma günleri",
+  "Sperrmüll anmelden": "Hacimli atık toplama başvurusu",
+  "Anmeldung und Bedingungen bei der Stadt Verl.": "Başvuru ve koşullar Verl Belediyesi sitesinde.",
+  "Hier liegen keine geprüften Angaben zu deiner Suche vor. Bitte prüfe die offizielle Suche der Stadt Verl.": "Bu arama için doğrulanmış bilgi yok. Lütfen Verl Belediyesinin resmî aramasını kontrol edin.",
+  "Offizielle Suche der Stadt Verl": "Verl Belediyesi resmî araması",
+  "Service mit Personal": "Personelli hizmet"
 }
