@@ -98,3 +98,8 @@ main>.intro{padding-top:0;padding-bottom:0;margin-top:12px}
 .playground-features{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:8px 0;padding:0}.playground-features li{background:#f1f5f1;border-radius:8px;padding:4px 9px}
 .playground-links{display:flex;flex-wrap:wrap;gap:4px 20px}.playground-links .text-button,.playground-sources .text-button{min-height:44px;display:inline-flex;align-items:center;gap:6px;text-align:left}
 .playground-sources{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0}
+.search-suggestions{list-style:none;margin:6px 0 0;padding:4px;border:1px solid #cfd9d2;border-radius:14px;background:#fff;color:#17271f}
+.search-suggestions[hidden]{display:none}
+.search-suggestions li{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:5px 12px;border-radius:10px;cursor:pointer;overflow-wrap:anywhere}
+.search-suggestions li small{color:#4d5f55}
+.search-suggestions li:hover,.search-suggestions li[aria-selected="true"]{background:#e8f0ea}
