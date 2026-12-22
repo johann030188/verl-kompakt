@@ -103,3 +103,7 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 
 - Für kein zusätzliches Tattoostudio und kein weiteres Eiscafé im Verler Stadtgebiet ließ sich bei der Prüfung der aktuelle Betrieb mit einer eigenen Betreiberseite oder einem aktuellen städtischen Einzeleintrag belegen. Die bestehenden Karten für Gelateria La Luna und Eiscafé Venezia bleiben unverändert.
 - Historische Erwähnungen, ähnlich benannte Verzeichniseinträge und ein in älterer Berichterstattung genannter Eisautomat reichen nicht für neue Karten. Die nächste Ergänzung erfolgt erst mit einem aktuellen Standortbeleg.
+
+### Familien-Ausflugsfinder: Umgebung von Verl
+
+- Acht regionale Ziele sind unter „Familie → Familienausflüge“ als eigener Abschnitt ergänzt und über die App-Suche erreichbar. Die zehn bestehenden Ziele in Verl bleiben erhalten. Die Filter für Drinnen/Draußen und bestätigten kostenlosen Eintritt gelten für beide Gruppen. Karten öffnen die jeweilige Originalseite; keine neuen Abrufe, Buchungsdienste oder Altersgrenzen.
