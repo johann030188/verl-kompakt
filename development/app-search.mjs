@@ -37,10 +37,9 @@ export function appSearchRecords(data={},today=''){
  add('Abfall','waste',{id:'waste',title:'Dein Abfallkalender'},'Straße, Tonnen und nächste Abholtermine.','Müll Müllabfuhr Restmüll Bio Kompost Papier Gelbe Tonne Bahnhofstraße');
  add('Offizieller Link','services',{id:'library',title:'Bibliothek Verl',url:LIBRARY.home},'Website, Öffnungszeiten und Angebote','Bibliothek Bücherei Stadtbücherei');
  add('Offizieller Link','services',{id:'library-catalog',title:'Bibliothekskatalog',url:LIBRARY.catalog},'Direkt im Bibliotheksbestand suchen','Bibliothek Katalog Bücherei OPAC Buch Medien');
- add('Offizieller Link','services',{id:'library-lending',title:'Bibliothek der Dinge',url:LIBRARY.lending},'Offizielle VERLeihbar','Bibliothek leihen Werkzeug Spiele VERLeihbar');
- add('Suchbereich','market',{id:'finding',title:'Finden & Teilen'},'Zu verschenken, leihen, tauschen und günstig gebraucht finden','Kostenlose Angebote gratis verschenk Kleinanzeigen Börse Verl');
- add('Suchbereich','market',{id:'miete',title:'Mietwohnungen in Verl'},'Dein Mietprofil und vorbereitete Originalsuche.','Miete Wohnung Immobilien Haus Garten Warmmiete');
- add('Suchbereich','market',{id:'autos',title:'Autos in und um Verl'},'Dein Autoprofil mit Privat- und Händlerangeboten.','Auto Fahrzeug Gebrauchtwagen Börse');
+ add('Suchbereich','market',{id:'library-lending',title:'Bibliothek der Dinge'},'Mit Bibliotheksausweis Spiele und Geräte ausleihen','Bibliothek leihen ausleihen Werkzeug Spiele Geräte VERLeihbar Bibliotheksausweis');
+ add('Suchbereich','market',{id:'bookshelves',title:'Offene Bücherschränke'},'Bücher kostenlos mitnehmen oder hineinstellen, ohne Ausweis','Bücherschrank Bücherschränke Bücher Lesestoff Bühlbusch Eichendorffstraße Bergstraße Montessoriweg Thaddäusstraße Kaunitz Sürenheide Bornholte');
+ add('Suchbereich','market',{id:'finding',title:'Finden & Teilen'},'Bibliothek der Dinge und offene Bücherschränke in Verl','leihen teilen tauschen verschenken kostenlos gratis');
  add('Suchbereich','saved-events',{id:'saved-events',title:'Gemerkte Veranstaltungen'},'Deine Termine und Kalenderexport.','Merkliste merken Termine Kalender');
  // Stable entry for FLY: the program has no dated events during breaks, the area itself is always reachable.
  add('Suchbereich','events',{id:'fly-program',title:'FLY Verl'},'Donnerstagstreff und Ausflüge für Kinder und Jugendliche.','FLY Fly Jugendtreff Donnerstag Ausflug Kinder Jugendliche');

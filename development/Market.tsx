@@ -1,47 +1,23 @@
-import React,{useEffect,useState} from 'react';
-import {ArrowUpRight,Car,Check,ClipboardList,Gift,Home,Info,RotateCcw} from 'lucide-react';
-import {MARKET_STORAGE_KEY,DEFAULT_RENT,DEFAULT_CAR,normalizeRent,normalizeCar,rentSearchLinks,carSearchLinks} from './market-utils.mjs';
-import {LIBRARY,LOCAL_MARKET,giftsSearch} from './discovery.mjs';
-const readProfile=()=>{try{const value=JSON.parse(localStorage.getItem(MARKET_STORAGE_KEY)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{}}catch{return {}}};
-export default function Market({query=''}:{query?:string}){
- const [initial]=useState(readProfile),[tab,setTab]=useState<'local'|'rent'|'car'>(/auto|wagen|fahrzeug/i.test(query)?'car':/miet|wohn|immobil/i.test(query)?'rent':'local'),[keyword,setKeyword]=useState('');
- const [rent,setRent]=useState(()=>normalizeRent(initial.rent)),[car,setCar]=useState(()=>normalizeCar(initial.car)),[storageOK,setStorageOK]=useState(true);
- useEffect(()=>{try{localStorage.setItem(MARKET_STORAGE_KEY,JSON.stringify({rent,car}));setStorageOK(true)}catch{setStorageOK(false)}},[rent,car]);
- useEffect(()=>{if(/auto|wagen|fahrzeug/i.test(query))setTab('car');else if(/miet|wohn|immobil/i.test(query))setTab('rent')},[query]);
- const changeRent=(k:string,v:any)=>setRent((p:any)=>({...p,[k]:v})),changeCar=(k:string,v:any)=>setCar((p:any)=>({...p,[k]:v}));
- const links=tab==='rent'?rentSearchLinks(rent):carSearchLinks(car);
- function reset(){if(tab==='rent')setRent({...DEFAULT_RENT});else setCar({...DEFAULT_CAR})}
+import React from 'react';
+import {ArrowUpRight,BookOpen,Info,MapPin,Package} from 'lucide-react';
+import {LIBRARY,BOOKSHELVES} from './discovery.mjs';
+export default function Market(){
  return <div className="market-section">
-
-  <div className="market-tabs" role="tablist" aria-label="Art der Suche"><button id="market-local-tab" role="tab" aria-selected={tab==='local'} aria-controls="market-panel" className={tab==='local'?'active':''} onClick={()=>setTab('local')}><Gift size={20}/>Finden & Teilen</button><button id="market-rent-tab" role="tab" aria-selected={tab==='rent'} aria-controls="market-panel" className={tab==='rent'?'active':''} onClick={()=>setTab('rent')}><Home size={20}/>Mieten</button><button id="market-car-tab" role="tab" aria-selected={tab==='car'} aria-controls="market-panel" className={tab==='car'?'active':''} onClick={()=>setTab('car')}><Car size={20}/>Autos</button></div>
-  {tab==='local'?<section id="market-panel" role="tabpanel" aria-labelledby="market-local-tab" className="market-local">
-   <div className="market-provider-grid">
-    <article className="market-provider"><h3>Zu verschenken</h3><p>Kostenlose Dinge in Verl suchen, zum Beispiel Kinderbücher, Spiele oder Möbel.</p>
-     <form className="market-discovery-form" onSubmit={e=>{e.preventDefault();window.open(giftsSearch(keyword),'_blank','noopener,noreferrer')}}><label>Suchwort (optional)<input type="search" maxLength={80} value={keyword} onChange={e=>setKeyword(e.target.value)} placeholder="z. B. Kinderbücher"/></label><button className="primary-button" type="submit">Kostenlose Angebote suchen <ArrowUpRight size={17}/></button></form>
-    </article>
-    <article className="market-provider"><h3>Leihen & Tauschen</h3><p>Die Verler Bibliothek leiht mit gültigem Ausweis auch Alltagsgegenstände, Spiele und Geräte aus. Tauschinserate findest du bei Kleinanzeigen.</p><a className="text-button" href={LIBRARY.lending} target="_blank" rel="noreferrer">Bibliothek der Dinge <ArrowUpRight size={17}/></a><a className="text-button" href={LOCAL_MARKET.swap} target="_blank" rel="noreferrer">Tauschangebote in Verl <ArrowUpRight size={17}/></a><a className="text-button" href={LOCAL_MARKET.books} target="_blank" rel="noreferrer">Offener Bücherschrank am Bühlbusch <ArrowUpRight size={17}/></a></article>
-    <article className="market-provider"><h3>Günstig gebraucht</h3><p>Gebrauchtes Spielzeug bis 25 € in Verl entdecken. Zustand, Preis und Abholung prüfst du im Original.</p><a className="text-button" href={LOCAL_MARKET.used} target="_blank" rel="noreferrer">Spielzeug bis 25 € in Verl <ArrowUpRight size={17}/></a><a className="text-button" href={LOCAL_MARKET.secondhand} target="_blank" rel="noreferrer">Pro Arbeit · Secondhand in Verl <ArrowUpRight size={17}/></a></article>
-   </div><p className="source-note"><Info size={17}/>Die Links öffnen die Originalsuche. Verl kompakt speichert keine fremden Inserate und bestätigt keine Verfügbarkeit.</p>
-  </section>:<>
-  <section className="market-profile" id="market-panel" role="tabpanel" aria-labelledby={tab==='rent'?'market-rent-tab':'market-car-tab'}>
-   <div className="section-heading"><div><span className="eyebrow">Dein Suchprofil</span><h3>{tab==='rent'?'Wohnen in Verl':'Ein Familienauto finden'}</h3></div><button className="text-button" onClick={reset}><RotateCcw size={16}/>Profil zurücksetzen</button></div>
-   {tab==='rent'?<>
-    <div className="market-input-grid"><label>Warmmiete höchstens · Euro<input data-no-translate type="number" min="1" max="100000" value={rent.maxWarmRent} inputMode="numeric" onChange={e=>changeRent('maxWarmRent',e.target.value)} onBlur={()=>setRent(normalizeRent(rent))}/></label><label>Wohnfläche mindestens · m²<input data-no-translate type="number" min="1" max="10000" value={rent.minArea} inputMode="decimal" onChange={e=>changeRent('minArea',e.target.value)} onBlur={()=>setRent(normalizeRent(rent))}/></label><label>Zimmer mindestens<input data-no-translate type="number" min="1" max="100" step="0.5" value={rent.minRooms} inputMode="decimal" onChange={e=>changeRent('minRooms',e.target.value)} onBlur={()=>setRent(normalizeRent(rent))}/></label></div>
-    <p className="market-location"><Home size={18}/><strong>Verl · Ortskern</strong><span>Keine anderen Ortsteile. Eine Postleitzahl oder die Portalangabe „Verl“ allein bestätigt die Lage nicht.</span></p>
-    <fieldset className="market-checks"><legend>Pflichtausstattung</legend>{[['garden','Garten'],['cellar','Keller'],['groundFloor','Erdgeschoss'],['parking','Stellplatz fürs Auto']].map(([key,label])=><label key={key}><input type="checkbox" checked={rent[key]} onChange={e=>changeRent(key,e.target.checked)}/><span>{label}</span></label>)}</fieldset>
-    <div className="market-notice"><Info size={22}/><p><strong>Warmmiete sorgfältig prüfen.</strong> Die berechnete Gesamtmiete eines Portals kann auf unvollständigen Angaben beruhen. Heizkosten und verpflichtende Stellplatzkosten mitrechnen. Nur wenn Gesamtpreis, Lage und alle gewählten Pflichtmerkmale belegt sind, passt ein Angebot vollständig.</p></div>
-   </>:<>
-    <div className="market-input-grid"><label>Kaufpreis höchstens · Euro<input data-no-translate type="number" min="1" max="10000000" value={car.maxPrice} inputMode="numeric" onChange={e=>changeCar('maxPrice',e.target.value)} onBlur={()=>setCar(normalizeCar(car))}/></label><label>Umkreis ab Verl · km<input data-no-translate type="number" min="1" max="20" value={car.radius} inputMode="numeric" onChange={e=>changeCar('radius',e.target.value)} onBlur={()=>setCar(normalizeCar(car))}/></label><label>Anbieter<span className="market-provider-type">Privat und Händler</span></label></div>
-    <fieldset className="market-checks"><legend>Fahrzeugtypen</legend>{[['estate','Kombi'],['van','Van / Kleinbus'],['suv','SUV']].map(([key,label])=><label key={key}><input type="checkbox" checked={car[key]} onChange={e=>changeCar(key,e.target.checked)}/><span>{label}</span></label>)}</fieldset>
-    <fieldset className="market-checks"><legend>Vorlieben · keine Ausschlussfilter</legend><label><input type="checkbox" checked={car.preferPetrol} onChange={e=>changeCar('preferPetrol',e.target.checked)}/><span>Benzin bevorzugt</span></label><label><input type="checkbox" checked={car.preferManual} onChange={e=>changeCar('preferManual',e.target.checked)}/><span>Schaltgetriebe bevorzugt</span></label></fieldset>
-    <ul className="market-quality-list"><li><Check size={17}/>Platz für Familie und Gepäck; niedriger Verbrauch und überschaubare Folgekosten.</li><li><Check size={17}/>Möglichst ein bis zwei Halter; drei nur bei einem besonders überzeugenden Gesamtpaket.</li><li><Check size={17}/>Keine feste Kilometerobergrenze. Zustand und belegte Wartung sind entscheidend.</li><li><Check size={17}/>Unfallfreiheit, Rost, Motor- und Getrieberisiken, Zahnriemen oder Steuerkette sowie Rückrufe prüfen.</li><li><Check size={17}/>Bei Händlerangeboten Verkäufer und Vertragspartner prüfen. Kein Kundenauftrag, Export- oder Bastlerangebot.</li></ul>
-    <div className="market-notice"><Info size={22}/><p>Privatverkäufer sind jetzt eingeschlossen. Die Suchportale bestätigen weder den Fahrzeugzustand noch die Verkäuferangaben. Inseratsstandort, vollständigen Endpreis und Historie vor einer Besichtigung prüfen.</p></div>
-   </>}
-   <p className={'source-note '+(!storageOK?'warn':'')}><ClipboardList size={17}/>{storageOK?'Deine Auswahl wird nur in diesem Browser gespeichert. Andere Besucher haben ihr eigenes Profil.':'Dieses Gerät konnte die Auswahl nicht dauerhaft speichern. Sie gilt bis zum Schließen dieser Ansicht.'}</p>
-  </section>
-  <div className="section-heading"><div><span className="eyebrow">Originalquellen öffnen</span><h3>Beim Anbieter suchen</h3></div></div>
-  <div className="market-provider-grid">{links.map((link:any)=><article className="market-provider" key={link.id}><h3 data-no-translate>{link.name}</h3><p>{link.coverage}</p><div className="market-manual"><strong>Noch im Original prüfen</strong><p>{link.manual}</p></div><a className="primary-button" href={link.url} target="_blank" rel="noreferrer">Beim Anbieter suchen <ArrowUpRight size={17}/></a></article>)}</div>
-  <p className="source-note">Suchweiterleitungen geprüft am <span data-no-translate>17.11.2026</span>. Portale können ihre Suchfilter ändern, zusätzliche Angebote einblenden oder eine Anmeldung verlangen. Keine Anmeldung oder kostenpflichtige Leistung wird durch diese App ausgelöst.</p>
-  </>}
+  <div className="market-provider-grid">
+   <article className="market-provider" data-finding="library-things">
+    <h3><Package size={20} aria-hidden="true"/> <span>Bibliothek der Dinge</span></h3>
+    <p>Mit einem gültigen Bibliotheksausweis kann man auch Dinge wie Spiele oder Geräte ausleihen.</p>
+    <p className="market-address"><MapPin size={17} aria-hidden="true"/><span><strong>Bibliothek Verl</strong><br/><span data-no-translate>{LIBRARY.address}</span></span></p>
+    <a className="text-button" href={LIBRARY.lending} target="_blank" rel="noreferrer">Zur Bibliothek der Dinge <ArrowUpRight size={17}/></a>
+   </article>
+   <article className="market-provider" data-finding="bookshelves">
+    <h3><BookOpen size={20} aria-hidden="true"/> <span>Offene Bücherschränke</span></h3>
+    <p>In offenen Bücherschränken kann man kostenlos Bücher mitnehmen oder gut erhaltene Bücher hineinstellen, ohne Ausweis.</p>
+    <ul className="bookshelf-list">{BOOKSHELVES.items.map((x:any)=><li key={x.district}><strong data-no-translate>{x.district}</strong><span data-no-translate>{x.place}</span>{x.note&&<small>{x.note}</small>}</li>)}</ul>
+    <a className="text-button" href={BOOKSHELVES.source} target="_blank" rel="noreferrer">Seniorenwegweiser der Stadt (PDF, Seite 22) <ArrowUpRight size={17}/></a>
+    <a className="text-button" href={BOOKSHELVES.news} target="_blank" rel="noreferrer">Stadtmeldung zum Bücherschrank am Bühlbusch <ArrowUpRight size={17}/></a>
+   </article>
+  </div>
+  <p className="source-note"><Info size={17} aria-hidden="true"/><span>Die Standorte entsprechen dem Seniorenwegweiser Juli bis Dezember 2026. Für Sende ist dort kein Bücherschrank genannt.</span></p>
  </div>
 }
