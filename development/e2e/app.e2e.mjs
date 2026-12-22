@@ -466,7 +466,10 @@ test('Russisch: Oberfläche übersetzt, Sprache bleibt nach Neuladen erhalten', 
     assert.match(nav, /Новости/);
     await page.goto(base + '?bereich=events', {waitUntil:'networkidle'});
     await page.locator('main[aria-busy="false"]').waitFor();
-    await page.waitForFunction(() => document.body.innerText.includes('каждый час'), null, {timeout: 8000});
+    // The rotating view and its hourly-update caption are intentionally hidden.
+    // Check the visible appointment heading; the separate feed test proves hourly updates.
+    await page.locator('.events-appointments').getByRole('heading', {name:'Ближайшие даты', exact:true}).waitFor({timeout:8000});
+    assert.equal(await page.locator('.event-stream').count(),0);
   } finally { await context.close(); }
 });
 
