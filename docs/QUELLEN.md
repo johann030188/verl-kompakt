@@ -74,3 +74,11 @@ Polizei: Der [Hinweis zum Weihnachtsmarktstand](https://www.presseportal.de/blau
 Die Karten in `family-guide.json` enthalten eigene Kurztexte und einfache Links. Keine Preise in Euro, Fahrzeiten, Altersgrenzen, Fotos oder aktuellen Öffnungszusagen übernommen; Parkgebühren sind vom Eintritt getrennt. Keine neuen Abrufe oder Dienste.
 
 - Öffnungszeiten zum Jahreswechsel: https://www.verl.de/aktuelles/oeffnungszeiten-von-wertstoffhof-und-gartenabfallannahme.html (Wertstoffhof, Gartenabfallannahme; befristet bis 06.01.2027)
+
+### Familie → Spielplätze (geprüft am 22.12.2026, redaktionell, kein automatischer Abruf)
+
+- Detailseiten der [Stadt Verl → Spielplätze](https://www.verl.de/wohnen-leben/angebote-fuer-kinder/spielplaetze.html): Name, Straße, Ortsteil, Ausstattung, Zugang und Kartenmarke für 37 Plätze. Die Übersichtsseite selbst zeigte am 22.12.2026 nur eine Fehlermeldung.
+- [Spielplatzbedarfsbericht 2026](https://www.verl.de/fileadmin/user_upload/Bilder_und_Dateien/05_Politik_und_Verwaltung/02_Verwaltung/Veroeffentlichungen/Spielplatzbedarfsbericht_2026.pdf): Anzahl (39 Kinderspielplätze und 1 Spielpunkt), Öffnungszeit 7–20 Uhr (S. 6), sowie Lessingstraße (S. 18), Spielpunkt Marktplatz (S. 22–23) und Bürmsche Wiese (S. 48–49), für die keine Detailseite gefunden wurde.
+- Übernommen sind nur einzelne Fakten in eigenen Worten; keine Fotos, Karten oder Beschreibungstexte. Eine ausdrückliche Zusage der Stadt zur Wiederverwendung liegt nicht vor.
+- „Route in Google Maps“ ist ein einfacher Link auf die Kartenmarke der Stadt; es wird nichts von Google in die App geladen. Die Lage wurde nicht vor Ort geprüft.
+- Der Spielplatz im Freibad ist nicht aufgenommen (nur mit Eintritt nutzbar).

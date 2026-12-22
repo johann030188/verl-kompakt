@@ -1,3 +1,4 @@
+import {PLAYGROUNDS,playgroundTitle} from './playgrounds.mjs';
 import {searchNormal,searchScore} from './search-utils.mjs';
 import {canonicalSearch,searchPriority} from './search-intents.mjs';
 import {excludedService} from './city-search.mjs';
@@ -23,6 +24,8 @@ export function appSearchRecords(data={},today=''){
  for(const x of data.droste?.offers||[])add('Kinderangebote','family',x,[x.ageLabel,x.category].filter(Boolean).join(' · '),'Droste Haus Kurse Kinder Familie');
  for(const group of [data.tvSports,data.tvCourses])for(const x of group?.offers||[])add('Kinderangebote','family',x,[x.ageLabel,x.category].filter(Boolean).join(' · '),'TV Verl Sport Kinder Familie');
  for(const [i,x] of (data.poolCourses?.courses||[]).entries())add('Schwimmkurse','pools',{...x,id:x.id||'pool-course-'+i,title:x.name||x.title},'Offizielle Schwimm- und Aquakurse.','Schwimmen Schwimmkurs Kurs Hallenbad Freibad Aqua');
+ add('Suchbereich','playgrounds',{id:'playgrounds',title:'Spielplätze'},'Öffentliche Spielplätze in Verl nach Ortsteil','Spielplatz Spielplätze spielen Kinder Familie Spielpunkt');
+ for(const x of PLAYGROUNDS)add('Spielplätze','playgrounds',{id:x.id,title:playgroundTitle(x)},x.address,['Spielplatz Spielplätze',x.features.join(' '),x.district,x.address,x.note||''].join(' '));
  for(const x of data.familyGuide?.outings||[])add('Ausflüge','outings',x,x.description,['Ausflug Ausflugsziel Spielplatz Freizeit Familie',x.setting,x.location,x.regional===true?'Ausflugsziele rund um Verl':''].filter(Boolean).join(' '));
  for(const x of data.verlAbc?.items||[])add('Verl A–Z','abc',x,x.description,(x.keywords||'')+' '+(x.group||''));
  for(const x of data.citySearch?.topics||[])if(x.title==='Sperrmüllabholung'&&x.url==='https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=72')add('Offizieller Link','services',{id:'sperrmuell-anmeldung',title:'Sperrmüll anmelden',url:x.url},'Anmeldung und Bedingungen bei der Stadt Verl.','Sperrmüll Sperrmuell Abholung anmelden Anmeldung');
