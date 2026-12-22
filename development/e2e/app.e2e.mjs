@@ -1424,12 +1424,6 @@ test('Restaurants: neue Lokale über die Suche auffindbar, Karte mit Speisekarte
       await page.locator('.app-search-results button').filter({hasText: name}).filter({hasNotText: 'Feiern'}).first().click();
       await page.waitForTimeout(1200);
       const card = page.locator('[data-place]').filter({hasText: name}).filter({hasNotText: 'Säle mieten'}).first();
-      if (!await card.locator('details.opening-entry').evaluate(d => d.open)) {
-        const state = () => page.evaluate(() => ({url:location.search, input:document.getElementById('global-search-input')?.value ?? null, places:[...document.querySelectorAll('[data-place]')].slice(0, 8).map(e => e.dataset.place + (e.querySelector('details.opening-entry')?.open ? '*' : '')), sugg:document.querySelectorAll('#search-suggestions li').length, results:!!document.querySelector('.app-search-results'), y:Math.round(scrollY)}));
-        console.log('DIAG jetzt', JSON.stringify(await state()));
-        await page.waitForTimeout(4000);
-        console.log('DIAG später', JSON.stringify(await state()));
-      }
       assert.ok(await card.locator('details.opening-entry').evaluate(d => d.open), `${name}: Karte nicht geöffnet`);
       const text = await card.innerText();
       assert.match(text, /Speisekarte/, `${name}: Speisekarte fehlt`);

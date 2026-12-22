@@ -10,7 +10,10 @@ const SECTION_IDS=new Set(['waste','mobility']);
 const stop=new Set(['wo','der','die','das','in','im','am','und','fur','mit','verl']);
 const TYPE_ORDER={category:0,section:1,place:2};
 
+// Die Liste wird je Datenstand einmal gebaut, damit das Tippen flüssig bleibt.
+const cache=new WeakMap();
 function candidates(data,today){
+ const known=cache.get(data);if(known?.today===today)return known.list;
  const records=appSearchRecords(data,today),places=openingDirectory(data.openingHours,data.restaurants);
  const byId=new Map(places.map(x=>[x.id,x]));
  const out=[];
@@ -24,6 +27,7 @@ function candidates(data,today){
   if(place)out.push({key:'place:'+record.id,type:'place',title:record.title,hint:place.category,record,words:[place.aliases,place.category,place.cuisine,place.address].filter(Boolean).join(' ')});
   else if(record.kind==='Suchbereich'||SECTION_IDS.has(record.id))out.push({key:'section:'+record.id,type:'section',title:record.title,hint:'Bereich',record,words:record.aliases||''});
  }
+ cache.set(data,{today,list:out});
  return out;
 }
 
