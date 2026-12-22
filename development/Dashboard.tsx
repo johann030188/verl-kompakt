@@ -16,7 +16,7 @@ import TodayOverview,{ChangeNotice} from './TodayOverview';
 import LocalWeather from './LocalWeather';
 import {warningState} from './weather-warnings.mjs';
 import {openingState} from './local-guide-utils.mjs';
-import {LocalPhotoTeaser} from './LocalPhotos';
+import HomeSoon from './HomeSoon';
 import {FamilyGuide,HelpGuide} from './LocalPlaces';
 import {CalendarPicker,EventCalendarActions,EventSaveButton,EventPriceControl} from './EventTools';
 import WasteFinder,{useWasteSource,type WasteChoice} from './WasteFinder';
@@ -193,7 +193,7 @@ export default function Dashboard({initial}:any){
    {tab==='pools'&&<Pools data={data} offline={offline}/>}
    {tab==='more'&&<><div className="more-list" role="group" aria-label="Weitere Bereiche">{['abc','market','sc','history'].map(id=>{const n=NAV.find(x=>x.id===id)!;return <button key={id} onClick={()=>navigate(id)}><n.icon size={22} aria-hidden="true"/><span><strong>{n.label}</strong><small>{id==='market'?'Verschenken, leihen, gebraucht kaufen':TITLES[id][1]}</small></span><ArrowRight size={17} aria-hidden="true"/></button>})}</div><p className="small muted">Das Vorschlagsformular ist vorübergehend deaktiviert.</p></>}
    {tab==='today'&&!search&&<details className="home-news-stand"><summary>Stand der Nachrichten</summary><NewsFreshness hidePanel compact={tab!=='archive'} base={BASE} checkedAt={data.lastDigestAt} onFeed={(feed:any)=>{mergeNewsFeed(data,feed);setData((previous:any)=>{try{const next=mergeNewsFeed(previous,feed);safeStore('verl-offline-v2',next);return next;}catch{return previous;}});}}/></details>}
-   {tab==='today'&&!search&&<><LocalPhotoTeaser onOpen={()=>navigate('outings')}/>
+   {tab==='today'&&!search&&<><HomeSoon data={calendarData} today={today} onNavigate={navigateTo}/>
    <ChangeNotice data={calendarData} today={today} ready={dataReady} visible={tab==='today'&&newsMode==='all'&&!search} onNavigate={navigateTo}/></>}
    {(tab==='news'&&newsMode!=='police'||tab==='archive')&&<>
     {tab==='news'&&<div className="news-toolbar"><div className="category-row" role="group" aria-label="Thema auswählen">{['Alle','Stadtleben','Verkehr','Familie','Rathaus','Sport'].map(c=><button key={c} className={category===c?'active':''} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c==='Alle'?'Alle Themen':c}</button>)}</div><select className="news-period" aria-label="Zeitraum auswählen" value={newsPeriod} onChange={e=>setNewsPeriod(e.target.value)}><option value="30">Letzte 30 Tage</option><option value="7">Letzte 7 Tage</option><option value="Alle">Alle Zeiträume</option></select><button className={'outline-button '+(savedOnly?'on':'')} aria-pressed={savedOnly} onClick={()=>setSavedOnly(!savedOnly)}><Bookmark size={18}/><span>Gemerkt</span></button></div>}

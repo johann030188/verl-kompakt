@@ -119,3 +119,9 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 - Wertstoffhof: Sonderöffnung am 6.1. (nur Papier und Verpackungen); Gartenabfallannahme: am 1.1. geschlossen. Beides wird aus der Stadtmeldung geprüft und läuft nach dem 6.1. von selbst aus.
 - Rathaus und Bürgerbüro zeigen während der Schließzeit die von der Stadt genannten Notfallnummern.
 - News: Stadtmeldungen, die nur als Textanreißer auf der Meldungsseite stehen, werden jetzt mit erfasst. Drei verpasste Meldungen nachgetragen.
+
+### Startseite unten: „Bald wichtig“ und „Am Wochenende in Verl“ (22.12.2026)
+
+- Das große Foto auf der Startseite ist durch zwei kompakte Boxen ersetzt (Wahl des Betreibers). Die Fotos bleiben bei den Familienausflügen.
+- „Bald wichtig“: nur veröffentlichte Schließ- und Sonderzeiten der nächsten 16 Tage (Rathaus, Bürgerbüro, Wertstoffhof, Gartenabfall, Bibliothek, Hallenbad) und ein vom Freitag verlegter Wochenmarkt. Ohne Einträge entfällt die Box.
+- „Am Wochenende“: Termine und Termin-Tipps des kommenden Wochenendes, sonst des nächsten Wochenendes mit Einträgen.

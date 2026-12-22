@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {ArrowRight,ArrowUpRight} from 'lucide-react';
+import {ArrowUpRight} from 'lucide-react';
 import './local-photos.css';
 
 const BASE=import.meta.env.BASE_URL;
@@ -21,13 +21,6 @@ function LocalPhoto({photo,children}: {photo:Photo,children?:React.ReactNode}){
    {children}
   </figcaption>
  </figure>;
-}
-
-export function LocalPhotoTeaser({onOpen}:{onOpen:()=>void}){
- return <section className="verl-photo-section verl-photo-teaser" aria-labelledby="verl-photo-teaser-heading">
-  <h2 id="verl-photo-teaser-heading">Ein Blick auf Verl</h2>
-  <LocalPhoto photo={photos[0]}><button className="text-button" onClick={onOpen}>Weitere Fotos und Ausflugsziele <ArrowRight size={16}/></button></LocalPhoto>
- </section>;
 }
 
 export function LocalPhotoGallery(){
