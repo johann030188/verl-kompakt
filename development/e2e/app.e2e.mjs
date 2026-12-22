@@ -277,7 +277,7 @@ test('Orte: Anrufen, Route und Website stehen unter Name und Adresse, ohne Doppl
     await page.locator('.app-search-grid button', {hasText:'Zweirad Heier'}).first().click();
     const card = page.locator('[data-place="zweirad-heier-verl"]');
     await card.waitFor();
-    if (!await card.locator('details.opening-entry').first().evaluate(d => d.open)) await card.locator('summary').first().click();
+    await card.locator('details.opening-entry[open]').first().waitFor({timeout:10000});
     assert.deepEqual((await card.locator('.directory-actions a').allInnerTexts()).map(x => x.trim()), ['Anrufen', 'Route', 'Website']);
     assert.equal(await card.locator('a[href^="tel:"]:visible').count(), 1);
     assert.match(await card.locator('.directory-actions a').nth(1).getAttribute('href'), /^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=G%C3%BCtersloher/);
