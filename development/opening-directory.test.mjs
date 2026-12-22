@@ -83,3 +83,28 @@ test('everyday branch words find directory entries without their own aliases', (
   const lohmann = places.find(x => x.title === 'Reisebüro Lohmann');
   assert.match(lohmann.aliases, /Urlaub/);
 });
+
+test('all officially listed Verl pharmacies stay discoverable without duplicate or fallback hours', () => {
+ const expected = new Map([
+  ['baeren-apotheke-verl', ['Gütersloher Straße 35, 33415 Verl', 'https://www.baeren-apotheke-verl.de/', 'tel:05246702828']],
+  ['fuerst-wenzel-apotheke', ['Paderborner Straße 442, 33415 Verl-Kaunitz', 'https://www.fuerst-wenzel-apotheke.de/kontakt/', 'tel:052461617']],
+  ['markt-apotheke-verl', ['Bahnhofstraße 8, 33415 Verl', 'https://markt-apotheke-verl.de/', 'tel:05246936388']],
+ ]);
+ const filter=data=>findDirectoryPlaces(openingDirectory(data),{group:'Apotheken'});
+ for(const data of [{},store['opening-hours']]){
+  const rows=filter(data);
+  assert.equal(rows.length,expected.size);
+  assert.deepEqual(new Map(rows.map(x=>[x.id,[x.address,x.sourceURL,x.callHref]])),expected);
+  for(const [query,id] of [['Bären-Apotheke','baeren-apotheke-verl'],['Fürst-Wenzel-Apotheke','fuerst-wenzel-apotheke'],['Markt-Apotheke','markt-apotheke-verl']]){
+   assert.ok(searchApp(query,{openingHours:data}).some(x=>x.id===id),query);
+  }
+ }
+ for(const id of ['baeren-apotheke-verl','fuerst-wenzel-apotheke']){
+  assert.equal(filter({}).find(x=>x.id===id).week,undefined);
+  assert.equal(filter(store['opening-hours']).find(x=>x.id===id).week.length,7);
+ }
+ for(const code of ['ru','en','tr','ar']){
+  const ui=JSON.parse(fs.readFileSync(new URL('../ui-'+code+'.json',import.meta.url)));
+  assert.ok(ui.Apotheken&&ui['Apotheken in Verl'],code);
+ }
+});

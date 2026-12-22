@@ -26,6 +26,10 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 - Prüfung der Korrektur: 138 Unit-Tests, Build, 38 vorhandene Browsertests in Chromium und acht gezielte mobile Such-Nachtests erfolgreich. Nach Abgleich mit `main` erneut gebaut sowie Unit-Tests und die acht Such-Nachtests wiederholt; kein seitlicher Überlauf und keine JavaScript-Fehler im geprüften Weg.
 - Abfall: offizieller Kalender über Abfall/Suche erreichbar; das irreführende „Straße wählen“ auf Start und die unvollständige Schriftvergrößerung bleiben Gegenstand von PR #33. Keine Abfuhr-, Straßen- oder Bezirksdaten übernommen. Personalausweis über Service → Rathaus & Termine → Stadtportal-Suche sowie über den offiziellen App-Suchtreffer erreichbar; keine zusätzliche Änderung daran. PRs #32 und #34 ebenfalls geprüft und unangetastet gelassen.
 
+## Apotheken im Ortsverzeichnis (22.12.2026)
+
+- Der Schnellfilter „Apotheken“ zeigt die drei von Stadt und Betreiberseiten bestätigten Standorte: Bären-Apotheke, Fürst-Wenzel-Apotheke (Kaunitz) und Markt-Apotheke. Die zwei zusätzlich gesicherten Standorte bleiben auch ohne Öffnungsdaten verfügbar und werden bei vorhandenem Abruf nicht doppelt gezeigt. Der offizielle Stadtüberblick ist verlinkt; Notdienst bleibt getrennt.
+
 ## Checkliste nach Abschnitten
 
 | # | Bereich | Status | Befund |
