@@ -149,3 +149,10 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 - Das große Foto auf der Startseite ist durch zwei kompakte Boxen ersetzt (Wahl des Betreibers). Die Fotos bleiben bei den Familienausflügen.
 - „Bald wichtig“: nur veröffentlichte Schließ- und Sonderzeiten der nächsten 16 Tage (Rathaus, Bürgerbüro, Wertstoffhof, Gartenabfall, Bibliothek, Hallenbad) und ein vom Freitag verlegter Wochenmarkt. Ohne Einträge entfällt die Box.
 - „Am Wochenende“: Termine und Termin-Tipps des kommenden Wochenendes, sonst des nächsten Wochenendes mit Einträgen.
+
+### Abnahme der Erstnutzer-Verbesserungen (PRs #52–#54, 22.12.2026)
+
+Vor der Veröffentlichung korrigiert:
+- Wischbares Untermenü: Knöpfe waren fast bildschirmbreit, der offene Bereich lag teils außerhalb. Jetzt kurze Knöpfe, offener Bereich im Bild.
+- Wer eigene Abfuhrdaten in der App hat, sieht die nächste Abholung weiter auf der Startseite; sonst steht dort der Link zur Stadt.
+- Das Sprachmenü schließt nach der Wahl. Der Hinweis zur Übersetzung bleibt über den Info-Knopf im Sprachmenü erreichbar.

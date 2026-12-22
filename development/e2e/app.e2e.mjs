@@ -65,9 +65,31 @@ test('Erstnutzer: Notruf zuerst, bekannte Suchziele und direkte Sonderzeiten',as
   await page.locator('main[aria-busy="false"]').waitFor();
   await page.locator('.home-soon button').filter({hasText:'Hallenbad'}).click();
   const closure=page.locator('.pool-notices');await closure.waitFor();
-  await page.waitForTimeout(300);const box=await closure.boundingBox();
+  // Weiches Scrollen abwarten: auf langsamen Rechnern ist es nach 300 ms noch unterwegs.
+  let box=await closure.boundingBox();
+  for(let i=0;i<20&&!(box.y>=0&&box.y<page.viewportSize().height*.7);i++){await page.waitForTimeout(150);box=await closure.boundingBox();}
   assert.ok(box.y>=0&&box.y<page.viewportSize().height*.7,'Schließzeit nicht direkt sichtbar');
  }finally{await context.close()}
+});
+
+test('Menüzeile: kurze Knöpfe, offener Bereich sichtbar; Sprachmenü schließt nach der Wahl', async () => {
+  const {context,page} = await open(PROFILES[1], base, {serviceWorkers:'block'});
+  try {
+    const width = page.viewportSize().width;
+    for (const id of ['openings','outings','pools','waste','help','saved-events']) {
+      await page.goto(base+'?bereich='+id, {waitUntil:'networkidle'});
+      await page.locator('main[aria-busy="false"]').waitFor();
+      await page.waitForTimeout(600);
+      const active = await page.locator('.sub-nav button.active').boundingBox();
+      assert.ok(active && active.x >= -1 && active.x + active.width <= width + 1, id+': offener Bereich nicht sichtbar');
+      for (const box of await page.locator('.sub-nav button').evaluateAll(b => b.map(x => x.getBoundingClientRect().width)))
+        assert.ok(box < width * .75, id+': Menüknopf zu breit');
+      assert.ok(await overflowX(page) <= 1, id);
+    }
+    await openLanguages(page);
+    await page.locator('.language-choice button[lang="ru"]').click();
+    assert.equal(await page.locator('.language-selector').evaluate(e => e.open), false, 'Sprachmenü bleibt offen');
+  } finally { await context.close(); }
 });
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -490,7 +512,7 @@ for (const lang of MORE_LANGUAGES) {
       await page.waitForFunction(t => document.body.innerText.includes(t), lang.notice, {timeout: 8000});
       // Türkisch/Arabisch: Vorschau-Hinweis, Inhalte bleiben deutsch (kein maschinelles Inhaltspaket).
       if (lang.preview) {
-        await page.locator('.translation-info-button').click();
+        await openLanguages(page);await page.locator('.translation-info-button').click();
         const dialog = page.locator('.language-modal-backdrop[open]');
         await dialog.waitFor();
         assert.ok((await dialog.innerText()).includes(lang.preview), `${lang.code}: Vorschau-Hinweis fehlt`);
@@ -585,8 +607,9 @@ test('Abfallkalender: Straße eintippen, Vorschlag antippen, Leerungen, Export m
     await page.locator('.waste-chosen-street').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
     await page.locator('.waste-district').filter({hasText: '3'}).waitFor({timeout: 5000});
     await go(page, 'Start');
-    await page.locator('.home-waste-link').getByRole('link',{name:'Abfallkalender der Stadt'}).waitFor();
-    assert.ok(!(await page.locator('.today-overview').innerText()).includes('Bahnhofstraße'));
+    await page.locator('.today-overview').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
+    assert.doesNotMatch(await page.locator('.today-overview article').first().innerText(), /Wähle deine Straße/);
+    assert.equal(await page.locator('.home-waste-link').count(), 0, 'mit eigenen Daten steht die Abholung statt des externen Links da');
     await page.locator('.home-direct').getByRole('button',{name:'Abfall',exact:true}).click();
     await page.locator('.waste-chosen-street').filter({hasText:'Bahnhofstraße'}).waitFor({timeout:5000});
     assert.deepEqual(errors, []);
@@ -644,8 +667,9 @@ test('Abfallkalender: gespeicherte Einrichtungsdatei mit Straße wird in die Str
     await page.reload({waitUntil:'networkidle'});
     await page.locator('.waste-chosen-street').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
     await go(page, 'Start');
-    await page.locator('.home-waste-link').getByRole('link',{name:'Abfallkalender der Stadt'}).waitFor();
-    assert.ok(!(await page.locator('.today-overview').innerText()).includes('Bahnhofstraße'));
+    await page.locator('.today-overview').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
+    assert.doesNotMatch(await page.locator('.today-overview article').first().innerText(), /Wähle deine Straße/);
+    assert.equal(await page.locator('.home-waste-link').count(), 0, 'mit eigenen Daten steht die Abholung statt des externen Links da');
     await page.locator('.home-direct').getByRole('button',{name:'Abfall',exact:true}).click();
     await page.locator('.waste-chosen-street').filter({hasText:'Bahnhofstraße'}).waitFor({timeout:5000});
     assert.ok(await page.getByLabel('Auswahl auf diesem Gerät merken').isChecked());
@@ -1255,7 +1279,7 @@ test('Russisch mobil: Hinweis im Dialog und Navigationswörter auf einer Zeile',
       assert.equal(lines,1,label);
       assert.ok(width<=buttonWidth+1,label);
     }
-    await page.getByRole('button',{name:'Об этом переводе'}).click();
+    await openLanguages(page);await page.getByRole('button',{name:'Об этом переводе'}).click();
     const dialog = page.getByRole('dialog',{name:'Русский перевод'});
     await dialog.waitFor();
     assert.ok(await dialog.getByText('Новые данные переводятся автоматически', {exact:false}).first().isVisible());
