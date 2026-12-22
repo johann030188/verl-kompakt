@@ -84,6 +84,24 @@
    "checkedAt": "2026-12-17T18:30:00.000Z"
   },
   {
+   "id": "abc-sc-verl",
+   "group": "Freizeit & Gemeinschaft",
+   "title": "SC Verl (Fußball)",
+   "description": "Fußball aus Verl: Spielplan, Tabelle und Tickets findest du hier in der App und auf der Seite des Vereins.",
+   "links": [
+    {
+     "label": "Seite des SC Verl",
+     "url": "https://www.sportclub-verl.de/"
+    }
+   ],
+   "app": {
+    "tab": "sc",
+    "label": "Spielplan und Tabelle"
+   },
+   "keywords": "SC Verl Sportclub Fußball Spielplan Tabelle Tickets Stadion",
+   "checkedAt": "2026-12-22T12:00:00.000Z"
+  },
+  {
    "id": "abc-vereine",
    "group": "Freizeit & Gemeinschaft",
    "title": "Vereine & Sport",

@@ -167,6 +167,64 @@ test('Daumen-Leiste: auf dem Handy liegen Rubriken und Zurück-Pfeil unten und g
   } finally { await desktop.context.close(); }
 });
 
+test('Rathaus-Seite, SC Verl unter Freizeit und Gebrauchtwaren', async () => {
+  const profile = {...PROFILES[0], device:{...PROFILES[0].device, viewport:{width:365, height:760}}};
+  const {context, page, errors} = await open(profile, base, {serviceWorkers:'block'});
+  try {
+    await go(page, 'Mehr');
+    const more = await page.locator('.more-list').innerText();
+    assert.ok(more.includes('Rathaus') && !more.includes('SC Verl'), 'Mehr-Liste');
+    await page.locator('.more-list button').filter({hasText:'Rathaus'}).click();
+    await page.locator('.rathaus').waitFor();
+    const links = page.locator('.rathaus li a');
+    assert.equal(await links.count(), 31);
+    for (const href of await links.evaluateAll(a => a.map(x => x.href))) assert.match(href, /serviceportal\?ansicht=dienstleistung&eintrag=\d+$/);
+    const bar = page.locator('.thumb-bar');
+    assert.deepEqual(await bar.locator('.sub-nav button').allInnerTexts(), ['A–Z','Rathaus','Leihen','Geschichte']);
+    const tops = await bar.locator('button').evaluateAll(b => [...new Set(b.map(x => Math.round(x.getBoundingClientRect().top)))]);
+    assert.equal(tops.length, 1, 'Leiste nicht in einer Zeile');
+    assert.ok(await overflowX(page) <= 1);
+    await bar.getByRole('button', {name:'A–Z', exact:true}).click();
+    const entry = page.locator('#abc-sc-verl');
+    await entry.waitFor();
+    assert.equal(await page.locator('#abc-group-1 #abc-sc-verl').count(), 1, 'SC Verl nicht unter Freizeit & Gemeinschaft');
+    await entry.locator('summary').click();
+    await entry.getByRole('button', {name:/Spielplan und Tabelle/}).click();
+    await page.locator('main[data-area="sc"]').waitFor();
+    assert.equal(await bar.locator('.sub-nav button[aria-current="page"]').innerText(), 'A–Z');
+    await bar.getByRole('button', {name:'Leihen', exact:true}).click();
+    await page.locator('[data-finding="secondhand"]').waitFor();
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('Wetter: Uhr mit Sekunden und Vorhersage zum Aufklappen', async () => {
+  const profile = {...PROFILES[0], device:{...PROFILES[0].device, viewport:{width:320, height:700}}};
+  const {context, page, errors} = await open(profile, base, {serviceWorkers:'block'});
+  const now = Date.now(), iso = t => new Date(t).toISOString();
+  const day = i => new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin'}).format(now + i * 86400000);
+  const days = [3,61,71,0,2,45,95].map((code, i) => ({date:day(i), code, max:8-i, min:1-i, rain:i*10}));
+  try {
+    await page.route('**/weather.json*', route => route.fulfill({contentType:'application/json', body:JSON.stringify({temperature:5, code:3, observedAt:iso(now), forecast:{checkedAt:iso(now), days}})}));
+    await page.reload({waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
+    const clock = page.locator('.local-now-time time');
+    await page.locator('.local-forecast-hint').waitFor();
+    const first = await clock.innerText();
+    assert.match(first, /^\d{2}:\d{2}:\d{2}$/);
+    await page.waitForTimeout(1600);
+    assert.notEqual(await clock.innerText(), first, 'Sekunden laufen nicht');
+    assert.equal(await page.locator('.local-forecast li').first().isVisible(), false);
+    await page.locator('.local-weather-details > summary').click();
+    assert.equal(await page.locator('.local-forecast li').count(), 7);
+    assert.match(await page.locator('.local-forecast li').nth(1).innerText(), /Regen[\s\S]*10 %[\s\S]*7°[\s\S]*0°/);
+    assert.ok(await overflowX(page) <= 1);
+    await page.getByRole('button', {name:'Schriftgröße ändern'}).click();
+    assert.ok(await overflowX(page) <= 1, 'große Schrift');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const TYPES = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8'};
 

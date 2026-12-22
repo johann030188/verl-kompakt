@@ -40,6 +40,8 @@ export function appSearchRecords(data={},today=''){
  add('Suchbereich','market',{id:'library-lending',title:'Bibliothek der Dinge'},'Mit Bibliotheksausweis Spiele und Geräte ausleihen','Bibliothek leihen ausleihen Werkzeug Spiele Geräte VERLeihbar Bibliotheksausweis');
  add('Suchbereich','market',{id:'bookshelves',title:'Offene Bücherschränke'},'Bücher kostenlos mitnehmen oder hineinstellen, ohne Ausweis','Bücherschrank Bücherschränke Bücher Lesestoff Bühlbusch Eichendorffstraße Bergstraße Montessoriweg Thaddäusstraße Kaunitz Sürenheide Bornholte');
  add('Suchbereich','market',{id:'finding',title:'Finden & Teilen'},'Bibliothek der Dinge und offene Bücherschränke in Verl','leihen teilen tauschen verschenken kostenlos gratis');
+ add('Suchbereich','market',{id:'secondhand',title:'Gebrauchtwarenkaufhaus'},'Gut erhaltene Dinge abgeben oder abholen lassen','Gebrauchtwaren gebraucht Secondhand spenden Möbel Wertstoffhof Wertstoffmobil verschenken');
+ add('Suchbereich','rathaus',{id:'rathaus',title:'Rathaus'},'Häufige Anliegen mit Links zur Stadt.','Rathaus Bürgerservice Ausweis Ummelden Führerschein Urkunde Standesamt Amt Antrag');
  add('Suchbereich','saved-events',{id:'saved-events',title:'Gemerkte Veranstaltungen'},'Deine Termine und Kalenderexport.','Merkliste merken Termine Kalender');
  // Stable entry for FLY: the program has no dated events during breaks, the area itself is always reachable.
  add('Suchbereich','events',{id:'fly-program',title:'FLY Verl'},'Donnerstagstreff und Ausflüge für Kinder und Jugendliche.','FLY Fly Jugendtreff Donnerstag Ausflug Kinder Jugendliche');
