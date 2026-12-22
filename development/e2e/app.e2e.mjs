@@ -565,6 +565,29 @@ test('Auf einen Blick: Ortskarte mit Sonderzeiten, Termin mit Preis, Kurs mit Ka
   } finally { await context.close(); }
 });
 
+test('Störungsnummern: mobil unter Notdienste auffindbar, anwählbar und übersetzt', async () => {
+  const {context, page, errors} = await open(PROFILES[1]);
+  try {
+    await search(page, 'Gasgeruch');
+    await page.locator('.app-search-results').getByRole('button', {name: /Gasstörung in Verl/}).click();
+    assert.equal(new URL(page.url()).searchParams.get('bereich'), 'help');
+    for (const [title, digits] of [
+      ['Stromausfall in Verl', '08004112244'],
+      ['Gasstörung in Verl', '0524650306111'],
+      ['Trinkwasserstörung in Verl', '08007999970'],
+    ]) {
+      const card = page.locator('.help-guide article').filter({has:page.getByRole('heading', {name:title, exact:true})});
+      assert.ok(await card.locator('a[href="tel:' + digits + '"]').isVisible(), title);
+      assert.ok(await card.locator('a[href="https://sw-verl.de/kontakt/"]').isVisible(), title);
+    }
+    await page.goto(base + '?bereich=help&lang=ar', {waitUntil:'networkidle'});
+    await page.getByRole('heading', {name:'انقطاع الكهرباء في فيرل', exact:true}).waitFor();
+    assert.ok(await page.locator('.help-guide a[href="tel:08004112244"] [dir="ltr"]').isVisible());
+    assert.ok(await overflowX(page) <= 1, 'kein horizontaler Überlauf');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 // Notdienste und Ausflugsfinder mit angepassten Prüfdaten (relativ zu heute).
 test('Notdienste: Angaben gelten 30 Tage, bestätigte Nummern zählen als frisch geprüft; Ausflugsfinder ohne feste Altersstufen', async () => {
   const profile = PROFILES[1];
