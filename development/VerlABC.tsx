@@ -11,14 +11,14 @@ const checked=(s:any)=>s&&Number.isFinite(Date.parse(s))?new Date(s).toLocaleDat
 
 export default function VerlABC({data,links=null,focus='',onNavigate=()=>{}}:any){
  const items=(Array.isArray(data?.items)?data.items:[]).filter((x:any)=>x?.id&&x.title&&Array.isArray(x.links));
- useEffect(()=>{if(!focus)return;const el=document.getElementById(focus);if(!el)return;if(el instanceof HTMLDetailsElement)el.open=true;const t=setTimeout(()=>el.scrollIntoView({block:'start',behavior:'auto'}),60);return()=>clearTimeout(t);},[focus,items.length]);
+ useEffect(()=>{if(!focus)return;const el=document.getElementById(focus==='bildung'?'abc-group-0':focus);if(!el)return;if(el instanceof HTMLDetailsElement)el.open=true;const t=setTimeout(()=>el.scrollIntoView({block:'start',behavior:'auto'}),60);return()=>clearTimeout(t);},[focus,items.length]);
  if(!items.length)return <p className="empty-state">Die Übersicht konnte gerade nicht geladen werden.</p>;
  return <section className="verl-abc" aria-labelledby="verl-abc-title">
   <p className="abc-lead" id="verl-abc-title">Wichtige Anlaufstellen im Alltag: Kita, Schule, Vereine, Kirchen, Pflege, Entsorgung und mehr. Tippe auf ein Thema für Details. Aktuelle Angaben stehen auf den verlinkten Seiten.</p>
   <nav className="abc-jump" aria-label="Bereiche">{ABC_GROUPS.filter(g=>items.some((x:any)=>x.group===g)).map(g=><a key={g} href={'#abc-group-'+ABC_GROUPS.indexOf(g)} onClick={e=>{e.preventDefault();document.getElementById('abc-group-'+ABC_GROUPS.indexOf(g))?.scrollIntoView({block:'start'})}}>{g}</a>)}</nav>
   {ABC_GROUPS.map((g,gi)=>{const rows=items.filter((x:any)=>x.group===g);if(!rows.length)return null;return <section className="abc-group" key={g} id={'abc-group-'+gi} aria-labelledby={'abc-group-title-'+gi}>
    <h3 id={'abc-group-title-'+gi}>{g}</h3>
-   <div className="abc-list">{rows.map((x:any)=>{const issue=x.links.some((l:any)=>linkIssue(links,l.url));return <details key={x.id} id={x.id} className={'abc-entry'+(focus===x.id?' is-focus':'')} open={focus===x.id||undefined}>
+   <div className="abc-list">{rows.map((x:any)=>{const issue=x.links.some((l:any)=>linkIssue(links,l.url));return <details key={x.id} id={x.id} className={'abc-entry'+(focus===x.id?' is-focus':'')} open={focus===x.id||focus==='bildung'&&['abc-schulen','abc-kitas','abc-ogs'].includes(x.id)||undefined}>
     <summary><strong>{x.title}</strong><ChevronDown size={20} aria-hidden="true"/></summary>
     <div className="abc-body">
      <p>{x.description}</p>

@@ -128,6 +128,62 @@ const mainText = page => page.evaluate(() => document.querySelector('main')?.inn
 // device width rather than window.innerWidth.
 const overflowX = page => page.evaluate(vw => Math.max(document.documentElement.scrollWidth, window.innerWidth) - vw, page.viewportSize().width);
 const SECTIONS = ['Start','News','Termine','Familie','Service','Mehr'];
+test('Ordnung: Zehnerlisten, vollständige Suche, Kategorien und wachsende Überschriften',async()=>{
+ const {context,page}=await open(PROFILES[1],base,{serviceWorkers:'block'});
+ try{
+  await page.clock.install({time:new Date('2026-12-22T11:00:00+01:00')});
+  await page.goto(base+'?bereich=news',{waitUntil:'networkidle'});await page.locator('main[aria-busy="false"]').waitFor();
+  assert.equal(await page.locator('#news-list > .news-card').count(),10);
+  await page.locator('button[aria-controls="news-list"]').click();
+  assert.equal(await page.locator('#news-list > .news-card').count(),20);
+  await page.goto(base+'?bereich=archive',{waitUntil:'networkidle'});await page.locator('main[aria-busy="false"]').waitFor();
+  assert.equal(await page.locator('#news-list > .news-card').count(),10);
+  const old=JSON.parse(fs.readFileSync(path.join(root,'articles.json'),'utf8')).at(-1);
+  await search(page,old.title);await page.locator('#news-list').getByRole('heading',{name:old.title,exact:true}).waitFor();
+  await go(page,'Familie');assert.equal(await page.locator('.family-offer').count(),10);
+  await page.locator('button[aria-controls="family-offers"]').click();assert.ok(await page.locator('.family-offer').count()>10);
+  await page.getByRole('button',{name:'Schule, Kita & OGS',exact:true}).click();
+  for(const id of ['abc-schulen','abc-kitas','abc-ogs'])await page.locator('#'+id+'[open]').waitFor();
+  await page.goto(base+'?bereich=outings',{waitUntil:'networkidle'});await page.locator('main[aria-busy="false"]').waitFor();
+  assert.equal(await page.locator('.outing-card').count(),10);
+  const filters=await page.locator('.family-guide .local-filters').boundingBox(),photos=await page.locator('.verl-photo-section').boundingBox();
+  assert.ok(filters.y<photos.y);
+  await page.locator('button[aria-controls="outing-list"]').click();assert.ok(await page.locator('.outing-card').count()>10);
+  await go(page,'Service');assert.equal(await page.locator('.service-shortcuts').count(),0);
+  assert.equal(await page.locator('.sub-nav button').filter({hasText:'Räume & Säle mieten'}).count(),0);
+  await page.goto(base+'?bereich=rooms',{waitUntil:'networkidle'});await page.locator('.opening-section').waitFor();
+  assert.equal(await page.locator('.directory-controls select').first().inputValue(),'Räume & Säle mieten');
+  await page.goto(base+'?bereich=restaurants',{waitUntil:'networkidle'});await page.locator('.opening-section').waitFor();
+  assert.equal(await page.locator('.directory-controls select').first().inputValue(),'Essen & Trinken');
+  await page.goto(base,{waitUntil:'networkidle'});await page.locator('main[aria-busy="false"]').waitFor();
+  const selectors=['.intro h1','.today-overview h2','.today-overview h3'];
+  const sizes=()=>Promise.all(selectors.map(s=>page.locator(s).first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize))));
+  const normal=await sizes();await page.locator('.font-size-icon').click();
+  await page.waitForFunction(()=>!!document.querySelector('.today-overview h2')?.style.fontSize);
+  const large=await sizes();for(let i=0;i<normal.length;i++)assert.ok(large[i]>normal[i],selectors[i]);
+  assert.ok(await overflowX(page)<=1);
+  await page.goto(base+'?bereich=outings&lang=ru',{waitUntil:'networkidle'});
+  await page.locator('main[aria-busy="false"]').waitFor();
+  await page.getByRole('heading',{name:'Верль в фотографиях',exact:true}).waitFor();
+  await page.goto(base+'?bereich=openings&lang=ru',{waitUntil:'networkidle'});
+  await page.locator('main[aria-busy="false"]').waitFor();
+  await page.getByText('Официальные справочники и экстренная помощь',{exact:true}).waitFor();
+ }finally{await context.close()}
+});
+
+test('Termine: Wechselansicht verborgen, automatische Aktualisierung weiter aktiv',async()=>{
+ const {context,page}=await open(PROFILES[1],base,{serviceWorkers:'block'});
+ try{
+  await page.clock.install({time:new Date('2026-12-22T11:00:00+01:00')});
+  const feedRequest=r=>{const u=new URL(r.url());return u.pathname.endsWith('/event-tips.json')&&!u.search;};
+  const initialFeed=page.waitForRequest(feedRequest);
+  await page.goto(base+'?bereich=events',{waitUntil:'networkidle'});await initialFeed;
+  assert.equal(await page.locator('.event-stream').count(),0);
+  assert.ok(await page.locator('.events-appointments .event-card').count()<=10);
+  assert.equal(await page.getByText('Eintritt & Preise · nicht bestätigt',{exact:true}).count(),0);
+  const refresh=page.waitForRequest(feedRequest);await page.clock.fastForward(60*60*1000+1000);await refresh;
+ }finally{await context.close()}
+});
 test('Start/Kopf: wichtige zwei Hinweise, externe Abfallhilfe und Suche nur auf Wunsch',async()=>{
  const {context,page}=await open(PROFILES[1],base,{serviceWorkers:'block'});
  try{
@@ -223,7 +279,7 @@ const SEARCHES = [
   ['Laub', 'Gartenabfallannahme Marienstraße'], ['Abfallkalender', 'Abfallkalender'], ['Wertstoffhof', 'Wertstoffhof Verl'],
   ['Apotheke', 'Apotheke'], ['Friseur', 'Friseur'], ['Räume mieten', 'Räume & Säle mieten'], ['Secondhand', 'Secondhand'],
   ['FLY', /fly/i], ['SC Verl', 'Tabelle, Spielplan'], ['Hallenbad', 'Hallenbad & Freibad'], ['Freibad', 'Hallenbad & Freibad'],
-  ['Stadtarchiv', 'Verl früher: Stadtgeschichte & Stadtarchiv'], ['Stadtgeschichte', 'Verl früher: Stadtgeschichte & Stadtarchiv'],
+  ['Stadtarchiv', 'Stadtgeschichte & Archiv'], ['Stadtgeschichte', 'Stadtgeschichte & Archiv'],
 ];
 async function search(page, term) {
   if(!await page.locator('#global-search-input').isVisible())await page.locator('header button:has(svg.lucide-search)').click();
@@ -643,6 +699,7 @@ test('Auf einen Blick: Ortskarte mit Sonderzeiten, Termin mit Preis, Kurs mit Ka
     // Termin: Datum, Ort und bestätigter Preis direkt auf der Karte; Kalenderexport bleibt in der App.
     await page.goto(base + '?bereich=events', {waitUntil:'networkidle'});
     await page.locator('main[aria-busy="false"]').waitFor();
+    await search(page,'Testkonzert Verl kompakt');
     const event = page.locator('main .event-card').filter({hasText:'Testkonzert Verl kompakt'}).first();
     await event.waitFor({timeout:8000});
     const eventText = (await event.innerText()).replace(/\s+/g, ' ');
@@ -655,6 +712,7 @@ test('Auf einen Blick: Ortskarte mit Sonderzeiten, Termin mit Preis, Kurs mit Ka
     // Kurs: Kursstart als Kalenderdatei mit Datum und Uhrzeit des ersten Termins.
     await page.goto(base + '?bereich=family', {waitUntil:'networkidle'});
     await page.locator('main[aria-busy="false"]').waitFor();
+    await search(page,'Testkurs Verl kompakt');
     const course = page.locator('main .family-offer').filter({hasText:'Testkurs Verl kompakt'}).first();
     await course.waitFor({timeout:8000});
     await course.locator('.family-course-calendar').getByRole('button', {name:'In Kalender eintragen'}).click();
@@ -778,11 +836,11 @@ test('Verl früher: Suche nach Stadtarchiv führt zu Stationen, Glocke-Link und 
     for (const term of ['Stadtarchiv', 'Stadtgeschichte', 'Verl früher', 'historischer Stadtrundgang']) {
       await search(page, term);
       const top = await page.locator('.app-search-results .app-search-grid > *').first().innerText();
-      assert.match(top, /Verl früher: Stadtgeschichte & Stadtarchiv/, `${term}: erster Treffer`);
+      assert.match(top, /Stadtgeschichte & Archiv/, `${term}: erster Treffer`);
     }
     // Tastatur: Treffer fokussieren und mit Enter öffnen; der Bereich öffnet ohne alten Suchbegriff.
     await search(page, 'Stadtarchiv');
-    await page.locator('.app-search-results button').filter({hasText: 'Verl früher: Stadtgeschichte & Stadtarchiv'}).first().focus();
+    await page.locator('.app-search-results button').filter({hasText: 'Stadtgeschichte & Archiv'}).first().focus();
     await page.keyboard.press('Enter');
     await page.waitForTimeout(800);
     assert.match(page.url(), /bereich=history/);
@@ -968,7 +1026,7 @@ test('Startseite kompakt: Hinweis, acht Schnellzugriffe, „Heute in Verl“ vor
     await page.locator('main[aria-busy="false"]').waitFor();
     assert.equal(await navButton(page, 'Service').getAttribute('aria-current'), 'page', 'Bus & Verkehr gehört zu Service');
     await go(page, 'Service');
-    assert.ok(await main.locator('.service-shortcuts').getByText('Bus & Verkehr').isVisible(), 'Service verlinkt Bus & Verkehr nicht');
+    assert.ok(await page.locator('.sub-nav').getByRole('button',{name:'Bus & Verkehr',exact:true}).isVisible(), 'Service-Menü verlinkt Bus & Verkehr nicht');
     await go(page, 'Mehr');
     const more = await main.locator('.more-list').innerText();
     assert.ok(more.includes('Verl von A bis Z') && !more.includes('Bus & Verkehr'), 'Mehr-Übersicht nicht aktualisiert');
@@ -1222,12 +1280,14 @@ test('Regionale Ausflugsziele: acht Original-Links, Freifilter, App-Suche und ar
     await page.locator('main .home-utility').getByRole('button', {name:'Familienausflüge'}).click();
     const finder = page.locator('main .family-guide');
     const regional = finder.locator('.outing-group').filter({has:page.getByRole('heading', {name:'Ausflugsziele rund um Verl', exact:true})});
+    await finder.locator('button[aria-controls="outing-list"]').click();
     await regional.waitFor();
     assert.equal(await regional.locator('.outing-card').count(), 8);
     assert.equal(await regional.locator('.outing-card a[href^="https://"]').count(), 8);
     assert.equal(await finder.locator('[data-outing="wassererlebnisweg-oelbach"]').count(), 1);
     assert.ok(await overflowX(page) <= 1, 'Ausflugsfinder: seitlicher Überlauf');
     await finder.getByRole('checkbox', {name:'Nur ausdrücklich kostenlose Angebote'}).check();
+    const moreFree=finder.locator('button[aria-controls="outing-list"]');if(await moreFree.isVisible())await moreFree.click();
     await regional.locator('[data-outing="ausflug-tierpark-olderdissen"]').waitFor();
     assert.equal(await regional.locator('.outing-card').count(), 3);
     await finder.getByRole('checkbox', {name:'Nur ausdrücklich kostenlose Angebote'}).uncheck();
@@ -1240,6 +1300,7 @@ test('Regionale Ausflugsziele: acht Original-Links, Freifilter, App-Suche und ar
 
     await page.goto(base + '?bereich=outings&lang=ar', {waitUntil:'networkidle'});
     await page.locator('main[aria-busy="false"]').waitFor();
+    await finder.locator('button[aria-controls="outing-list"]').click();
     await finder.getByRole('heading', {name:'وجهات للزيارة بالقرب من فيرل', exact:true}).waitFor();
     await museum.getByText('يعرض المتحف في ورشة سابقة الحرف الفنية ويروي تاريخ فيدنبروك.', {exact:true}).waitFor();
     assert.ok(await overflowX(page) <= 1, 'Arabischer Ausflugsfinder: seitlicher Überlauf');

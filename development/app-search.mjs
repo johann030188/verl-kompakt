@@ -35,7 +35,7 @@ export function appSearchRecords(data={},today=''){
  add('Offizieller Link','services',{id:'library',title:'Bibliothek Verl',url:LIBRARY.home},'Website, Öffnungszeiten und Angebote','Bibliothek Bücherei Stadtbücherei');
  add('Offizieller Link','services',{id:'library-catalog',title:'Bibliothekskatalog',url:LIBRARY.catalog},'Direkt im Bibliotheksbestand suchen','Bibliothek Katalog Bücherei OPAC Buch Medien');
  add('Offizieller Link','services',{id:'library-lending',title:'Bibliothek der Dinge',url:LIBRARY.lending},'Offizielle VERLeihbar','Bibliothek leihen Werkzeug Spiele VERLeihbar');
- add('Suchbereich','market',{id:'finding',title:'Finden & Teilen'},'Zu verschenken, leihen, tauschen und günstig gebraucht finden','Kostenlose Angebote gratis verschenk Kleinanzeigen Börse');
+ add('Suchbereich','market',{id:'finding',title:'Finden & Teilen'},'Zu verschenken, leihen, tauschen und günstig gebraucht finden','Kostenlose Angebote gratis verschenk Kleinanzeigen Börse Verl');
  add('Suchbereich','market',{id:'miete',title:'Mietwohnungen in Verl'},'Dein Mietprofil und vorbereitete Originalsuche.','Miete Wohnung Immobilien Haus Garten Warmmiete');
  add('Suchbereich','market',{id:'autos',title:'Autos in und um Verl'},'Dein Autoprofil mit Privat- und Händlerangeboten.','Auto Fahrzeug Gebrauchtwagen Börse');
  add('Suchbereich','saved-events',{id:'saved-events',title:'Gemerkte Veranstaltungen'},'Deine Termine und Kalenderexport.','Merkliste merken Termine Kalender');
@@ -44,7 +44,7 @@ export function appSearchRecords(data={},today=''){
  add('Suchbereich','sc',{id:'sc',title:'SC Verl'},'Tabelle, Spielplan und Ticketshop.','Fußball Sportclub Tickets');
  add('Suchbereich','pools',{id:'pools',title:'Hallenbad & Freibad'},'Badezeiten, Kurse und Kartengültigkeit.','Schwimmen Schwimmbad Freibadkarte');
  // Verl früher: Stadtgeschichte, Stadtarchiv und Stadtrundgang (getrennt vom Nachrichtenarchiv).
- add('Suchbereich','history',{id:'history',title:'Verl früher: Stadtgeschichte & Stadtarchiv'},'Stationen der Stadtgeschichte, Stadtarchiv, historischer Stadtrundgang und alte Zeitungen.','Stadtarchiv Archiv Archivportal Findbuch Stadtgeschichte Geschichte Chronik Stadtchronik historisch Historischer Stadtrundgang Rundgang Heimatgeschichte Familienforschung Ahnenforschung alte Zeitungen Glocke');
+ add('Suchbereich','history',{id:'history',title:'Stadtgeschichte & Archiv'},'Stationen der Stadtgeschichte, Stadtarchiv, historischer Stadtrundgang und alte Zeitungen.','Verl früher Stadtarchiv Archiv Archivportal Findbuch Stadtgeschichte Geschichte Chronik Stadtchronik historisch Historischer Stadtrundgang Rundgang Heimatgeschichte Familienforschung Ahnenforschung alte Zeitungen Glocke');
  return out;
 }
 export function searchApp(query,data,today){

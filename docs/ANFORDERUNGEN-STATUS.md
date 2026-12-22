@@ -1,5 +1,14 @@
 # Verl kompakt – Anforderungen und Status
 
+## Erstnutzer-Auftrag vom 22.12.2026 – Teil 3
+
+- News, Nachrichtenarchiv, Termine, Kinderangebote, Familienkalender und Ausflüge zeigen zunächst zehn Einträge, danach jeweils zehn weitere. Suche und Filter greifen vor der Begrenzung auf alle Einträge; Exporte behalten die vollständige gefilterte Auswahl.
+- Die Termin-Wechselansicht ist verborgen. Derselbe EventStream lädt den veröffentlichten Kalender weiterhin stündlich sowie nach Rückkehr/Verbindungswechsel nach; ein Browsertest prüft den erneuten Kalenderabruf bei verborgener Ansicht.
+- Familie verlinkt direkt auf die drei vorhandenen A–Z-Einträge Schule/Kita/OGS; FLY bleibt, doppelte allgemeine Terminzugänge entfallen. SC Verl in der Navigation nur unter Mehr. Bei Ausflügen stehen die Filter vor der erhaltenen Galerie.
+- Doppelte interne Service-Kacheln entfallen. Essen & Trinken und Räume bleiben Kategorien bei Orte, einschließlich alter Bereichsadressen. Die fünf Kategoriegruppen und die externen Stadtangebote bleiben erhalten.
+- Verständliche Namen „Finden & Teilen“, „Stadtgeschichte & Archiv“ und „Übersicht zum Stadtarchiv Verl“. Unbekannte Preisabschnitte verborgen, bekannte Angaben und Einschränkungen bleiben erhalten. Aa skaliert alle Überschriften unter Beibehaltung ihrer Größenverhältnisse; die zwei gewünschten russischen Beschriftungen sind ergänzt.
+- Keine Daten-JSONs, Quellen, Abfallfreigaben oder Workflows geändert. Neue Laufzeitdateien in der Build-Kopierliste, neue Texte in allen vier Sprachpaketen.
+
 ## Erstnutzer-Auftrag vom 22.12.2026 – Teil 2
 
 - „Bald wichtig“ direkt nach „Heute in Verl“, zunächst zwei Hinweise und danach „Alle anzeigen“; Wochenendhinweise bleiben weiter unten. Interessante Termine wiederholen den verlegten Wochenmarkt nicht.

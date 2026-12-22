@@ -23,3 +23,5 @@ html[dir=rtl] .app .language-selector .language-inner{left:0;right:auto}
 .local-weather-expanded{padding-bottom:8px}
 .app .local-warning{padding:9px 0}
 @media(max-width:720px){.app .site-header .header-actions{gap:0}.app .site-header .brand-title strong{font-size:18px}.app .site-header .header-inner{padding-inline:10px}.app .overview-grid{grid-template-columns:1fr}.app .intro:not(.home-intro){margin:8px 0!important;padding:0!important}.app .intro:not(.home-intro) h1{font-size:1.75rem}}
+
+.home-news-doors{grid-template-columns:repeat(2,minmax(0,1fr))}.list-more{margin:12px 0;min-height:44px}
