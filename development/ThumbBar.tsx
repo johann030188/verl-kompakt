@@ -3,7 +3,7 @@ import React,{useEffect,useRef,useState} from 'react';
 // Bis zu derselben Breite wie das feste Hauptmenü liegen Rubriken und Zurück-Pfeil unten beim Daumen.
 const PHONE='(max-width:720px)';
 // Kurze Namen, damit alle Rubriken ohne Wischen sichtbar sind.
-export const SHORT_LABELS:Record<string,string>={family:'Kurse',outings:'Ausflüge',playgrounds:'Spielplätze',pools:'Bäder',services:'Übersicht',openings:'Orte',mobility:'Bus',waste:'Abfall',help:'Notfall',news:'News',archive:'Archiv',events:'Alle','saved-events':'Gemerkt',more:'Übersicht',abc:'A–Z',market:'Leihen',history:'Geschichte',sc:'SC Verl'};
+export const SHORT_LABELS:Record<string,string>={family:'Kurse',outings:'Ausflüge',playgrounds:'Spielplätze',pools:'Bäder',services:'Übersicht',openings:'Orte',mobility:'Bus',waste:'Abfall',help:'Notfall',news:'News',archive:'Archiv',events:'Alle','saved-events':'Gemerkt',more:'Übersicht',abc:'A–Z',rathaus:'Rathaus',market:'Leihen',history:'Geschichte',sc:'SC Verl'};
 
 export function usePhone(){
  const [phone,setPhone]=useState(()=>typeof matchMedia==='function'&&matchMedia(PHONE).matches);

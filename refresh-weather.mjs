@@ -1,5 +1,6 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {dwdWarningsURL,parseDwdWarnings,nextWarningsState} from './dwd-warnings.mjs';
+import {forecastURL,parseForecast} from './weather-forecast.mjs';
 const file=new URL('./weather.json',import.meta.url);
 const url='https://api.open-meteo.com/v1/forecast?latitude=51.88&longitude=8.51&current=temperature_2m,weather_code&timezone=GMT';
 let previous={};try{previous=JSON.parse(await readFile(file,'utf8'))}catch{}
@@ -13,6 +14,14 @@ try {
  Object.assign(next,{temperature:w.temperature_2m,code:w.weather_code,observedAt});
 } catch(error) {
  console.warn('Wetterabruf fehlgeschlagen: '+error.message+'; vorhandener Stand bleibt erhalten.');
+}
+// 7-Tage-Vorhersage. Schlägt der Abruf fehl, bleibt die letzte Vorhersage mit ihrem Prüfzeitpunkt erhalten.
+try {
+ const response=await fetch(forecastURL(),{signal:AbortSignal.timeout(12000)});
+ if(!response.ok)throw Error('HTTP '+response.status);
+ next.forecast={checkedAt:new Date().toISOString(),days:parseForecast(await response.json())};
+} catch(error) {
+ console.warn('Vorhersage fehlgeschlagen: '+error.message+'; vorhandener Stand bleibt erhalten.');
 }
 // Official DWD warnings for Verl. A failed check keeps the last confirmed warnings and says so.
 try {

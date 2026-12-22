@@ -1,6 +1,7 @@
 import React from 'react';
-import {ArrowUpRight,BookOpen,Info,MapPin,Package} from 'lucide-react';
+import {ArrowUpRight,BookOpen,Info,MapPin,Package,Recycle} from 'lucide-react';
 import {LIBRARY,BOOKSHELVES} from './discovery.mjs';
+import {SECONDHAND_URL} from './rathaus.mjs';
 export default function Market(){
  return <div className="market-section">
   <div className="market-provider-grid">
@@ -16,6 +17,13 @@ export default function Market(){
     <ul className="bookshelf-list">{BOOKSHELVES.items.map((x:any)=><li key={x.district}><strong data-no-translate>{x.district}</strong><span data-no-translate>{x.place}</span>{x.note&&<small>{x.note}</small>}</li>)}</ul>
     <a className="text-button" href={BOOKSHELVES.source} target="_blank" rel="noreferrer">Seniorenwegweiser der Stadt (PDF, Seite 22) <ArrowUpRight size={17}/></a>
     <a className="text-button" href={BOOKSHELVES.news} target="_blank" rel="noreferrer">Stadtmeldung zum Bücherschrank am Bühlbusch <ArrowUpRight size={17}/></a>
+   </article>
+   <article className="market-provider" data-finding="secondhand">
+    <h3><Recycle size={20} aria-hidden="true"/> <span>Gebrauchtwarenkaufhaus</span></h3>
+    <p>Gut erhaltene Dinge kann man samstags von 8 bis 13 Uhr am Wertstoffhof abgeben. Eine Abholung kann man bei der Stadt anmelden.</p>
+    <p className="market-address"><MapPin size={17} aria-hidden="true"/><span><strong>Wertstoffhof</strong><br/><span data-no-translate>Ewersweg 5</span></span></p>
+    <p className="small muted">Laut Stadt Verl, geprüft am 22.12.2026.</p>
+    <a className="text-button" href={SECONDHAND_URL} target="_blank" rel="noreferrer">Abgabe und Abholung bei der Stadt <ArrowUpRight size={17}/></a>
    </article>
   </div>
   <p className="source-note"><Info size={17} aria-hidden="true"/><span>Die Standorte entsprechen dem Seniorenwegweiser Juli bis Dezember 2026. Für Sende ist dort kein Bücherschrank genannt.</span></p>

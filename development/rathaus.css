@@ -1,0 +1,9 @@
+.rathaus{display:grid;gap:18px}
+.rathaus h3{margin:0 0 8px}
+.rathaus ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rathaus li a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:10px 14px;background:#fff;border:1px solid #dbe4de;border-radius:12px;color:inherit;text-decoration:none;font-weight:600}
+.rathaus li a span{min-width:0;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
+.rathaus li a svg{flex:none}
+.rathaus,.rathaus section{min-width:0;grid-template-columns:minmax(0,1fr)}
+.rathaus .outline-button{justify-self:start}
+@media(min-width:721px){.rathaus ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
