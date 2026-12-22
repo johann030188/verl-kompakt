@@ -151,3 +151,8 @@ test('collect: one failing source does not stop the others; known city links are
  assert.equal(newsCategory('MIHRA wird neuer Partner des Sportclub Verl','SC Verl'),'Sport');
  assert.equal(newsCategory('Evim’s in Verl plant Imbiss mit Lieferdienst an der Gütersloher Straße','Die Glocke'),'Stadtleben');
 });
+
+test('Stadt Verl: text teasers below the carousel count as news too',()=>{
+ const html='<ul><li class="teasertext-item"><div class="teasertext-text"><h4 class="h3"><a href="/aktuelles/wochenmarkt-zweimal-dienstags-statt-freitags.html">Wochenmarkt zweimal dienstags</a></h4><p><a class="underline" href="/aktuelles/wochenmarkt-zweimal-dienstags-statt-freitags.html">weiterlesen</a></p></div></li></ul>';
+ assert.deepEqual(parseCityNewsList(html),[{title:'Wochenmarkt zweimal dienstags',url:'https://www.verl.de/aktuelles/wochenmarkt-zweimal-dienstags-statt-freitags.html'}]);
+});

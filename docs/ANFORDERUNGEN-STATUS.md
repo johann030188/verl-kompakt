@@ -113,3 +113,9 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 - Suche findet die drei Störungsnummern auch mit „Störungsnummer“ und „Störungsdienst“. Gas-Hinweis nach den DVGW-Empfehlungen ergänzt (kein Feuer, keine Schalter, kein Telefon im Haus, hinausgehen).
 - Miele-Museum: Hinweis auf Öffnung nur montags bis freitags (Angabe der Stadt Gütersloh). Die Verler Ausflugsziele stehen vor den Zielen der Umgebung.
 - Urheberrecht: Die neuen Texte sind eigene Kurztexte (Wortfolgen-Abgleich mit den Quellseiten ohne Übernahmen), keine neuen Bilder oder fremden Logos.
+
+### Feiertage zum Jahreswechsel 2026/27 (22.12.2026)
+
+- Wertstoffhof: Sonderöffnung am 6.1. (nur Papier und Verpackungen); Gartenabfallannahme: am 1.1. geschlossen. Beides wird aus der Stadtmeldung geprüft und läuft nach dem 6.1. von selbst aus.
+- Rathaus und Bürgerbüro zeigen während der Schließzeit die von der Stadt genannten Notfallnummern.
+- News: Stadtmeldungen, die nur als Textanreißer auf der Meldungsseite stehen, werden jetzt mit erfasst. Drei verpasste Meldungen nachgetragen.
