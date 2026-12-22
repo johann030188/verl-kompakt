@@ -131,6 +131,42 @@ test('Familie → Spielplätze: Kachel, Ortsteile, Routenlink und Suchtreffer', 
   } finally { await context.close(); }
 });
 
+test('Daumen-Leiste: auf dem Handy liegen Rubriken und Zurück-Pfeil unten und ganz sichtbar', async () => {
+  for (const width of [365, 402]) {
+    const profile = {...PROFILES[0], device:{...PROFILES[0].device, viewport:{width, height:760}}};
+    const {context, page, errors} = await open(profile, base, {serviceWorkers:'block'});
+    try {
+      await go(page, 'Familie');
+      const bar = page.locator('.thumb-bar'), playgrounds = bar.getByRole('button', {name:'Spielplätze', exact:true});
+      await playgrounds.click();
+      await page.locator('.playground-district').first().waitFor();
+      assert.deepEqual(await bar.locator('.sub-nav button').allInnerTexts(), ['Kurse','Ausflüge','Spielplätze','Bäder']);
+      assert.equal(await page.locator('.app-back-row').count(), 0);
+      const menu = await page.locator('.mobile-main-nav').boundingBox(), box = await bar.boundingBox();
+      assert.ok(box.y > 760 * .6 && box.y + box.height <= menu.y + 1, width+': Leiste nicht direkt über dem Hauptmenü');
+      for (const button of await bar.locator('button').all()) {
+        const b = await button.boundingBox();
+        assert.ok(b.x >= 0 && b.x + b.width <= width + 1 && b.height >= 44, width+': Knopf abgeschnitten oder zu klein');
+      }
+      // Der letzte Inhalt bleibt oberhalb der Leiste erreichbar.
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(300);
+      const last = await page.locator('footer').boundingBox();
+      assert.ok(last.y + last.height <= (await bar.boundingBox()).y + 2, width+': Leiste verdeckt das Seitenende');
+      await bar.getByRole('button', {name:/Zurück/}).click();
+      await page.locator('main[data-area="family"]').waitFor();
+      assert.ok(await overflowX(page) <= 1);
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
+  const desktop = await open(PROFILES[6], base+'?bereich=playgrounds', {serviceWorkers:'block'});
+  try {
+    await desktop.page.locator('.playground-district').first().waitFor();
+    assert.equal(await desktop.page.locator('.thumb-bar').count(), 0);
+    assert.ok(await desktop.page.locator('.nav-wrap .sub-nav').getByRole('button', {name:'Familie & Kurse', exact:true}).isVisible());
+  } finally { await desktop.context.close(); }
+});
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const TYPES = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8'};
 
@@ -266,7 +302,7 @@ test('Start/Kopf: wichtige zwei Hinweise, externe Abfallhilfe und Suche nur auf 
   assert.equal((await page.locator('.home-direct button').last().innerText()).trim(),'Mehr');
   assert.equal(await page.getByText('Stand der Nachrichten',{exact:true}).count(),0);
   await go(page,'Service');assert.equal(await page.locator('#global-search-input').count(),0);
-  assert.equal(await page.locator('.sub-nav').evaluate(e=>getComputedStyle(e).flexWrap),'nowrap');
+  assert.equal(await page.locator('.thumb-bar .sub-nav').count(),1);
   await search(page,'Schule');
   await page.locator('.app-search-grid button').filter({hasText:'Schulen'}).first().click();
   await page.locator('#abc-schulen[open]').waitFor();
@@ -1096,7 +1132,7 @@ test('Startseite kompakt: Hinweis, acht Schnellzugriffe, „Heute in Verl“ vor
     await page.locator('main[aria-busy="false"]').waitFor();
     assert.equal(await navButton(page, 'Service').getAttribute('aria-current'), 'page', 'Bus & Verkehr gehört zu Service');
     await go(page, 'Service');
-    assert.ok(await page.locator('.sub-nav').getByRole('button',{name:'Bus & Verkehr',exact:true}).isVisible(), 'Service-Menü verlinkt Bus & Verkehr nicht');
+    assert.ok(await page.locator('.sub-nav').getByRole('button',{name:/^Bus( & Verkehr)?$/}).isVisible(), 'Service-Menü verlinkt Bus & Verkehr nicht');
     await go(page, 'Mehr');
     const more = await main.locator('.more-list').innerText();
     assert.ok(more.includes('Verl von A bis Z') && !more.includes('Bus & Verkehr'), 'Mehr-Übersicht nicht aktualisiert');

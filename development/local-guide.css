@@ -46,3 +46,20 @@
 .opening-deviations .opening-special>strong{font-weight:650}
 .opening-deviations .opening-special.unconfirmed>span{color:#7a5200}
 .opening-deviations .small{margin:2px 0 0}
+/* Daumen-Leiste: auf dem Handy Zurück-Pfeil und Rubriken direkt über dem Hauptmenü. */
+@media(max-width:720px){
+ :root .app{padding-bottom:var(--dock-height,calc(58px + env(safe-area-inset-bottom,0px)))}
+ .app .bottom-dock{position:fixed;inset:auto 0 0;z-index:20;background:#fff}
+ .app .bottom-dock .mobile-main-nav{position:static}
+ .app .thumb-bar{display:flex;gap:6px;align-items:stretch;padding:7px calc(8px + env(safe-area-inset-right,0px)) 7px calc(8px + env(safe-area-inset-left,0px));border-top:2px solid #cfded4;box-shadow:0 -5px 14px rgba(20,60,40,.1);max-height:45vh;overflow-y:auto}
+ .app .thumb-bar .app-back-button{position:static;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;width:auto;height:auto;min-height:48px;padding:4px 10px;border:1px solid #c7d7cc;border-radius:12px;background:#fff;color:#1f4a2b;box-shadow:none;font-weight:700}
+ .app .thumb-bar .app-back-button.icon-only{flex:0 0 46px;padding:0}
+ .app .thumb-bar .app-back-button.icon-only span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .app .thumb-bar .app-back-button svg{flex:none}
+ .app .thumb-bar .sub-nav{flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;max-width:none;overflow:visible;background:transparent}
+ .app .thumb-bar .sub-nav button{flex:1 1 auto;width:auto;max-width:100%;min-width:44px;min-height:48px;padding:4px 5px;border-radius:12px;font-size:.88rem;line-height:1.15;white-space:normal;overflow-wrap:break-word;text-align:center}
+ .app.font-large .thumb-bar .sub-nav button,.app.font-large .thumb-bar .app-back-button{font-size:1.04rem}
+ :root #scroll-to-top{bottom:calc(var(--dock-height,58px) + 12px)}
+ :root .app .toast{bottom:calc(var(--dock-height,58px) + 58px)}
+ .playground{scroll-margin-bottom:var(--dock-height,58px)}
+}

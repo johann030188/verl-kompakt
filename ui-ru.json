@@ -2692,7 +2692,6 @@
   "Zugang nach Vereinbarung": "Доступ по договорённости",
   "Winterpause · Wiedereröffnung nicht bestätigt": "Зимний перерыв · дата открытия не подтверждена",
   "Öffnungszeiten nicht bestätigt": "Часы работы не подтверждены",
-  "Verschenken, leihen, gebraucht kaufen": "Отдать, одолжить, купить с рук",
   "Weitere Bereiche": "Другие разделы",
   "Zugang für Mitglieder rund um die Uhr. Sprechzeiten laut Anbieter: Montag bis Freitag 08:00–18:00 Uhr. Für Besuche und Probearbeit vorher beim Anbieter nachfragen.": "Круглосуточный доступ для участников. Часы консультаций: понедельник–пятница с 08:00 до 18:00. Визит или пробную работу согласуйте заранее.",
   "Der Betreiber nennt eine Winterpause ab 1. Dezember. Ein Datum für die Wiedereröffnung ist nicht bestätigt.": "По данным владельца, с 1 декабря зимний перерыв. Дата открытия пока не подтверждена.",
@@ -3288,5 +3287,10 @@
   "Beim Dorfgemeinschaftshaus": "У сельского дома культуры",
   "Eingezäunt, ein Zugang": "Огорожено, один вход",
   "Neben dem Rathaus": "Рядом с ратушей",
-  "Vor der alten Post": "Перед старым зданием почты"
+  "Vor der alten Post": "Перед старым зданием почты",
+  "Notfall": "Экстренно",
+  "Leihen": "Прокат",
+  "A–Z": "А–Я",
+  "Geschichte": "История",
+  "Übersicht": "Обзор"
 }
