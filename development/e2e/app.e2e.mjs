@@ -161,7 +161,9 @@ for (const profile of PROFILES) {
 
 test('große Schrift: Startseite und Rubriken ohne Überlauf, Einstellung bleibt gespeichert', async () => {
   const profile = PROFILES[1];
-  const {context, page} = await open(profile);
+  // Font persistence is tested independently of first service-worker activation.
+  // The offline test below exercises the active worker and cached startup.
+  const {context, page} = await open(profile,base,{serviceWorkers:'block'});
   try {
     await page.getByRole('button', {name: /Schrift/i}).first().click();
     await page.waitForTimeout(300);
