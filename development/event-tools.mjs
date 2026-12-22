@@ -69,3 +69,11 @@ export function priceFacts(price){
  const facts=[['Erwachsene',eur(r.adultEUR)],['Kinder',eur(r.childEUR)],['Familie',eur(r.familyEUR)]].filter(([,v])=>v);
  return facts.length?facts:null;
 }
+
+// A confirmed paid entry can have its price only in a reviewed note (for
+// example one price per ticket), or in selectable tariffs. Keep those details.
+export function hasPriceDetails(price){
+ if(!price||typeof price!=='object')return false;
+ const variants=Array.isArray(price.variants)?price.variants:Array.isArray(price.regular?.variants)?price.regular.variants:[];
+ return typeof price.free==='boolean'||!!priceFacts(price)||variants.some(v=>typeof v.free==='boolean'||!!priceFacts(v.regular?v:{regular:v}));
+}
