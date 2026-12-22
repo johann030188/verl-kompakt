@@ -4,14 +4,14 @@ import {searchScore} from './search-utils.mjs';
 import {citySearchTerm,matchesSearch} from './language.mjs';
 
 export const DIRECTORY_SECTIONS=[
- {title:'Gesundheit',groups:['Hausarztpraxen','Orthopädie','Hautarztpraxen','Augenärzte','Kinderärzte','Frauenärzte','HNO','Neurologie & Psychotherapie','Zahnärzte & Kieferorthopädie','Apotheken','Optiker','Hörakustik','Drogerie & Gesundheit','Physiotherapie']},
- {title:'Einkaufen & Genuss',groups:['Lebensmittel','Getränkemärkte','Bäckereien & Cafés','Fleischereien & Werksverkauf','Eisdielen','Restaurants','Imbisse','Bekleidung','Elektro & Technik','Möbel & Wohnen','Tier & Garten','Secondhand & Schnäppchen','Buch & Schreibwaren','Non-Food']},
- {title:'Dienstleistungen',groups:['Friseure','Banken','Versicherungen','Rechtsanwälte & Notare','Coworking','Post & Paket','Tankstellen','Autohäuser','Waschanlagen','Rad & Mobilität','Bestatter','Fotostudios','Reisebüros']},
+ {title:'Gesundheit',groups:['Hausarztpraxen','Orthopädie','Hautarztpraxen','Augenärzte','Kinderärzte','Frauenärzte','HNO','Neurologie & Psychotherapie','Zahnärzte & Kieferorthopädie','Apotheken','Optiker','Hörakustik','Drogerie & Gesundheit','Physiotherapie','Massage']},
+ {title:'Einkaufen & Genuss',groups:['Lebensmittel','Getränkemärkte','Bäckereien & Cafés','Fleischereien & Werksverkauf','Eisdielen','Restaurants','Imbisse','Kneipen & Clubs','Bekleidung','Elektro & Technik','Möbel & Wohnen','Blumen & Garten','Tier & Garten','Secondhand & Schnäppchen','Buch & Schreibwaren','Non-Food']},
+ {title:'Dienstleistungen',groups:['Friseure','Banken','Versicherungen','Rechtsanwälte & Notare','Coworking','Post & Paket','Tankstellen','Autohäuser','Waschanlagen','Rad & Mobilität','Bestatter','Fotostudios','Reisebüros','Fahrschulen','Handy- & PC-Reparatur','Garten- & Landschaftsbau']},
  {title:'Freizeit & Räume',groups:['Räume & Säle mieten','Sport & Fitness','Bildung & Beratung']},
  {title:'Stadt & Service',groups:['Ämter','Bibliothek','Entsorgung']}
 ];
 export const FOOD_GROUP='Essen & Trinken';
-export const FOOD_CATEGORIES=['Restaurants','Imbisse','Bäckereien & Cafés','Eisdielen','Fleischereien & Werksverkauf','Getränkemärkte','Lebensmittel'];
+export const FOOD_CATEGORIES=['Restaurants','Imbisse','Kneipen & Clubs','Bäckereien & Cafés','Eisdielen','Fleischereien & Werksverkauf','Getränkemärkte','Lebensmittel'];
 export const DIRECTORY_GROUPS=['Alle',FOOD_GROUP,...DIRECTORY_SECTIONS.flatMap(x=>x.groups)];
 const adaptCategory=x=>x.id==='proarbeit-secondhand-verl'?'Secondhand & Schnäppchen':x.id==='besprechungsraeume-bibliothek-verl'?'Räume & Säle mieten':/apothek/i.test(x.title)?'Apotheken':x.id==='modehaus-starp'?'Bekleidung':x.category==='Einkaufen'?(/rossmann|drogerie/i.test(x.title)?'Drogerie & Gesundheit':'Lebensmittel'):x.category;
 export function safeDirectoryURL(value){
@@ -73,6 +73,12 @@ export const CATEGORY_TERMS={
  'Eisdielen':'Eis Eiscafé Eisdiele Eissalon Gelateria',
  'Imbisse':'Imbiss Schnellimbiss Schnellrestaurant Snack',
  'Drogerie & Gesundheit':'Drogerie Drogeriemarkt',
+ 'Kneipen & Clubs':'Kneipe Bar Pub Club Gaststätte Ausgehen',
+ 'Massage':'Massage Massagepraxis',
+ 'Blumen & Garten':'Blumen Pflanzen Garten Gartencenter',
+ 'Garten- & Landschaftsbau':'Gartenbau Landschaftsbau Gärtner',
+ 'Fahrschulen':'Fahrschule Führerschein Fahrstunden',
+ 'Handy- & PC-Reparatur':'Handyreparatur Computerreparatur PC Smartphone Reparatur',
  'Apotheken':'Apotheke Medikamente Arzneimittel',
  'Hausarztpraxen':'Arzt Ärztin Hausarzt Hausärztin Allgemeinmedizin Arztpraxis',
  'Orthopädie':'Arzt Orthopäde Orthopädin',
@@ -133,13 +139,36 @@ export function articleLinkIssue(state,url,now=new Date()){
 }
 const ENTRY_SEARCH_TERMS={
  'edeka-luening-suerenheide':'Elli Markt Elli-Markt Lüning Sürenheide',
- 'sb-luening-verl':'SB Lüning SBLüning Lüning Kaufhaus'
+ 'sb-luening-verl':'SB Lüning SBLüning Lüning Kaufhaus',
+ 'combi-verl':'Kombi Combi Markt',
+ 'elektro-beckhoff-verl':'Elektrobeckhoff Elektro-Beckhoff',
+ 'meier-to-krax-verl':'Juwelier Goldschmiede Uhren Trauringe'
 };
+// Die drei Aktionen unter Name und Adresse: Anrufen, Route, Website (sonst Quelle).
+const webLink=value=>{try{const u=new URL(String(value));return /^https?:$/.test(u.protocol)&&!u.username&&!u.password?u.href:null}catch{return null}};
+const BRANCH_PAGE=/filial|standort|marktauswahl|geschaeftsstelle|tankstellen\/|[\/-]verl([\/.-]|$)/i;
+// Website: die vom Stadtverzeichnis genannte Seite, sonst die eigene Filialseite bzw. Startseite des Betriebs.
+export function websiteURL(item){
+ if(item?.website)return webLink(item.website);
+ const home=directoryHomepage(item);
+ if(!home)return null;
+ const exact=safeDirectoryURL(item.sourceURL);
+ if(exact&&new URL(exact).hostname===new URL(home).hostname&&BRANCH_PAGE.test(new URL(exact).pathname))return exact;
+ return home;
+}
+// Route nur bei eindeutigem Ziel: Straße mit Hausnummer (oder benannte Abgabestelle).
+export function routeURL(item){
+ const address=String(item?.address||'').trim();
+ if(item?.noRoute||!address)return null;
+ const numbered=/\d+\s*[a-z]?([–-]\d+\s*[a-z]?)?,\s*(\d{5}\s*)?Verl/i.test(address);
+ if(!numbered&&item.category!=='Entsorgung')return null;
+ return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(numbered?address:item.title+', '+address+', Verl');
+}
 // Additional categories are only assigned when the source explicitly confirms the second service.
 export const hasDirectoryCategory=(item,category)=>item.category===category||item.alsoCategories?.includes(category)===true;
 function contactDirectoryItem(x,links,now){
  const contact=contacts[x.id]||x.contact||null,terms=[x.category,...(x.alsoCategories||[])].map(category=>CATEGORY_TERMS[category]);
- return {...x,sourceIssue:links?linkIssue(links,x.sourceURL,now):null,aliases:[x.aliases,ENTRY_SEARCH_TERMS[x.id],...terms].filter(Boolean).join(' ')||x.aliases,contact,homepageURL:directoryHomepage(x),callHref:contact?.phoneConfirmed===false?null:telephoneHref(contact?.phone)};
+ return {...x,sourceIssue:links?linkIssue(links,x.sourceURL,now):null,aliases:[x.aliases,ENTRY_SEARCH_TERMS[x.id],...terms].filter(Boolean).join(' ')||x.aliases,contact,homepageURL:directoryHomepage(x),websiteURL:websiteURL(x),routeURL:routeURL(x),callHref:contact?.phoneConfirmed===false?null:telephoneHref(contact?.phone)};
 }
 export function openingDirectory(data={},restaurants={},links=null,now=new Date()){
  const entries=[...extras,...(data?.items||[]).map(x=>({...x,category:adaptCategory(x)})),...(restaurants?.items||[]).map(x=>({...x,category:'Restaurants'}))];

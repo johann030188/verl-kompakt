@@ -1409,5 +1409,21 @@
  "Höchstwert": "En yüksek",
  "Tiefstwert": "En düşük",
  "Gemessen an der Station": "Ölçüm istasyonu",
- "Temperatur berechnet, gerade keine Messung": "Sıcaklık hesaplandı, şu an ölçüm yok"
+ "Temperatur berechnet, gerade keine Messung": "Sıcaklık hesaplandı, şu an ölçüm yok",
+ "Telefon": "Telefon",
+ "Route": "Yol tarifi",
+ "Website": "Web sitesi",
+ "Quelle": "Kaynak",
+ "Massage": "Masaj",
+ "Kneipen & Clubs": "Barlar ve kulüpler",
+ "Blumen & Garten": "Çiçek ve bahçe",
+ "Garten- & Landschaftsbau": "Bahçe ve peyzaj işleri",
+ "Fahrschulen": "Sürücü kursları",
+ "Handy- & PC-Reparatur": "Telefon ve bilgisayar tamiri",
+ "Anwaltssuche (amtliches Verzeichnis)": "Avukat arama (resmî kayıt)",
+ "Notarsuche (Bundesnotarkammer)": "Noter arama (Federal Noterler Odası)",
+ "Schule für Selbstverteidigung. Trainingszeiten beim Anbieter.": "Kendini savunma okulu. Antrenman saatlerini işletmeden öğrenin.",
+ "Vereinssport in der Sporthalle der Grundschule Am Bühlbusch, für Kinder und Erwachsene. Trainingszeiten auf der Vereinsseite.": "Am Bühlbusch ilkokulunun spor salonunda kulüp sporu, çocuklar ve yetişkinler için. Antrenman saatleri kulüp sayfasında.",
+ "Dienstag, Donnerstag und Samstag 9.30–13 Uhr nur nach Terminabsprache.": "Salı, perşembe ve cumartesi 9.30–13.00 yalnızca randevuyla.",
+ "Gaststätte": "Lokanta"
 }

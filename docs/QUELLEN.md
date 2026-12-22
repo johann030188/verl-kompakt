@@ -94,3 +94,11 @@ Die Karten in `family-guide.json` enthalten eigene Kurztexte und einfache Links.
 
 - [Serviceportal der Stadt Verl](https://www.verl.de/serviceportal?ansicht=alle-dienstleistungen): 31 häufige Anliegen in `development/rathaus.mjs`, je Eintragsnummer und eigener kurzer Name. Jede Nummer im Portal geöffnet und mit dem Seitentitel verglichen. Keine Texte, Namen oder Telefonnummern übernommen.
 - [Gebrauchtwarenkaufhaus | Abholung von Gebrauchtwaren](https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=169): Abgabe samstags 8–13 Uhr am Wertstoffhof, Ewersweg 5; Abholung auf Anmeldung.
+
+### Ortsverzeichnis: Ergänzung vom 22.12.2026 (redaktionell, kein automatischer Abruf)
+
+- [Branchenverzeichnis der Stadt Verl](https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis.html): Hauptquelle für Adresse, Geschäftsnummer, Website und Zeiten der neuen Betriebe; jeder Eintrag einzeln geöffnet und als Quelle verlinkt. Die dort genannten Websites wurden nicht einzeln aufgerufen.
+- [TV Verl, Judo](https://tv-verl.de/judo/): Vereinssport, direkt geöffnet.
+- [Fahrschule Riewenherm Verl](https://www.fahrschule-riewenherm.de/standort/verl), [Kaunitz](https://www.fahrschule-riewenherm.de/standort/kaunitz) und [WTplus Akademie (EWTO)](https://schulen.ewto.de/33415-verl/): nur über Suchmaschinen-Auszüge der Anbieterseiten belegt, Seiten nicht direkt geöffnet.
+- [Rechtsanwaltsregister](https://www.rechtsanwaltsregister.org/) und [Notarsuche](https://www.notar.de/notarsuche/notarsuche): offizielle Verzeichnisse, nur verlinkt.
+- Nicht aufgenommen, weil keine Originalquelle belegbar war: KiK, TEDi, SPEED.FIT, Bäckerei Vorbeck, Pumpernickelbäckerei (nur Einkaufsführer 2023), Kneipen aus reinen Drittverzeichnissen. Super-Schnäppchen bleibt ohne Originalquelle (Telefon unbestätigt).

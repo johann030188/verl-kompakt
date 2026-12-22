@@ -11,7 +11,8 @@ test('opening directory separates public offices, food, non-food and confirmed r
  assert.equal(findDirectoryPlaces(rows,{query:'Schumacher'}).filter(x=>x.id.startsWith('schumacher-')).length,4);
  assert.equal(hoursForDate(rows.find(x=>x.id==='schumacher-backerei-am-netto'),'2026-12-06')[0][1],'10:30');
  assert.equal(findDirectoryPlaces(rows,{group:'Ämter'}).length,3);
- assert.equal(findDirectoryPlaces(rows,{group:'Restaurants'}).length,12);
+ // 12 laufend geprüfte Restaurantseiten plus 4 Einträge laut Stadtverzeichnis (Kastanienkrug, Osteria Gusto, La Luna, WunnersWat).
+ assert.equal(findDirectoryPlaces(rows,{group:'Restaurants'}).length,16);
  assert.equal(findDirectoryPlaces(rows,{query:'wittkemper'})[0].id,'wittkemper-verl');
  assert.equal(findDirectoryPlaces(rows,{query:'ewims'})[0].id,'evims-verl');
  assert.equal(searchApp('Bürgerbüro',{openingHours:store['opening-hours']})[0].id,'buergerservice-verl');
