@@ -1407,5 +1407,7 @@
  "Vorhersage für die nächsten Tage": "Forecast for the coming days",
  "Regenrisiko": "Chance of rain",
  "Höchstwert": "High",
- "Tiefstwert": "Low"
+ "Tiefstwert": "Low",
+ "Gemessen an der Station": "Measured at the station",
+ "Temperatur berechnet, gerade keine Messung": "Calculated temperature, no measurement right now"
 }

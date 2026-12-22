@@ -33,3 +33,4 @@ html[dir=rtl] .app .language-selector .language-inner{left:0;right:auto}
 .local-forecast li{display:grid;grid-template-columns:5.6em 22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #e3eae5}
 .local-forecast-text{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
 .local-forecast-temp{display:flex;gap:8px;justify-content:flex-end;font-variant-numeric:tabular-nums}
+.local-temp-origin{margin:2px 0 6px;font-size:.86rem;overflow-wrap:anywhere}

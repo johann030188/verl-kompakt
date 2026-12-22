@@ -205,7 +205,7 @@ test('Wetter: Uhr mit Sekunden und Vorhersage zum Aufklappen', async () => {
   const day = i => new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin'}).format(now + i * 86400000);
   const days = [3,61,71,0,2,45,95].map((code, i) => ({date:day(i), code, max:8-i, min:1-i, rain:i*10}));
   try {
-    await page.route('**/weather.json*', route => route.fulfill({contentType:'application/json', body:JSON.stringify({temperature:5, code:3, observedAt:iso(now), forecast:{checkedAt:iso(now), days}})}));
+    await page.route('**/weather.json*', route => route.fulfill({contentType:'application/json', body:JSON.stringify({temperature:5, code:3, observedAt:iso(now), measured:{temperature:2.6, observedAt:iso(now), station:'Guetersloh', distanceKm:11}, forecast:{checkedAt:iso(now), days}})}));
     await page.reload({waitUntil:'networkidle'});
     await page.locator('main[aria-busy="false"]').waitFor();
     const clock = page.locator('.local-now-time time');
@@ -217,6 +217,9 @@ test('Wetter: Uhr mit Sekunden und Vorhersage zum Aufklappen', async () => {
     assert.equal(await page.locator('.local-forecast li').first().isVisible(), false);
     await page.locator('.local-weather-details > summary').click();
     assert.equal(await page.locator('.local-forecast li').count(), 7);
+    // Der gemessene Wert geht vor dem berechneten und nennt die Station.
+    assert.equal(await page.locator('.local-weather strong').innerText(), '3 °C');
+    assert.match(await page.locator('.local-temp-origin').innerText(), /Gemessen an der Station Guetersloh \(11 km\)/);
     assert.match(await page.locator('.local-forecast li').nth(1).innerText(), /Regen[\s\S]*10 %[\s\S]*7°[\s\S]*0°/);
     assert.ok(await overflowX(page) <= 1);
     await page.getByRole('button', {name:'Schriftgröße ändern'}).click();

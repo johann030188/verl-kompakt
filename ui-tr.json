@@ -1407,5 +1407,7 @@
  "Vorhersage für die nächsten Tage": "Önümüzdeki günlerin tahmini",
  "Regenrisiko": "Yağış olasılığı",
  "Höchstwert": "En yüksek",
- "Tiefstwert": "En düşük"
+ "Tiefstwert": "En düşük",
+ "Gemessen an der Station": "Ölçüm istasyonu",
+ "Temperatur berechnet, gerade keine Messung": "Sıcaklık hesaplandı, şu an ölçüm yok"
 }

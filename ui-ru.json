@@ -3329,5 +3329,7 @@
   "Vorhersage für die nächsten Tage": "Прогноз на ближайшие дни",
   "Regenrisiko": "Вероятность дождя",
   "Höchstwert": "Максимум",
-  "Tiefstwert": "Минимум"
+  "Tiefstwert": "Минимум",
+  "Gemessen an der Station": "Измерено на станции",
+  "Temperatur berechnet, gerade keine Messung": "Температура расчётная, измерения сейчас нет"
 }

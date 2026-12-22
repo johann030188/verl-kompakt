@@ -1407,5 +1407,7 @@
  "Vorhersage für die nächsten Tage": "توقعات الأيام القادمة",
  "Regenrisiko": "احتمال المطر",
  "Höchstwert": "العظمى",
- "Tiefstwert": "الصغرى"
+ "Tiefstwert": "الصغرى",
+ "Gemessen an der Station": "قيس في المحطة",
+ "Temperatur berechnet, gerade keine Messung": "درجة محسوبة، لا يوجد قياس حاليا"
 }
