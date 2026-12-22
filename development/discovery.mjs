@@ -2,15 +2,17 @@ export const LIBRARY = {
  home:'https://www.bibliothek.verl.de/',
  catalog:'https://sb-verl.lmscloud.net/',
  lending:'https://www.bibliothek.verl.de/de/unsere-angebote/bibliothek-der-dinge.php',
+ address:'Hauptstraße 15, 33415 Verl',
 };
-export const LOCAL_MARKET={
- free:'https://www.kleinanzeigen.de/s-zu-verschenken/verl/c192l1639',
- books:'https://www.verl.de/politik-verwaltung/veroeffentlichungen/pressearchiv/news/lesestoff-fuer-alle-neuer-offener-buecherschrank-im-stadtgebiet.html',
- secondhand:'https://www.proarbeit.info/secondhand/verl/',
- swap:'https://www.kleinanzeigen.de/s-tauschen/verl/c273l1639',
- used:'https://www.kleinanzeigen.de/s-spielzeug/verl/preis::25/c23l1639',
+// Offene Bücherschränke: Standorte einzeln aus dem städtischen Seniorenwegweiser (Seite 22), geprüft am 22.12.2026.
+export const BOOKSHELVES={
+ source:'https://www.verl.de/fileadmin/user_upload/Bilder_und_Dateien/02_Wohnen_und_Leben/07_Aelter_werden_in_Verl/Seniorenwegweiser_Juli_bis_Dezember_barrierearm.pdf',
+ news:'https://www.verl.de/aktuelles/lesestoff-fuer-alle-neuer-offener-buecherschrank-im-stadtgebiet.html',
+ checkedAt:'2026-12-22',
+ items:[
+  {district:'Bornholte-Bahnhof',place:'Bergstraße 26',note:'Höhe Grundschule'},
+  {district:'Kaunitz',place:'Montessoriweg 3'},
+  {district:'Sürenheide',place:'Thaddäusstraße 80',note:'Elli-Markt'},
+  {district:'Verl',place:'Am Bühlbusch / Ecke Eichendorffstraße'},
+ ],
 };
-export function giftsSearch(query=''){
- const terms=query.trim().slice(0,80).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(encodeURIComponent).join('-');
- return terms?'https://www.kleinanzeigen.de/s-zu-verschenken/verl/'+terms+'/k0c192l1639':LOCAL_MARKET.free;
-}
