@@ -94,3 +94,8 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 ### Polizeimeldungen: Erkennung und Auffindbarkeit
 
 - „Firmeneinbruch“ und „Betriebseinbruch“ werden als neutraler Polizei-Hinweis übernommen. Einbruch an einem Weihnachtsmarktstand erhält einen unterscheidbaren, sachlichen Titel. Die App-Suche öffnet direkt die offizielle Meldung. Keine Doppelveröffentlichung im allgemeinen Nachrichtenfeed und keine Änderung am Abrufplan.
+
+### Ortsverzeichnis: Tattoo und Eiscafés (22.12.2026)
+
+- Für kein zusätzliches Tattoostudio und kein weiteres Eiscafé im Verler Stadtgebiet ließ sich bei der Prüfung der aktuelle Betrieb mit einer eigenen Betreiberseite oder einem aktuellen städtischen Einzeleintrag belegen. Die bestehenden Karten für Gelateria La Luna und Eiscafé Venezia bleiben unverändert.
+- Historische Erwähnungen, ähnlich benannte Verzeichniseinträge und ein in älterer Berichterstattung genannter Eisautomat reichen nicht für neue Karten. Die nächste Ergänzung erfolgt erst mit einem aktuellen Standortbeleg.
