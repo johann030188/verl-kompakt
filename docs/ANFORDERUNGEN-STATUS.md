@@ -94,3 +94,7 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 ### Polizeimeldungen: Erkennung und Auffindbarkeit
 
 - „Firmeneinbruch“ und „Betriebseinbruch“ werden als neutraler Polizei-Hinweis übernommen. Einbruch an einem Weihnachtsmarktstand erhält einen unterscheidbaren, sachlichen Titel. Die App-Suche öffnet direkt die offizielle Meldung. Keine Doppelveröffentlichung im allgemeinen Nachrichtenfeed und keine Änderung am Abrufplan.
+
+### Familien-Ausflugsfinder: Umgebung von Verl
+
+- Acht regionale Ziele sind unter „Familie → Familienausflüge“ als eigener Abschnitt ergänzt und über die App-Suche erreichbar. Die zehn bestehenden Ziele in Verl bleiben erhalten. Die Filter für Drinnen/Draußen und bestätigten kostenlosen Eintritt gelten für beide Gruppen. Karten öffnen die jeweilige Originalseite; keine neuen Abrufe, Buchungsdienste oder Altersgrenzen.
