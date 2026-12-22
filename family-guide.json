@@ -221,7 +221,8 @@
       "maxAge": null,
       "sourceURL": "https://www.guetersloh.de/de/kultur/kunst-in-guetersloh/denkmaeler-museen/das-miele-museum.php",
       "checkedAt": "2026-12-22T08:51:20Z",
-      "regional": true
+      "regional": true,
+      "caution": "Nur montags bis freitags geöffnet. Vor dem Besuch prüfen."
     },
     {
       "id": "ausflug-flora-westfalica",
@@ -307,7 +308,7 @@
       "description": "Störung im öffentlichen Stromnetz melden. Die Nummer wird von der Stadt Verl und vom Stadtwerk Verl genannt.",
       "sourceURL": "https://sw-verl.de/kontakt/",
       "phone": "0800 4112244",
-      "keywords": "Strom Stromausfall Stromstörung Stromnetz Netzausfall Westnetz power outage electricity elektrik kesintisi отключение электричества انقطاع الكهرباء",
+      "keywords": "Strom Stromausfall Stromstörung Stromnetz Netzausfall Westnetz power outage electricity elektrik kesintisi отключение электричества انقطاع الكهرباء Störungsnummer Störungsdienst Entstörung",
       "checkedAt": "2026-12-22T08:50:21.793Z"
     },
     {
@@ -316,8 +317,8 @@
       "description": "Störung im Gasnetz melden. Die Nummer wird von der Stadt Verl und vom Stadtwerk Verl genannt.",
       "sourceURL": "https://sw-verl.de/kontakt/",
       "phone": "05246 50306-111",
-      "caution": "Bei Gasgeruch kein Telefon im Gebäude benutzen. Erst von draußen anrufen.",
-      "keywords": "Gas Gasgeruch Gasstörung Gasnetz Gasausfall Erdgas gas leak smell of gas gaz kaçağı gaz kokusu запах газа утечка газа تسرب الغاز رائحة الغاز",
+      "caution": "Bei Gasgeruch: kein Feuer, keine Schalter, kein Telefon im Haus. Sofort hinausgehen und erst von draußen anrufen.",
+      "keywords": "Gas Gasgeruch Gasstörung Gasnetz Gasausfall Erdgas gas leak smell of gas gaz kaçağı gaz kokusu запах газа утечка газа تسرب الغاز رائحة الغاز Störungsnummer Störungsdienst Entstörung",
       "checkedAt": "2026-12-22T08:50:21.793Z"
     },
     {
@@ -326,7 +327,7 @@
       "description": "Störung im öffentlichen Trinkwassernetz melden. Die Nummer wird von der Stadt Verl und vom Stadtwerk Verl genannt.",
       "sourceURL": "https://sw-verl.de/kontakt/",
       "phone": "0800 7999970",
-      "keywords": "Wasser Trinkwasser kein Wasser Wasserausfall Wasserstörung Rohrbruch water outage no water su kesintisi нет воды отключение воды انقطاع المياه",
+      "keywords": "Wasser Trinkwasser kein Wasser Wasserausfall Wasserstörung Rohrbruch water outage no water su kesintisi нет воды отключение воды انقطاع المياه Störungsnummer Störungsdienst Entstörung",
       "checkedAt": "2026-12-22T08:50:21.793Z"
     },
     {

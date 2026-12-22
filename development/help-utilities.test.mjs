@@ -7,9 +7,9 @@ import {directoryLinkURLs} from '../directory-links-source.mjs';
 const read = f => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const familyGuide = read('family-guide.json');
 const utilities = [
-  ['stromstoerung-verl', '08004112244', ['Stromausfall', 'elektrik kesintisi']],
-  ['gasstoerung-verl', '0524650306111', ['Gasgeruch', 'запах газа']],
-  ['wasserstoerung-verl', '08007999970', ['Wasserausfall', 'انقطاع المياه']]
+  ['stromstoerung-verl', '08004112244', ['Stromausfall', 'elektrik kesintisi', 'Störungsnummer']],
+  ['gasstoerung-verl', '0524650306111', ['Gasgeruch', 'запах газа', 'Störungsnummer']],
+  ['wasserstoerung-verl', '08007999970', ['Wasserausfall', 'انقطاع المياه', 'Störungsnummer']]
 ];
 
 test('Verler Störungsnummern sind einzeln belegt und in der Hilfesuche auffindbar', () => {

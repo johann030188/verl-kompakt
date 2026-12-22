@@ -107,3 +107,9 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 ### Familien-Ausflugsfinder: Umgebung von Verl
 
 - Acht regionale Ziele sind unter „Familie → Familienausflüge“ als eigener Abschnitt ergänzt und über die App-Suche erreichbar. Die zehn bestehenden Ziele in Verl bleiben erhalten. Die Filter für Drinnen/Draußen und bestätigten kostenlosen Eintritt gelten für beide Gruppen. Karten öffnen die jeweilige Originalseite; keine neuen Abrufe, Buchungsdienste oder Altersgrenzen.
+
+### Nachbesserungen zu Störungsnummern und Ausflugszielen (22.12.2026)
+
+- Suche findet die drei Störungsnummern auch mit „Störungsnummer“ und „Störungsdienst“. Gas-Hinweis nach den DVGW-Empfehlungen ergänzt (kein Feuer, keine Schalter, kein Telefon im Haus, hinausgehen).
+- Miele-Museum: Hinweis auf Öffnung nur montags bis freitags (Angabe der Stadt Gütersloh). Die Verler Ausflugsziele stehen vor den Zielen der Umgebung.
+- Urheberrecht: Die neuen Texte sind eigene Kurztexte (Wortfolgen-Abgleich mit den Quellseiten ohne Übernahmen), keine neuen Bilder oder fremden Logos.
