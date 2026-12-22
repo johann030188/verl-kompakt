@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {priceFacts} from './event-tools.mjs';
+import {priceFacts,hasPriceDetails} from './event-tools.mjs';
 import {courseStartEvent} from './family-utils.mjs';
 
 test('Preis auf der Terminkarte nur aus bestätigten Angaben',()=>{
@@ -20,4 +20,15 @@ test('Kursstart als Kalendereintrag: nur bestätigter erster Termin, Uhrzeit nur
  assert.equal(courseStartEvent(course,'2027-01-13'),null,'bereits gestartet');
  assert.equal(courseStartEvent({...course,startDate:null},'2026-12-17'),null,'Vereinstraining ohne Startdatum');
  assert.equal(courseStartEvent({...course,bookingStatus:'canceled'},'2026-12-17'),null);
+});
+
+test('Preisdetails: belegter Eintritt im Hinweistext und Tarifvarianten bleiben erreichbar, unbekannte Preise verborgen',()=>{
+ assert.equal(hasPriceDetails(null),false);
+ assert.equal(hasPriceDetails({free:null,regular:{adultEUR:null,note:'Keine Preise veröffentlicht.'}}),false);
+ assert.equal(hasPriceDetails({free:false,regular:{adultEUR:null,note:'5 Euro pro Karte, keine getrennten Tarife.'}}),true);
+ assert.equal(hasPriceDetails({free:true}),true);
+ assert.equal(hasPriceDetails({regular:{adultEUR:12}}),true);
+ assert.equal(hasPriceDetails({variants:[{id:'one',adultEUR:12}]}),true);
+ assert.equal(hasPriceDetails({regular:{variants:[{id:'one',regular:{adultEUR:12}}]}}),true);
+ assert.equal(hasPriceDetails({variants:[{id:'unknown',adultEUR:null}]}),false);
 });

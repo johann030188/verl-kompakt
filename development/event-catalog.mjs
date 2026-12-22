@@ -1,8 +1,9 @@
 import {relevantToAudience,upcomingTips} from './local-guide-utils.mjs';
 import {eventPriceFor} from './event-tools.mjs';
 export function combinedEvents(data={}){
- const rows=[...(data.events||[]),...(data.venueEvents?.items||[]),...(data.flyProgram?.events||[])].filter(e=>e&&e.date&&e.title&&relevantToAudience(e)),byKey=new Map();
- for(const e of rows){const key=[e.date,e.title.trim().toLocaleLowerCase('de'),(e.location||'').trim().toLocaleLowerCase('de')].join('|');if(!byKey.has(key))byKey.set(key,e);}
+ const tips=(data.eventTips?.items||[]).flatMap(t=>(t.dates||[t]).filter(d=>d.date&&(!t.validUntil||d.date<=t.validUntil)).map(d=>({...t,...d,id:(t.id||t.eventTitle||t.title)+'|'+d.date,tipId:t.id,title:t.eventTitle||t.title,url:t.sourceURL,note:t.caution,category:t.category||(/markt/i.test(t.title)?'Märkte':'Kultur')})));
+ const rows=[...(data.events||[]),...(data.venueEvents?.items||[]),...(data.flyProgram?.events||[]),...tips].filter(e=>e&&e.date&&e.title&&relevantToAudience(e)),byKey=new Map(),seen=new Set();
+ for(const e of rows){const keys=eventIdentity(e).filter(k=>k.startsWith(e.date+'|'));if(keys.some(k=>seen.has(k)))continue;keys.forEach(k=>seen.add(k));byKey.set(keys[0],e);}
  return [...byKey.values()].sort((a,b)=>(a.date+(a.time||'23:59')).localeCompare(b.date+(b.time||'23:59'))||a.title.localeCompare(b.title,'de'));
 }
 export const EVENT_TOPICS=['Alle','FLY','Märkte & Feste','Familie','Oldtimer & Motor','Zirkus & Shows','Kultur','Sport'];

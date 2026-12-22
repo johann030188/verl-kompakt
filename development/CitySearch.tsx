@@ -2,6 +2,7 @@ import {appLocale,countText,displayText,citySearchTerm} from './language.mjs';
 import React,{useEffect,useRef,useState} from 'react';
 import {ArrowUpRight,Landmark,LoaderCircle,Search,ShieldCheck,WifiOff,X} from 'lucide-react';
 import {FavoriteButton} from './Favorites';
+import {canonicalSearch} from './search-intents.mjs';
 import {searchApp} from './app-search.mjs';
 import {rankTopics,normalize,excludedService,officialSearchURL,CITY_PORTAL} from './city-search.mjs';
 import IdCardGuide from './IdCardGuide';
@@ -12,7 +13,7 @@ const time=(s:string)=>s?new Date(s).toLocaleString(appLocale(),{day:'2-digit',m
 export default function CitySearch({query,onQuery,data,offline=false,onNews,showExamples=false,includeOfficial=false,showResults=true,favorites=[],onToggleFavorite=()=>{},onSelectApp=()=>{},today='',onOpenHours}:any){
  const [expanded,setExpanded]=useState(false);
  const input=useRef<HTMLInputElement>(null);
- const serviceQuery=citySearchTerm(query);
+ const serviceQuery=citySearchTerm(canonicalSearch(query));
  const excluded=excludedService(query)||excludedService(serviceQuery);
  const searchLabel=includeOfficial?'App-Inhalte und städtische Dienstleistungen durchsuchen':'Verl kompakt durchsuchen';
  const localResults=excluded?[]:searchApp(query,data,today),wantsCity=includeOfficial&&!excluded&&(/ausweis|reisepass|geburt|anmeld|bürger|rathaus|laubbehälter|sperrmüll/i.test(serviceQuery)||localResults.length===0);
@@ -34,7 +35,7 @@ export default function CitySearch({query,onQuery,data,offline=false,onNews,show
   </form>
   {!query&&showExamples&&<div className="city-search-examples"><span>Direkt finden:</span>{['Bibliothek','Müll','Restaurants'].map(s=><button key={s} onClick={()=>onQuery(displayText(s))}>{s}</button>)}</div>}
   {query.length===1&&<p className="city-search-hint">Gib mindestens zwei Zeichen ein.</p>}
-  {active&&!excluded&&localResults.length===0&&results.length===0&&!includeOfficial&&!showPassport&&<div className="city-no-results" role="status"><strong>Keine passenden Inhalte gefunden.</strong><p>Versuche einen kürzeren Begriff. Du kannst nach Orten, Angeboten und Nachrichten suchen.</p><p><span>Ein Betrieb oder eine Branche fehlt hier? Verl kompakt erfasst nur einzeln geprüfte Einträge. Viele Verler Betriebe findest du hier:</span> <a href="https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis.html" target="_blank" rel="noreferrer">Branchenverzeichnis der Stadt Verl</a></p><button className="outline-button" onClick={()=>{onQuery('');setTimeout(()=>input.current?.focus(),0)}}>Suche zurücksetzen</button></div>}
+  {active&&!excluded&&localResults.length===0&&results.length===0&&!includeOfficial&&!showPassport&&<div className="city-no-results" role="status"><strong>Keine passenden Inhalte gefunden.</strong><p>Hier liegen keine geprüften Angaben zu deiner Suche vor. Bitte prüfe die offizielle Suche der Stadt Verl.</p><a className="outline-button" href={officialSearchURL(serviceQuery)} target="_blank" rel="noreferrer">Offizielle Suche der Stadt Verl <ArrowUpRight size={17}/></a><p><span>Ein Betrieb oder eine Branche fehlt hier? Verl kompakt erfasst nur einzeln geprüfte Einträge. Viele Verler Betriebe findest du hier:</span> <a href="https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis.html" target="_blank" rel="noreferrer">Branchenverzeichnis der Stadt Verl</a></p><button className="outline-button" onClick={()=>{onQuery('');setTimeout(()=>input.current?.focus(),0)}}>Suche zurücksetzen</button></div>}
   {active&&localResults.some((r:any)=>r.approximate)&&<p className="city-search-hint" role="status">Auch ähnliche Schreibweisen werden berücksichtigt.</p>}
   {active&&excluded&&<p className="city-no-results">Keine passenden Inhalte in dieser App gefunden.</p>}
   {active&&exact&&<article className="city-result-wrap exact-city-result"><a className="city-result" href={exact.url} target="_blank" rel="noreferrer"><span className="circle-icon blue"><Landmark size={21}/></span><span><small>Direkter Treffer · Stadt Verl</small><strong>{exact.title}</strong><span>www.verl.de</span></span><ArrowUpRight size={21}/></a><FavoriteButton item={exact} favorites={favorites} onToggle={onToggleFavorite}/></article>}

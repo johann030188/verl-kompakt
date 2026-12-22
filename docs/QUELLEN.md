@@ -1,5 +1,7 @@
 # Quellenregister von Verl kompakt
 
+- Erstnutzer-Korrekturen (22.12.2026): [Wochenmarkt-Meldung mit Schlusszeiten](https://www.verl.de/aktuelles/wochenmarkt-zweimal-dienstags-statt-freitags.html) und [Sperrmüllabholung einschließlich Anmeldung](https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=72) am Original geprüft. Nur gezielte Links auf bereits vorhandene Stadtquellen; keine Übernahme von Abfuhr- oder Bezirksdaten und kein neuer Abruf.
+
 Die [Verler Weihnachtsschließzeit (09.12.2026)](https://www.verl.de/aktuelles/rathaus-vom-24-dezember-bis-zum-3-januar-geschlossen.html) ergänzt die regulären Zeiten von Rathaus, Bürgerservice und Standesamt. Das Sonderfenster für Bestattungsunternehmen wird nicht als allgemeine Öffnungszeit angezeigt.
 
 Stand: 17.12.2026. Dieses Register listet alle Quellen, die automatisch abgerufen werden. Zu jeder Quelle steht, was übernommen wird, wie oft und durch welches Skript. Die Grundregeln stehen in `README.md` im Abschnitt „Regeln für die öffentliche Inhaltsfassung“ und in `public-data-policy.mjs`.

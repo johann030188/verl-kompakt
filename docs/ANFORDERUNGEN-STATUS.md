@@ -1,5 +1,29 @@
 # Verl kompakt – Anforderungen und Status
 
+## Erstnutzer-Auftrag vom 22.12.2026 – Teil 3
+
+- News, Nachrichtenarchiv, Termine, Kinderangebote, Familienkalender und Ausflüge zeigen zunächst zehn Einträge, danach jeweils zehn weitere. Suche und Filter greifen vor der Begrenzung auf alle Einträge; Exporte behalten die vollständige gefilterte Auswahl.
+- Die Termin-Wechselansicht ist verborgen. Derselbe EventStream lädt den veröffentlichten Kalender weiterhin stündlich sowie nach Rückkehr/Verbindungswechsel nach; ein Browsertest prüft den erneuten Kalenderabruf bei verborgener Ansicht.
+- Familie verlinkt direkt auf die drei vorhandenen A–Z-Einträge Schule/Kita/OGS; FLY bleibt, doppelte allgemeine Terminzugänge entfallen. SC Verl in der Navigation nur unter Mehr. Bei Ausflügen stehen die Filter vor der erhaltenen Galerie.
+- Doppelte interne Service-Kacheln entfallen. Essen & Trinken und Räume bleiben Kategorien bei Orte, einschließlich alter Bereichsadressen. Die fünf Kategoriegruppen und die externen Stadtangebote bleiben erhalten.
+- Verständliche Namen „Finden & Teilen“, „Stadtgeschichte & Archiv“ und „Übersicht zum Stadtarchiv Verl“. Unbekannte Preisabschnitte verborgen, bekannte Angaben und Einschränkungen bleiben erhalten. Aa skaliert alle Überschriften unter Beibehaltung ihrer Größenverhältnisse; die zwei gewünschten russischen Beschriftungen sind ergänzt.
+- Keine Daten-JSONs, Quellen, Abfallfreigaben oder Workflows geändert. Neue Laufzeitdateien in der Build-Kopierliste, neue Texte in allen vier Sprachpaketen.
+
+## Erstnutzer-Auftrag vom 22.12.2026 – Teil 2
+
+- „Bald wichtig“ direkt nach „Heute in Verl“, zunächst zwei Hinweise und danach „Alle anzeigen“; Wochenendhinweise bleiben weiter unten. Interessante Termine wiederholen den verlegten Wochenmarkt nicht.
+- Wetterzeile mit aufklappbaren Details und Quellen; aktive amtliche Warnungen bleiben außerhalb des zugeklappten Bereichs deutlich sichtbar. Kompakter externer Stadt-Abfallkalender statt großer Abfuhrkarte, derselbe Link zuerst auf der Abfallseite.
+- Acht Startkacheln mit „Mehr“ anstelle von SC Verl. Nachrichtenstand unter News. Unterseiten mit wischbarer Menüzeile, kurzen Titeln und Suche erst über die Lupe. Rückweg zur geöffneten Suche bleibt erhalten.
+- Sprachwahl als Symbol in der Kopfzeile mit allen fünf bisherigen Sprachen und Übersetzungsinformation. Keine Daten- oder Workflowänderung.
+
+## Erstnutzer-Auftrag vom 22.12.2026 – Teil 1
+
+- Bestätigt: Wochenendzähler ohne datierten Spielzeugmarkt-Tipp, falsche Suchprioritäten, unbekannte Nicht-Öffnungstage bei den zwei Entsorgungsorten und Umwege aus „Bald wichtig“.
+- Einheitliche datierte Terminliste einschließlich geprüfter Tipps; dieselben Datensätze für Wochenende, Heute und Kalendertag, ohne doppelte Termine. Erläuterungen und Einschränkungen der Tipps bleiben an den Terminen erhalten.
+- 112 und 116117 zuerst, Anrufen vor Erklärung und Quellenlink. Für Wertstoffhof/Gartenabfall bekannte geschlossene andere Wochentage mit regulärem Öffnungstag; datierte Sonderöffnungen bleiben vorrangig.
+- Direkte Sprünge zu Bibliotheks-Sonderzeiten (Personal/Open Library getrennt) und Hallenbad-Schließzeit; Wochenmarkt führt zur geprüften Stadtmeldung. Suche priorisiert Schulen-/Ärzteübersicht und Bibliothek, vermeidet Büsch bei „bus“, versteht „аптека“ und „garbage“ und bietet bei fehlenden Angaben die offizielle Suche. Sperrmüllanmeldung nur über den vorhandenen geprüften Stadtlink.
+- Daten-JSONs, Abfallfreigabe, Workflows und Veröffentlichungsweg unverändert. Neue Texte in allen vier Sprachpaketen.
+
 - Reisepass-Checkliste: über „Service“ und Suche nach „Reisepass“ oder „Kinderreisepass“. Der frühere Kinderreisepass kann nicht mehr ausgestellt oder verlängert werden. Antrag und Termin bleiben bei der Stadt; keine Erfassung von Daten, kein neuer Abruf.
 
 Die Ämter-Karten berücksichtigen für 24.12.2026–03.01.2027 die veröffentlichte Schließzeit. Das Ausnahmefenster des Standesamts ist kein Publikumsbetrieb.
@@ -125,3 +149,10 @@ Legende: ✅ vorhanden · 🔧 vorhanden, zu verbessern · 🆕 neu umzusetzen �
 - Das große Foto auf der Startseite ist durch zwei kompakte Boxen ersetzt (Wahl des Betreibers). Die Fotos bleiben bei den Familienausflügen.
 - „Bald wichtig“: nur veröffentlichte Schließ- und Sonderzeiten der nächsten 16 Tage (Rathaus, Bürgerbüro, Wertstoffhof, Gartenabfall, Bibliothek, Hallenbad) und ein vom Freitag verlegter Wochenmarkt. Ohne Einträge entfällt die Box.
 - „Am Wochenende“: Termine und Termin-Tipps des kommenden Wochenendes, sonst des nächsten Wochenendes mit Einträgen.
+
+### Abnahme der Erstnutzer-Verbesserungen (PRs #52–#54, 22.12.2026)
+
+Vor der Veröffentlichung korrigiert:
+- Wischbares Untermenü: Knöpfe waren fast bildschirmbreit, der offene Bereich lag teils außerhalb. Jetzt kurze Knöpfe, offener Bereich im Bild.
+- Wer eigene Abfuhrdaten in der App hat, sieht die nächste Abholung weiter auf der Startseite; sonst steht dort der Link zur Stadt.
+- Das Sprachmenü schließt nach der Wahl. Der Hinweis zur Übersetzung bleibt über den Info-Knopf im Sprachmenü erreichbar.

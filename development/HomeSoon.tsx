@@ -1,3 +1,4 @@
+import {useState} from 'react';
 import {ArrowRight,CalendarDays,Info} from 'lucide-react';
 import {appLocale} from './language.mjs';
 import {formatHourRanges} from './local-guide-utils.mjs';
@@ -6,18 +7,19 @@ import './home-soon.css';
 
 const day=(d:string)=>new Date(d+'T12:00:00').toLocaleDateString(appLocale(),{weekday:'short',day:'2-digit',month:'2-digit'});
 
-export default function HomeSoon({data,today,onNavigate}:any){
+export default function HomeSoon({data,today,onNavigate,onNotice,mode='all'}:any){
+ const [expanded,setExpanded]=useState(false);
  const notices=soonNotices(data,today),weekend=weekendEvents(data,today);
  return <>
-  {notices.length>0&&<section className="home-soon" aria-labelledby="home-soon-heading">
+  {mode!=='weekend'&&notices.length>0&&<section className="home-soon" aria-labelledby="home-soon-heading">
    <h2 id="home-soon-heading"><Info size={20} aria-hidden="true"/><span>Bald wichtig</span></h2>
-   <ul>{notices.map((row:any)=><li key={row.id}><button onClick={()=>onNavigate(row.view,row.view==='openings'?row.title:row.view==='events'?row.label:'')}>
+   <ul>{(expanded?notices:notices.slice(0,2)).map((row:any)=>{const Tag:any=row.url?'a':'button';return <li key={row.id}><Tag href={row.url} target={row.url?'_blank':undefined} rel={row.url?'noreferrer':undefined} onClick={row.url?undefined:()=>onNotice?onNotice(row):onNavigate(row.view,row.view==='openings'?row.title:row.view==='events'?row.label:'')}>
     <strong>{row.label}</strong>
     {row.entries.map((e:any)=><span className="home-soon-line" key={e.from}><time dateTime={e.from} data-no-translate>{day(e.from)}{e.to!==e.from?' – '+day(e.to):''}</time>{row.note?<span>{row.note}</span>:e.ranges.length?<b data-no-translate>{formatHourRanges(e.ranges,appLocale())}</b>:<span>Geschlossen</span>}</span>)}
     {row.extra&&<span>{row.extra}</span>}
-   </button></li>)}</ul>
+   </Tag></li>})}</ul>{notices.length>2&&<button className="text-button" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?'Weniger anzeigen':'Alle anzeigen'}</button>}
   </section>}
-  {weekend&&<section className="home-soon" aria-labelledby="home-weekend-heading">
+  {mode!=='notices'&&weekend&&<section className="home-soon" aria-labelledby="home-weekend-heading">
    <h2 id="home-weekend-heading"><CalendarDays size={20} aria-hidden="true"/><span>Am Wochenende in Verl</span></h2>
    {weekend.later&&<p>Für das kommende Wochenende ist noch nichts eingetragen.</p>}
    <ul>{weekend.events.slice(0,3).map((e:any)=><li key={e.date+e.title}><button onClick={()=>onNavigate('events',e.query)}>

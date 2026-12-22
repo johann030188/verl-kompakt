@@ -1,4 +1,5 @@
 import {searchNormal,searchScore} from './search-utils.mjs';
+import {canonicalSearch,searchPriority} from './search-intents.mjs';
 import {excludedService} from './city-search.mjs';
 import {openingDirectory,directoryTerm} from './opening-directory.mjs';
 import {LIBRARY} from './discovery.mjs';
@@ -24,6 +25,7 @@ export function appSearchRecords(data={},today=''){
  for(const [i,x] of (data.poolCourses?.courses||[]).entries())add('Schwimmkurse','pools',{...x,id:x.id||'pool-course-'+i,title:x.name||x.title},'Offizielle Schwimm- und Aquakurse.','Schwimmen Schwimmkurs Kurs Hallenbad Freibad Aqua');
  for(const x of data.familyGuide?.outings||[])add('Ausflüge','outings',x,x.description,['Ausflug Ausflugsziel Spielplatz Freizeit Familie',x.setting,x.location,x.regional===true?'Ausflugsziele rund um Verl':''].filter(Boolean).join(' '));
  for(const x of data.verlAbc?.items||[])add('Verl A–Z','abc',x,x.description,(x.keywords||'')+' '+(x.group||''));
+ for(const x of data.citySearch?.topics||[])if(x.title==='Sperrmüllabholung'&&x.url==='https://www.verl.de/serviceportal?ansicht=dienstleistung&eintrag=72')add('Offizieller Link','services',{id:'sperrmuell-anmeldung',title:'Sperrmüll anmelden',url:x.url},'Anmeldung und Bedingungen bei der Stadt Verl.','Sperrmüll Sperrmuell Abholung anmelden Anmeldung');
  for(const x of data.familyGuide?.help||[])add('Hilfe','help',x,x.description,'Notdienst Bereitschaft Hilfe Notfall '+(x.keywords||''));
  add('Verkehr','mobility',{id:'mobility',title:'Bus & Verkehr'},'Busabfahrten, Fahrpläne und Umleitungen in Verl.','Bus Haltestelle Abfahrt S18 Verkehr');
  add('Öffnungszeiten','openings',{id:'hours-directory',title:'Orte & Öffnungszeiten in Verl'},'Rathaus, Bibliothek, Geschäfte, Bäckereien und Restaurants.','Öffnungszeiten Ladenöffnungszeiten Geschäft Laden');
@@ -33,7 +35,7 @@ export function appSearchRecords(data={},today=''){
  add('Offizieller Link','services',{id:'library',title:'Bibliothek Verl',url:LIBRARY.home},'Website, Öffnungszeiten und Angebote','Bibliothek Bücherei Stadtbücherei');
  add('Offizieller Link','services',{id:'library-catalog',title:'Bibliothekskatalog',url:LIBRARY.catalog},'Direkt im Bibliotheksbestand suchen','Bibliothek Katalog Bücherei OPAC Buch Medien');
  add('Offizieller Link','services',{id:'library-lending',title:'Bibliothek der Dinge',url:LIBRARY.lending},'Offizielle VERLeihbar','Bibliothek leihen Werkzeug Spiele VERLeihbar');
- add('Suchbereich','market',{id:'finding',title:'Finden & Teilen'},'Zu verschenken, leihen, tauschen und günstig gebraucht finden','Kostenlose Angebote gratis verschenk Kleinanzeigen Börse');
+ add('Suchbereich','market',{id:'finding',title:'Finden & Teilen'},'Zu verschenken, leihen, tauschen und günstig gebraucht finden','Kostenlose Angebote gratis verschenk Kleinanzeigen Börse Verl');
  add('Suchbereich','market',{id:'miete',title:'Mietwohnungen in Verl'},'Dein Mietprofil und vorbereitete Originalsuche.','Miete Wohnung Immobilien Haus Garten Warmmiete');
  add('Suchbereich','market',{id:'autos',title:'Autos in und um Verl'},'Dein Autoprofil mit Privat- und Händlerangeboten.','Auto Fahrzeug Gebrauchtwagen Börse');
  add('Suchbereich','saved-events',{id:'saved-events',title:'Gemerkte Veranstaltungen'},'Deine Termine und Kalenderexport.','Merkliste merken Termine Kalender');
@@ -42,19 +44,20 @@ export function appSearchRecords(data={},today=''){
  add('Suchbereich','sc',{id:'sc',title:'SC Verl'},'Tabelle, Spielplan und Ticketshop.','Fußball Sportclub Tickets');
  add('Suchbereich','pools',{id:'pools',title:'Hallenbad & Freibad'},'Badezeiten, Kurse und Kartengültigkeit.','Schwimmen Schwimmbad Freibadkarte');
  // Verl früher: Stadtgeschichte, Stadtarchiv und Stadtrundgang (getrennt vom Nachrichtenarchiv).
- add('Suchbereich','history',{id:'history',title:'Verl früher: Stadtgeschichte & Stadtarchiv'},'Stationen der Stadtgeschichte, Stadtarchiv, historischer Stadtrundgang und alte Zeitungen.','Stadtarchiv Archiv Archivportal Findbuch Stadtgeschichte Geschichte Chronik Stadtchronik historisch Historischer Stadtrundgang Rundgang Heimatgeschichte Familienforschung Ahnenforschung alte Zeitungen Glocke');
+ add('Suchbereich','history',{id:'history',title:'Stadtgeschichte & Archiv'},'Stationen der Stadtgeschichte, Stadtarchiv, historischer Stadtrundgang und alte Zeitungen.','Verl früher Stadtarchiv Archiv Archivportal Findbuch Stadtgeschichte Geschichte Chronik Stadtchronik historisch Historischer Stadtrundgang Rundgang Heimatgeschichte Familienforschung Ahnenforschung alte Zeitungen Glocke');
  return out;
 }
 export function searchApp(query,data,today){
  const q=String(query||'').trim();if(q.length<2||excludedService(q))return [];
  // The visible shortcut's label is also a search intent, even when no event title contains it.
  const todayQuery=!!today&&/^(?:(?:termine|veranstaltungen|events) heute(?: in verl)?|was ist heute(?: in verl)? los)$/.test(searchNormal(q));
- const term=directoryTerm(q);const intent=clean(term).trim().replace(/[^a-z]/g,'');const primary=['mull','abfall','mullabfuhr','abfallkalender','restmull'].includes(intent)?'waste':['bibliothek','bucherei','stadtbucherei'].includes(intent)?'bibliothek-verl':['bus','busabfahrten','haltestelle'].includes(intent)?'mobility':['rathaus','stadtverwaltung'].includes(intent)?'rathaus-verl':['burgerburo','burgerservice','burgeramt'].includes(intent)?'buergerservice-verl':intent==='standesamt'?'standesamt-verl':intent==='offnungszeiten'?'hours-directory':['hallenbad','freibad','schwimmbad','schwimmbader','bader'].includes(intent)?'pools':['saalmieten','raummieten','mietraume'].includes(intent)?'rooms-directory':['stadtarchiv','stadtgeschichte','verlfruher','fruher','stadtchronik','chronik','historischerstadtrundgang','stadtrundgang','heimatgeschichte','geschichte','familienforschung','ahnenforschung'].includes(intent)?'history':'';
- return appSearchRecords(data,today).map(r=>{
+ const term=directoryTerm(canonicalSearch(q));const intent=clean(term).trim().replace(/[^a-z]/g,'');const primary=['mull','abfall','mullabfuhr','abfallkalender','restmull'].includes(intent)?'waste':['bibliothek','bucherei','stadtbucherei'].includes(intent)?'bibliothek-verl':['bus','busabfahrten','haltestelle'].includes(intent)?'mobility':['rathaus','stadtverwaltung'].includes(intent)?'rathaus-verl':['burgerburo','burgerservice','burgeramt'].includes(intent)?'buergerservice-verl':intent==='standesamt'?'standesamt-verl':intent==='offnungszeiten'?'hours-directory':['hallenbad','freibad','schwimmbad','schwimmbader','bader'].includes(intent)?'pools':['saalmieten','raummieten','mietraume'].includes(intent)?'rooms-directory':['stadtarchiv','stadtgeschichte','verlfruher','fruher','stadtchronik','chronik','historischerstadtrundgang','stadtrundgang','heimatgeschichte','geschichte','familienforschung','ahnenforschung'].includes(intent)?'history':'';
+ const preferred=searchPriority(term)||primary;
+ return appSearchRecords(data,today).filter(r=>intent!=='bus'||r.section==='mobility').map(r=>{
   if(todayQuery)return {...r,score:r.kind==='Veranstaltungen'&&r.date===today?1200:0,approximate:false};
   const heading=searchScore(term,r.title),context=searchScore(term,[r.title,r.description,r.kind,r.aliases].join(' '));
   const translated=matchesSearch(q,[r.title,r.description,r.aliases].join(' '));
-  return {...r,score:(r.id===primary?1200:0)+heading*3+context+(translated?10:0)+(context&&r.kind!=='Nachrichten'?150:0)+(r.kind==='Suchbereich'&&heading>=80?100:0),approximate:context>0&&context<50};
+  return {...r,score:(r.id===preferred?1200:0)+heading*3+context+(translated?10:0)+(context&&r.kind!=='Nachrichten'?150:0)+(r.kind==='Suchbereich'&&heading>=80?100:0),approximate:context>0&&context<50};
  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score)
  .filter((x,i,all)=>all.findIndex(y=>y.section===x.section&&y.title===x.title)===i).slice(0,30);
 }

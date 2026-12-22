@@ -8,7 +8,7 @@ const checked=(s:string)=>s?new Date(s).toLocaleString(appLocale(),{day:'2-digit
 const ranges=(rs:any[])=>rs?.length?rs.map(([a,b])=>a+'–'+b+' Uhr').join(' · '):'Kein öffentliches Schwimmen';
 const link=(url:string,label:string,primary=false)=><a className={primary?'primary-button':'outline-button'} href={url} target="_blank" rel="noreferrer">{label}<ArrowUpRight size={17}/></a>;
 
-export default function Pools({data,offline=false}:any){
+export default function Pools({focusClosure=false,data,offline=false}:any){
  const [which,setWhich]=useState('indoor'),[card,setCard]=useState(''),[filter,setFilter]=useState('Alle'),[all,setAll]=useState(false),[now,setNow]=useState(new Date());
  useEffect(()=>{const timer=setInterval(()=>setNow(new Date()),60000);return()=>clearInterval(timer)},[]);
  const today=berlinNow(now),pool=which==='indoor'?data.poolIndoor:data.poolOutdoor,courses=data.poolCourses;
@@ -22,6 +22,7 @@ export default function Pools({data,offline=false}:any){
  const notices=(pool?.notices||[]).filter((n:any)=>n.date>=today.date);const closures=(pool?.closures||[]).filter((c:any)=>c.to>=today.date);const closedNow=closures.find((c:any)=>c.from<=today.date);
  const play=(pool?.play||[]).filter((p:any)=>p.date>=today.date);
  const selectedCard=pool?.cards?.find((c:any)=>c.name===card);
+ useEffect(()=>{if(!focusClosure)return;const t=setTimeout(()=>document.querySelector('.pool-notices')?.scrollIntoView({block:'start'}),150);return()=>clearTimeout(t)},[focusClosure,which]);
  return <div className="pools">
   <div className="pool-switch" role="group" aria-label="Bad auswählen">{[['indoor','Hallenbad'],['outdoor','Freibad']].map(([id,name])=><button key={id} className={which===id?'active':''} onClick={()=>setWhich(id)}><Waves size={21}/>{name}</button>)}</div>
   {!pool?<div className="notice"><Info size={22}/><div><strong>Badzeiten konnten noch nicht bestätigt werden.</strong><p>Bitte prüfe den Stand auf der offiziellen Stadtseite.</p>{link(which==='indoor'?'https://www.verl.de/freizeit-kultur/sport/hallenbad.html':'https://www.verl.de/freizeit-kultur/sport/freibad.html','Offizielle Badseite')}</div></div>:<>

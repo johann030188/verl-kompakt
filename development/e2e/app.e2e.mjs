@@ -14,6 +14,84 @@ import {fileURLToPath} from 'node:url';
 import {chromium, webkit, devices} from 'playwright';
 import {wasteFixture} from '../waste-fixture.mjs';
 
+// Isolate fixed-date/navigation checks from first service-worker activation.
+// The separate offline test still requires an active worker and a real offline reload.
+test('Erstnutzer 22.12.: Tipps zählen in Wochenende, Heute und gewähltem Kalendertag',async()=>{
+ const {context,page}=await open(PROFILES[1],base,{serviceWorkers:'block'});
+ try{
+  await page.clock.install({time:new Date('2026-12-22T11:00:00+01:00')});
+  await page.goto(base+'?bereich=events',{waitUntil:'networkidle'});
+  await page.locator('main[aria-busy="false"]').waitFor();
+  await page.getByRole('button',{name:'Dieses Wochenende',exact:true}).click();
+  const appointments=page.locator('.events-appointments');
+  await appointments.getByRole('heading',{name:'Spielzeugmarkt',exact:true}).waitFor();
+  assert.ok(!(await appointments.innerText()).includes('0 Termine'));
+  assert.equal(await appointments.locator('.event-card').count(),1);
+  await page.getByRole('button',{name:'Heute',exact:true}).click();
+  assert.ok((await appointments.locator('.event-card').allTextContents()).every(t=>t.includes('22.12.')));
+  await page.locator('.calendar-toggle > summary').click();
+  await page.getByRole('button',{name:/27\. Dezember/}).click();
+  await appointments.getByRole('heading',{name:'Spielzeugmarkt',exact:true}).waitFor();
+  assert.equal(await appointments.locator('.event-card').count(),1);
+ }finally{await context.close()}
+});
+
+test('Erstnutzer: Notruf zuerst, bekannte Suchziele und direkte Sonderzeiten',async()=>{
+ const {context,page}=await open(PROFILES[1],base,{serviceWorkers:'block'});
+ try{
+  await page.clock.install({time:new Date('2026-12-22T11:00:00+01:00')});
+  await page.goto(base+'?bereich=help',{waitUntil:'networkidle'});
+  await page.locator('main[aria-busy="false"]').waitFor();
+  const calls=page.locator('.help-urgent a.primary-button');
+  assert.equal(await calls.nth(0).getAttribute('href'),'tel:112');
+  assert.equal(await calls.nth(1).getAttribute('href'),'tel:116117');
+  for(const [term,title] of [['Schule','Schulen'],['arzt','Ärzte & Apotheken'],['bibiliothek','Bibliothek Verl'],['bus','Bus & Verkehr'],['garbage','Dein Abfallkalender']]){
+   await page.goto(base,{waitUntil:'networkidle'});await search(page,term);
+   assert.ok((await page.locator('.app-search-grid > *').first().innerText()).includes(title),term);
+  }
+  for(const term of ['toilette','silvester']){
+   await page.goto(base,{waitUntil:'networkidle'});await search(page,term);
+   assert.ok(await page.getByRole('link',{name:'Offizielle Suche der Stadt Verl',exact:true}).isVisible());
+  }
+  await page.goto(base,{waitUntil:'networkidle'});
+  await page.locator('main[aria-busy="false"]').waitFor();
+  assert.equal(await page.locator('.home-soon a[href*="wochenmarkt-zweimal-dienstags"]').count(),1);
+  await page.getByRole('button',{name:'Alle anzeigen',exact:true}).click();
+  await page.locator('.home-soon button').filter({hasText:'Bibliothek · Service'}).click();
+  const card=page.locator('[data-place="bibliothek-verl"] details[open]');await card.waitFor();
+  await card.getByRole('heading',{name:'Service mit Personal',exact:true}).waitFor();
+  assert.ok((await card.innerText()).includes('Open Library · ohne Personal'));
+  await page.goto(base,{waitUntil:'networkidle'});
+  await page.locator('main[aria-busy="false"]').waitFor();
+  await page.locator('.home-soon button').filter({hasText:'Hallenbad'}).click();
+  const closure=page.locator('.pool-notices');await closure.waitFor();
+  // Weiches Scrollen abwarten: auf langsamen Rechnern ist es nach 300 ms noch unterwegs.
+  let box=await closure.boundingBox();
+  for(let i=0;i<20&&!(box.y>=0&&box.y<page.viewportSize().height*.7);i++){await page.waitForTimeout(150);box=await closure.boundingBox();}
+  assert.ok(box.y>=0&&box.y<page.viewportSize().height*.7,'Schließzeit nicht direkt sichtbar');
+ }finally{await context.close()}
+});
+
+test('Menüzeile: kurze Knöpfe, offener Bereich sichtbar; Sprachmenü schließt nach der Wahl', async () => {
+  const {context,page} = await open(PROFILES[1], base, {serviceWorkers:'block'});
+  try {
+    const width = page.viewportSize().width;
+    for (const id of ['openings','outings','pools','waste','help','saved-events']) {
+      await page.goto(base+'?bereich='+id, {waitUntil:'networkidle'});
+      await page.locator('main[aria-busy="false"]').waitFor();
+      await page.waitForTimeout(600);
+      const active = await page.locator('.sub-nav button.active').boundingBox();
+      assert.ok(active && active.x >= -1 && active.x + active.width <= width + 1, id+': offener Bereich nicht sichtbar');
+      for (const box of await page.locator('.sub-nav button').evaluateAll(b => b.map(x => x.getBoundingClientRect().width)))
+        assert.ok(box < width * .75, id+': Menüknopf zu breit');
+      assert.ok(await overflowX(page) <= 1, id);
+    }
+    await openLanguages(page);
+    await page.locator('.language-choice button[lang="ru"]').click();
+    assert.equal(await page.locator('.language-selector').evaluate(e => e.open), false, 'Sprachmenü bleibt offen');
+  } finally { await context.close(); }
+});
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const TYPES = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8'};
 
@@ -63,13 +141,120 @@ async function open(profile, url = base, options = {}) {
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   await page.goto(url, {waitUntil:'networkidle'});
+  await page.locator('main[aria-busy="false"]').waitFor();
   return {context, page, errors, engine};
 }
+async function openLanguages(page){const picker=page.locator('.language-selector');if(!await picker.evaluate(e=>e.open))await picker.locator('summary').click();const box=await picker.locator('.language-inner').boundingBox();assert.ok(box&&box.x>=-1&&box.x+box.width<=page.viewportSize().width+1,'Sprachauswahl außerhalb des Bildschirms');}
 const mainText = page => page.evaluate(() => document.querySelector('main')?.innerText || '');
 // Mobile browsers widen the layout viewport (and zoom out) when content is too wide, so compare with the
 // device width rather than window.innerWidth.
 const overflowX = page => page.evaluate(vw => Math.max(document.documentElement.scrollWidth, window.innerWidth) - vw, page.viewportSize().width);
 const SECTIONS = ['Start','News','Termine','Familie','Service','Mehr'];
+test('Ordnung: Zehnerlisten, vollständige Suche, Kategorien und wachsende Überschriften',async()=>{
+ const {context,page}=await open(PROFILES[1],base,{serviceWorkers:'block'});
+ try{
+  await page.clock.install({time:new Date('2026-12-22T11:00:00+01:00')});
+  await page.goto(base+'?bereich=news',{waitUntil:'networkidle'});await page.locator('main[aria-busy="false"]').waitFor();
+  assert.equal(await page.locator('#news-list > .news-card').count(),10);
+  await page.locator('button[aria-controls="news-list"]').click();
+  assert.equal(await page.locator('#news-list > .news-card').count(),20);
+  await page.goto(base+'?bereich=archive',{waitUntil:'networkidle'});await page.locator('main[aria-busy="false"]').waitFor();
+  assert.equal(await page.locator('#news-list > .news-card').count(),10);
+  const old=JSON.parse(fs.readFileSync(path.join(root,'articles.json'),'utf8')).at(-1);
+  await search(page,old.title);await page.locator('#news-list').getByRole('heading',{name:old.title,exact:true}).waitFor();
+  await go(page,'Familie');assert.equal(await page.locator('.family-offer').count(),10);
+  await page.locator('button[aria-controls="family-offers"]').click();assert.ok(await page.locator('.family-offer').count()>10);
+  await page.getByRole('button',{name:'Schule, Kita & OGS',exact:true}).click();
+  for(const id of ['abc-schulen','abc-kitas','abc-ogs'])await page.locator('#'+id+'[open]').waitFor();
+  await page.goto(base+'?bereich=outings',{waitUntil:'networkidle'});await page.locator('main[aria-busy="false"]').waitFor();
+  assert.equal(await page.locator('.outing-card').count(),10);
+  const filters=await page.locator('.family-guide .local-filters').boundingBox(),photos=await page.locator('.verl-photo-section').boundingBox();
+  assert.ok(filters.y<photos.y);
+  await page.locator('button[aria-controls="outing-list"]').click();assert.ok(await page.locator('.outing-card').count()>10);
+  await go(page,'Service');assert.equal(await page.locator('.service-shortcuts').count(),0);
+  assert.equal(await page.locator('.sub-nav button').filter({hasText:'Räume & Säle mieten'}).count(),0);
+  await page.goto(base+'?bereich=rooms',{waitUntil:'networkidle'});await page.locator('.opening-section').waitFor();
+  assert.equal(await page.locator('.directory-controls select').first().inputValue(),'Räume & Säle mieten');
+  await page.goto(base+'?bereich=restaurants',{waitUntil:'networkidle'});await page.locator('.opening-section').waitFor();
+  assert.equal(await page.locator('.directory-controls select').first().inputValue(),'Essen & Trinken');
+  await page.goto(base,{waitUntil:'networkidle'});await page.locator('main[aria-busy="false"]').waitFor();
+  const selectors=['.intro h1','.today-overview h2','.today-overview h3'];
+  const sizes=()=>Promise.all(selectors.map(s=>page.locator(s).first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize))));
+  const normal=await sizes();await page.locator('.font-size-icon').click();
+  await page.waitForFunction(()=>!!document.querySelector('.today-overview h2')?.style.fontSize);
+  const large=await sizes();for(let i=0;i<normal.length;i++)assert.ok(large[i]>normal[i],selectors[i]);
+  assert.ok(await overflowX(page)<=1);
+  await page.goto(base+'?bereich=outings&lang=ru',{waitUntil:'networkidle'});
+  await page.locator('main[aria-busy="false"]').waitFor();
+  await page.getByRole('heading',{name:'Верль в фотографиях',exact:true}).waitFor();
+  await page.goto(base+'?bereich=openings&lang=ru',{waitUntil:'networkidle'});
+  await page.locator('main[aria-busy="false"]').waitFor();
+  await page.getByText('Официальные справочники и экстренная помощь',{exact:true}).waitFor();
+ }finally{await context.close()}
+});
+
+test('Termine: Wechselansicht verborgen, automatische Aktualisierung weiter aktiv',async()=>{
+ const {context,page}=await open(PROFILES[1],base,{serviceWorkers:'block'});
+ try{
+  await page.clock.install({time:new Date('2026-12-22T11:00:00+01:00')});
+  const feedRequest=r=>{const u=new URL(r.url());return u.pathname.endsWith('/event-tips.json')&&!u.search;};
+  const initialFeed=page.waitForRequest(feedRequest);
+  await page.goto(base+'?bereich=events',{waitUntil:'networkidle'});await initialFeed;
+  assert.equal(await page.locator('.event-stream').count(),0);
+  assert.equal(await page.locator('.events-appointments .event-card').count(),10);
+  await page.locator('button[aria-controls="events-list"]').click();
+  assert.equal(await page.locator('.events-appointments .event-card').count(),20);
+  await page.getByRole('button',{name:'Dieses Wochenende',exact:true}).click();
+  assert.equal(await page.locator('.events-appointments .event-card').count(),1);
+  assert.equal(await page.getByText('Eintritt & Preise · nicht bestätigt',{exact:true}).count(),0);
+  const refresh=page.waitForRequest(feedRequest);await page.clock.fastForward(60*60*1000+1000);await refresh;
+ }finally{await context.close()}
+});
+test('Start/Kopf: wichtige zwei Hinweise, externe Abfallhilfe und Suche nur auf Wunsch',async()=>{
+ const {context,page}=await open(PROFILES[1],base,{serviceWorkers:'block'});
+ try{
+  await page.clock.install({time:new Date('2026-12-22T11:00:00+01:00')});
+  await page.goto(base,{waitUntil:'networkidle'});await page.locator('main[aria-busy="false"]').waitFor();
+  const important=page.locator('section[aria-labelledby="home-soon-heading"]');
+  assert.equal(await important.locator('li').count(),2);
+  assert.equal(await page.locator('.today-overview > .section-heading + .home-soon').count(),1);
+  await important.getByRole('button',{name:'Alle anzeigen',exact:true}).click();
+  assert.ok(await important.locator('li').count()>2);
+  assert.equal(await page.locator('.today-overview .overview-event').filter({hasText:'Wochenmarkt'}).count(),0);
+  assert.equal(await page.getByRole('heading',{name:'Nächste Müllabfuhr',exact:true}).count(),0);
+  assert.ok(await page.locator('.home-waste-link').getByRole('link',{name:'Abfallkalender der Stadt'}).isVisible());
+  assert.equal(await page.locator('.home-direct button').count(),8);
+  assert.equal((await page.locator('.home-direct button').last().innerText()).trim(),'Mehr');
+  assert.equal(await page.getByText('Stand der Nachrichten',{exact:true}).count(),0);
+  await go(page,'Service');assert.equal(await page.locator('#global-search-input').count(),0);
+  assert.equal(await page.locator('.sub-nav').evaluate(e=>getComputedStyle(e).flexWrap),'nowrap');
+  await search(page,'Schule');
+  await page.locator('.app-search-grid button').filter({hasText:'Schulen'}).first().click();
+  await page.locator('#abc-schulen[open]').waitFor();
+  await page.locator('.app-back-button').click();
+  await page.locator('#global-search-input').waitFor();assert.equal(await page.locator('#global-search-input').inputValue(),'Schule');
+ }finally{await context.close()}
+});
+test('Abnahme: 375/402 px, Deutsch/Russisch und Aa ohne Seitenüberbreite',async()=>{
+ for(const width of [375,402])for(const language of ['de','ru'])for(const large of [false,true]){
+  const profile={...PROFILES[0],device:{...PROFILES[0].device,viewport:{width,height:width===375?667:874}}};
+  // This matrix measures rendered routes; real menu clicks and offline startup have separate tests.
+  const {context,page,errors}=await open(profile,base+'?lang='+language,{serviceWorkers:'block'});
+  try{
+   if(large)await page.locator('.header-actions .font-size-icon').click();
+   for(const area of ['today','events','help','openings','pools','family','outings','services','more','news','archive']){
+    await page.evaluate(area=>{history.replaceState(null,'','?bereich='+area+'&lang='+document.documentElement.lang);dispatchEvent(new PopStateEvent('popstate'));},area);
+    await page.locator('main[data-area="'+area+'"]').waitFor();
+    await page.locator('main[aria-busy="false"]').waitFor();
+    await page.waitForLoadState('networkidle');
+    await page.locator('html[lang="'+language+'"]').waitFor();
+    assert.equal(await page.locator('.app.font-large').count(),large?1:0);
+    assert.ok(await overflowX(page)<=1,`${width} ${language} Aa=${large} ${area}`);
+   }
+   assert.deepEqual(errors,[]);
+  }finally{await context.close()}
+ }
+});
 const navButton = (page, label) => page.locator('nav.mobile-main-nav:visible, nav.main-nav:visible').first().getByRole('button', {name: label, exact: true});
 // Emulated mobile browsers resize the viewport while scrolling (collapsing address bar), which can make
 // clicks on the fixed bottom bar miss. Real taps hit where the user sees the button, so tap at the top.
@@ -91,7 +276,9 @@ for (const profile of PROFILES) {
 
 test('große Schrift: Startseite und Rubriken ohne Überlauf, Einstellung bleibt gespeichert', async () => {
   const profile = PROFILES[1];
-  const {context, page} = await open(profile);
+  // Font persistence is tested independently of first service-worker activation.
+  // The offline test below exercises the active worker and cached startup.
+  const {context, page} = await open(profile,base,{serviceWorkers:'block'});
   try {
     await page.getByRole('button', {name: /Schrift/i}).first().click();
     await page.waitForTimeout(300);
@@ -118,9 +305,10 @@ const SEARCHES = [
   ['Laub', 'Gartenabfallannahme Marienstraße'], ['Abfallkalender', 'Abfallkalender'], ['Wertstoffhof', 'Wertstoffhof Verl'],
   ['Apotheke', 'Apotheke'], ['Friseur', 'Friseur'], ['Räume mieten', 'Räume & Säle mieten'], ['Secondhand', 'Secondhand'],
   ['FLY', /fly/i], ['SC Verl', 'Tabelle, Spielplan'], ['Hallenbad', 'Hallenbad & Freibad'], ['Freibad', 'Hallenbad & Freibad'],
-  ['Stadtarchiv', 'Verl früher: Stadtgeschichte & Stadtarchiv'], ['Stadtgeschichte', 'Verl früher: Stadtgeschichte & Stadtarchiv'],
+  ['Stadtarchiv', 'Stadtgeschichte & Archiv'], ['Stadtgeschichte', 'Stadtgeschichte & Archiv'],
 ];
 async function search(page, term) {
+  if(!await page.locator('#global-search-input').isVisible())await page.locator('header button:has(svg.lucide-search)').click();
   const input = page.locator('#global-search-input');
   await input.fill(term);
   await input.press('Enter');
@@ -134,6 +322,7 @@ test('Pflicht-Suchbegriffe finden den richtigen Treffer', async () => {
     const failed = [];
     for (const [term, expected] of SEARCHES) {
       await page.goto(base, {waitUntil:'networkidle'});
+      await page.locator('main[aria-busy="false"]').waitFor();
       const hits = await search(page, term);
       const ok = typeof expected === 'string' ? hits.includes(expected) : expected.test(hits);
       if (!ok) failed.push(`${term} → ${hits.slice(0, 120).replace(/\s+/g, ' ')}`);
@@ -170,6 +359,7 @@ test('Reisepass-Checkliste ist über Service und die mobile Suche erreichbar', a
     }
     assert.ok(await overflowX(page) <= 1);
     await page.goto(base, {waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
     await search(page, 'Kinderreisepass');
     assert.ok(await page.locator('#search-passport').isVisible());
     assert.equal(await page.locator('#search-id-card').count(), 0);
@@ -191,6 +381,7 @@ test('Verl von A bis Z: Suchtreffer öffnet den Eintrag, Mehr verlinkt die Über
     assert.ok(box && box.y >= 0 && box.y < page.viewportSize().height * 0.6, `Eintrag nicht im Blick (y=${box?.y})`);
     assert.ok(await entry.locator('a[href^="https://"]').count() >= 2);
     await page.goto(base + '?bereich=more', {waitUntil: 'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
     await page.locator('.more-list button').filter({hasText: 'Verl von A bis Z'}).click();
     await page.waitForTimeout(500);
     assert.ok(await page.locator('.abc-entry').count() >= 15);
@@ -204,6 +395,7 @@ test('Bereichsnamen stehen vor Einzeltreffern (Hallenbad, SC Verl)', async () =>
   try {
     for (const [term, first] of [['Hallenbad','Hallenbad & Freibad'],['SC Verl','SC Verl'],['Abfallkalender','Dein Abfallkalender']]) {
       await page.goto(base, {waitUntil:'networkidle'});
+      await page.locator('main[aria-busy="false"]').waitFor();
       await search(page, term);
       const top = await page.locator('.app-search-results .app-search-grid > *').first().innerText();
       assert.ok(top.includes(first), `${term}: erster Treffer ist „${top.replace(/\s+/g,' ')}“`);
@@ -286,7 +478,7 @@ test('Nach-oben-Knopf erscheint beim Scrollen und bringt nach oben', async () =>
 test('Russisch: Oberfläche übersetzt, Sprache bleibt nach Neuladen erhalten', async () => {
   const {context, page} = await open(PROFILES[0]);
   try {
-    await page.getByRole('button', {name: 'Русский'}).click();
+    await openLanguages(page);await page.getByRole('button', {name: 'Русский'}).click();
     await page.waitForFunction(() => !document.body.innerText.includes('Kein offizielles Angebot der Stadt Verl'), null, {timeout: 8000});
     assert.equal(await page.evaluate(() => document.documentElement.lang), 'ru');
     await page.reload({waitUntil:'networkidle'});
@@ -295,7 +487,11 @@ test('Russisch: Oberfläche übersetzt, Sprache bleibt nach Neuladen erhalten', 
     assert.match(nav, /Главная/);
     assert.match(nav, /Новости/);
     await page.goto(base + '?bereich=events', {waitUntil:'networkidle'});
-    await page.waitForFunction(() => document.body.innerText.includes('каждый час'), null, {timeout: 8000});
+    await page.locator('main[aria-busy="false"]').waitFor();
+    // The rotating view and its hourly-update caption are intentionally hidden.
+    // Check the visible appointment heading; the separate feed test proves hourly updates.
+    await page.locator('.events-appointments').getByRole('heading', {name:'Ближайшие даты', exact:true}).waitFor({timeout:8000});
+    assert.equal(await page.locator('.event-stream').count(),0);
   } finally { await context.close(); }
 });
 
@@ -310,13 +506,13 @@ for (const lang of MORE_LANGUAGES) {
   test(`Sprache ${lang.code}: Auswahl, Richtung, Navigation ohne Überlauf, bleibt nach Neuladen erhalten`, async () => {
     const {context, page, errors, engine} = await open(PROFILES[1]);
     try {
-      await page.locator('select.language-more').selectOption(lang.code);
+      await openLanguages(page);await page.locator('select.language-more').selectOption(lang.code);
       await page.waitForFunction(code => document.documentElement.lang === code, lang.code, {timeout: 8000});
       assert.equal(await page.evaluate(() => document.documentElement.dir), lang.dir);
       await page.waitForFunction(t => document.body.innerText.includes(t), lang.notice, {timeout: 8000});
       // Türkisch/Arabisch: Vorschau-Hinweis, Inhalte bleiben deutsch (kein maschinelles Inhaltspaket).
       if (lang.preview) {
-        await page.locator('.translation-info-button').click();
+        await openLanguages(page);await page.locator('.translation-info-button').click();
         const dialog = page.locator('.language-modal-backdrop[open]');
         await dialog.waitFor();
         assert.ok((await dialog.innerText()).includes(lang.preview), `${lang.code}: Vorschau-Hinweis fehlt`);
@@ -330,7 +526,7 @@ for (const lang of MORE_LANGUAGES) {
       await page.reload({waitUntil:'networkidle'});
       assert.equal(await page.evaluate(() => document.documentElement.lang), lang.code);
       assert.equal(await page.evaluate(() => document.documentElement.dir), lang.dir);
-      await page.getByRole('button', {name: 'Deutsch'}).click();
+      await openLanguages(page);await page.getByRole('button', {name: 'Deutsch'}).click();
       await page.waitForFunction(() => document.documentElement.lang === 'de' && document.documentElement.dir === 'ltr', null, {timeout: 8000});
       await page.waitForFunction(() => /Termine/.test(document.querySelector('nav.mobile-main-nav')?.innerText || ''), null, {timeout: 8000});
       assert.deepEqual(errors, [], `JavaScript-Fehler (${engine})`);
@@ -374,6 +570,7 @@ async function openWaste(profile, {large = false, available = true} = {}) {
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   await page.goto(base + '?bereich=waste', {waitUntil:'networkidle'});
+  await page.locator('main[aria-busy="false"]').waitFor();
   return {context, page, errors, requests};
 }
 const suggestion = (page, name) => page.locator('.waste-suggestion').filter({hasText: name}).first();
@@ -411,6 +608,10 @@ test('Abfallkalender: Straße eintippen, Vorschlag antippen, Leerungen, Export m
     await page.locator('.waste-district').filter({hasText: '3'}).waitFor({timeout: 5000});
     await go(page, 'Start');
     await page.locator('.today-overview').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
+    assert.doesNotMatch(await page.locator('.today-overview article').first().innerText(), /Wähle deine Straße/);
+    assert.equal(await page.locator('.home-waste-link').count(), 0, 'mit eigenen Daten steht die Abholung statt des externen Links da');
+    await page.locator('.home-direct').getByRole('button',{name:'Abfall',exact:true}).click();
+    await page.locator('.waste-chosen-street').filter({hasText:'Bahnhofstraße'}).waitFor({timeout:5000});
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
@@ -458,6 +659,7 @@ test('Abfallkalender: gespeicherte Einrichtungsdatei mit Straße wird in die Str
   page.on('pageerror', e => errors.push(String(e)));
   try {
     await page.goto(base + '?bereich=waste', {waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
     await page.locator('.waste-chosen-street').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
     await page.locator('.waste-district').filter({hasText: '3'}).waitFor({timeout: 5000});
     await page.locator('.waste-next h2').waitFor({timeout: 5000});
@@ -467,6 +669,10 @@ test('Abfallkalender: gespeicherte Einrichtungsdatei mit Straße wird in die Str
     await go(page, 'Start');
     await page.locator('.today-overview').filter({hasText: 'Bahnhofstraße'}).waitFor({timeout: 5000});
     assert.doesNotMatch(await page.locator('.today-overview article').first().innerText(), /Wähle deine Straße/);
+    assert.equal(await page.locator('.home-waste-link').count(), 0, 'mit eigenen Daten steht die Abholung statt des externen Links da');
+    await page.locator('.home-direct').getByRole('button',{name:'Abfall',exact:true}).click();
+    await page.locator('.waste-chosen-street').filter({hasText:'Bahnhofstraße'}).waitFor({timeout:5000});
+    assert.ok(await page.getByLabel('Auswahl auf diesem Gerät merken').isChecked());
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
@@ -523,6 +729,8 @@ test('Auf einen Blick: Ortskarte mit Sonderzeiten, Termin mit Preis, Kurs mit Ka
   try {
     // Termin: Datum, Ort und bestätigter Preis direkt auf der Karte; Kalenderexport bleibt in der App.
     await page.goto(base + '?bereich=events', {waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
+    await search(page,'Testkonzert Verl kompakt');
     const event = page.locator('main .event-card').filter({hasText:'Testkonzert Verl kompakt'}).first();
     await event.waitFor({timeout:8000});
     const eventText = (await event.innerText()).replace(/\s+/g, ' ');
@@ -534,6 +742,8 @@ test('Auf einen Blick: Ortskarte mit Sonderzeiten, Termin mit Preis, Kurs mit Ka
 
     // Kurs: Kursstart als Kalenderdatei mit Datum und Uhrzeit des ersten Termins.
     await page.goto(base + '?bereich=family', {waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
+    await search(page,'Testkurs Verl kompakt');
     const course = page.locator('main .family-offer').filter({hasText:'Testkurs Verl kompakt'}).first();
     await course.waitFor({timeout:8000});
     await course.locator('.family-course-calendar').getByRole('button', {name:'In Kalender eintragen'}).click();
@@ -581,6 +791,7 @@ test('Störungsnummern: mobil unter Notdienste auffindbar, anwählbar und übers
       assert.ok(await card.locator('a[href="https://sw-verl.de/kontakt/"]').isVisible(), title);
     }
     await page.goto(base + '?bereich=help&lang=ar', {waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
     await page.getByRole('heading', {name:'انقطاع الكهرباء في فيرل', exact:true}).waitFor();
     assert.ok(await page.locator('.help-guide a[href="tel:08004112244"] [dir="ltr"]').isVisible());
     assert.ok(await overflowX(page) <= 1, 'kein horizontaler Überlauf');
@@ -610,6 +821,7 @@ test('Notdienste: Angaben gelten 30 Tage, bestätigte Nummern zählen als frisch
   page.on('pageerror', e => errors.push(String(e)));
   try {
     await page.goto(base + '?bereich=help', {waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
     const card = title => page.locator('main .help-guide .local-place-card').filter({hasText: title}).first();
     await card('112').waitFor({timeout:8000});
     const note = async title => (await card(title).locator('.local-source-note').innerText()).replace(/\s+/g, ' ');
@@ -621,6 +833,7 @@ test('Notdienste: Angaben gelten 30 Tage, bestätigte Nummern zählen als frisch
 
     // Ohne bestätigte Altersgrenzen gibt es keine Altersauswahl, und nie die festen Stufen „7“ und „10“.
     await page.goto(base + '?bereich=outings', {waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
     const finder = page.locator('main .family-guide');
     await finder.waitFor({timeout:8000});
     const ageSelect = finder.locator('select:has(option:text-is("Alle Altersangaben"))');
@@ -650,18 +863,19 @@ test('Verl früher: Suche nach Stadtarchiv führt zu Stationen, Glocke-Link und 
   const GLOCKE = 'https://zeitpunkt.nrw/ulbms/periodical/titleinfo/7040749';
   try {
     await page.goto(base, {waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
     for (const term of ['Stadtarchiv', 'Stadtgeschichte', 'Verl früher', 'historischer Stadtrundgang']) {
       await search(page, term);
       const top = await page.locator('.app-search-results .app-search-grid > *').first().innerText();
-      assert.match(top, /Verl früher: Stadtgeschichte & Stadtarchiv/, `${term}: erster Treffer`);
+      assert.match(top, /Stadtgeschichte & Archiv/, `${term}: erster Treffer`);
     }
     // Tastatur: Treffer fokussieren und mit Enter öffnen; der Bereich öffnet ohne alten Suchbegriff.
     await search(page, 'Stadtarchiv');
-    await page.locator('.app-search-results button').filter({hasText: 'Verl früher: Stadtgeschichte & Stadtarchiv'}).first().focus();
+    await page.locator('.app-search-results button').filter({hasText: 'Stadtgeschichte & Archiv'}).first().focus();
     await page.keyboard.press('Enter');
     await page.waitForTimeout(800);
     assert.match(page.url(), /bereich=history/);
-    assert.equal(await page.locator('#global-search-input').inputValue(), '');
+    assert.equal(await page.locator('#global-search-input').count(), 0, 'Unterseite zeigt die Suche erst über die Lupe');
     // Vorlese-Struktur: benannter Bereich mit Liste von drei Stationen (Jahr, Ort, eigener Satz).
     const stations = page.getByRole('region', {name: 'Stationen der Stadtgeschichte'});
     await stations.waitFor({timeout:8000});
@@ -717,6 +931,7 @@ test('Nachrichten: gelöschte Originalmeldung wird ehrlich gekennzeichnet statt 
   page.on('pageerror', e => errors.push(String(e)));
   try {
     await page.goto(base + '?bereich=news', {waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
     const card = page.locator('main .news-card').filter({hasText:'Testmeldung Verl kompakt ohne Originalseite'}).first();
     await card.waitFor({timeout:8000});
     assert.match(await card.innerText(), /Die Originalmeldung ist beim Anbieter nicht mehr abrufbar\./);
@@ -754,6 +969,7 @@ test('Nachrichten: eigene Kurzinfo mit „Warum für Verl“ und Beleg-Link (iPh
   page.on('pageerror', e => errors.push(String(e)));
   try {
     await page.goto(base + '?bereich=news', {waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
     const card = page.locator('main .news-card').filter({hasText:'Testmeldung Verl kompakt aus dem Kreis'}).first();
     await card.waitFor({timeout:8000});
     const text = (await card.innerText()).replace(/\s+/g, ' ');
@@ -838,9 +1054,10 @@ test('Startseite kompakt: Hinweis, acht Schnellzugriffe, „Heute in Verl“ vor
     assert.equal(await page.locator('.bottom-banner').count(), 0, 'Werbeblock soll nicht auf jeder Seite stehen');
     // Bus & Verkehr now lives under Service.
     await page.goto(base + '?bereich=mobility', {waitUntil: 'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
     assert.equal(await navButton(page, 'Service').getAttribute('aria-current'), 'page', 'Bus & Verkehr gehört zu Service');
     await go(page, 'Service');
-    assert.ok(await main.locator('.service-shortcuts').getByText('Bus & Verkehr').isVisible(), 'Service verlinkt Bus & Verkehr nicht');
+    assert.ok(await page.locator('.sub-nav').getByRole('button',{name:'Bus & Verkehr',exact:true}).isVisible(), 'Service-Menü verlinkt Bus & Verkehr nicht');
     await go(page, 'Mehr');
     const more = await main.locator('.more-list').innerText();
     assert.ok(more.includes('Verl von A bis Z') && !more.includes('Bus & Verkehr'), 'Mehr-Übersicht nicht aktualisiert');
@@ -863,6 +1080,7 @@ test('Startseite iPhone SE (3. Gen., Safari-Ansicht): „Heute in Verl“ auf de
     const label = `${large ? 'große Schrift' : 'normale Schrift'}${warn ? ', mit Warnung' : ''}`;
     try {
       await page.goto(base, {waitUntil:'networkidle'});
+      await page.locator('main[aria-busy="false"]').waitFor();
       const fold = (await page.locator('nav.mobile-main-nav').boundingBox()).y;
       const bottom = async locator => { const b = await locator.boundingBox(); return b.y + b.height; };
       assert.ok(await bottom(page.locator('#global-search-input')) <= fold, 'Suche nicht ohne Scrollen sichtbar: ' + label);
@@ -923,6 +1141,7 @@ test('Bus: Zeitstand und Unterschied Echtzeit/Fahrplan bleiben klar, älterer St
     page.on('pageerror', e => errors.push(String(e)));
     try {
       await page.goto(base + '?bereich=mobility', {waitUntil:'networkidle'});
+      await page.locator('main[aria-busy="false"]').waitFor();
       const board = page.locator('.departure-board');
       const stamp = board.locator('.departure-stamp');
       await stamp.waitFor({timeout:8000});
@@ -964,6 +1183,7 @@ test('Handystart: Suche und vier Alltagsziele stehen vor dem Wetter und führen 
         await tile.click();
         await page.waitForURL(url => url.searchParams.get('bereich') === route);
         await page.goto(base, {waitUntil:'networkidle'});
+        await page.locator('main[aria-busy="false"]').waitFor();
       }
       assert.ok(await overflowX(page) <= 1);
       assert.deepEqual(errors, []);
@@ -985,6 +1205,7 @@ test('Wetterkasten zeigt amtliche DWD-Warnungen für Verl und kennzeichnet einen
   await page.route('**/weather.json*', route => route.fulfill({contentType: 'application/json', body: JSON.stringify({temperature: 5, code: 3, observedAt: iso(now - 900000), warnings})}));
   try {
     await page.goto(base, {waitUntil: 'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
     const warning = page.locator('.local-warning.level-2');
     await warning.waitFor({timeout: 8000});
     assert.match(await warning.innerText(), /Warnung vor markantem Wetter \(Stufe 2\)[\s\S]*Amtliche WARNUNG vor STURMBÖEN/);
@@ -994,10 +1215,12 @@ test('Wetterkasten zeigt amtliche DWD-Warnungen für Verl und kennzeichnet einen
     // A failed check must not read as "no warning".
     warnings = {...warnings, status: 'error', items: []};
     await page.reload({waitUntil: 'networkidle'});
+    await page.locator('.local-weather-details > summary').click();
     await page.getByText('Warnstatus des DWD derzeit nicht bestätigt').waitFor({timeout: 8000});
     assert.equal(await page.getByText('Keine amtliche Wetterwarnung für Verl').count(), 0);
     warnings = {...warnings, status: 'ok', items: []};
     await page.reload({waitUntil: 'networkidle'});
+    await page.locator('.local-weather-details > summary').click();
     await page.getByText('Keine amtliche Wetterwarnung für Verl').waitFor({timeout: 8000});
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
@@ -1043,7 +1266,7 @@ test('Russisch mobil: Hinweis im Dialog und Navigationswörter auf einer Zeile',
   const {context,page} = await open(compact);
   try {
     await page.getByRole('button',{name:'Schriftgröße ändern'}).click();
-    await page.getByRole('button',{name:'Русский',exact:true}).click();
+    await openLanguages(page);await page.getByRole('button',{name:'Русский',exact:true}).click();
     await navButton(page,'События').waitFor();
     assert.equal(await page.locator('.translation-notice').isVisible(),false);
     assert.ok(await overflowX(page)<=1);
@@ -1056,7 +1279,7 @@ test('Russisch mobil: Hinweis im Dialog und Navigationswörter auf einer Zeile',
       assert.equal(lines,1,label);
       assert.ok(width<=buttonWidth+1,label);
     }
-    await page.getByRole('button',{name:'Об этом переводе'}).click();
+    await openLanguages(page);await page.getByRole('button',{name:'Об этом переводе'}).click();
     const dialog = page.getByRole('dialog',{name:'Русский перевод'});
     await dialog.waitFor();
     assert.ok(await dialog.getByText('Новые данные переводятся автоматически', {exact:false}).first().isVisible());
@@ -1069,6 +1292,7 @@ test('Startseite: Abfall-Link führt ohne freigeschaltete Straßendaten zur Stad
   const {context,page} = await openWaste(PROFILES[1], {available:false});
   try {
     await page.goto(base,{waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
     const overview = page.locator('.overview-waste-actions');
     const link = overview.getByRole('link',{name:'Abfallkalender der Stadt'});
     await link.waitFor();
@@ -1087,12 +1311,14 @@ test('Regionale Ausflugsziele: acht Original-Links, Freifilter, App-Suche und ar
     await page.locator('main .home-utility').getByRole('button', {name:'Familienausflüge'}).click();
     const finder = page.locator('main .family-guide');
     const regional = finder.locator('.outing-group').filter({has:page.getByRole('heading', {name:'Ausflugsziele rund um Verl', exact:true})});
+    await finder.locator('button[aria-controls="outing-list"]').click();
     await regional.waitFor();
     assert.equal(await regional.locator('.outing-card').count(), 8);
     assert.equal(await regional.locator('.outing-card a[href^="https://"]').count(), 8);
     assert.equal(await finder.locator('[data-outing="wassererlebnisweg-oelbach"]').count(), 1);
     assert.ok(await overflowX(page) <= 1, 'Ausflugsfinder: seitlicher Überlauf');
     await finder.getByRole('checkbox', {name:'Nur ausdrücklich kostenlose Angebote'}).check();
+    const moreFree=finder.locator('button[aria-controls="outing-list"]');if(await moreFree.isVisible())await moreFree.click();
     await regional.locator('[data-outing="ausflug-tierpark-olderdissen"]').waitFor();
     assert.equal(await regional.locator('.outing-card').count(), 3);
     await finder.getByRole('checkbox', {name:'Nur ausdrücklich kostenlose Angebote'}).uncheck();
@@ -1104,6 +1330,8 @@ test('Regionale Ausflugsziele: acht Original-Links, Freifilter, App-Suche und ar
     assert.equal(await museum.locator('a').getAttribute('href'), 'https://wiedenbruecker-schule.de/museum/');
 
     await page.goto(base + '?bereich=outings&lang=ar', {waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
+    await finder.locator('button[aria-controls="outing-list"]').click();
     await finder.getByRole('heading', {name:'وجهات للزيارة بالقرب من فيرل', exact:true}).waitFor();
     await museum.getByText('يعرض المتحف في ورشة سابقة الحرف الفنية ويروي تاريخ فيدنبروك.', {exact:true}).waitFor();
     assert.ok(await overflowX(page) <= 1, 'Arabischer Ausflugsfinder: seitlicher Überlauf');

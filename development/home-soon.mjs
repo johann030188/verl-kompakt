@@ -1,4 +1,5 @@
 import {upcomingDeviations,relevantToAudience} from './local-guide-utils.mjs';
+import {combinedEvents} from './event-catalog.mjs';
 
 const shift=(date,n)=>{const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
 const weekday=date=>new Date(date+'T12:00:00Z').getUTCDay();
@@ -24,16 +25,13 @@ export function soonNotices(data,today,days=16){
  for(const c of data.poolIndoor?.closures||[])if(c.to>=today&&c.from<=end)rows.push({id:'pool-'+c.from,label:'Hallenbad',view:'pools',entries:[{from:c.from,to:c.to,ranges:[]}]});
  // The weekly market is on Fridays; another weekday means it was moved.
  const moved=(data.events||[]).filter(e=>e.title==='Wochenmarkt'&&e.date>=today&&e.date<=end&&weekday(e.date)!==5).map(e=>e.date).sort();
- if(moved.length)rows.push({id:'wochenmarkt',label:'Wochenmarkt',view:'events',note:'statt freitags',entries:[...new Set(moved)].map(date=>({from:date,to:date}))});
+ if(moved.length){const url=(data.articles||[]).find(a=>/wochenmarkt/i.test(a.title)&&a.sourceURL==='https://www.verl.de/aktuelles/wochenmarkt-zweimal-dienstags-statt-freitags.html')?.sourceURL;rows.push({id:'wochenmarkt',label:'Wochenmarkt',view:'events',url,note:'statt freitags',entries:[...new Set(moved)].map(date=>({from:date,to:date}))});}
  return rows.sort((a,b)=>a.entries[0].from.localeCompare(b.entries[0].from));
 }
 
 // The coming Saturday and Sunday; if nothing is listed, the next weekend that has events.
 export function weekendEvents(data,today,weeks=6){
- const listed=[
-  ...(data.events||[]).map(e=>({date:e.date,time:e.time,title:e.title,location:e.location,audience:e.audience,query:e.title})),
-  ...(data.eventTips?.items||[]).filter(t=>!t.validUntil||t.validUntil>=today).flatMap(t=>(t.dates||[]).map(d=>({date:d.date,time:d.time,title:t.eventTitle||t.title,location:t.location,audience:t.audience,query:''})))
- ].filter(e=>e.date&&e.title&&e.title!=='Wochenmarkt'&&relevantToAudience(e));
+ const listed=combinedEvents(data).map(e=>({...e,query:e.title})).filter(e=>e.date&&e.title&&e.title!=='Wochenmarkt'&&relevantToAudience(e));
  const day=weekday(today),saturday=day===0?shift(today,-1):shift(today,6-day);
  for(let week=0;week<weeks;week++){
   const dates=[shift(saturday,7*week),shift(saturday,7*week+1)].filter(d=>d>=today);
