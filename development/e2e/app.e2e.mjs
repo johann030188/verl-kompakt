@@ -565,6 +565,29 @@ test('Auf einen Blick: Ortskarte mit Sonderzeiten, Termin mit Preis, Kurs mit Ka
   } finally { await context.close(); }
 });
 
+test('Störungsnummern: mobil unter Notdienste auffindbar, anwählbar und übersetzt', async () => {
+  const {context, page, errors} = await open(PROFILES[1]);
+  try {
+    await search(page, 'Gasgeruch');
+    await page.locator('.app-search-results').getByRole('button', {name: /Gasstörung in Verl/}).click();
+    assert.equal(new URL(page.url()).searchParams.get('bereich'), 'help');
+    for (const [title, digits] of [
+      ['Stromausfall in Verl', '08004112244'],
+      ['Gasstörung in Verl', '0524650306111'],
+      ['Trinkwasserstörung in Verl', '08007999970'],
+    ]) {
+      const card = page.locator('.help-guide article').filter({has:page.getByRole('heading', {name:title, exact:true})});
+      assert.ok(await card.locator('a[href="tel:' + digits + '"]').isVisible(), title);
+      assert.ok(await card.locator('a[href="https://sw-verl.de/kontakt/"]').isVisible(), title);
+    }
+    await page.goto(base + '?bereich=help&lang=ar', {waitUntil:'networkidle'});
+    await page.getByRole('heading', {name:'انقطاع الكهرباء في فيرل', exact:true}).waitFor();
+    assert.ok(await page.locator('.help-guide a[href="tel:08004112244"] [dir="ltr"]').isVisible());
+    assert.ok(await overflowX(page) <= 1, 'kein horizontaler Überlauf');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 // Notdienste und Ausflugsfinder mit angepassten Prüfdaten (relativ zu heute).
 test('Notdienste: Angaben gelten 30 Tage, bestätigte Nummern zählen als frisch geprüft; Ausflugsfinder ohne feste Altersstufen', async () => {
   const profile = PROFILES[1];
@@ -1054,5 +1077,36 @@ test('Startseite: Abfall-Link führt ohne freigeschaltete Straßendaten zur Stad
     await page.locator('.home-direct').getByRole('button',{name:'Abfall',exact:true}).click();
     await page.getByText('Abfuhrtermine noch nicht in der App',{exact:true}).waitFor();
     assert.equal(await page.locator('#waste-street-input').count(),0);
+  } finally { await context.close(); }
+});
+
+test('Regionale Ausflugsziele: acht Original-Links, Freifilter, App-Suche und arabische Karten auf kleinem Handy', async () => {
+  const {context, page, errors} = await open(PROFILES[1]);
+  try {
+    await go(page, 'Familie');
+    await page.locator('main .home-utility').getByRole('button', {name:'Familienausflüge'}).click();
+    const finder = page.locator('main .family-guide');
+    const regional = finder.locator('.outing-group').filter({has:page.getByRole('heading', {name:'Ausflugsziele rund um Verl', exact:true})});
+    await regional.waitFor();
+    assert.equal(await regional.locator('.outing-card').count(), 8);
+    assert.equal(await regional.locator('.outing-card a[href^="https://"]').count(), 8);
+    assert.equal(await finder.locator('[data-outing="wassererlebnisweg-oelbach"]').count(), 1);
+    assert.ok(await overflowX(page) <= 1, 'Ausflugsfinder: seitlicher Überlauf');
+    await finder.getByRole('checkbox', {name:'Nur ausdrücklich kostenlose Angebote'}).check();
+    await regional.locator('[data-outing="ausflug-tierpark-olderdissen"]').waitFor();
+    assert.equal(await regional.locator('.outing-card').count(), 3);
+    await finder.getByRole('checkbox', {name:'Nur ausdrücklich kostenlose Angebote'}).uncheck();
+
+    await search(page, 'Wiedenbrücker Schule');
+    await page.locator('.app-search-results button').filter({hasText:'Museum Wiedenbrücker Schule'}).first().click();
+    const museum = finder.locator('[data-outing="ausflug-museum-wiedenbruecker-schule"]');
+    await museum.waitFor();
+    assert.equal(await museum.locator('a').getAttribute('href'), 'https://wiedenbruecker-schule.de/museum/');
+
+    await page.goto(base + '?bereich=outings&lang=ar', {waitUntil:'networkidle'});
+    await finder.getByRole('heading', {name:'وجهات للزيارة بالقرب من فيرل', exact:true}).waitFor();
+    await museum.getByText('يعرض المتحف في ورشة سابقة الحرف الفنية ويروي تاريخ فيدنبروك.', {exact:true}).waitFor();
+    assert.ok(await overflowX(page) <= 1, 'Arabischer Ausflugsfinder: seitlicher Überlauf');
+    assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
