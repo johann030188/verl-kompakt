@@ -60,8 +60,8 @@ export default function WasteFinder({source,choice,onChoice,remember,onRemember,
   if(!result.quick||!result.backup){setMessage('Nicht alle Gerätespeicher konnten bestätigt werden. Lösche bei Bedarf die Websitedaten im Browser.');return;}
   setPack(null);setMessage('Die Einrichtungsdatei wurde auf diesem Gerät aus der App entfernt.');
  }
- const official=<p className="waste-official-links"><a href={streetsURL} target="_blank" rel="noopener noreferrer">Straßenverzeichnis der Stadt</a><a href={wasteURL} target="_blank" rel="noopener noreferrer">Abfallkalender der Stadt</a></p>;
- return <section className="own-waste-calendar waste-finder">
+ const official=<p className="waste-official-links"><a href={streetsURL} target="_blank" rel="noopener noreferrer">Straßenverzeichnis der Stadt</a></p>;
+ return <section className="own-waste-calendar waste-finder"><p className="waste-city-first"><a className="text-button" href={wasteURL} target="_blank" rel="noopener noreferrer">Abfallkalender der Stadt <span aria-hidden="true">↗</span></a><small>Externe Seite</small></p>
   <input hidden ref={picker} type="file" accept=".json,application/json" aria-label="Einrichtungsdatei auswählen" onChange={e=>{const f=e.currentTarget.files?.[0];e.currentTarget.value='';void load(f)}}/>
   {!data?(state==='ready'?<div className="settings-panel waste-calendar-setup">
    <h2>Abfuhrtermine noch nicht in der App</h2>

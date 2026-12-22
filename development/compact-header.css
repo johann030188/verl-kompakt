@@ -1,0 +1,25 @@
+.app .site-header .header-actions{position:relative}
+.app .site-header .language-tools{position:static;background:none;border:0;padding:0}
+.app .language-selector>summary{display:grid;place-items:center;min-height:44px;min-width:36px;cursor:pointer;list-style:none;color:#285046}
+.app .language-selector>summary::-webkit-details-marker{display:none}
+.app .language-selector .language-inner{position:absolute;inset:calc(100% + 5px) 0 auto auto;z-index:60;display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:340px;max-width:calc(100vw - 24px);padding:12px;background:#fff;border:1px solid #ccd9d1;border-radius:12px;box-shadow:0 6px 24px #1233}
+.app .language-tools>.translation-notice{display:none}
+html[dir=rtl] .app .language-selector .language-inner{left:0;right:auto}
+.app .language-inner>span{display:none}
+.app .language-choice{flex-wrap:wrap;max-width:100%}
+.app .language-choice button,.app .language-more{min-height:44px}
+.app .nav-wrap.compact-navigation .sub-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;min-width:0;gap:7px;overscroll-behavior-x:contain;scrollbar-width:thin}
+.app .nav-wrap.compact-navigation .sub-nav button{flex:0 0 auto;white-space:nowrap;min-height:44px}
+.app .nav-wrap.compact-navigation:has(.sub-nav){position:static}
+.app .today-overview .home-soon{margin-top:0}
+.app .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-waste-link,.waste-city-first{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:9px 0}
+.home-waste-link small,.waste-city-first small{color:#4b6055}
+.app .local-now{padding:0 9px}
+.local-weather-details>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;cursor:pointer;list-style:none}
+.local-weather-details>summary::-webkit-details-marker{display:none}
+.app .local-now-row{flex:1;display:flex;align-items:center;justify-content:flex-start;gap:16px;flex-wrap:nowrap;min-width:0}
+.app .local-now-row>span{display:inline-flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}
+.local-weather-expanded{padding-bottom:8px}
+.app .local-warning{padding:9px 0}
+@media(max-width:720px){.app .site-header .header-actions{gap:0}.app .site-header .brand-title strong{font-size:18px}.app .site-header .header-inner{padding-inline:10px}.app .overview-grid{grid-template-columns:1fr}.app .intro:not(.home-intro){margin:8px 0!important;padding:0!important}.app .intro:not(.home-intro) h1{font-size:1.75rem}}

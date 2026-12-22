@@ -51,6 +51,7 @@ test('Erstnutzer: Notruf zuerst, bekannte Suchziele und direkte Sonderzeiten',as
   }
   await page.goto(base,{waitUntil:'networkidle'});
   assert.equal(await page.locator('.home-soon a[href*="wochenmarkt-zweimal-dienstags"]').count(),1);
+  await page.getByRole('button',{name:'Alle anzeigen',exact:true}).click();
   await page.locator('.home-soon button').filter({hasText:'Bibliothek · Service'}).click();
   const card=page.locator('[data-place="bibliothek-verl"] details[open]');await card.waitFor();
   await card.getByRole('heading',{name:'Service mit Personal',exact:true}).waitFor();
@@ -115,11 +116,37 @@ async function open(profile, url = base, options = {}) {
   await page.locator('main[aria-busy="false"]').waitFor();
   return {context, page, errors, engine};
 }
+async function openLanguages(page){const picker=page.locator('.language-selector');if(!await picker.evaluate(e=>e.open))await picker.locator('summary').click();const box=await picker.locator('.language-inner').boundingBox();assert.ok(box&&box.x>=-1&&box.x+box.width<=page.viewportSize().width+1,'Sprachauswahl außerhalb des Bildschirms');}
 const mainText = page => page.evaluate(() => document.querySelector('main')?.innerText || '');
 // Mobile browsers widen the layout viewport (and zoom out) when content is too wide, so compare with the
 // device width rather than window.innerWidth.
 const overflowX = page => page.evaluate(vw => Math.max(document.documentElement.scrollWidth, window.innerWidth) - vw, page.viewportSize().width);
 const SECTIONS = ['Start','News','Termine','Familie','Service','Mehr'];
+test('Start/Kopf: wichtige zwei Hinweise, externe Abfallhilfe und Suche nur auf Wunsch',async()=>{
+ const {context,page}=await open(PROFILES[1]);
+ try{
+  await page.clock.install({time:new Date('2026-12-22T11:00:00+01:00')});
+  await page.goto(base,{waitUntil:'networkidle'});await page.locator('main[aria-busy="false"]').waitFor();
+  const important=page.locator('section[aria-labelledby="home-soon-heading"]');
+  assert.equal(await important.locator('li').count(),2);
+  assert.equal(await page.locator('.today-overview > .section-heading + .home-soon').count(),1);
+  await important.getByRole('button',{name:'Alle anzeigen',exact:true}).click();
+  assert.ok(await important.locator('li').count()>2);
+  assert.equal(await page.locator('.today-overview .overview-event').filter({hasText:'Wochenmarkt'}).count(),0);
+  assert.equal(await page.getByRole('heading',{name:'Nächste Müllabfuhr',exact:true}).count(),0);
+  assert.ok(await page.locator('.home-waste-link').getByRole('link',{name:'Abfallkalender der Stadt'}).isVisible());
+  assert.equal(await page.locator('.home-direct button').count(),8);
+  assert.equal((await page.locator('.home-direct button').last().innerText()).trim(),'Mehr');
+  assert.equal(await page.getByText('Stand der Nachrichten',{exact:true}).count(),0);
+  await go(page,'Service');assert.equal(await page.locator('#global-search-input').count(),0);
+  assert.equal(await page.locator('.sub-nav').evaluate(e=>getComputedStyle(e).flexWrap),'nowrap');
+  await search(page,'Schule');
+  await page.locator('.app-search-grid button').filter({hasText:'Schulen'}).first().click();
+  await page.locator('#abc-schulen[open]').waitFor();
+  await page.locator('.app-back-button').click();
+  await page.locator('#global-search-input').waitFor();assert.equal(await page.locator('#global-search-input').inputValue(),'Schule');
+ }finally{await context.close()}
+});
 test('Abnahme: 375/402 px, Deutsch/Russisch und Aa ohne Seitenüberbreite',async()=>{
  for(const width of [375,402])for(const language of ['de','ru'])for(const large of [false,true]){
   const profile={...PROFILES[0],device:{...PROFILES[0].device,viewport:{width,height:width===375?667:874}}};
@@ -193,6 +220,7 @@ const SEARCHES = [
   ['Stadtarchiv', 'Verl früher: Stadtgeschichte & Stadtarchiv'], ['Stadtgeschichte', 'Verl früher: Stadtgeschichte & Stadtarchiv'],
 ];
 async function search(page, term) {
+  if(!await page.locator('#global-search-input').isVisible())await page.locator('header button:has(svg.lucide-search)').click();
   const input = page.locator('#global-search-input');
   await input.fill(term);
   await input.press('Enter');
@@ -358,7 +386,7 @@ test('Nach-oben-Knopf erscheint beim Scrollen und bringt nach oben', async () =>
 test('Russisch: Oberfläche übersetzt, Sprache bleibt nach Neuladen erhalten', async () => {
   const {context, page} = await open(PROFILES[0]);
   try {
-    await page.getByRole('button', {name: 'Русский'}).click();
+    await openLanguages(page);await page.getByRole('button', {name: 'Русский'}).click();
     await page.waitForFunction(() => !document.body.innerText.includes('Kein offizielles Angebot der Stadt Verl'), null, {timeout: 8000});
     assert.equal(await page.evaluate(() => document.documentElement.lang), 'ru');
     await page.reload({waitUntil:'networkidle'});
@@ -382,7 +410,7 @@ for (const lang of MORE_LANGUAGES) {
   test(`Sprache ${lang.code}: Auswahl, Richtung, Navigation ohne Überlauf, bleibt nach Neuladen erhalten`, async () => {
     const {context, page, errors, engine} = await open(PROFILES[1]);
     try {
-      await page.locator('select.language-more').selectOption(lang.code);
+      await openLanguages(page);await page.locator('select.language-more').selectOption(lang.code);
       await page.waitForFunction(code => document.documentElement.lang === code, lang.code, {timeout: 8000});
       assert.equal(await page.evaluate(() => document.documentElement.dir), lang.dir);
       await page.waitForFunction(t => document.body.innerText.includes(t), lang.notice, {timeout: 8000});
@@ -1066,10 +1094,12 @@ test('Wetterkasten zeigt amtliche DWD-Warnungen für Verl und kennzeichnet einen
     // A failed check must not read as "no warning".
     warnings = {...warnings, status: 'error', items: []};
     await page.reload({waitUntil: 'networkidle'});
+    await page.locator('.local-weather-details > summary').click();
     await page.getByText('Warnstatus des DWD derzeit nicht bestätigt').waitFor({timeout: 8000});
     assert.equal(await page.getByText('Keine amtliche Wetterwarnung für Verl').count(), 0);
     warnings = {...warnings, status: 'ok', items: []};
     await page.reload({waitUntil: 'networkidle'});
+    await page.locator('.local-weather-details > summary').click();
     await page.getByText('Keine amtliche Wetterwarnung für Verl').waitFor({timeout: 8000});
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
@@ -1115,7 +1145,7 @@ test('Russisch mobil: Hinweis im Dialog und Navigationswörter auf einer Zeile',
   const {context,page} = await open(compact);
   try {
     await page.getByRole('button',{name:'Schriftgröße ändern'}).click();
-    await page.getByRole('button',{name:'Русский',exact:true}).click();
+    await openLanguages(page);await page.getByRole('button',{name:'Русский',exact:true}).click();
     await navButton(page,'События').waitFor();
     assert.equal(await page.locator('.translation-notice').isVisible(),false);
     assert.ok(await overflowX(page)<=1);

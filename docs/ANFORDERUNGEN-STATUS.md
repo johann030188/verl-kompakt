@@ -1,5 +1,12 @@
 # Verl kompakt – Anforderungen und Status
 
+## Erstnutzer-Auftrag vom 22.12.2026 – Teil 2
+
+- „Bald wichtig“ direkt nach „Heute in Verl“, zunächst zwei Hinweise und danach „Alle anzeigen“; Wochenendhinweise bleiben weiter unten. Interessante Termine wiederholen den verlegten Wochenmarkt nicht.
+- Wetterzeile mit aufklappbaren Details und Quellen; aktive amtliche Warnungen bleiben außerhalb des zugeklappten Bereichs deutlich sichtbar. Kompakter externer Stadt-Abfallkalender statt großer Abfuhrkarte, derselbe Link zuerst auf der Abfallseite.
+- Acht Startkacheln mit „Mehr“ anstelle von SC Verl. Nachrichtenstand unter News. Unterseiten mit wischbarer Menüzeile, kurzen Titeln und Suche erst über die Lupe. Rückweg zur geöffneten Suche bleibt erhalten.
+- Sprachwahl als Symbol in der Kopfzeile mit allen fünf bisherigen Sprachen und Übersetzungsinformation. Keine Daten- oder Workflowänderung.
+
 ## Erstnutzer-Auftrag vom 22.12.2026 – Teil 1
 
 - Bestätigt: Wochenendzähler ohne datierten Spielzeugmarkt-Tipp, falsche Suchprioritäten, unbekannte Nicht-Öffnungstage bei den zwei Entsorgungsorten und Umwege aus „Bald wichtig“.
