@@ -179,7 +179,11 @@ test('Termine: Wechselansicht verborgen, automatische Aktualisierung weiter akti
   const initialFeed=page.waitForRequest(feedRequest);
   await page.goto(base+'?bereich=events',{waitUntil:'networkidle'});await initialFeed;
   assert.equal(await page.locator('.event-stream').count(),0);
-  assert.ok(await page.locator('.events-appointments .event-card').count()<=10);
+  assert.equal(await page.locator('.events-appointments .event-card').count(),10);
+  await page.locator('button[aria-controls="events-list"]').click();
+  assert.equal(await page.locator('.events-appointments .event-card').count(),20);
+  await page.getByRole('button',{name:'Dieses Wochenende',exact:true}).click();
+  assert.equal(await page.locator('.events-appointments .event-card').count(),1);
   assert.equal(await page.getByText('Eintritt & Preise · nicht bestätigt',{exact:true}).count(),0);
   const refresh=page.waitForRequest(feedRequest);await page.clock.fastForward(60*60*1000+1000);await refresh;
  }finally{await context.close()}
