@@ -70,3 +70,5 @@ Polizei: Der [Hinweis zum Weihnachtsmarktstand](https://www.presseportal.de/blau
 - **Paderborn:** Heinz Nixdorf MuseumsForum ([Besuch und Eintritt](https://www.hnf.de/besuch/allgemeine-informationen/oeffnungszeiten-preise-anreise.html), [Dauerausstellung](https://www.hnf.de/dauerausstellung/ausstellungsbereiche/global-digital.html)).
 
 Die Karten in `family-guide.json` enthalten eigene Kurztexte und einfache Links. Keine Preise in Euro, Fahrzeiten, Altersgrenzen, Fotos oder aktuellen Öffnungszusagen übernommen; Parkgebühren sind vom Eintritt getrennt. Keine neuen Abrufe oder Dienste.
+
+- Öffnungszeiten zum Jahreswechsel: https://www.verl.de/aktuelles/oeffnungszeiten-von-wertstoffhof-und-gartenabfallannahme.html (Wertstoffhof, Gartenabfallannahme; befristet bis 06.01.2027)

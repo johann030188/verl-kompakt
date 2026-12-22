@@ -50,6 +50,35 @@ export function parseCivicHoliday(html){
  return dates.map(date=>({date,ranges:[],reason:'published-closure'}));
 }
 
+export const YEAR_END_WASTE_URL='https://www.verl.de/aktuelles/oeffnungszeiten-von-wertstoffhof-und-gartenabfallannahme.html';
+const YEAR_END_WASTE_END='2027-01-06';
+export function parseYearEndWaste(html){
+ const text=txt(dom(html)).replace(/\s+/g,' ');
+ if(!/21\.12\.2026/.test(text)||
+    !/Wertstoffhof am 26\. Dezember geschlossen/.test(text)||
+    !/Mittwoch, 6\. Januar, von 14 bis 18 Uhr/.test(text)||
+    !/Annahme auf Papier und Verpackungen beschränkt/.test(text)||
+    !/am 25\. Dezember .{0,40}am 1\. Januar .{0,30}geschlossen/.test(text))
+   throw Error('Städtische Zeiten zum Jahreswechsel nicht eindeutig bestätigt');
+ return {
+  'wertstoffhof-verl':{specialHours:[{date:'2026-12-26',ranges:[]},{date:'2027-01-06',ranges:[['14:00','18:00']]}],
+   notes:['Sonderöffnung am 6. Januar 2027 von 14 bis 18 Uhr nur für Papier und Verpackungen. Keine kostenpflichtigen Abfälle und keine Sonderabfälle.']},
+  'gartenabfallannahme-marienstrasse':{specialHours:[{date:'2026-12-25',ranges:[]},{date:'2027-01-01',ranges:[]}],
+   notes:['Am 25. Dezember 2026 und 1. Januar 2027 geschlossen.']}
+ };
+}
+// Emergency numbers the city names for the closing days; shown only while the notice confirms all of them.
+export function parseCivicEmergency(html){
+ const text=txt(dom(html)).replace(/\s+/g,' ');
+ const numbers=[/05246 ?\/ ?961-273/,/05246 ?\/ ?67 ?87/,/05242 ?\/ ?579-770/,/02588 ?\/ ?930-165/];
+ if(!numbers.every(n=>n.test(text)))return [];
+ return [
+  'Kinderschutz: werktags bis 16.30 Uhr 05246 961-273, sonst Polizei-Notruf 110.',
+  'Abwasser im öffentlichen Kanalnetz: Bereitschaftsdienst 05246 6787.',
+  'Müllabfuhr: Restmüll, Bio- und Gelbe Tonne PreZero 05242 579-770; Papiertonne Grumbach Recycling 02588 930-165.'
+ ];
+}
+
 export function timeRanges(value=''){
  const out=[];
  for(const m of value.matchAll(/(\d{1,2})(?:[.:](\d{2}))?\s*(?:bis|–|—|-)\s*(\d{1,2})(?:[.:](\d{2}))?/g)){
@@ -356,17 +385,21 @@ export async function refreshOpeningHours(previous={},fetchText=getText){
   const kind='specialHours',sourceURL=CIVIC_HOLIDAY_URL;
   const notice=await (async()=>{
    try{
-    const specialHours=parseCivicHoliday(await get(sourceURL)),checkedAt=new Date().toISOString();
-    return {specialHours,checkedAt,status:'ok'};
+    const html=await get(sourceURL),specialHours=parseCivicHoliday(html),checkedAt=new Date().toISOString();
+    return {specialHours,emergency:parseCivicEmergency(html),checkedAt,status:'ok'};
    }catch(e){return {status:'error',error:String(e.message)};}
   })();
   for(const item of items.filter(x=>CIVIC_HOLIDAY_OFFICES.has(x.id))){
    const oldExtra=oldItems.find(x=>x.id===item.id)?.extraSources?.find(x=>x.sourceURL===sourceURL);
-   const extra={...oldExtra,...notice,kind,sourceURL,
+   const {emergency=[],...shared}=notice;
+   const atCounter=item.id!=='standesamt-verl';
+   const extra={...oldExtra,...shared,kind,sourceURL,
     title:'Weihnachtsschließzeit der Stadt Verl',
     notes:[
      'Vom 24. Dezember 2026 bis einschließlich 3. Januar 2027 für den Publikumsverkehr geschlossen.',
-     ...(item.id==='standesamt-verl'?['Am 29. Dezember von 9 bis 12 Uhr ausschließlich Sterbefallanzeigen durch Bestattungsunternehmen.']:[])
+     ...(item.id==='standesamt-verl'?['Am 29. Dezember von 9 bis 12 Uhr ausschließlich Sterbefallanzeigen durch Bestattungsunternehmen.']:[]),
+     // A failed fetch keeps the numbers confirmed earlier.
+     ...(atCounter?(notice.status==='ok'?emergency:(oldExtra?.notes||[]).slice(1)):[])
     ],
     attemptedAt:new Date().toISOString()
    };
@@ -381,6 +414,32 @@ export async function refreshOpeningHours(previous={},fetchText=getText){
    if(!prior)continue;
    const days=new Set(prior.specialHours?.map(x=>x.date));
    item.extraSources=item.extraSources.filter(x=>x.sourceURL!==CIVIC_HOLIDAY_URL);
+   item.specialHours=(item.specialHours||[]).filter(x=>!days.has(x.date));
+  }
+ }
+ const yearEnd=YEAR_END_WASTE_URL;
+ if(today<=YEAR_END_WASTE_END){
+  const notice=await (async()=>{
+   try{return {byPlace:parseYearEndWaste(await get(yearEnd)),checkedAt:new Date().toISOString(),status:'ok'};}
+   catch(e){return {status:'error',error:String(e.message)};}
+  })();
+  for(const item of items){
+   const oldExtra=oldItems.find(x=>x.id===item.id)?.extraSources?.find(x=>x.sourceURL===yearEnd);
+   const found=notice.byPlace?.[item.id]||(notice.status==='error'&&oldExtra);
+   if(!found)continue;
+   const extra={...oldExtra,specialHours:found.specialHours,notes:found.notes,kind:'specialHours',sourceURL:yearEnd,
+    title:'Öffnung rund um den Jahreswechsel',status:notice.status,...(notice.checkedAt?{checkedAt:notice.checkedAt}:{error:notice.error}),attemptedAt:new Date().toISOString()};
+   // Listed first, so that its dates win over an older special-hours source for the same place.
+   item.extraSources=[extra,...(item.extraSources||[]).filter(x=>x.sourceURL!==yearEnd)];
+   const days=new Set(extra.specialHours?.map(x=>x.date));
+   item.specialHours=[...(item.specialHours||[]).filter(x=>!days.has(x.date)),...(extra.specialHours||[])];
+  }
+ }else{
+  for(const item of items){
+   const prior=item.extraSources?.find(x=>x.sourceURL===yearEnd);
+   if(!prior)continue;
+   const days=new Set(prior.specialHours?.map(x=>x.date));
+   item.extraSources=item.extraSources.filter(x=>x.sourceURL!==yearEnd);
    item.specialHours=(item.specialHours||[]).filter(x=>!days.has(x.date));
   }
  }

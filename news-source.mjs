@@ -37,7 +37,10 @@ const clean=s=>decode(String(s||'')).replace(/\s+/g,' ').trim();
 const https=(href,base)=>{try{const u=new URL(href,base);return u.protocol==='https:'?u.href:null}catch{return null}};
 
 export function parseCityNewsList(html,base='https://www.verl.de/aktuelles.html'){
- const rows=all(dom(html),n=>n.tag==='a'&&cls(n,'newscard')).map(a=>({title:clean(txt(all(a,n=>cls(n,'newscard-text'))[0]||a)),url:https(a.attrs.href,base)}));
+ const root=dom(html);
+ const rows=all(root,n=>n.tag==='a'&&cls(n,'newscard')).map(a=>({title:clean(txt(all(a,n=>cls(n,'newscard-text'))[0]||a)),url:https(a.attrs.href,base)}));
+ // Some city reports appear only as text teasers below the carousel.
+ for(const box of all(root,n=>cls(n,'teasertext-item')))for(const head of all(box,n=>n.tag==='h4'))for(const a of all(head,n=>n.tag==='a'))rows.push({title:clean(txt(a)),url:https(a.attrs.href,base)});
  return [...new Map(rows.filter(r=>r.title&&r.url&&/\/aktuelles\/[^/]+\.html$/.test(new URL(r.url).pathname)).map(r=>[r.url,r])).values()];
 }
 export function parseCityNewsDate(html){
