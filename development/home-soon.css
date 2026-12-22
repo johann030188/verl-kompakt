@@ -1,0 +1,10 @@
+.app .home-soon{margin:18px 0;padding:14px 14px 8px;background:#fff;border:1px solid #dfe5e1;border-radius:18px}
+.app .home-soon h2{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:1.2rem}
+.app .home-soon p{margin:6px 0;color:#5b6661;font-size:.9rem}
+.app .home-soon ul{list-style:none;margin:0;padding:0}
+.app .home-soon li+li{border-top:1px solid #e6ebe8}
+.app .home-soon li button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:10px 2px;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.app .home-soon li button:focus-visible{outline:3px solid #d9661f;outline-offset:1px}
+.app .home-soon-line{display:flex;flex-wrap:wrap;gap:2px 8px}
+.app .home-soon time{color:#4c5752}
+.app .home-soon>.text-button{min-height:44px}
