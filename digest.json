@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-22T02:24:24.102Z",
+  "checkedAt": "2026-12-22T03:31:40.029Z",
   "automatic": true,
   "sources": [
     {
@@ -8,16 +8,15 @@
       "url": "https://www.verl.de/aktuelles.html",
       "status": "ok",
       "found": 2,
-      "checkedAt": "2026-12-22T02:24:24.102Z"
+      "checkedAt": "2026-12-22T03:31:40.030Z"
     },
     {
       "id": "bibliothek",
       "label": "Bibliothek Verl · Meldungen",
       "url": "https://www.bibliothek.verl.de/de/aktuelles/meldungen.php",
-      "status": "error",
-      "error": "fetch failed",
-      "attemptedAt": "2026-12-22T02:24:24.102Z",
-      "checkedAt": "2026-12-22T00:45:56.569Z"
+      "status": "ok",
+      "found": 5,
+      "checkedAt": "2026-12-22T03:31:40.030Z"
     },
     {
       "id": "tv",
@@ -25,7 +24,7 @@
       "url": "https://tv-verl.de/feed/",
       "status": "ok",
       "found": 10,
-      "checkedAt": "2026-12-22T02:24:24.102Z"
+      "checkedAt": "2026-12-22T03:31:40.030Z"
     },
     {
       "id": "glocke",
@@ -33,7 +32,7 @@
       "url": "https://www.die-glocke.de/rss/verl",
       "status": "ok",
       "found": 200,
-      "checkedAt": "2026-12-22T02:24:24.102Z"
+      "checkedAt": "2026-12-22T03:31:40.030Z"
     },
     {
       "id": "radio",
@@ -41,7 +40,7 @@
       "url": "https://www.radioguetersloh.de/nachrichten/kreis-guetersloh",
       "status": "ok",
       "found": 5,
-      "checkedAt": "2026-12-22T02:24:24.102Z"
+      "checkedAt": "2026-12-22T03:31:40.030Z"
     },
     {
       "id": "scverl",
@@ -49,7 +48,7 @@
       "url": "https://www.sportclub-verl.de/",
       "status": "ok",
       "found": 9,
-      "checkedAt": "2026-12-22T02:24:24.102Z"
+      "checkedAt": "2026-12-22T03:31:40.030Z"
     }
   ]
 }
