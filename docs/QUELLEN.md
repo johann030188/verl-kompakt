@@ -74,3 +74,9 @@ Polizei: Der [Hinweis zum Weihnachtsmarktstand](https://www.presseportal.de/blau
 Die Karten in `family-guide.json` enthalten eigene Kurztexte und einfache Links. Keine Preise in Euro, Fahrzeiten, Altersgrenzen, Fotos oder aktuellen Öffnungszusagen übernommen; Parkgebühren sind vom Eintritt getrennt. Keine neuen Abrufe oder Dienste.
 
 - Öffnungszeiten zum Jahreswechsel: https://www.verl.de/aktuelles/oeffnungszeiten-von-wertstoffhof-und-gartenabfallannahme.html (Wertstoffhof, Gartenabfallannahme; befristet bis 06.01.2027)
+
+### Finden & Teilen (geprüft am 22.12.2026, redaktionell, kein automatischer Abruf)
+
+- [Bibliothek der Dinge](https://www.bibliothek.verl.de/de/unsere-angebote/bibliothek-der-dinge.php): Ausleihe mit gültigem Bibliotheksausweis; Adresse Hauptstraße 15 von der [Website der Bibliothek](https://www.bibliothek.verl.de/).
+- [Seniorenwegweiser der Stadt Verl, Juli bis Dezember 2026, Seite 22](https://www.verl.de/fileadmin/user_upload/Bilder_und_Dateien/02_Wohnen_und_Leben/07_Aelter_werden_in_Verl/Seniorenwegweiser_Juli_bis_Dezember_barrierearm.pdf): vier Standorte offener Bücherschränke. Die Ausgabe läuft zum Jahresende aus; im Januar 2027 gegen die neue Ausgabe prüfen.
+- [Stadtmeldung zum Bücherschrank am Bühlbusch](https://www.verl.de/aktuelles/lesestoff-fuer-alle-neuer-offener-buecherschrank-im-stadtgebiet.html).

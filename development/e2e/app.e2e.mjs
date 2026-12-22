@@ -92,6 +92,23 @@ test('Menüzeile: kurze Knöpfe, offener Bereich sichtbar; Sprachmenü schließt
   } finally { await context.close(); }
 });
 
+test('Finden & Teilen: Bibliothek der Dinge und Bücherschränke, keine Anzeigen-, Auto- oder Mietsuche', async () => {
+  const {context,page} = await open(PROFILES[1], base, {serviceWorkers:'block'});
+  try {
+    await page.goto(base+'?bereich=market', {waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
+    assert.equal(await page.locator('[data-finding="bookshelves"] li').count(), 4);
+    assert.ok(await page.locator('[data-finding="library-things"]').getByRole('link', {name: 'Zur Bibliothek der Dinge'}).isVisible());
+    assert.equal(await page.locator('.market-section [role="tab"], .market-section input, .market-section select, .market-section form').count(), 0);
+    assert.equal(await page.locator('a[href*="kleinanzeigen"], a[href*="immobilienscout"], a[href*="autoscout"], a[href*="mobile.de"]').count(), 0);
+    assert.ok(await overflowX(page) <= 1);
+    await page.goto(base, {waitUntil:'networkidle'});
+    await search(page, 'Bücherschrank');
+    await page.locator('.app-search-grid > *').first().click();
+    await page.locator('[data-finding="bookshelves"]').waitFor();
+  } finally { await context.close(); }
+});
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const TYPES = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8'};
 

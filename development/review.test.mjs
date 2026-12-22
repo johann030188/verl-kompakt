@@ -2,7 +2,6 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {eventIdentity,eventSettingOf,featuredEvents,featuredEventKeys,matchesEventExtras,upcomingEvent} from './event-catalog.mjs';
-import {giftsSearch,LOCAL_MARKET} from './discovery.mjs';
 import {searchApp} from './app-search.mjs';
 import {rankTopics,serviceRows,publicCityTopic} from './city-search.mjs';
 import {calculateEventTotal} from './event-tools.mjs';
@@ -36,11 +35,6 @@ test('Mehrfachtermine werden bei identischer Quelle oder Titel abgeglichen',()=>
  assert.ok(eventIdentity({title:'VERLER ADVENTSMARKT',date:'2026-12-06'}).some(key=>keys.has(key)));
  assert.ok(!eventIdentity({title:t.title,date:'2026-12-07'}).some(key=>keys.has(key)));
 });
-test('Angebotssuche bleibt auf der verifizierten Kleinanzeigen-Rubrik in Verl',()=>{
- assert.equal(giftsSearch(''),LOCAL_MARKET.free);
- assert.equal(giftsSearch('Kinderbücher'),LOCAL_MARKET.free.replace('/c192','/kinderb%C3%BCcher/k0c192'));
-});
-
 test('Entfernte Themen bleiben in App-Suche, Live-Verzeichnis und alten Favoriten ausgeblendet',()=>{
  const data=read('live');
  const rows=serviceRows({data:{dienstleistungen:[{id:75,leistungsname:'Familienpass'},{id:80,leistungsname:'Wohngeld'},{id:6,leistungsname:'Pflegewohngeld'},{id:28,leistungsname:'Beistandschaften'}]}});

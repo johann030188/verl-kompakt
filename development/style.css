@@ -20,23 +20,13 @@
 .more-area{text-align:left;color:inherit;width:100%}
 .more-area h2{font-size:1.13rem;margin:10px 0 4px}
 .library-links{margin-bottom:20px}
-.market-discovery-form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}
-.market-discovery-form label{flex:1 1 200px;display:grid;gap:6px;font-weight:650}
-.market-discovery-form input{width:100%;min-width:0;padding:10px 12px;border:1px solid #c8d3c9;border-radius:10px;font:inherit}
 @media(max-width:600px){
  .compact-navigation .main-nav{gap:2px;padding:0 6px}
  .compact-navigation .nav-item{display:flex;flex-direction:column;gap:4px;padding:8px 0;font-size:clamp(.65rem,3vw,.82rem);white-space:nowrap;min-height:48px}
  .compact-navigation .sub-nav{flex-wrap:wrap;overflow:visible}
- .market-discovery-form .primary-button{width:100%;justify-content:center}
 }
 .exact-city-result{margin:14px 0}
-.market-local .market-provider .text-button{display:flex;margin-top:8px}
 .app-search-link{text-decoration:none;min-width:0}
-@media(max-width:600px){
- .market-section .market-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
- .market-section .market-tabs button{min-width:0;padding:9px 8px;font-size:1rem}
- #market-local-tab{grid-column:1/-1}
-}
 
 /* Search is the first task in every section, with a direct route to News. */
 .compact-navigation .main-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -91,3 +81,7 @@ main>.intro{padding-top:0;padding-bottom:0;margin-top:12px}
  .app .family-filters select{width:100%;font-size:16px}
 }
 .city-search-results-compact{margin-top:16px;padding:18px}.city-search-results-compact .city-results-heading h2{font-size:21px}.city-search-results-compact .city-search-status{margin-bottom:12px}.city-search-results-compact .city-result{padding:14px}.city-search-results-compact .city-result strong{font-size:17px;margin:2px 0 3px}.city-search-results-compact .city-search-actions{margin-top:14px}
+
+.market-provider h3{display:flex;align-items:center;gap:8px}.market-address{display:flex;gap:8px;align-items:flex-start}.market-address svg{flex:0 0 auto;margin-top:3px}
+.bookshelf-list{list-style:none;margin:12px 0;padding:0}.bookshelf-list li{display:grid;gap:2px;padding:10px 0;border-top:1px solid #e2e9e3;overflow-wrap:anywhere}.bookshelf-list small{color:#4b6055}
+.market-provider .text-button{display:flex;margin-top:8px;text-align:left}
