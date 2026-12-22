@@ -109,6 +109,28 @@ test('Finden & Teilen: Bibliothek der Dinge und Bücherschränke, keine Anzeigen
   } finally { await context.close(); }
 });
 
+test('Familie → Spielplätze: Kachel, Ortsteile, Routenlink und Suchtreffer', async () => {
+  const {context,page} = await open(PROFILES[1], base, {serviceWorkers:'block'});
+  try {
+    await page.goto(base+'?bereich=family', {waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
+    await page.locator('.home-utility').getByRole('button', {name: 'Spielplätze'}).click();
+    assert.equal(await page.locator('.playground-district').count(), 5);
+    await page.locator('[data-district="Sende"] summary').click();
+    const card = page.locator('#spielplatz-kieselweg');
+    await card.waitFor();
+    assert.match(await card.getByRole('link', {name: 'Route in Google Maps'}).getAttribute('href'), /^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=51\.90426%2C8\.55637$/);
+    assert.equal(await page.locator('.playgrounds iframe, .playgrounds img').count(), 0);
+    assert.ok(await overflowX(page) <= 1);
+    await page.goto(base, {waitUntil:'networkidle'});
+    await search(page, 'Spielplatz Peitzweg');
+    await page.locator('.app-search-grid > *').first().click();
+    await page.locator('#spielplatz-peitzweg').waitFor();
+    await page.waitForFunction(() => { const r = document.getElementById('spielplatz-peitzweg').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; });
+    assert.equal(await page.locator('[data-district="Kaunitz"]').getAttribute('open'), '');
+  } finally { await context.close(); }
+});
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const TYPES = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8'};
 

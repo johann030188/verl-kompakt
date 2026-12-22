@@ -85,3 +85,16 @@ main>.intro{padding-top:0;padding-bottom:0;margin-top:12px}
 .market-provider h3{display:flex;align-items:center;gap:8px}.market-address{display:flex;gap:8px;align-items:flex-start}.market-address svg{flex:0 0 auto;margin-top:3px}
 .bookshelf-list{list-style:none;margin:12px 0;padding:0}.bookshelf-list li{display:grid;gap:2px;padding:10px 0;border-top:1px solid #e2e9e3;overflow-wrap:anywhere}.bookshelf-list small{color:#4b6055}
 .market-provider .text-button{display:flex;margin-top:8px;text-align:left}
+.playgrounds{display:grid;gap:12px}.playground-rules{display:flex;gap:8px;align-items:flex-start;margin:0}.playground-rules svg{flex:0 0 auto;margin-top:3px}
+.playground-district{border:1px solid #d6e2dc;border-radius:14px;background:#fff}
+.playground-district>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 16px;cursor:pointer;list-style:none}
+.playground-district>summary::-webkit-details-marker{display:none}.playground-district>summary h3{margin:0;font-size:1.15rem}
+.playground-count{min-width:2.2em;text-align:center;border-radius:99px;background:#eaf3ec;padding:3px 8px;font-weight:700}
+.playground-district>ul{list-style:none;margin:0;padding:0 8px 8px}
+.playground{padding:14px 8px;border-top:1px solid #e2e9e3;scroll-margin-top:150px;overflow-wrap:anywhere}
+.playground.focused,.playground:focus{background:#f3f8f4;outline:2px solid #35765a;outline-offset:0;border-radius:6px}
+.playground h4{margin:0 0 6px;font-size:1.05rem;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.playground h4 small{font-weight:400;color:#4b6055}
+.playground p{margin:4px 0}.playground-address{display:flex;gap:6px;align-items:flex-start}.playground-address svg{flex:0 0 auto;margin-top:3px}.playground-note{color:#4b6055}
+.playground-features{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:8px 0;padding:0}.playground-features li{background:#f1f5f1;border-radius:8px;padding:4px 9px}
+.playground-links{display:flex;flex-wrap:wrap;gap:4px 20px}.playground-links .text-button,.playground-sources .text-button{min-height:44px;display:inline-flex;align-items:center;gap:6px;text-align:left}
+.playground-sources{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0}
