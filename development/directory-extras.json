@@ -707,12 +707,32 @@
     ]
   },
   {
+    "id": "baeren-apotheke-verl",
+    "title": "Bären-Apotheke",
+    "category": "Apotheken",
+    "address": "Gütersloher Straße 35, 33415 Verl",
+    "sourceURL": "https://www.baeren-apotheke-verl.de/",
+    "checkedAt": "2026-12-22T08:50:02Z",
+    "status": "ok",
+    "aliases": "Bärenapotheke"
+  },
+  {
+    "id": "fuerst-wenzel-apotheke",
+    "title": "Fürst-Wenzel-Apotheke",
+    "category": "Apotheken",
+    "address": "Paderborner Straße 442, 33415 Verl-Kaunitz",
+    "sourceURL": "https://www.fuerst-wenzel-apotheke.de/kontakt/",
+    "checkedAt": "2026-12-22T08:50:02Z",
+    "status": "ok",
+    "aliases": "Kaunitz Wenzel"
+  },
+  {
     "id": "markt-apotheke-verl",
     "title": "Markt-Apotheke Verl",
     "category": "Apotheken",
     "address": "Bahnhofstraße 8, 33415 Verl",
     "sourceURL": "https://markt-apotheke-verl.de/",
-    "checkedAt": "2026-12-04T10:27:00Z",
+    "checkedAt": "2026-12-22T08:50:02Z",
     "status": "ok",
     "week": [
       [
