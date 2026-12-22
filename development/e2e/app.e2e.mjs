@@ -14,8 +14,10 @@ import {fileURLToPath} from 'node:url';
 import {chromium, webkit, devices} from 'playwright';
 import {wasteFixture} from '../waste-fixture.mjs';
 
+// Isolate fixed-date/navigation checks from first service-worker activation.
+// The separate offline test still requires an active worker and a real offline reload.
 test('Erstnutzer 22.12.: Tipps zählen in Wochenende, Heute und gewähltem Kalendertag',async()=>{
- const {context,page}=await open(PROFILES[1]);
+ const {context,page}=await open(PROFILES[1],base,{serviceWorkers:'block'});
  try{
   await page.clock.install({time:new Date('2026-12-22T11:00:00+01:00')});
   await page.goto(base+'?bereich=events',{waitUntil:'networkidle'});
@@ -35,7 +37,7 @@ test('Erstnutzer 22.12.: Tipps zählen in Wochenende, Heute und gewähltem Kalen
 });
 
 test('Erstnutzer: Notruf zuerst, bekannte Suchziele und direkte Sonderzeiten',async()=>{
- const {context,page}=await open(PROFILES[1]);
+ const {context,page}=await open(PROFILES[1],base,{serviceWorkers:'block'});
  try{
   await page.clock.install({time:new Date('2026-12-22T11:00:00+01:00')});
   await page.goto(base+'?bereich=help',{waitUntil:'networkidle'});
@@ -127,7 +129,7 @@ const mainText = page => page.evaluate(() => document.querySelector('main')?.inn
 const overflowX = page => page.evaluate(vw => Math.max(document.documentElement.scrollWidth, window.innerWidth) - vw, page.viewportSize().width);
 const SECTIONS = ['Start','News','Termine','Familie','Service','Mehr'];
 test('Start/Kopf: wichtige zwei Hinweise, externe Abfallhilfe und Suche nur auf Wunsch',async()=>{
- const {context,page}=await open(PROFILES[1]);
+ const {context,page}=await open(PROFILES[1],base,{serviceWorkers:'block'});
  try{
   await page.clock.install({time:new Date('2026-12-22T11:00:00+01:00')});
   await page.goto(base,{waitUntil:'networkidle'});await page.locator('main[aria-busy="false"]').waitFor();
