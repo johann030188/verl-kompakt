@@ -75,6 +75,7 @@ Polizei: Der [Hinweis zum Weihnachtsmarktstand](https://www.presseportal.de/blau
 Die Karten in `family-guide.json` enthalten eigene Kurztexte und einfache Links. Keine Preise in Euro, Fahrzeiten, Altersgrenzen, Fotos oder aktuellen Öffnungszusagen übernommen; Parkgebühren sind vom Eintritt getrennt. Keine neuen Abrufe oder Dienste.
 
 - Öffnungszeiten zum Jahreswechsel: https://www.verl.de/aktuelles/oeffnungszeiten-von-wertstoffhof-und-gartenabfallannahme.html (Wertstoffhof, Gartenabfallannahme; befristet bis 06.01.2027)
+  - Aktualisierte Originalmeldung vom 22.12.2026 geprüft: Wertstoffhof am 02.01.2027 von 8–13 Uhr ohne Sonderabfälle; am 06.01. von 14–18 Uhr ausschließlich Papier und Verpackungen, keine anderen Abfälle. Datierte Einschränkungen werden zusammen mit den Zeiten verarbeitet. Schließtage des Wertstoffhofs und der Gartenabfallannahme bleiben bestätigt. Kein Abfuhrkalender und keine Straßen-/Bezirksdaten übernommen.
 
 ### Finden & Teilen (geprüft am 22.12.2026, redaktionell, kein automatischer Abruf)
 

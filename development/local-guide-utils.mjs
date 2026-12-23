@@ -33,9 +33,10 @@ export function openingState(item,now=new Date(),library=false) {
  for(let n=0;n<8&&!next;n++){
   const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);
   const key=d.toISOString().slice(0,10),rs=hoursForDate(item,key,library);
-  for(const [from,to] of rs||[])if(n||(to?to>time:from>time)){next={date:key,from,to};break;}
+  for(const [from,to] of rs||[])if(n||(to?to>time:from>time)){const note=(library?item.openLibrarySpecialHours:item.specialHours)?.find(s=>s.date===key)?.note;next={date:key,from,to,...(note?{note}:{})};break;}
  }
- return {date,time,ranges,label,next,stale,publishedClosure,partial};
+ const note=(library?item.openLibrarySpecialHours?.find(s=>s.date===date):special)?.note||'';
+ return {date,time,ranges,label,next,stale,publishedClosure,partial,note};
 }
 export function relevantToAudience(item) {const text=[item.title,item.audience,item.targetGroup].filter(Boolean).join(' ');return !/\b(?:Senior(?:en|innen)?[\w-]*|Rentner[\w-]*|Rentenberatung|Ruhestand|Rollator[\w-]*|Demenz[\w-]*|Wohnberatung)\b|55\s*plus|60\s*plus/i.test(text);}
 export function upcomingTips(tips,data,today) {const limit=new Date(today+'T12:00:00Z');limit.setUTCDate(limit.getUTCDate()+42);return (tips?.items||[]).filter(relevantToAudience).map(t=>{const dates=(t.dates||[{date:t.date,time:t.time}]).filter(d=>d.date>=today&&d.date<=limit.toISOString().slice(0,10));const event=(data.events||[]).find(e=>e.date===dates[0]?.date&&(e.url===t.sourceURL||e.title===t.eventTitle));return {...t,next:dates[0],dates,calendarConfirmed:!!event};}).filter(t=>t.next&&(!t.validUntil||today<=t.validUntil)).sort((a,b)=>a.next.date.localeCompare(b.next.date));}
@@ -46,10 +47,10 @@ export function upcomingDeviations(item,today,{days=21,specialDays=45,library=fa
  const special=library?item.openLibrarySpecialHours:item.specialHours,week=library?item.openLibraryWeek:item.week,rows=[];
  for(let n=0;n<specialDays;n++){
   const date=addDays(today,n),entry=special?.find(x=>x.date===date),name=holidayName(date);
-  if(entry){const regular=week?.[dayIndex(date)];if(!name&&entry.ranges.length&&JSON.stringify(regular)===JSON.stringify(entry.ranges))continue;rows.push({date,to:date,ranges:entry.ranges,name,kind:entry.reason==='published-closure'?'closure':'special'});}
+  if(entry){const regular=week?.[dayIndex(date)];if(!name&&!entry.note&&entry.ranges.length&&JSON.stringify(regular)===JSON.stringify(entry.ranges))continue;rows.push({date,to:date,ranges:entry.ranges,name,kind:entry.reason==='published-closure'?'closure':'special',...(entry.note?{note:entry.note}:{})});}
   else if(n<days&&name)rows.push({date,to:date,ranges:hoursForDate(item,date,library),name,kind:'holiday'});
  }
  const grouped=[];
- for(const r of rows){const last=grouped.at(-1);if(last&&addDays(last.to,1)===r.date&&JSON.stringify(last.ranges)===JSON.stringify(r.ranges)&&(last.kind==='holiday')===(r.kind==='holiday')){last.to=r.date;last.names.push(r.name);}else grouped.push({...r,names:[r.name]});}
+ for(const r of rows){const last=grouped.at(-1);if(last&&last.note===r.note&&addDays(last.to,1)===r.date&&JSON.stringify(last.ranges)===JSON.stringify(r.ranges)&&(last.kind==='holiday')===(r.kind==='holiday')){last.to=r.date;last.names.push(r.name);}else grouped.push({...r,names:[r.name]});}
  return grouped.slice(0,limit).map(({names,...r})=>({...r,name:r.date===r.to?r.name:'',unconfirmed:!Array.isArray(r.ranges)}));
 }

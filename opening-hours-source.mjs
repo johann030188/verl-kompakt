@@ -53,16 +53,34 @@ export function parseCivicHoliday(html){
 export const YEAR_END_WASTE_URL='https://www.verl.de/aktuelles/oeffnungszeiten-von-wertstoffhof-und-gartenabfallannahme.html';
 const YEAR_END_WASTE_END='2027-01-06';
 export function parseYearEndWaste(html){
- const text=txt(dom(html)).replace(/\s+/g,' ');
- if(!/21\.12\.2026/.test(text)||
-    !/Wertstoffhof am 26\. Dezember geschlossen/.test(text)||
+ const root=dom(html),dates=all(root,n=>n.tag==='time'&&(n.attrs.itemprop||'').split(/\s+/).includes('datePublished'));
+ const raw=dates[0]?.attrs.datetime||'',published=raw.match(/^(\d{4}-\d{2}-\d{2})(?:$|T)/)?.[1];
+ const visible=txt(dates[0]).match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+ const bodies=all(root,n=>(n.attrs?.itemprop||'').split(/\s+/).includes('articleBody'));
+ const titles=all(root,n=>n.tag==='h1').map(txt);
+ // Validate the notice's own publication date and season, not a particular revision
+ // day or an unrelated date in navigation/related news. Invalid/ambiguous pages fail closed.
+ if(dates.length!==1||!published||!Number.isFinite(Date.parse(raw))||
+    new Date(published+'T12:00:00Z').toISOString().slice(0,10)!==published||
+    published<'2026-12-01'||published>YEAR_END_WASTE_END||
+    visible&&`${visible[3]}-${visible[2].padStart(2,'0')}-${visible[1].padStart(2,'0')}`!==published||
+    bodies.length!==1||titles.length!==1||titles[0]!=='Öffnungszeiten von Wertstoffhof und Gartenabfallannahme')
+   throw Error('Datierung oder Inhalt der städtischen Jahreswechselmeldung nicht eindeutig bestätigt');
+ const text=txt(bodies[0]).replace(/\s+/g,' ');
+ if(!/Wertstoffhof am 26\. Dezember geschlossen/.test(text)||
+    !/Ab dem 2\. Januar.{0,80}samstags.{0,80}von 8 bis 13 Uhr/.test(text)||
+    !/Hinweis für den 2\. Januar\s*:?.{0,180}an diesem Tag keine Sonderabfälle angenommen werden/.test(text)||
     !/Mittwoch, 6\. Januar, von 14 bis 18 Uhr/.test(text)||
     !/Annahme auf Papier und Verpackungen beschränkt/.test(text)||
+    !/Andere Abfälle können an diesem Nachmittag nicht angenommen werden/.test(text)||
     !/am 25\. Dezember .{0,40}am 1\. Januar .{0,30}geschlossen/.test(text))
    throw Error('Städtische Zeiten zum Jahreswechsel nicht eindeutig bestätigt');
  return {
-  'wertstoffhof-verl':{specialHours:[{date:'2026-12-26',ranges:[]},{date:'2027-01-06',ranges:[['14:00','18:00']]}],
-   notes:['Sonderöffnung am 6. Januar 2027 von 14 bis 18 Uhr nur für Papier und Verpackungen. Keine kostenpflichtigen Abfälle und keine Sonderabfälle.']},
+  'wertstoffhof-verl':{specialHours:[{date:'2026-12-26',ranges:[]},
+    {date:'2027-01-02',ranges:[['08:00','13:00']],note:'Keine Sonderabfälle.'},
+    {date:'2027-01-06',ranges:[['14:00','18:00']],note:'Ausschließlich Papier und Verpackungen.'}],
+   notes:['Am 2. Januar 2027 von 8 bis 13 Uhr keine Sonderabfälle. Die übrigen Annahmebereiche bleiben geöffnet.',
+    'Sonderöffnung am 6. Januar 2027 von 14 bis 18 Uhr ausschließlich für Papier und Verpackungen. Keine anderen Abfälle.']},
   'gartenabfallannahme-marienstrasse':{specialHours:[{date:'2026-12-25',ranges:[]},{date:'2027-01-01',ranges:[]}],
    notes:['Am 25. Dezember 2026 und 1. Januar 2027 geschlossen.']}
  };

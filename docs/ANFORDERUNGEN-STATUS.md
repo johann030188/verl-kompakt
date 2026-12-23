@@ -1,5 +1,11 @@
 # Verl kompakt – Anforderungen und Status
 
+## Wertstoffhof-Meldung vom 22.12.2026
+
+- Veröffentlichungsdatum aus der eigenen semantischen Datumsangabe der Stadtmeldung prüfen, ohne Bindung an einen einzelnen Veröffentlichungstag; Titel, Saison, Zeiten und Annahmebedingungen bleiben Pflichtprüfungen. Unklare Änderungen erhalten den letzten bestätigten Stand mit Fehlerkennzeichnung.
+- 2. Januar 2027, 8–13 Uhr: keine Sonderabfälle. 6. Januar, 14–18 Uhr: ausschließlich Papier und Verpackungen. Die datierten Einschränkungen stehen bei der heutigen/nächsten Öffnungszeit und in den kommenden Sonderzeiten; der Samstagshinweis bleibt trotz unveränderter Uhrzeiten sichtbar.
+- Keine Daten-JSONs von Hand, Abfallkalender-Freigabe oder Workflows geändert.
+
 ## Erstnutzer-Auftrag vom 22.12.2026 – Teil 3
 
 - News, Nachrichtenarchiv, Termine, Kinderangebote, Familienkalender und Ausflüge zeigen zunächst zehn Einträge, danach jeweils zehn weitere. Suche und Filter greifen vor der Begrenzung auf alle Einträge; Exporte behalten die vollständige gefilterte Auswahl.

@@ -68,3 +68,5 @@
 .directory-actions{display:flex;flex-wrap:wrap;gap:.45rem;padding:4px 10px 10px}.directory-actions .outline-button{display:inline-flex;align-items:center;gap:.4rem;min-height:44px}
 .active-filter{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;margin:.6rem 0;padding:.5rem .75rem;border:1px solid #e0a375;border-radius:12px;background:#fff7f0;color:#17271f;overflow-wrap:anywhere}
 .active-filter button{margin-inline-start:auto;min-height:44px}
+
+.app .opening-restriction{display:block;font-weight:700;line-height:1.5;color:#654b16}

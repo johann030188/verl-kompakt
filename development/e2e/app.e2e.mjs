@@ -14,6 +14,53 @@ import {fileURLToPath} from 'node:url';
 import {chromium, webkit, devices} from 'playwright';
 import {wasteFixture} from '../waste-fixture.mjs';
 
+test('Wertstoffhof: Annahme-Einschränkungen direkt bei Sonderzeiten und heutigen Zeiten (375/402 px, DE/RU, Aa)',async()=>{
+ const specialHours=[{date:'2026-12-26',ranges:[]},
+  {date:'2027-01-02',ranges:[['08:00','13:00']],note:'Keine Sonderabfälle.'},
+  {date:'2027-01-06',ranges:[['14:00','18:00']],note:'Ausschließlich Papier und Verpackungen.'}];
+ const sourceURL='https://www.verl.de/aktuelles/oeffnungszeiten-von-wertstoffhof-und-gartenabfallannahme.html';
+ for(const width of [375,402])for(const language of ['de','ru']){
+  const profile={...PROFILES[0],device:{...PROFILES[0].device,viewport:{width,height:874}}};
+  const {context,page,errors}=await open(profile,base,{serviceWorkers:'block'});
+  let stamp='2026-12-22T10:00:00+01:00';
+  try{
+   await context.addInitScript(()=>localStorage.setItem('verl-large','true'));
+   await page.clock.install({time:new Date(stamp)});
+   // Render the verified schema as an isolated fixture; public data stays unchanged.
+   await context.route('**/opening-hours.json*',route=>{
+    const data=JSON.parse(fs.readFileSync(path.join(root,'opening-hours.json'),'utf8'));
+    data.items=data.items.map(item=>item.id!=='wertstoffhof-verl'?item:{...item,status:'ok',checkedAt:stamp,specialHours,
+     extraSources:[{kind:'specialHours',sourceURL,title:'Öffnung rund um den Jahreswechsel',status:'ok',checkedAt:stamp,specialHours,notes:[]}]});
+    return route.fulfill({contentType:'application/json',body:JSON.stringify(data)});
+   });
+   const labels=language==='ru'?['Опасные отходы не принимаются.','Только бумага и упаковка.']:specialHours.slice(1).map(x=>x.note);
+   for(const date of ['2026-12-22','2027-01-02','2027-01-06']){
+    stamp=date+'T'+(date==='2027-01-06'?'15':'10')+':00:00+01:00';
+    await page.clock.setFixedTime(new Date(stamp));
+    await page.goto(base+'?bereich=openings&lang='+language,{waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
+    await page.locator('.directory-controls select').first().selectOption('Entsorgung');
+    const card=page.locator('[data-place="wertstoffhof-verl"]'),summary=card.locator('details.opening-entry>summary');
+    if(date!=='2026-12-22'){
+     const index=date==='2027-01-02'?0:1;
+     await summary.getByText(labels[index],{exact:true}).waitFor();
+     assert.ok((await summary.innerText()).includes(index===0?'08:00–13:00':'14:00–18:00'));
+    }
+    await summary.click();
+    for(let i=0;i<2;i++)if(specialHours[i+1].date>=date){
+     const row=card.locator('.opening-special').filter({has:page.locator('time[datetime="'+specialHours[i+1].date+'"]')});
+     await row.getByText(labels[i],{exact:true}).waitFor();
+     assert.ok((await row.innerText()).includes(i===0?'08:00–13:00':'14:00–18:00'));
+    }
+    if(date!=='2026-12-22')await card.locator('.opening-today').getByText(labels[date==='2027-01-02'?0:1],{exact:true}).waitFor();
+    assert.equal(await card.locator('a[href="'+sourceURL+'"]').count(),1);
+    assert.ok(await overflowX(page)<=1,width+'/'+language+'/'+date);
+   }
+   assert.deepEqual(errors,[]);
+  }finally{await context.close()}
+ }
+});
+
 // Isolate fixed-date/navigation checks from first service-worker activation.
 // The separate offline test still requires an active worker and a real offline reload.
 test('Erstnutzer 22.12.: Tipps zählen in Wochenende, Heute und gewähltem Kalendertag',async()=>{
