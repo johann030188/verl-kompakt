@@ -1,59 +1,72 @@
 {
-  "temperature": 8.1,
+  "temperature": 8.3,
   "code": 61,
-  "observedAt": "2026-12-23T21:45:00.000Z",
+  "observedAt": "2026-12-23T22:45:00.000Z",
   "warnings": {
     "source": "Deutscher Wetterdienst",
     "area": "Stadt Verl",
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
     "status": "ok",
-    "checkedAt": "2026-12-23T21:54:37.337Z",
-    "items": []
+    "checkedAt": "2026-12-23T22:52:23.106Z",
+    "items": [
+      {
+        "id": "2.49.0.0.276.0.DWD.PVW.1798062660000.40cba918-7b93-4103-9ef9-8dea27512e41.DEU",
+        "event": "WINDBÖEN",
+        "severity": "Minor",
+        "level": 1,
+        "group": "WIND",
+        "onset": "2026-12-23T21:51:00.000Z",
+        "expires": "2026-12-24T07:00:00.000Z",
+        "headline": "Amtliche WARNUNG vor WINDBÖEN",
+        "description": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) aus westlicher Richtung auf. In Schauernähe muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden.",
+        "instruction": "Hinweis auf: umherfliegende leichte Gegenstände.\nHandlungsempfehlungen:\nlose Gegenstände sichern; z.B. Zelte und Abdeckungen befestigen"
+      }
+    ]
   },
   "forecast": {
-    "checkedAt": "2026-12-23T21:54:25.075Z",
+    "checkedAt": "2026-12-23T22:52:13.654Z",
     "days": [
       {
         "date": "2026-12-23",
         "code": 61,
-        "max": 8.2,
+        "max": 8.3,
         "min": 4.7,
         "rain": 98
       },
       {
         "date": "2026-12-24",
-        "code": 80,
+        "code": 63,
         "max": 10,
-        "min": 8.2,
+        "min": 8.3,
         "rain": 100
       },
       {
         "date": "2026-12-25",
-        "code": 80,
+        "code": 61,
         "max": 11.7,
-        "min": 9.6,
+        "min": 9.3,
         "rain": 88
       },
       {
         "date": "2026-12-26",
         "code": 3,
-        "max": 12.8,
-        "min": 8.7,
+        "max": 12.9,
+        "min": 9.8,
         "rain": 8
       },
       {
         "date": "2026-12-27",
         "code": 61,
-        "max": 9,
-        "min": 5,
+        "max": 9.9,
+        "min": 4.5,
         "rain": 50
       },
       {
         "date": "2026-12-28",
-        "code": 80,
-        "max": 9.6,
-        "min": 5.6,
+        "code": 61,
+        "max": 8.2,
+        "min": 4.5,
         "rain": 43
       },
       {
@@ -67,7 +80,7 @@
   },
   "measured": {
     "temperature": 8.2,
-    "observedAt": "2026-12-23T21:30:00.000Z",
+    "observedAt": "2026-12-23T22:30:00.000Z",
     "station": "Bielefeld-Deppendorf",
     "distanceKm": 22
   }
