@@ -576,13 +576,13 @@
         "Veranstaltungen und Catering außerhalb der regulären Zeiten sind nur nach Vereinbarung angekündigt.",
         "Die Weihnachtskisten sind ein separates Angebot zur Vorbestellung. Die veröffentlichte Abholzeit ist Mittwoch, 23. Dezember 2026, von 18:00 bis 20:00 Uhr am Restaurant. Eine reguläre Abholzeit ergibt sich daraus nicht."
       ],
-      "checkedAt": "2026-12-23T04:23:16.840Z",
+      "checkedAt": "2026-12-23T17:17:42.001Z",
       "status": "ok",
       "hoursCheck": {
-        "lastRunAt": "2026-12-23T04:23:16.840Z",
+        "lastRunAt": "2026-12-23T17:17:42.001Z",
         "status": "same",
         "fingerprint": "0fcc2d8574a39c15fafa",
-        "confirmedAt": "2026-12-23T04:23:16.840Z"
+        "confirmedAt": "2026-12-23T17:17:42.001Z"
       }
     },
     {
