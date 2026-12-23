@@ -1,60 +1,60 @@
 {
-  "temperature": 6.9,
+  "temperature": 7,
   "code": 3,
-  "observedAt": "2026-12-23T09:00:00.000Z",
+  "observedAt": "2026-12-23T09:45:00.000Z",
   "warnings": {
     "source": "Deutscher Wetterdienst",
     "area": "Stadt Verl",
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
     "status": "ok",
-    "checkedAt": "2026-12-23T09:00:47.032Z",
+    "checkedAt": "2026-12-23T09:55:21.527Z",
     "items": []
   },
   "forecast": {
-    "checkedAt": "2026-12-23T09:00:36.290Z",
+    "checkedAt": "2026-12-23T09:55:15.987Z",
     "days": [
       {
         "date": "2026-12-23",
         "code": 61,
         "max": 7.8,
         "min": 4.7,
-        "rain": 83
+        "rain": 95
       },
       {
         "date": "2026-12-24",
         "code": 80,
         "max": 10,
         "min": 7.8,
-        "rain": 98
+        "rain": 83
       },
       {
         "date": "2026-12-25",
         "code": 61,
         "max": 11.8,
         "min": 9.1,
-        "rain": 73
+        "rain": 68
       },
       {
         "date": "2026-12-26",
         "code": 61,
         "max": 12.5,
         "min": 9.8,
-        "rain": 27
+        "rain": 19
       },
       {
         "date": "2026-12-27",
         "code": 61,
         "max": 9.8,
         "min": 4.7,
-        "rain": 68
+        "rain": 60
       },
       {
         "date": "2026-12-28",
         "code": 80,
         "max": 8.9,
         "min": 5.3,
-        "rain": 20
+        "rain": 36
       },
       {
         "date": "2026-12-29",
@@ -66,8 +66,8 @@
     ]
   },
   "measured": {
-    "temperature": 6.4,
-    "observedAt": "2026-12-23T08:00:00.000Z",
+    "temperature": 6.5,
+    "observedAt": "2026-12-23T09:30:00.000Z",
     "station": "Lippspringe, Bad",
     "distanceKm": 25
   }
