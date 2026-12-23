@@ -172,7 +172,9 @@ function contactDirectoryItem(x,links,now){
 }
 export function openingDirectory(data={},restaurants={},links=null,now=new Date()){
  const entries=[...extras,...(data?.items||[]).map(x=>({...x,category:adaptCategory(x)})),...(restaurants?.items||[]).map(x=>({...x,category:'Restaurants'}))];
- return [...new Map(entries.filter(x=>x.title&&x.id&&safeDirectoryURL(x.sourceURL)).map(x=>[x.id,contactDirectoryItem(x,links,now)])).values()];
+ // Ein Eintrag mit angekündigtem Ende („until“) verschwindet ab dem Folgetag von selbst.
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(now);
+ return [...new Map(entries.filter(x=>x.title&&x.id&&safeDirectoryURL(x.sourceURL)&&(!x.until||x.until>=today)).map(x=>[x.id,contactDirectoryItem(x,links,now)])).values()];
 }
 export function findDirectoryPlaces(items,{group='Alle',query=''}={}){
  const raw=String(query||'').trim();
