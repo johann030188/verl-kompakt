@@ -77,6 +77,8 @@ Die Karten in `family-guide.json` enthalten eigene Kurztexte und einfache Links.
 - Öffnungszeiten zum Jahreswechsel: https://www.verl.de/aktuelles/oeffnungszeiten-von-wertstoffhof-und-gartenabfallannahme.html (Wertstoffhof, Gartenabfallannahme; befristet bis 06.01.2027)
   - Aktualisierte Originalmeldung vom 22.12.2026 geprüft: Wertstoffhof am 02.01.2027 von 8–13 Uhr ohne Sonderabfälle; am 06.01. von 14–18 Uhr ausschließlich Papier und Verpackungen, keine anderen Abfälle. Datierte Einschränkungen werden zusammen mit den Zeiten verarbeitet. Schließtage des Wertstoffhofs und der Gartenabfallannahme bleiben bestätigt. Kein Abfuhrkalender und keine Straßen-/Bezirksdaten übernommen.
 
+- Déjà-Vu Club: Überschrift in [Die Glocke vom 23.12.2026](https://www.die-glocke.de/kreis-guetersloh/verl/artikel/deja-vu-club-in-verl-schliesst-nach-18-jahren-zum-jahresende-1798029915) meldet die Schließung zum Jahresende 2026. Eintrag trägt den Hinweis und endet am 31.12.2026; kein Artikeltext übernommen.
+
 ### Finden & Teilen (geprüft am 22.12.2026, redaktionell, kein automatischer Abruf)
 
 - [Bibliothek der Dinge](https://www.bibliothek.verl.de/de/unsere-angebote/bibliothek-der-dinge.php): Ausleihe mit gültigem Bibliotheksausweis; Adresse Hauptstraße 15 von der [Website der Bibliothek](https://www.bibliothek.verl.de/).
