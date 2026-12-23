@@ -55,7 +55,11 @@ test('Erstnutzer: Notruf zuerst, bekannte Suchziele und direkte Sonderzeiten',as
   }
   await page.goto(base,{waitUntil:'networkidle'});
   await page.locator('main[aria-busy="false"]').waitFor();
-  assert.equal(await page.locator('.home-soon a[href*="wochenmarkt-zweimal-dienstags"]').count(),1);
+  // Vergangene Markttage fallen beim stündlichen Abruf aus den Daten. Den Hinweis gibt es nur, solange
+  // in den sieben Tagen ab dem Testdatum noch ein verlegter Markttag (nicht freitags) steht.
+  const moved=JSON.parse(fs.readFileSync(new URL('../../live.json',import.meta.url),'utf8')).events
+    .some(e=>e.title==='Wochenmarkt'&&e.date>='2026-12-22'&&e.date<='2026-12-28'&&new Date(e.date+'T12:00:00Z').getUTCDay()!==5);
+  assert.equal(await page.locator('.home-soon a[href*="wochenmarkt-zweimal-dienstags"]').count(),moved?1:0);
   await page.getByRole('button',{name:'Alle anzeigen',exact:true}).click();
   await page.locator('.home-soon button').filter({hasText:'Bibliothek · Service'}).click();
   const card=page.locator('[data-place="bibliothek-verl"] details[open]');await card.waitFor();
@@ -317,6 +321,35 @@ test('Suchvorschläge: höchstens fünf, per Tippen und Tastatur, mit großer Sc
     await input.press('Enter');
     await page.locator('[data-place="fahrschule-riewenherm-verl"]').waitFor();
     assert.equal(await page.locator('.directory-controls select').first().inputValue(), 'Fahrschulen');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('Suchtreffer: Der Filter ist sichtbar und hält keine andere Kategorie leer', async () => {
+  const {context, page, errors} = await open(PROFILES[0]);
+  try {
+    const input = page.locator('#global-search-input'), bar = page.locator('.active-filter');
+    const count = async () => Number(await page.locator('.directory-count strong').innerText());
+    const hit = async () => {
+      await page.goto(base, {waitUntil:'networkidle'});
+      await input.fill('Elektrob');
+      await page.locator('#search-suggestions [role="option"]').first().click();
+      await bar.waitFor();
+    };
+    await hit();
+    assert.match(await bar.innerText(), /Elektro Beckhoff/);
+    assert.equal(await count(), 1);
+    await page.getByRole('group', {name:'Beliebte Kategorien'}).getByRole('button', {name:'Apotheken'}).click();
+    await bar.waitFor({state:'detached'});
+    assert.ok(await count() >= 1, 'Apotheken dürfen nicht leer sein');
+    await hit();
+    await page.locator('.directory-controls select').first().selectOption('Räume & Säle mieten');
+    assert.ok(await count() >= 1, 'Räume dürfen nicht leer sein');
+    await hit();
+    await bar.getByRole('button', {name:'Alle anzeigen'}).click();
+    await bar.waitFor({state:'detached'});
+    assert.ok(await count() > 100);
+    assert.ok(await overflowX(page) <= 1);
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });

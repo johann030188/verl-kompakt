@@ -57,7 +57,7 @@ const directoryView=(value:any={})=>({
  foodService:['delivery','pickup'].includes(value?.foodService)?value.foodService:'Alle',
  onlyFavorites:value?.onlyFavorites===true
 });
-export default function OpeningHours({data,restaurants,links,focusSpecial=false,query='',initialGroup='Alle',onGroupChange,initialView,onViewChange}:any) {
+export default function OpeningHours({data,restaurants,links,focusSpecial=false,query='',initialGroup='Alle',onGroupChange,initialView,onViewChange,onClearQuery}:any) {
  const [group,setGroup]=useState(initialGroup),[view,setView]=useState(()=>directoryView(initialView)),[favorites,setFavorites]=useState<string[]>(()=>{try{return JSON.parse(localStorage.getItem('verl-opening-favorites')||'[]')}catch{return []}}),[now,setNow]=useState(new Date());
  const {limit,cuisine,foodService,onlyFavorites}=view;
  useEffect(()=>{setGroup(initialGroup)},[initialGroup]);
@@ -66,6 +66,8 @@ export default function OpeningHours({data,restaurants,links,focusSpecial=false,
  useEffect(()=>{if(!initialView)setView(v=>({...v,limit:12}))},[query]);
  const changeView=(changes:any)=>{const next=directoryView({...view,...changes});setView(next);onViewChange?.(next);return next;};
  const chooseGroup=(next:string)=>{
+   // Eine neue Kategorie zeigt immer alle ihre Orte, nicht nur die zum früheren Suchbegriff passenden.
+   if(query)onClearQuery?.();
    setGroup(next);
    const reset=changeView({limit:12,cuisine:'Alle',foodService:'Alle'});
    onGroupChange?.(next,reset);
@@ -84,7 +86,7 @@ export default function OpeningHours({data,restaurants,links,focusSpecial=false,
  useEffect(()=>{if(!focusTarget)return;const t=setTimeout(()=>{const el=listRef.current?.querySelector<HTMLElement>(`[data-place="${CSS.escape(focusTarget)}"]`);if(!el)return;const d=el.querySelector('details.opening-entry') as HTMLDetailsElement|null;if(d)d.open=true;(focusSpecial?el.querySelector('.opening-deviations')||el:el).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});// Wer noch im Suchfeld tippt, behält den Fokus; sonst klappt die Eingabetaste die Karte wieder zu.
  if(document.activeElement?.id!=='global-search-input')(el.querySelector('summary') as HTMLElement|null)?.focus({preventScroll:true});},120);return()=>clearTimeout(t)},[focusTarget,focusSpecial]);
  return <section className="opening-section directory-compact">
- <div className="directory-controls"><label><strong>Kategorie</strong><select value={group} onChange={e=>chooseGroup(e.target.value)}><option value="Alle">Alle Kategorien</option>{entries.some((x:any)=>FOOD_CATEGORIES.includes(x.category))&&<option value={FOOD_GROUP}>{t(FOOD_GROUP)}</option>}{groups.map(s=><optgroup key={s.title} label={s.title}>{s.groups.map(g=><option key={g} value={g}>{g}</option>)}</optgroup>)}</select></label><button className="outline-button" aria-pressed={onlyFavorites} onClick={()=>changeView({onlyFavorites:!onlyFavorites,limit:12})}><Bookmark size={16}/>Meine Orte</button></div>
+ <div className="directory-controls"><label><strong>Kategorie</strong><select value={group} onChange={e=>chooseGroup(e.target.value)}><option value="Alle">Alle Kategorien</option>{entries.some((x:any)=>FOOD_CATEGORIES.includes(x.category))&&<option value={FOOD_GROUP}>{t(FOOD_GROUP)}</option>}{groups.map(s=><optgroup key={s.title} label={s.title}>{s.groups.map(g=><option key={g} value={g}>{g}</option>)}</optgroup>)}</select></label><button className="outline-button" aria-pressed={onlyFavorites} onClick={()=>{if(query)onClearQuery?.();changeView({onlyFavorites:!onlyFavorites,limit:12})}}><Bookmark size={16}/>Meine Orte</button></div>
  <div className="directory-shortcuts" role="group" aria-label="Beliebte Kategorien">{['Secondhand & Schnäppchen','Räume & Säle mieten','Apotheken'].map(g=><button type="button" className="outline-button" key={g} aria-pressed={group===g} onClick={()=>chooseGroup(group===g?'Alle':g)}>{g}</button>)}</div>
  {isFood&&cuisines.length>0&&<details className="directory-food-filters"><summary>{t('Restaurantfilter')}</summary><div className="directory-controls">
  <label><strong>Küche</strong><select value={cuisine} onChange={e=>changeView({cuisine:e.target.value,limit:12})}><option value="Alle">Alle Küchen</option>{cuisines.map(x=><option key={x} value={x}>{x}</option>)}</select></label>
