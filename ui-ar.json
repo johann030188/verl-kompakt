@@ -1429,5 +1429,9 @@
  "Suchvorschläge": "اقتراحات البحث",
  "Vorschläge unter dem Suchfeld:": "اقتراحات أسفل خانة البحث:",
  "Bereich": "القسم",
- "Gefiltert nach:": "تمت التصفية حسب:"
+ "Gefiltert nach:": "تمت التصفية حسب:",
+  "Keine Sonderabfälle.": "لا تُقبل النفايات الخطرة.",
+  "Ausschließlich Papier und Verpackungen.": "الورق ومواد التغليف فقط.",
+  "Am 2. Januar 2027 von 8 bis 13 Uhr keine Sonderabfälle. Die übrigen Annahmebereiche bleiben geöffnet.": "في 2 يناير 2027 من الساعة 8 إلى 13 لا تُقبل النفايات الخطرة. تبقى أقسام استقبال النفايات الأخرى مفتوحة.",
+  "Sonderöffnung am 6. Januar 2027 von 14 bis 18 Uhr ausschließlich für Papier und Verpackungen. Keine anderen Abfälle.": "فتح استثنائي في 6 يناير 2027 من الساعة 14 إلى 18 لاستقبال الورق ومواد التغليف فقط. لا تُقبل أي نفايات أخرى."
 }
