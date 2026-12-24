@@ -1,24 +1,22 @@
 {
-  "temperature": 9.3,
-  "code": 80,
-  "observedAt": "2026-12-24T15:15:00.000Z",
+  "temperature": 9.8,
+  "code": 3,
+  "observedAt": "2026-12-24T17:15:00.000Z",
   "warnings": {
     "source": "Deutscher Wetterdienst",
     "area": "Stadt Verl",
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
-    "items": [],
-    "status": "error",
-    "checkedAt": "2026-12-24T15:24:40.369Z",
-    "failedAt": "2026-12-24T16:20:53.491Z",
-    "error": "The operation was aborted due to timeout"
+    "status": "ok",
+    "checkedAt": "2026-12-24T17:15:17.622Z",
+    "items": []
   },
   "forecast": {
-    "checkedAt": "2026-12-24T15:24:37.076Z",
+    "checkedAt": "2026-12-24T17:15:11.716Z",
     "days": [
       {
         "date": "2026-12-24",
-        "code": 80,
+        "code": 61,
         "max": 10,
         "min": 8.3,
         "rain": 100
@@ -26,50 +24,50 @@
       {
         "date": "2026-12-25",
         "code": 80,
-        "max": 11.8,
+        "max": 12.1,
         "min": 9.7,
-        "rain": 100
+        "rain": 98
       },
       {
         "date": "2026-12-26",
         "code": 3,
-        "max": 13.2,
+        "max": 13,
         "min": 8.6,
-        "rain": 2
+        "rain": 3
       },
       {
         "date": "2026-12-27",
         "code": 61,
         "max": 9.3,
         "min": 4.7,
-        "rain": 62
+        "rain": 63
       },
       {
         "date": "2026-12-28",
         "code": 61,
         "max": 7,
         "min": 3.6,
-        "rain": 58
+        "rain": 83
       },
       {
         "date": "2026-12-29",
         "code": 61,
         "max": 10,
         "min": 6.8,
-        "rain": 49
+        "rain": 66
       },
       {
         "date": "2026-12-30",
         "code": 61,
         "max": 9.3,
         "min": 4.8,
-        "rain": 63
+        "rain": 75
       }
     ]
   },
   "measured": {
-    "temperature": 9.2,
-    "observedAt": "2026-12-24T16:00:00.000Z",
+    "temperature": 9.5,
+    "observedAt": "2026-12-24T17:00:00.000Z",
     "station": "Bielefeld-Deppendorf",
     "distanceKm": 22
   }
