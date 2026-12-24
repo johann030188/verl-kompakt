@@ -56,9 +56,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-24T10:48:13.892Z",
+      "checkedAt": "2026-12-24T11:34:28.902Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:13.892Z"
+      "attemptedAt": "2026-12-24T11:34:28.902Z"
     },
     {
       "id": "schumacher-cafe-kaunitz",
@@ -116,9 +116,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-24T10:48:13.880Z",
+      "checkedAt": "2026-12-24T11:34:28.911Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:13.880Z"
+      "attemptedAt": "2026-12-24T11:34:28.911Z"
     },
     {
       "id": "schumacher-backerei-am-netto",
@@ -176,9 +176,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-24T10:48:13.897Z",
+      "checkedAt": "2026-12-24T11:34:28.893Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:13.897Z"
+      "attemptedAt": "2026-12-24T11:34:28.893Z"
     },
     {
       "id": "schumacher-backerei-gutersloher-strasse",
@@ -231,9 +231,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-24T10:48:13.886Z",
+      "checkedAt": "2026-12-24T11:34:28.886Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:13.886Z"
+      "attemptedAt": "2026-12-24T11:34:28.886Z"
     },
     {
       "id": "rathaus-verl",
@@ -350,9 +350,9 @@
         }
       ],
       "notes": [],
-      "checkedAt": "2026-12-24T10:48:14.731Z",
+      "checkedAt": "2026-12-24T11:34:29.451Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:14.731Z",
+      "attemptedAt": "2026-12-24T11:34:29.451Z",
       "extraSources": [
         {
           "specialHours": [
@@ -412,7 +412,7 @@
               "reason": "published-closure"
             }
           ],
-          "checkedAt": "2026-12-24T10:48:19.009Z",
+          "checkedAt": "2026-12-24T11:34:32.902Z",
           "status": "ok",
           "kind": "specialHours",
           "sourceURL": "https://www.verl.de/aktuelles/rathaus-vom-24-dezember-bis-zum-3-januar-geschlossen.html",
@@ -423,7 +423,7 @@
             "Abwasser im öffentlichen Kanalnetz: Bereitschaftsdienst 05246 6787.",
             "Müllabfuhr: Restmüll, Bio- und Gelbe Tonne PreZero 05242 579-770; Papiertonne Grumbach Recycling 02588 930-165."
           ],
-          "attemptedAt": "2026-12-24T10:48:19.014Z"
+          "attemptedAt": "2026-12-24T11:34:32.908Z"
         }
       ]
     },
@@ -549,9 +549,9 @@
       "notes": [
         "Außerhalb der veröffentlichten Zeiten sind laut Stadt Terminvereinbarungen möglich."
       ],
-      "checkedAt": "2026-12-24T10:48:14.738Z",
+      "checkedAt": "2026-12-24T11:34:29.467Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:14.738Z",
+      "attemptedAt": "2026-12-24T11:34:29.467Z",
       "extraSources": [
         {
           "specialHours": [
@@ -611,7 +611,7 @@
               "reason": "published-closure"
             }
           ],
-          "checkedAt": "2026-12-24T10:48:19.009Z",
+          "checkedAt": "2026-12-24T11:34:32.902Z",
           "status": "ok",
           "kind": "specialHours",
           "sourceURL": "https://www.verl.de/aktuelles/rathaus-vom-24-dezember-bis-zum-3-januar-geschlossen.html",
@@ -622,7 +622,7 @@
             "Abwasser im öffentlichen Kanalnetz: Bereitschaftsdienst 05246 6787.",
             "Müllabfuhr: Restmüll, Bio- und Gelbe Tonne PreZero 05242 579-770; Papiertonne Grumbach Recycling 02588 930-165."
           ],
-          "attemptedAt": "2026-12-24T10:48:19.014Z"
+          "attemptedAt": "2026-12-24T11:34:32.908Z"
         }
       ]
     },
@@ -711,9 +711,9 @@
       "notes": [
         "Montag, Dienstag, Mittwoch und Freitag nennt die Stadt nur telefonische Erreichbarkeit. Die Anzeige zeigt den Besuch vor Ort."
       ],
-      "checkedAt": "2026-12-24T10:48:14.747Z",
+      "checkedAt": "2026-12-24T11:34:29.476Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:14.747Z",
+      "attemptedAt": "2026-12-24T11:34:29.476Z",
       "extraSources": [
         {
           "specialHours": [
@@ -773,7 +773,7 @@
               "reason": "published-closure"
             }
           ],
-          "checkedAt": "2026-12-24T10:48:19.009Z",
+          "checkedAt": "2026-12-24T11:34:32.902Z",
           "status": "ok",
           "kind": "specialHours",
           "sourceURL": "https://www.verl.de/aktuelles/rathaus-vom-24-dezember-bis-zum-3-januar-geschlossen.html",
@@ -782,7 +782,7 @@
             "Vom 24. Dezember 2026 bis einschließlich 3. Januar 2027 für den Publikumsverkehr geschlossen.",
             "Am 29. Dezember von 9 bis 12 Uhr ausschließlich Sterbefallanzeigen durch Bestattungsunternehmen."
           ],
-          "attemptedAt": "2026-12-24T10:48:19.014Z"
+          "attemptedAt": "2026-12-24T11:34:32.908Z"
         }
       ]
     },
@@ -881,9 +881,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-24T10:48:14.942Z",
+      "checkedAt": "2026-12-24T11:34:30.060Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:14.942Z"
+      "attemptedAt": "2026-12-24T11:34:30.060Z"
     },
     {
       "id": "proarbeit-secondhand-verl",
@@ -932,7 +932,7 @@
       ],
       "checkedAt": "2026-12-04T08:45:11.767Z",
       "status": "error",
-      "attemptedAt": "2026-12-24T10:48:14.265Z",
+      "attemptedAt": "2026-12-24T11:34:29.112Z",
       "error": "Zeiten bei Pro Arbeit nicht eindeutig gefunden"
     },
     {
@@ -1026,9 +1026,9 @@
       "notes": [
         "Die Zeiten gelten für das Ladengeschäft, nicht für den Verkaufsautomaten."
       ],
-      "checkedAt": "2026-12-24T10:48:18.116Z",
+      "checkedAt": "2026-12-24T11:34:32.527Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:18.116Z"
+      "attemptedAt": "2026-12-24T11:34:32.527Z"
     },
     {
       "id": "baeren-apotheke-verl",
@@ -1080,9 +1080,9 @@
       "notes": [
         "Reguläre Öffnungszeiten; Apotheken-Notdienst separat prüfen."
       ],
-      "checkedAt": "2026-12-24T10:48:14.968Z",
+      "checkedAt": "2026-12-24T11:34:29.959Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:14.968Z"
+      "attemptedAt": "2026-12-24T11:34:29.959Z"
     },
     {
       "id": "fuerst-wenzel-apotheke",
@@ -1145,9 +1145,9 @@
       "notes": [
         "Reguläre Öffnungszeiten; Apotheken-Notdienst separat prüfen."
       ],
-      "checkedAt": "2026-12-24T10:48:15.946Z",
+      "checkedAt": "2026-12-24T11:34:31.063Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:15.946Z"
+      "attemptedAt": "2026-12-24T11:34:31.063Z"
     },
     {
       "id": "wittkemper-verl",
@@ -1219,9 +1219,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-24T10:48:15.271Z",
+      "checkedAt": "2026-12-24T11:34:30.339Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:15.271Z"
+      "attemptedAt": "2026-12-24T11:34:30.339Z"
     },
     {
       "id": "modehaus-starp",
@@ -1268,9 +1268,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-24T10:48:16.312Z",
+      "checkedAt": "2026-12-24T11:34:31.604Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:16.312Z"
+      "attemptedAt": "2026-12-24T11:34:31.604Z"
     },
     {
       "id": "aldi-verl-westfalenweg",
@@ -1359,8 +1359,9 @@
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
       "checkedAt": "2026-12-24T10:48:15.557Z",
-      "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:15.557Z"
+      "status": "error",
+      "attemptedAt": "2026-12-24T11:34:29.890Z",
+      "error": "fetch failed"
     },
     {
       "id": "lidl-verl-westring",
@@ -1413,7 +1414,7 @@
       ],
       "checkedAt": "2026-11-30T10:06:34.055Z",
       "status": "error",
-      "attemptedAt": "2026-12-24T10:48:15.138Z",
+      "attemptedAt": "2026-12-24T11:34:30.456Z",
       "error": "fetch failed"
     },
     {
@@ -1465,9 +1466,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-24T10:48:15.103Z",
+      "checkedAt": "2026-12-24T11:34:30.144Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:15.103Z"
+      "attemptedAt": "2026-12-24T11:34:30.144Z"
     },
     {
       "id": "rossmann-verl-westfalenweg",
@@ -1547,7 +1548,7 @@
       ],
       "checkedAt": "2026-12-19T02:16:03.536Z",
       "status": "error",
-      "attemptedAt": "2026-12-24T10:48:15.418Z",
+      "attemptedAt": "2026-12-24T11:34:30.774Z",
       "error": "Öffnungszeiten nicht ausreichend bestätigt"
     },
     {
@@ -1644,9 +1645,9 @@
       "notes": [
         "Sonderöffnungen, Betriebsferien und kurzfristige Änderungen bitte bei der Filiale prüfen."
       ],
-      "checkedAt": "2026-12-24T10:48:15.302Z",
+      "checkedAt": "2026-12-24T11:34:30.408Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:15.302Z"
+      "attemptedAt": "2026-12-24T11:34:30.408Z"
     },
     {
       "id": "wertstoffhof-verl",
@@ -1698,9 +1699,9 @@
       "notes": [
         "Für Abfälle aus Verler Privathaushalten. Gültigen Personalausweis mitbringen. An gesetzlichen Feiertagen geschlossen. Annahmearten und mögliche Gebühren bitte im Original prüfen."
       ],
-      "checkedAt": "2026-12-24T10:48:15.924Z",
+      "checkedAt": "2026-12-24T11:34:31.289Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:15.924Z",
+      "attemptedAt": "2026-12-24T11:34:31.289Z",
       "extraSources": [
         {
           "specialHours": [
@@ -1737,8 +1738,8 @@
           "sourceURL": "https://www.verl.de/aktuelles/oeffnungszeiten-von-wertstoffhof-und-gartenabfallannahme.html",
           "title": "Öffnung rund um den Jahreswechsel",
           "status": "ok",
-          "checkedAt": "2026-12-24T10:48:19.807Z",
-          "attemptedAt": "2026-12-24T10:48:19.807Z",
+          "checkedAt": "2026-12-24T11:34:33.119Z",
+          "attemptedAt": "2026-12-24T11:34:33.119Z",
           "error": "Städtische Zeiten zum Jahreswechsel nicht eindeutig bestätigt"
         }
       ]
@@ -1786,9 +1787,9 @@
       "notes": [
         "Annahme für Verler Bürgerinnen und Bürger; gültigen Personalausweis mitbringen. Andere Gartenabfälle sind nicht pauschal kostenlos."
       ],
-      "checkedAt": "2026-12-24T10:48:15.883Z",
+      "checkedAt": "2026-12-24T11:34:31.224Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:15.883Z",
+      "attemptedAt": "2026-12-24T11:34:31.224Z",
       "extraSources": [
         {
           "specialHours": [
@@ -1808,8 +1809,8 @@
           "sourceURL": "https://www.verl.de/aktuelles/oeffnungszeiten-von-wertstoffhof-und-gartenabfallannahme.html",
           "title": "Öffnung rund um den Jahreswechsel",
           "status": "ok",
-          "checkedAt": "2026-12-24T10:48:19.807Z",
-          "attemptedAt": "2026-12-24T10:48:19.807Z",
+          "checkedAt": "2026-12-24T11:34:33.119Z",
+          "attemptedAt": "2026-12-24T11:34:33.119Z",
           "error": "Städtische Zeiten zum Jahreswechsel nicht eindeutig bestätigt"
         },
         {
@@ -1834,7 +1835,7 @@
           "notes": [],
           "checkedAt": "2026-12-04T08:45:13.930Z",
           "status": "error",
-          "attemptedAt": "2026-12-24T10:48:16.073Z",
+          "attemptedAt": "2026-12-24T11:34:31.447Z",
           "error": "Quelle antwortet mit HTTP 404"
         },
         {
@@ -1843,9 +1844,9 @@
           "notes": [
             "Während der Marienstraßenarbeiten bleibt die Gartenabfallannahme laut Stadt zu den Öffnungszeiten über die gewohnten An- und Abfahrtswege erreichbar. Die Vollsperrung wird dafür jeweils aufgehoben."
           ],
-          "checkedAt": "2026-12-24T10:48:16.262Z",
+          "checkedAt": "2026-12-24T11:34:31.677Z",
           "status": "ok",
-          "attemptedAt": "2026-12-24T10:48:16.262Z"
+          "attemptedAt": "2026-12-24T11:34:31.677Z"
         }
       ]
     },
@@ -1873,9 +1874,9 @@
         "Mit eigenem Zugang täglich rund um die Uhr. Das sind keine öffentlichen Besuchszeiten.",
         "Sprechzeiten: Mo–Fr 08:00–18:00 Uhr. Für Besuche und Probearbeit vorher beim Anbieter nachfragen."
       ],
-      "checkedAt": "2026-12-24T10:48:16.771Z",
+      "checkedAt": "2026-12-24T11:34:31.977Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:16.771Z"
+      "attemptedAt": "2026-12-24T11:34:31.977Z"
     },
     {
       "id": "coworking-verl-paderborner",
@@ -1901,9 +1902,9 @@
         "Mit eigenem Zugang täglich rund um die Uhr. Das sind keine öffentlichen Besuchszeiten.",
         "Sprechzeiten: Mo–Fr 08:00–18:00 Uhr. Für Besuche und Probearbeit vorher beim Anbieter nachfragen."
       ],
-      "checkedAt": "2026-12-24T10:48:16.778Z",
+      "checkedAt": "2026-12-24T11:34:31.983Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:16.778Z"
+      "attemptedAt": "2026-12-24T11:34:31.983Z"
     },
     {
       "id": "besprechungsraeume-bibliothek-verl",
@@ -1931,9 +1932,9 @@
         "Regulär mit Open-Library-Ausweis: Mo/Di/Fr 08:00–11:00 und 18:00–20:00; Mi/So 08:00–20:00; Do 08:00–10:00 und 19:00–20:00; Sa 08:00–10:00 und 14:00–20:00 Uhr.",
         "Freie Termine und abweichende Zeiten stehen im offiziellen Buchungskalender."
       ],
-      "checkedAt": "2026-12-24T10:48:16.329Z",
+      "checkedAt": "2026-12-24T11:34:31.293Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:16.329Z"
+      "attemptedAt": "2026-12-24T11:34:31.293Z"
     },
     {
       "id": "bibliothek-verl",
@@ -2088,9 +2089,9 @@
       "notes": [
         "Open Library: Zugang ohne Personal nur mit freigeschaltetem Open-Library-Ausweis für Erwachsene. Die Zustimmung zu den Nutzungsbedingungen ist erforderlich."
       ],
-      "checkedAt": "2026-12-24T10:48:16.404Z",
+      "checkedAt": "2026-12-24T11:34:31.435Z",
       "status": "ok",
-      "attemptedAt": "2026-12-24T10:48:16.404Z",
+      "attemptedAt": "2026-12-24T11:34:31.435Z",
       "extraSources": [
         {
           "kind": "openLibrarySpecialHours",
@@ -2238,9 +2239,9 @@
             "Vom 25. bis 30. Dezember und vom 1. bis 3. Januar: Open Library von 8 bis 20 Uhr, nur mit freigeschaltetem Ausweis. Am 24. und 31. Dezember geschlossen.",
             "Der Rückgabekasten ist am 31. Dezember und 1. Januar geschlossen."
           ],
-          "checkedAt": "2026-12-24T10:48:17.394Z",
+          "checkedAt": "2026-12-24T11:34:32.488Z",
           "status": "ok",
-          "attemptedAt": "2026-12-24T10:48:17.394Z"
+          "attemptedAt": "2026-12-24T11:34:32.488Z"
         }
       ],
       "openLibrarySpecialHours": [
@@ -2336,6 +2337,6 @@
       ]
     }
   ],
-  "checkedAt": "2026-12-24T10:48:18.116Z",
-  "attemptedAt": "2026-12-24T10:48:19.808Z"
+  "checkedAt": "2026-12-24T11:34:32.527Z",
+  "attemptedAt": "2026-12-24T11:34:33.120Z"
 }
