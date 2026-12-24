@@ -1,31 +1,18 @@
 {
   "temperature": 9.9,
   "code": 61,
-  "observedAt": "2026-12-24T06:00:00.000Z",
+  "observedAt": "2026-12-24T07:00:00.000Z",
   "warnings": {
     "source": "Deutscher Wetterdienst",
     "area": "Stadt Verl",
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
     "status": "ok",
-    "checkedAt": "2026-12-24T06:12:11.999Z",
-    "items": [
-      {
-        "id": "2.49.0.0.276.0.DWD.PVW.1798062660000.40cba918-7b93-4103-9ef9-8dea27512e41.DEU",
-        "event": "WINDBÖEN",
-        "severity": "Minor",
-        "level": 1,
-        "group": "WIND",
-        "onset": "2026-12-23T21:51:00.000Z",
-        "expires": "2026-12-24T07:00:00.000Z",
-        "headline": "Amtliche WARNUNG vor WINDBÖEN",
-        "description": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) aus westlicher Richtung auf. In Schauernähe muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden.",
-        "instruction": "Hinweis auf: umherfliegende leichte Gegenstände.\nHandlungsempfehlungen:\nlose Gegenstände sichern; z.B. Zelte und Abdeckungen befestigen"
-      }
-    ]
+    "checkedAt": "2026-12-24T07:07:33.209Z",
+    "items": []
   },
   "forecast": {
-    "checkedAt": "2026-12-24T06:12:06.767Z",
+    "checkedAt": "2026-12-24T07:07:25.264Z",
     "days": [
       {
         "date": "2026-12-24",
@@ -44,22 +31,22 @@
       {
         "date": "2026-12-26",
         "code": 3,
-        "max": 12.9,
-        "min": 9.8,
+        "max": 13.3,
+        "min": 9.6,
         "rain": 10
       },
       {
         "date": "2026-12-27",
         "code": 61,
-        "max": 9.9,
-        "min": 4.5,
+        "max": 9.6,
+        "min": 4.2,
         "rain": 55
       },
       {
         "date": "2026-12-28",
         "code": 61,
-        "max": 7.8,
-        "min": 4.5,
+        "max": 7.2,
+        "min": 3.9,
         "rain": 39
       },
       {
@@ -79,7 +66,7 @@
     ]
   },
   "measured": {
-    "temperature": 10.3,
+    "temperature": 10.4,
     "observedAt": "2026-12-24T06:00:00.000Z",
     "station": "Bielefeld-Deppendorf",
     "distanceKm": 22
