@@ -1,18 +1,18 @@
 {
   "temperature": 10.8,
   "code": 61,
-  "observedAt": "2026-12-25T16:15:00.000Z",
+  "observedAt": "2026-12-25T17:00:00.000Z",
   "warnings": {
     "source": "Deutscher Wetterdienst",
     "area": "Stadt Verl",
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
     "status": "ok",
-    "checkedAt": "2026-12-25T16:18:38.523Z",
+    "checkedAt": "2026-12-25T17:11:36.195Z",
     "items": []
   },
   "forecast": {
-    "checkedAt": "2026-12-25T16:18:29.295Z",
+    "checkedAt": "2026-12-25T17:11:23.549Z",
     "days": [
       {
         "date": "2026-12-25",
@@ -24,15 +24,15 @@
       {
         "date": "2026-12-26",
         "code": 80,
-        "max": 11.4,
-        "min": 7.8,
+        "max": 11.3,
+        "min": 7.6,
         "rain": 0
       },
       {
         "date": "2026-12-27",
         "code": 80,
         "max": 8.4,
-        "min": 4.7,
+        "min": 4.3,
         "rain": 78
       },
       {
@@ -66,8 +66,8 @@
     ]
   },
   "measured": {
-    "temperature": 11.2,
-    "observedAt": "2026-12-25T16:00:00.000Z",
+    "temperature": 11.3,
+    "observedAt": "2026-12-25T17:00:00.000Z",
     "station": "Bielefeld-Deppendorf",
     "distanceKm": 22
   }
