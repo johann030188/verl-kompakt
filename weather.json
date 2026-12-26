@@ -1,7 +1,7 @@
 {
-  "temperature": 10,
-  "code": 3,
-  "observedAt": "2026-12-26T10:30:00.000Z",
+  "temperature": 9.9,
+  "code": 61,
+  "observedAt": "2026-12-26T11:30:00.000Z",
   "warnings": {
     "source": "Deutscher Wetterdienst",
     "area": "Stadt Verl",
@@ -10,23 +10,23 @@
     "items": [],
     "status": "error",
     "checkedAt": "2026-12-26T07:55:52.658Z",
-    "failedAt": "2026-12-26T10:41:42.955Z",
-    "error": "The operation was aborted due to timeout"
+    "failedAt": "2026-12-26T11:36:51.080Z",
+    "error": "fetch failed"
   },
   "forecast": {
-    "checkedAt": "2026-12-26T10:41:27.404Z",
+    "checkedAt": "2026-12-26T11:36:40.175Z",
     "days": [
       {
         "date": "2026-12-26",
         "code": 80,
         "max": 10.1,
-        "min": 6,
+        "min": 5.7,
         "rain": 0
       },
       {
         "date": "2026-12-27",
         "code": 80,
-        "max": 7.7,
+        "max": 7.6,
         "min": 3.8,
         "rain": 90
       },
@@ -68,8 +68,8 @@
     ]
   },
   "measured": {
-    "temperature": 10.4,
-    "observedAt": "2026-12-26T10:30:00.000Z",
+    "temperature": 10.3,
+    "observedAt": "2026-12-26T11:30:00.000Z",
     "station": "Bielefeld-Deppendorf",
     "distanceKm": 22
   }
