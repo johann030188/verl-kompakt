@@ -1,14 +1,14 @@
 {
-  "temperature": 6.9,
+  "temperature": 6.7,
   "code": 3,
-  "observedAt": "2026-12-26T21:30:00.000Z",
+  "observedAt": "2026-12-26T21:45:00.000Z",
   "warnings": {
     "source": "Deutscher Wetterdienst",
     "area": "Stadt Verl",
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
     "status": "ok",
-    "checkedAt": "2026-12-26T21:44:41.613Z",
+    "checkedAt": "2026-12-26T21:55:56.143Z",
     "items": [
       {
         "id": "2.49.0.0.276.0.DWD.PVW.1798291740000.80839b84-ad56-44e5-b7c1-6f1f777e9c47.DEU",
@@ -25,20 +25,20 @@
     ]
   },
   "forecast": {
-    "checkedAt": "2026-12-26T21:44:38.772Z",
+    "checkedAt": "2026-12-26T21:55:42.398Z",
     "days": [
       {
         "date": "2026-12-26",
         "code": 80,
         "max": 10.3,
-        "min": 6.8,
+        "min": 6.7,
         "rain": 0
       },
       {
         "date": "2026-12-27",
         "code": 80,
-        "max": 8,
-        "min": 4.1,
+        "max": 8.1,
+        "min": 4,
         "rain": 100
       },
       {
@@ -51,21 +51,21 @@
       {
         "date": "2026-12-29",
         "code": 61,
-        "max": 7,
+        "max": 7.3,
         "min": 5.4,
         "rain": 17
       },
       {
         "date": "2026-12-30",
         "code": 61,
-        "max": 8.4,
-        "min": 6.1,
+        "max": 8.5,
+        "min": 5.9,
         "rain": 88
       },
       {
         "date": "2026-12-31",
-        "code": 61,
-        "max": 6.1,
+        "code": 80,
+        "max": 6,
         "min": 3.3,
         "rain": 42
       },
