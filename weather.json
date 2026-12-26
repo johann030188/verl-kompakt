@@ -1,73 +1,73 @@
 {
-  "temperature": 9.9,
+  "temperature": 9.8,
   "code": 61,
-  "observedAt": "2026-12-26T03:15:00.000Z",
+  "observedAt": "2026-12-26T04:15:00.000Z",
   "warnings": {
     "source": "Deutscher Wetterdienst",
     "area": "Stadt Verl",
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
     "status": "ok",
-    "checkedAt": "2026-12-26T03:19:34.401Z",
+    "checkedAt": "2026-12-26T04:15:13.223Z",
     "items": []
   },
   "forecast": {
-    "checkedAt": "2026-12-26T03:19:33.248Z",
+    "checkedAt": "2026-12-26T04:15:11.650Z",
     "days": [
       {
         "date": "2026-12-26",
         "code": 80,
-        "max": 10.6,
-        "min": 7.2,
-        "rain": 3
+        "max": 10.4,
+        "min": 7,
+        "rain": 0
       },
       {
         "date": "2026-12-27",
         "code": 80,
         "max": 7.8,
         "min": 4,
-        "rain": 75
+        "rain": 88
       },
       {
         "date": "2026-12-28",
         "code": 80,
-        "max": 9,
+        "max": 8.8,
         "min": 5,
         "rain": 100
       },
       {
         "date": "2026-12-29",
         "code": 61,
-        "max": 7.7,
-        "min": 5.2,
-        "rain": 38
+        "max": 7.5,
+        "min": 5.3,
+        "rain": 26
       },
       {
         "date": "2026-12-30",
         "code": 61,
-        "max": 8.9,
-        "min": 5.3,
-        "rain": 88
+        "max": 8.4,
+        "min": 5.5,
+        "rain": 78
       },
       {
         "date": "2026-12-31",
         "code": 80,
-        "max": 5.7,
+        "max": 5.6,
         "min": 2.8,
-        "rain": 67
+        "rain": 43
       },
       {
         "date": "2027-01-01",
         "code": 3,
         "max": 4.3,
         "min": 2.3,
-        "rain": 59
+        "rain": 51
       }
     ]
   },
   "measured": {
-    "temperature": 10.6,
-    "observedAt": "2026-12-26T03:00:00.000Z",
+    "temperature": 10.5,
+    "observedAt": "2026-12-26T04:00:00.000Z",
     "station": "Bielefeld-Deppendorf",
     "distanceKm": 22
   }
