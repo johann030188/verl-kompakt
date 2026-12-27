@@ -1,14 +1,12 @@
 {
-  "temperature": 5.3,
+  "temperature": 5.9,
   "code": 3,
-  "observedAt": "2026-12-27T20:30:00.000Z",
+  "observedAt": "2026-12-27T21:30:00.000Z",
   "warnings": {
     "source": "Deutscher Wetterdienst",
     "area": "Stadt Verl",
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
-    "status": "ok",
-    "checkedAt": "2026-12-27T20:43:49.917Z",
     "items": [
       {
         "id": "2.49.0.0.276.0.DWD.PVW.1798383180000.0e0f65a3-73a1-4550-ba18-26191eb51c41.DEU",
@@ -22,10 +20,14 @@
         "description": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe muss mit Sturmböen bis 65 km/h (18 m/s, 35 kn, Bft 8) gerechnet werden.",
         "instruction": "Hinweis auf: umherfliegende leichte Gegenstände.\nHandlungsempfehlungen:\nlose Gegenstände sichern; z.B. Zelte und Abdeckungen befestigen"
       }
-    ]
+    ],
+    "status": "error",
+    "checkedAt": "2026-12-27T20:43:49.917Z",
+    "failedAt": "2026-12-27T21:41:34.523Z",
+    "error": "fetch failed"
   },
   "forecast": {
-    "checkedAt": "2026-12-27T20:43:48.737Z",
+    "checkedAt": "2026-12-27T21:41:30.600Z",
     "days": [
       {
         "date": "2026-12-27",
@@ -37,7 +39,7 @@
       {
         "date": "2026-12-28",
         "code": 61,
-        "max": 8.9,
+        "max": 9,
         "min": 6.1,
         "rain": 100
       },
@@ -46,28 +48,28 @@
         "code": 61,
         "max": 7.5,
         "min": 5.7,
-        "rain": 15
+        "rain": 21
       },
       {
         "date": "2026-12-30",
         "code": 61,
         "max": 8.8,
         "min": 6.9,
-        "rain": 93
+        "rain": 100
       },
       {
         "date": "2026-12-31",
         "code": 61,
         "max": 7,
         "min": 3.7,
-        "rain": 92
+        "rain": 97
       },
       {
         "date": "2027-01-01",
         "code": 3,
         "max": 4.8,
         "min": 1.8,
-        "rain": 18
+        "rain": 24
       },
       {
         "date": "2027-01-02",
@@ -79,8 +81,8 @@
     ]
   },
   "measured": {
-    "temperature": 6.5,
-    "observedAt": "2026-12-27T20:30:00.000Z",
+    "temperature": 6.7,
+    "observedAt": "2026-12-27T21:30:00.000Z",
     "station": "Bielefeld-Deppendorf",
     "distanceKm": 22
   }
