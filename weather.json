@@ -1,30 +1,43 @@
 {
-  "temperature": 6.7,
-  "code": 1,
-  "observedAt": "2026-12-27T14:15:00.000Z",
+  "temperature": 6.2,
+  "code": 2,
+  "observedAt": "2026-12-27T15:00:00.000Z",
   "warnings": {
     "source": "Deutscher Wetterdienst",
     "area": "Stadt Verl",
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
     "status": "ok",
-    "checkedAt": "2026-12-27T14:19:29.249Z",
-    "items": []
+    "checkedAt": "2026-12-27T15:14:33.635Z",
+    "items": [
+      {
+        "id": "2.49.0.0.276.0.DWD.PVW.1798383180000.0e0f65a3-73a1-4550-ba18-26191eb51c41.DEU",
+        "event": "WINDBÖEN",
+        "severity": "Minor",
+        "level": 1,
+        "group": "WIND",
+        "onset": "2026-12-27T23:00:00.000Z",
+        "expires": "2026-12-28T17:00:00.000Z",
+        "headline": "Amtliche WARNUNG vor WINDBÖEN",
+        "description": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe muss mit Sturmböen bis 65 km/h (18 m/s, 35 kn, Bft 8) gerechnet werden.",
+        "instruction": "Hinweis auf: umherfliegende leichte Gegenstände.\nHandlungsempfehlungen:\nlose Gegenstände sichern; z.B. Zelte und Abdeckungen befestigen"
+      }
+    ]
   },
   "forecast": {
-    "checkedAt": "2026-12-27T14:19:28.161Z",
+    "checkedAt": "2026-12-27T15:14:32.266Z",
     "days": [
       {
         "date": "2026-12-27",
         "code": 61,
         "max": 8.3,
-        "min": 4.4,
+        "min": 4.3,
         "rain": 90
       },
       {
         "date": "2026-12-28",
         "code": 61,
-        "max": 8.8,
+        "max": 8.9,
         "min": 6.2,
         "rain": 100
       },
@@ -66,8 +79,8 @@
     ]
   },
   "measured": {
-    "temperature": 6.9,
-    "observedAt": "2026-12-27T14:00:00.000Z",
+    "temperature": 6.5,
+    "observedAt": "2026-12-27T15:00:00.000Z",
     "station": "Bielefeld-Deppendorf",
     "distanceKm": 22
   }
