@@ -1,5 +1,10 @@
 # Verl kompakt – Anforderungen und Status
 
+## Quellenanzeige
+
+- In Karten, Kurzlisten und Artikelansichten steht der tatsächliche Anbieter als dezente Textzeile. Fehlt im Datensatz ein Name, dient der Host der Originaladresse als nachvollziehbare Angabe. Links zur Originalseite bleiben als eigene Aktionen erkennbar.
+- Neue Westfälische: ein älterer redaktioneller Archivhinweis, kein laufender Abruf. Vorgehen zur redaktionellen Ergänzung und Befund zum Feed im Quellenregister.
+
 ## Wertstoffhof-Meldung vom 22.12.2026
 
 - Veröffentlichungsdatum aus der eigenen semantischen Datumsangabe der Stadtmeldung prüfen, ohne Bindung an einen einzelnen Veröffentlichungstag; Titel, Saison, Zeiten und Annahmebedingungen bleiben Pflichtprüfungen. Unklare Änderungen erhalten den letzten bestätigten Stand mit Fehlerkennzeichnung.

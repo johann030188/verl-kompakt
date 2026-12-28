@@ -1,3 +1,4 @@
+import {SourceCredit} from './SourceReference';
 import {AlertTriangle,ArrowUpRight,CheckCircle2,Clock,ListChecks,Phone,ShieldCheck} from 'lucide-react';
 import {appLocale} from './language.mjs';
 import {ID_CARD_PAGE,ID_CARD_ADOPTED,idCardState} from './id-card.mjs';
@@ -39,7 +40,7 @@ export default function IdCardGuide({check,onOpenHours,headingLevel=2,id='id-car
    </ul></div>
   </div>
   <div className="id-card-actions">
-   <a className="primary-button" href={ID_CARD_PAGE} target="_blank" rel="noreferrer"><span>Personalausweis bei der Stadt Verl</span><ArrowUpRight size={17} aria-hidden="true"/></a>
+   <SourceCredit name="Stadt Verl"/><a className="primary-button" href={ID_CARD_PAGE} target="_blank" rel="noreferrer"><span>Personalausweis bei der Stadt Verl</span><ArrowUpRight size={17} aria-hidden="true"/></a>
    {onOpenHours&&<button type="button" className="outline-button" onClick={onOpenHours}><Clock size={17} aria-hidden="true"/><span>Öffnungszeiten Bürgerservice</span></button>}
    <a className="outline-button" href="tel:+4952469610" aria-label="Stadt Verl anrufen: 05246 961-0"><Phone size={17} aria-hidden="true"/><span>Stadt Verl anrufen</span></a>
   </div>

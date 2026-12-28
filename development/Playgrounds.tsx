@@ -1,3 +1,4 @@
+import {SourceCredit} from './SourceReference';
 import React,{useEffect} from 'react';
 import {ArrowUpRight,Info,MapPin} from 'lucide-react';
 import {PLAYGROUND_DISTRICTS,PLAYGROUND_SOURCES,playgroundPage,playgroundsIn,routeLink} from './playgrounds.mjs';
@@ -14,7 +15,7 @@ export default function Playgrounds({focus=''}:{focus?:string}){
     <p className="playground-address"><MapPin size={16} aria-hidden="true"/><span data-no-translate>{x.address}</span></p>
     {x.note&&<p className="playground-note">{x.note}</p>}
     <ul className="playground-features">{x.features.map((f:string)=><li key={f}>{f}</li>)}</ul>
-    <div className="playground-links">
+    <SourceCredit name="Stadt Verl"/><div className="playground-links">
      {x.page?<a className="text-button" href={playgroundPage(x)} target="_blank" rel="noreferrer">Städtische Detailseite <ArrowUpRight size={16}/></a>
       :<a className="text-button" href={PLAYGROUND_SOURCES.report} target="_blank" rel="noreferrer"><span>Spielplatzbericht der Stadt (PDF)</span><small><span>Seite</span> <span data-no-translate>{x.reportPages}</span></small></a>}
      {x.geo&&<a className="text-button" href={routeLink(x)} target="_blank" rel="noreferrer" data-direct-link>Route in Google Maps <ArrowUpRight size={16}/></a>}

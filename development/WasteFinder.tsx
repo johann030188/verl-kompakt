@@ -1,3 +1,4 @@
+import {SourceCredit} from './SourceReference';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {CalendarDays,MapPin,Trash2} from 'lucide-react';
 import {CalendarPicker,EventCalendarActions} from './EventTools';
@@ -61,7 +62,7 @@ export default function WasteFinder({source,choice,onChoice,remember,onRemember,
   setPack(null);setMessage('Die Einrichtungsdatei wurde auf diesem Gerät aus der App entfernt.');
  }
  const official=<p className="waste-official-links"><a href={streetsURL} target="_blank" rel="noopener noreferrer">Straßenverzeichnis der Stadt</a></p>;
- return <section className="own-waste-calendar waste-finder"><p className="waste-city-first"><a className="text-button" href={wasteURL} target="_blank" rel="noopener noreferrer">Abfallkalender der Stadt <span aria-hidden="true">↗</span></a><small>Externe Seite</small></p>
+ return <section className="own-waste-calendar waste-finder"><p className="waste-city-first"><SourceCredit name="Stadt Verl"/><a className="text-button" href={wasteURL} target="_blank" rel="noopener noreferrer">Abfallkalender der Stadt <span aria-hidden="true">↗</span></a><small>Externe Seite</small></p>
   <input hidden ref={picker} type="file" accept=".json,application/json" aria-label="Einrichtungsdatei auswählen" onChange={e=>{const f=e.currentTarget.files?.[0];e.currentTarget.value='';void load(f)}}/>
   {!data?(state==='ready'?<div className="settings-panel waste-calendar-setup">
    <h2>Abfuhrtermine noch nicht in der App</h2>

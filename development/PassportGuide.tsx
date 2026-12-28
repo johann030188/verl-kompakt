@@ -1,3 +1,4 @@
+import {SourceCredit} from './SourceReference';
 import {ArrowUpRight, CheckCircle2, Clock, ListChecks, ShieldCheck} from 'lucide-react';
 import {appLocale} from './language.mjs';
 import {PASSPORT_CHECKED_ON, PASSPORT_SOURCES} from './passport-source.mjs';
@@ -37,7 +38,7 @@ export default function PassportGuide({onOpenHours, headingLevel = 2, id = 'pass
       </ul></div>
     </div>
     <div className="id-card-actions">
-      <a className="primary-button" href={PASSPORT_SOURCES.passport} target="_blank" rel="noreferrer"><span>Reisepass bei der Stadt Verl</span><ArrowUpRight size={17} aria-hidden="true"/></a>
+      <SourceCredit name="Stadt Verl"/><a className="primary-button" href={PASSPORT_SOURCES.passport} target="_blank" rel="noreferrer"><span>Reisepass bei der Stadt Verl</span><ArrowUpRight size={17} aria-hidden="true"/></a>
       <a className="outline-button" href={PASSPORT_SOURCES.child} target="_blank" rel="noreferrer"><span>Infos zum früheren Kinderreisepass</span><ArrowUpRight size={17} aria-hidden="true"/></a>
       {onOpenHours && <button type="button" className="outline-button" onClick={onOpenHours}><Clock size={17} aria-hidden="true"/><span>Öffnungszeiten Bürgerservice</span></button>}
     </div>

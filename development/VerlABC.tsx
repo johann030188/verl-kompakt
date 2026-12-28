@@ -1,3 +1,4 @@
+import {SourceCredit} from './SourceReference';
 import React,{useEffect} from 'react';
 import {ArrowRight,ArrowUpRight,ChevronDown,Info,Phone,ShieldCheck} from 'lucide-react';
 import {appLocale} from './language.mjs';
@@ -24,7 +25,7 @@ export default function VerlABC({data,links=null,focus='',onNavigate=()=>{}}:any
      <p>{x.description}</p>
      {Array.isArray(x.facts)&&x.facts.length>0&&<ul className="abc-facts">{x.facts.map((f:string)=><li key={f}>{f}</li>)}</ul>}
      <div className="abc-actions">
-      {x.links.map((l:any,i:number)=>safeURL(l.url)&&<a key={l.url} className={i===0?'primary-button':'outline-button'} href={l.url} target="_blank" rel="noreferrer">{l.label} <ArrowUpRight size={16} aria-hidden="true"/></a>)}
+      {x.links.map((l:any,i:number)=>safeURL(l.url)&&<div key={l.url} className="abc-source"><SourceCredit href={l.url}/><a className={i===0?'primary-button':'outline-button'} href={l.url} target="_blank" rel="noreferrer">{l.label} <ArrowUpRight size={16} aria-hidden="true"/></a></div>)}
       {typeof x.phone==='string'&&/^[+\d\s()/–-]+$/.test(x.phone)&&<a className="outline-button" href={'tel:'+x.phone.replace(/[^+\d]/g,'')}><Phone size={16} aria-hidden="true"/><span data-no-translate>{x.phone}</span></a>}
       {x.app?.tab&&<button type="button" className="text-button" onClick={()=>onNavigate(x.app.tab)}>{x.app.label} <ArrowRight size={16} aria-hidden="true"/></button>}
      </div>
