@@ -8,7 +8,7 @@
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
     "status": "ok",
-    "checkedAt": "2026-12-28T07:49:04.224Z",
+    "checkedAt": "2026-12-28T08:14:56.886Z",
     "items": [
       {
         "id": "2.49.0.0.276.0.DWD.PVW.1798383180000.0e0f65a3-73a1-4550-ba18-26191eb51c41.DEU",
@@ -79,8 +79,8 @@
     ]
   },
   "measured": {
-    "temperature": 9.2,
-    "observedAt": "2026-12-28T07:30:00.000Z",
+    "temperature": 9.3,
+    "observedAt": "2026-12-28T08:00:00.000Z",
     "station": "Bielefeld-Deppendorf",
     "distanceKm": 22
   }
