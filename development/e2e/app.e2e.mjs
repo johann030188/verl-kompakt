@@ -351,7 +351,7 @@ const PROFILES = [
 
 test('Orte: Anrufen, Route und Website stehen unter Name und Adresse, ohne Dopplung', async () => {
   const profile = {...PROFILES[0], device:{...PROFILES[0].device, viewport:{width:320, height:700}}};
-  const {context, page, errors} = await open(profile);
+  const {context, page, errors} = await open(profile, base, {serviceWorkers:'block'});
   try {
     await page.locator('#global-search-input').fill('Zweirad Heier');
     await page.locator('.app-search-grid button', {hasText:'Zweirad Heier'}).first().click();
@@ -360,6 +360,8 @@ test('Orte: Anrufen, Route und Website stehen unter Name und Adresse, ohne Doppl
     await card.locator('details.opening-entry[open]').first().waitFor({timeout:10000});
     assert.deepEqual((await card.locator('.directory-actions a').allInnerTexts()).map(x => x.trim()), ['Anrufen', 'Route', 'Zur Website']);
     assert.equal(await card.locator('a[href^="tel:"]:visible').count(), 1);
+    assert.equal(await card.locator('.directory-actions a').last().getAttribute('href'), 'http://zweirad-heier.de/');
+    assert.equal(await card.locator('a[href="https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/zweirad-heier.html"]').count(), 1);
     assert.match(await card.locator('.directory-actions a').nth(1).getAttribute('href'), /^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=G%C3%BCtersloher/);
     assert.equal(await page.locator('iframe').count(), 0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0);
