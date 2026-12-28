@@ -1,3 +1,4 @@
+import {SourceCredit} from './SourceReference';
 import {appLocale} from './language.mjs';
 import React,{useEffect,useState} from 'react';
 import {ArrowUpRight,CalendarDays,Clock,Info,MapPin,ShieldCheck,Ticket,Waves} from 'lucide-react';
@@ -34,7 +35,7 @@ export default function Pools({focusClosure=false,data,offline=false}:any){
      <span className="eyebrow">{seasonClosed?'Saisonpause':stale?'Gespeicherter Wochenplan':'Heute · '+today.day}</span>
      <h3 className="pool-today-time">{seasonClosed?'Freibad geschlossen':which==='outdoor'?'Saisonstatus prüfen':ranges(publicHours(pool,today.date,today.day))}</h3>
      <p>{seasonClosed?`Die Saison ${pool.season.closedSince.slice(0,4)} ist seit dem ${date(pool.season.closedSince)} beendet. Ein neuer Saisonbeginn ist in diesem Abruf nicht bestätigt.`:which==='outdoor'?'Die veröffentlichten Saisonzeiten allein bestätigen keinen heutigen Badebetrieb. Bitte die aktuelle Saisonmeldung der Stadt prüfen.':closedNow?<><span>Laut Stadt Verl geschlossen bis einschließlich</span> <time data-no-translate dateTime={closedNow.to}>{date(closedNow.to)}</time></>:'Öffentliches Schwimmen nach dem veröffentlichten Plan. Sonderregelungen stehen direkt darunter.'}</p>
-     {link(pool.sourceURL,'Offizielle Badseite',true)}
+     <SourceCredit name="Stadt Verl"/>{link(pool.sourceURL,'Offizielle Badseite',true)}
     </section>
     <section className="pool-card-check">
      <span className="circle-icon green"><Ticket size={24}/></span><h2>Gilt meine Karte?</h2>
@@ -59,7 +60,7 @@ export default function Pools({focusClosure=false,data,offline=false}:any){
      </>:<><div className="pool-fact"><strong>{seasonClosed?'Aktuell kein Badebetrieb':'Saisonmeldung zuerst prüfen'}</strong><p>In der Saison sind die öffentlichen Badezeiten mit einer gültigen Freibad- oder Kombikarte nutzbar. Ein eigener Kurs ist dafür nicht erforderlich.</p></div><div className="pool-fact"><strong>Hallenbad als Alternative</strong><p>Die reine Freibad-Saisonkarte gilt dort nicht. Prüfe oben die genaue Kartenbezeichnung.</p><button className="text-button" onClick={()=>setWhich('indoor')}>Zum Hallenbad <ArrowUpRight size={17}/></button></div></>}
     </section>
    </div>
-   <p className={'source-note '+(stale?'warn':'')}><ShieldCheck size={16}/>Stadt Verl · geprüft am {checked(pool.checkedAt)} · automatischer Abruf stündlich</p>
+   <p className={'source-note '+(stale?'warn':'')}><ShieldCheck size={16}/>Geprüft am {checked(pool.checkedAt)} · automatischer Abruf stündlich</p>
   </>}
   <section className="pool-course-section">
    <div className="section-heading"><div><span className="eyebrow">Offizielles Bäder-Kursportal</span><h2>Kurse & Schwimmen lernen</h2></div>{link('https://baeder.verl.de/de/courses/','Kursportal öffnen')}</div>

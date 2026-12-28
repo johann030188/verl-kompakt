@@ -1,3 +1,4 @@
+import {SourceCredit,OriginalLink} from './SourceReference';
 import {useState} from 'react';
 import {ArrowUpRight} from 'lucide-react';
 import './local-photos.css';
@@ -17,7 +18,7 @@ function LocalPhoto({photo,children}: {photo:Photo,children?:React.ReactNode}){
   {!failed&&<img src={BASE+'bilder/'+photo.id+'.webp'} width={photo.width} height={photo.height} alt={photo.alt} style={{objectPosition:photo.position}} loading="lazy" decoding="async" onError={()=>setFailed(true)}/>}
   <figcaption className="verl-photo-caption">
    <strong>{photo.title}</strong>
-   <small className="verl-photo-credit"><a href={source} target="_blank" rel="noreferrer" data-no-translate>{photo.author} / Wikimedia Commons</a><span aria-hidden="true"> · </span><a href={'https://creativecommons.org/licenses/by-sa/'+photo.license+'/'} target="_blank" rel="noreferrer" data-no-translate>CC BY-SA {photo.license}</a><span aria-hidden="true"> · </span><span>Größe und Bildausschnitt angepasst</span></small>
+   <div className="verl-photo-credit"><SourceCredit name={photo.author+' / Wikimedia Commons'}/><OriginalLink href={source} label="Zum Originalfoto"/><span aria-hidden="true"> · </span><a href={'https://creativecommons.org/licenses/by-sa/'+photo.license+'/'} target="_blank" rel="noreferrer" data-no-translate>CC BY-SA {photo.license}</a><span aria-hidden="true"> · </span><span>Größe und Bildausschnitt angepasst</span></div>
    {children}
   </figcaption>
  </figure>;

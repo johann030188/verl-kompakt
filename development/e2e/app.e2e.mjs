@@ -61,6 +61,35 @@ test('Wertstoffhof: Annahme-Einschränkungen direkt bei Sonderzeiten und heutige
  }
 });
 
+test('Quellenangaben und Original-Links bleiben auf dem Handy getrennt und lesbar', async () => {
+ for (const [width, language] of [[375,'de'],[402,'ru']]) {
+  const profile={...PROFILES[0],device:{...PROFILES[0].device,viewport:{width,height:800}}};
+  const {context,page,errors}=await open(profile,base,{serviceWorkers:'block'});
+  try {
+   await context.addInitScript(()=>localStorage.setItem('verl-large','true'));
+   const labels=language==='ru'?['К статье','К событию']:['Zum Artikel','Zur Veranstaltung'];
+   for (const [area,selector,label] of [['news','.news-card',labels[0]],['events','.event-card',labels[1]],['openings','[data-place="wertstoffhof-verl"]',null]]) {
+    await page.goto(base+'?bereich='+area+'&lang='+language,{waitUntil:'networkidle'});
+    await page.locator('main[aria-busy="false"]').waitFor();
+    if(area==='openings')await page.locator('.directory-controls select').first().selectOption('Entsorgung');
+    const card=page.locator(selector).filter({has:page.locator(label?'.original-link':'.source-credit')}).first();
+    const credit=card.locator('.source-credit').first();
+    await credit.waitFor();
+    assert.equal(await credit.evaluate(e=>!!e.closest('a,button')||!!e.querySelector('a,button')),false);
+    assert.ok(await credit.locator('bdi').innerText());
+    if(label===null)await card.locator('summary').first().click();
+    const link=label?card.getByRole('link',{name:label,exact:true}):card.locator('.original-link').first();
+    await link.waitFor();
+    assert.match(await link.getAttribute('href'),/^https:\/\/[^/]+\/.+/);
+    if(area==='openings')assert.equal(await link.getAttribute('href'),'https://www.verl.de/service/abfallentsorgung/haeufige-fragen-zur-abfallentsorgung.html');
+    assert.ok((await link.boundingBox()).height>=44);
+    assert.ok(await overflowX(page)<=1,width+'/'+language+'/'+area);
+   }
+   assert.deepEqual(errors,[]);
+  } finally {await context.close();}
+ }
+});
+
 // Isolate fixed-date/navigation checks from first service-worker activation.
 // The separate offline test still requires an active worker and a real offline reload.
 test('Erstnutzer 22.12.: Tipps zählen in Wochenende, Heute und gewähltem Kalendertag',async()=>{
@@ -322,15 +351,17 @@ const PROFILES = [
 
 test('Orte: Anrufen, Route und Website stehen unter Name und Adresse, ohne Dopplung', async () => {
   const profile = {...PROFILES[0], device:{...PROFILES[0].device, viewport:{width:320, height:700}}};
-  const {context, page, errors} = await open(profile);
+  const {context, page, errors} = await open(profile, base, {serviceWorkers:'block'});
   try {
     await page.locator('#global-search-input').fill('Zweirad Heier');
     await page.locator('.app-search-grid button', {hasText:'Zweirad Heier'}).first().click();
     const card = page.locator('[data-place="zweirad-heier-verl"]');
     await card.waitFor();
     await card.locator('details.opening-entry[open]').first().waitFor({timeout:10000});
-    assert.deepEqual((await card.locator('.directory-actions a').allInnerTexts()).map(x => x.trim()), ['Anrufen', 'Route', 'Website']);
+    assert.deepEqual((await card.locator('.directory-actions a').allInnerTexts()).map(x => x.trim()), ['Anrufen', 'Route', 'Zur Website']);
     assert.equal(await card.locator('a[href^="tel:"]:visible').count(), 1);
+    assert.equal(await card.locator('.directory-actions a').last().getAttribute('href'), 'http://zweirad-heier.de/');
+    assert.equal(await card.locator('a[href="https://www.verl.de/wirtschaft-arbeit/branchenverzeichnis/zweirad-heier.html"]').count(), 1);
     assert.match(await card.locator('.directory-actions a').nth(1).getAttribute('href'), /^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=G%C3%BCtersloher/);
     assert.equal(await page.locator('iframe').count(), 0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0);
@@ -1152,9 +1183,10 @@ test('Verl früher: Suche nach Stadtarchiv führt zu Stationen, Glocke-Link und 
     for (let i = 0; i < 3; i++) assert.match((await items.nth(i).innerText()).replace(/\s+/g, ' '), /\d{4}.+\S.+\./);
     assert.equal(await stations.getByRole('link', {name: 'Stadtchronik der Stadt Verl'}).getAttribute('href'), 'https://www.verl.de/stadt-zukunft/stadtportraet/stadtgeschichte.html');
     // Historische Zeitungen: direkt zur digitalisierten Glocke, als regionale Quelle gekennzeichnet.
-    const glocke = page.getByRole('link', {name: /Historische Zeitung: Die Glocke/});
+    const glockeCard = page.locator('.history-source-entry').filter({hasText:'Historische Zeitung: Die Glocke'});
+    const glocke = glockeCard.getByRole('link', {name:'Zur offiziellen Information'});
     assert.equal(await glocke.getAttribute('href'), GLOCKE);
-    assert.match(await glocke.innerText(), /Regionale Quelle/);
+    assert.match(await glockeCard.innerText(), /Regionale Quelle/);
     assert.equal(await page.locator('main a[href="https://zeitpunkt.nrw/"]').count(), 0);
     // Kein widersprüchliches „Quelle geprüft: Noch nicht bestätigt“ mehr.
     let text = await mainText(page);
@@ -1173,7 +1205,7 @@ test('Verl früher: Suche nach Stadtarchiv führt zu Stationen, Glocke-Link und 
     await page.getByRole('region', {name: 'Stationen der Stadtgeschichte'}).waitFor({timeout:8000});
     text = await mainText(page);
     assert.match(text, /Links automatisch geprüft:/);
-    assert.match(await page.getByRole('link', {name: /Historische Zeitung: Die Glocke/}).innerText(), /Seite derzeit nicht auffindbar/);
+    assert.match(await glockeCard.innerText(), /Seite derzeit nicht auffindbar/);
     assert.ok(await overflowX(page) <= 1, 'seitlicher Überlauf mit Hinweis');
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
@@ -1208,7 +1240,8 @@ test('Nachrichten: gelöschte Originalmeldung wird ehrlich gekennzeichnet statt 
     await card.getByRole('button', {name:'Beitrag lesen'}).click();
     const note = page.locator('dialog[open] .source-box-gone');
     await note.waitFor({timeout:5000});
-    assert.match((await note.innerText()).replace(/\s+/g, ' '), /Originalquelle: Stadt Verl Die Seite ist beim Anbieter nicht mehr abrufbar\. Festgestellt am \d{2}\.\d{2}\.\d{4}/);
+    assert.match(await page.locator('dialog[open] .source-credit').innerText(), /Quelle: Stadt Verl/);
+    assert.match((await note.innerText()).replace(/\s+/g, ' '), /Die Seite ist beim Anbieter nicht mehr abrufbar\. Festgestellt am \d{2}\.\d{2}\.\d{4}/);
     assert.equal(await page.locator(`dialog[open] a[href="${GONE}"]`).count(), 0);
     assert.ok(await overflowX(page) <= 1, 'seitlicher Überlauf');
     await page.keyboard.press('Escape');
@@ -1252,7 +1285,7 @@ test('Nachrichten: eigene Kurzinfo mit „Warum für Verl“ und Beleg-Link (iPh
     assert.equal(await proof.getAttribute('href'), PROOF);
     const h = (await proof.boundingBox()).height;
     assert.ok(h >= 44, 'Beleg-Link zu klein: ' + h);
-    assert.equal(await page.locator(`dialog[open] a.source-box[href="${SRC}"]`).count(), 1, 'Originalquelle fehlt');
+    assert.equal(await page.locator(`dialog[open] .source-box a.original-link[href="${SRC}"]`).count(), 1, 'Originalquelle fehlt');
     assert.ok(await overflowX(page) <= 1, 'seitlicher Überlauf im Beitrag');
     await page.keyboard.press('Escape');
     assert.deepEqual(errors, []);
@@ -1341,7 +1374,7 @@ test('Startseite iPhone SE (3. Gen., Safari-Ansicht): „Heute in Verl“ auf de
   for (const [large, warn] of [[false, false], [true, false], [false, true]]) {
     const context = await browsers[engine].newContext({...device, viewport:{width:375, height:548}, locale:'de-DE', timezoneId:'Europe/Berlin', serviceWorkers:'block'});
     if (large) await context.addInitScript(() => { try { localStorage.setItem('verl-large', 'true'); } catch {} });
-    if (warn) await context.route('**/weather.json*', route => route.fulfill({contentType:'application/json', body:JSON.stringify({temperature:1, code:3, observedAt:iso(now - 900000), warnings:{status:'ok', checkedAt:iso(now - 600000), page:'https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl', items:[{id:'test-glatt', event:'GLÄTTE', severity:'Minor', level:1, headline:'Amtliche WARNUNG vor GLÄTTE', onset:iso(now - 3600000), expires:iso(now + 5 * 3600000)}]}})}));
+    await context.route('**/weather.json*', route => route.fulfill({contentType:'application/json', body:JSON.stringify({temperature:1, code:3, observedAt:iso(now - 900000), warnings:{status:'ok', checkedAt:iso(now - 600000), page:'https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl', items:warn?[{id:'test-glatt', event:'GLÄTTE', severity:'Minor', level:1, headline:'Amtliche WARNUNG vor GLÄTTE', onset:iso(now - 3600000), expires:iso(now + 5 * 3600000)}]:[]}})}));
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
@@ -1435,8 +1468,14 @@ test('Bus: Zeitstand und Unterschied Echtzeit/Fahrplan bleiben klar, älterer St
 
 test('Handystart: Suche und vier Alltagsziele stehen vor dem Wetter und führen ans Ziel', async () => {
   for (const profile of [PROFILES[0], PROFILES[1], PROFILES[2]]) {
-    const {context, page, errors} = await open(profile);
+    const {context, page, errors} = await open(profile, base, {serviceWorkers:'block'});
     try {
+      // The separate DWD test covers the first screen with an active warning.
+      await context.route('**/weather.json*', route => route.fulfill({contentType:'application/json',body:JSON.stringify({
+        warnings:{status:'ok',checkedAt:new Date().toISOString(),items:[]}
+      })}));
+      await page.goto(base,{waitUntil:'networkidle'});
+      await page.locator('main[aria-busy="false"]').waitFor();
       const tiles = page.locator('.home-direct button');
       const search = await page.locator('#global-search-input').boundingBox();
       const weather = await page.locator('.local-now').boundingBox();

@@ -20,12 +20,15 @@ export function soonNotices(data,today,days=16){
   const twin=id==='buergerservice-verl'&&rows.find(r=>r.id==='rathaus-verl'&&JSON.stringify(r.entries)===JSON.stringify(entries));
   // A closed service desk does not mean the Open Library is closed.
   const extra=id==='bibliothek-verl'&&(item.openLibrarySpecialHours||[]).some(s=>s.date>=today&&s.date<=end&&s.ranges.length)?'Open Library mit Ausweis zeitweise offen':'';
-  if(twin)twin.label='Rathaus und Bürgerbüro';else rows.push({id,label,title:item.title,view:'openings',entries,extra});
+  if(twin)twin.label='Rathaus und Bürgerbüro';else {
+   const sourceURL=item.extraSources?.find(s=>s.specialHours?.some(h=>h.date===entries[0].from))?.sourceURL||item.sourceURL;
+   rows.push({id,label,title:item.title,view:'openings',entries,extra,sourceURL});
+  }
  }
- for(const c of data.poolIndoor?.closures||[])if(c.to>=today&&c.from<=end)rows.push({id:'pool-'+c.from,label:'Hallenbad',view:'pools',entries:[{from:c.from,to:c.to,ranges:[]}]});
+ for(const c of data.poolIndoor?.closures||[])if(c.to>=today&&c.from<=end)rows.push({id:'pool-'+c.from,label:'Hallenbad',view:'pools',sourceURL:data.poolIndoor.sourceURL,entries:[{from:c.from,to:c.to,ranges:[]}]});
  // The weekly market is on Fridays; another weekday means it was moved.
  const moved=(data.events||[]).filter(e=>e.title==='Wochenmarkt'&&e.date>=today&&e.date<=end&&weekday(e.date)!==5).map(e=>e.date).sort();
- if(moved.length){const url=(data.articles||[]).find(a=>/wochenmarkt/i.test(a.title)&&a.sourceURL==='https://www.verl.de/aktuelles/wochenmarkt-zweimal-dienstags-statt-freitags.html')?.sourceURL;rows.push({id:'wochenmarkt',label:'Wochenmarkt',view:'events',url,note:'statt freitags',entries:[...new Set(moved)].map(date=>({from:date,to:date}))});}
+ if(moved.length){const url=(data.articles||[]).find(a=>/wochenmarkt/i.test(a.title)&&a.sourceURL==='https://www.verl.de/aktuelles/wochenmarkt-zweimal-dienstags-statt-freitags.html')?.sourceURL;rows.push({id:'wochenmarkt',label:'Wochenmarkt',view:'events',url,source:'Stadt Verl',note:'statt freitags',entries:[...new Set(moved)].map(date=>({from:date,to:date}))});}
  return rows.sort((a,b)=>a.entries[0].from.localeCompare(b.entries[0].from));
 }
 
