@@ -8,7 +8,7 @@
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
     "status": "ok",
-    "checkedAt": "2026-12-29T18:49:36.675Z",
+    "checkedAt": "2026-12-29T18:54:25.292Z",
     "items": [
       {
         "id": "2.49.0.0.276.0.DWD.PVW.1798563420000.2a70ffe7-10ed-4c76-b76b-f2000df33ff4.DEU",
@@ -25,7 +25,7 @@
     ]
   },
   "forecast": {
-    "checkedAt": "2026-12-29T18:49:35.570Z",
+    "checkedAt": "2026-12-29T18:54:23.710Z",
     "days": [
       {
         "date": "2026-12-29",
