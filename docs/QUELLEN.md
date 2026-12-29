@@ -22,7 +22,7 @@ Für alle Quellen gilt:
 | Nachrichten | Radio Gütersloh, Nachrichten Kreis Gütersloh (`www.radioguetersloh.de`) | nur Überschriften, die Verl oder einen Ortsteil nennen: Titel, Datum, Link; dieselben Filter wie bei der Glocke | stündlich | `refresh-news.mjs` |
 | Nachrichten | SC Verl, Startseite (`www.sportclub-verl.de`) | Artikel, Spielberichte und Vorberichte mit Datum: Titel, Datum, Link; ohne „Matchfacts“ | stündlich | `refresh-news.mjs` |
 | Nachrichten (redaktionell) | u. a. Stadt Verl, SC Verl, Radio Gütersloh, Kreis Gütersloh, lokale Presse (eigene Kurzinfos zu einzelnen Meldungen) | eigene Kurzhinweise mit Link, keine Volltexte | bei redaktioneller Pflege | `articles.json` |
-| Neue Westfälische | [Lokalteil Verl](https://www.nw.de/lokal/kreis_guetersloh/verl) | Ein redaktioneller Link vom 18.11.2026 im Archiv. Ein vom Verlag für diesen Zweck freigegebener Verl-Feed konnte nicht bestätigt werden. | redaktionell | `articles.json` |
+| Neue Westfälische | [Lokalteil Verl](https://www.nw.de/lokal/kreis_guetersloh/verl) | Redaktionelle Links zum Verler See (18.11.2026) und zum Jahresrückblick (28.12.2026). Ein vom Verlag für diesen Zweck freigegebener Verl-Feed konnte nicht bestätigt werden. | redaktionell | `articles.json` |
 | Polizei | Presseportal, Polizei Gütersloh (`www.presseportal.de`) | nur Meldungen mit Verl-Bezug als neutraler, befristeter Link, keine Personen- oder Tatdetails | stündlich | `police-source.mjs` |
 | Termine | Veranstaltungskalender der Stadt Verl (einschließlich Ostwestfalenhalle) | Titel, Datum, Uhrzeit, Ort, Link | stündlich | `refresh-data.mjs` / `sources.mjs` |
 | Termine | FLY Verl (`www.fly-verl.de`) | Donnerstagsprogramm und Ausflüge: Titel, Datum, Link | stündlich | `fly-source.mjs` |
@@ -110,6 +110,8 @@ Die Karten in `family-guide.json` enthalten eigene Kurztexte und einfache Links.
 
 ### Neue Westfälische
 
-In `news-source.mjs` ist die Neue Westfälische nicht als automatische Quelle registriert. Die News zeigen standardmäßig die letzten 30 Tage. Der ältere redaktionelle Verweis auf den Verler See steht im Archiv. Die geprüften Verlagsseiten lieferten HTTP 403. Die [robots.txt des Verlags](https://www.nw.de/robots.txt) schließt KI-Crawler aus. Eine RSS-Adresse allein würde keine Freigabe zur Übernahme in die App belegen.
+In `news-source.mjs` ist die Neue Westfälische nicht als automatische Quelle registriert. Die News zeigen standardmäßig die letzten 30 Tage. Der ältere redaktionelle Verweis auf den Verler See steht im Archiv. Der Jahresrückblick vom 28.12.2026 ist ein einzelner Quellenlink. Das angezeigte Veröffentlichungsdatum stammt aus dem vom Betreiber bereitgestellten Screenshot der Originalseite. [Originalartikel zum Jahresrückblick](https://www.nw.de/lokal/kreis_guetersloh/verl/24492873_Aerger-um-Autofriedhoefe-Trauer-um-Altbuergermeister-und-Starkregen-Das-Jahr-2026-in-Verl.html)
+
+Die geprüften Verlagsseiten lieferten HTTP 403. Die [robots.txt des Verlags](https://www.nw.de/robots.txt) schließt KI-Crawler aus. Eine RSS-Adresse allein würde keine Freigabe zur Übernahme in die App belegen.
 
 Redaktioneller Weg: Einzelne rechtmäßig öffentlich zugängliche Originalseiten manuell verlinken. Dafür eine eigene sachliche Themenzeile, Datum und Anbieter erfassen. Ergänzende Fakten möglichst aus einer frei zugänglichen amtlichen Originalquelle belegen und diese gesondert verlinken. Für regelmäßige automatische Übernahme beim Verlag eine ausdrückliche Freigabe samt Feed-Adresse und Nutzungsbedingungen einholen. Geschützte Texte, Teaser und Bilder bleiben beim Verlag. Eine Zugangsbeschränkung nur kennzeichnen, wenn sie am konkreten Artikel bestätigt ist.

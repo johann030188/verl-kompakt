@@ -3,7 +3,7 @@
 ## Quellenanzeige
 
 - In Karten, Kurzlisten und Artikelansichten steht der tatsächliche Anbieter als dezente Textzeile. Fehlt im Datensatz ein Name, dient der Host der Originaladresse als nachvollziehbare Angabe. Links zur Originalseite bleiben als eigene Aktionen erkennbar.
-- Neue Westfälische: ein älterer redaktioneller Archivhinweis, kein laufender Abruf. Vorgehen zur redaktionellen Ergänzung und Befund zum Feed im Quellenregister.
+- Neue Westfälische: redaktionelle Links zum Verler See und zum Jahresrückblick 2026 für Verl. Das Datum des Jahresrückblicks wurde anhand der vom Betreiber gezeigten Originalseite geprüft. Der laufende Abruf enthält weiterhin keine NW-Quelle. Vorgehen zur redaktionellen Ergänzung und Befund zum Feed im Quellenregister.
 
 ## Wertstoffhof-Meldung vom 22.12.2026
 
