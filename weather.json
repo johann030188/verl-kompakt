@@ -8,7 +8,7 @@
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
     "status": "ok",
-    "checkedAt": "2026-12-31T18:42:30.271Z",
+    "checkedAt": "2026-12-31T18:50:50.039Z",
     "items": [
       {
         "id": "2.49.0.0.276.0.DWD.PVW.1798740720000.8a642e3c-11c0-4258-a119-5270633ca2f7.DEU",
@@ -25,20 +25,20 @@
     ]
   },
   "forecast": {
-    "checkedAt": "2026-12-31T18:42:28.944Z",
+    "checkedAt": "2026-12-31T18:50:48.577Z",
     "days": [
       {
         "date": "2026-12-31",
         "code": 80,
         "max": 6.8,
-        "min": 3.4,
+        "min": 3.6,
         "rain": 100
       },
       {
         "date": "2027-01-01",
         "code": 80,
-        "max": 5.3,
-        "min": 1.1,
+        "max": 5.2,
+        "min": 0.9,
         "rain": 98
       },
       {
