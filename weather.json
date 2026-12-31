@@ -1,14 +1,14 @@
 {
-  "temperature": 6.6,
+  "temperature": 6.4,
   "code": 61,
-  "observedAt": "2026-12-31T02:45:00.000Z",
+  "observedAt": "2026-12-31T03:45:00.000Z",
   "warnings": {
     "source": "Deutscher Wetterdienst",
     "area": "Stadt Verl",
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
     "status": "ok",
-    "checkedAt": "2026-12-31T02:48:29.698Z",
+    "checkedAt": "2026-12-31T03:58:50.182Z",
     "items": [
       {
         "id": "2.49.0.0.276.0.DWD.PVW.1798653360000.d3366b81-de3a-4ff7-8f18-c19a015b750a.DEU",
@@ -25,13 +25,13 @@
     ]
   },
   "forecast": {
-    "checkedAt": "2026-12-31T02:48:28.164Z",
+    "checkedAt": "2026-12-31T03:58:49.125Z",
     "days": [
       {
         "date": "2026-12-31",
-        "code": 80,
+        "code": 63,
         "max": 6.8,
-        "min": 2.7,
+        "min": 2.1,
         "rain": 100
       },
       {
@@ -39,48 +39,48 @@
         "code": 85,
         "max": 5,
         "min": 0.5,
-        "rain": 96
+        "rain": 95
       },
       {
         "date": "2027-01-02",
         "code": 80,
         "max": 3.1,
         "min": 0.4,
-        "rain": 96
+        "rain": 95
       },
       {
         "date": "2027-01-03",
         "code": 80,
         "max": 4,
         "min": 1.9,
-        "rain": 23
+        "rain": 35
       },
       {
         "date": "2027-01-04",
         "code": 3,
         "max": 4.3,
         "min": -0.2,
-        "rain": 20
+        "rain": 17
       },
       {
         "date": "2027-01-05",
         "code": 80,
         "max": 6.9,
         "min": -0.3,
-        "rain": 45
+        "rain": 42
       },
       {
         "date": "2027-01-06",
         "code": 80,
         "max": 7,
         "min": 4.1,
-        "rain": 50
+        "rain": 46
       }
     ]
   },
   "measured": {
-    "temperature": 6.7,
-    "observedAt": "2026-12-31T02:30:00.000Z",
+    "temperature": 6.9,
+    "observedAt": "2026-12-31T03:30:00.000Z",
     "station": "Bielefeld-Deppendorf",
     "distanceKm": 22
   }
