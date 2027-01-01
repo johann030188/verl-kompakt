@@ -1,14 +1,14 @@
 {
-  "temperature": 5.3,
-  "code": 3,
-  "observedAt": "2027-01-01T12:00:00.000Z",
+  "temperature": 4.9,
+  "code": 61,
+  "observedAt": "2027-01-01T13:00:00.000Z",
   "warnings": {
     "source": "Deutscher Wetterdienst",
     "area": "Stadt Verl",
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
     "status": "ok",
-    "checkedAt": "2027-01-01T12:10:40.221Z",
+    "checkedAt": "2027-01-01T13:06:15.589Z",
     "items": [
       {
         "id": "2.49.0.0.276.0.DWD.PVW.1798740720000.8a642e3c-11c0-4258-a119-5270633ca2f7.DEU",
@@ -21,24 +21,36 @@
         "headline": "Amtliche WARNUNG vor WINDBÖEN",
         "description": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus südlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 75 km/h (21 m/s, 41 kn, Bft 9) gerechnet werden.",
         "instruction": "Hinweis auf: umherfliegende leichte Gegenstände.\nHandlungsempfehlungen:\nlose Gegenstände sichern; z.B. Zelte und Abdeckungen befestigen"
+      },
+      {
+        "id": "2.49.0.0.276.0.DWD.PVW.1798807260000.f4cc4a89-3567-4765-914a-eb45bd099a90.DEU",
+        "event": "GLÄTTE",
+        "severity": "Minor",
+        "level": 1,
+        "group": "SLIPPERINESS",
+        "onset": "2027-01-01T16:00:00.000Z",
+        "expires": "2027-01-01T21:00:00.000Z",
+        "headline": "Amtliche WARNUNG vor GLÄTTE",
+        "description": "Es besteht Glättegefahr.",
+        "instruction": "Hinweis auf: Rutschgefahr.\nHandlungsempfehlungen:\nVerhalten im Straßenverkehr anpassen"
       }
     ]
   },
   "forecast": {
-    "checkedAt": "2027-01-01T12:10:39.166Z",
+    "checkedAt": "2027-01-01T13:06:13.367Z",
     "days": [
       {
         "date": "2027-01-01",
         "code": 80,
         "max": 5.3,
-        "min": 0.3,
+        "min": 0.9,
         "rain": 100
       },
       {
         "date": "2027-01-02",
         "code": 80,
-        "max": 3.7,
-        "min": 1,
+        "max": 3.5,
+        "min": 1.2,
         "rain": 100
       },
       {
@@ -79,8 +91,8 @@
     ]
   },
   "measured": {
-    "temperature": 5.4,
-    "observedAt": "2027-01-01T12:00:00.000Z",
+    "temperature": 5.3,
+    "observedAt": "2027-01-01T13:00:00.000Z",
     "station": "Bielefeld-Deppendorf",
     "distanceKm": 22
   }
