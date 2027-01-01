@@ -1,12 +1,14 @@
 {
-  "temperature": 2.7,
+  "temperature": 1.5,
   "code": 61,
-  "observedAt": "2027-01-01T15:45:00.000Z",
+  "observedAt": "2027-01-01T16:45:00.000Z",
   "warnings": {
     "source": "Deutscher Wetterdienst",
     "area": "Stadt Verl",
     "warncell": 805754044,
     "page": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html?ort=Verl",
+    "status": "ok",
+    "checkedAt": "2027-01-01T16:47:33.249Z",
     "items": [
       {
         "id": "2.49.0.0.276.0.DWD.PVW.1798740720000.8a642e3c-11c0-4258-a119-5270633ca2f7.DEU",
@@ -21,7 +23,7 @@
         "instruction": "Hinweis auf: umherfliegende leichte Gegenstände.\nHandlungsempfehlungen:\nlose Gegenstände sichern; z.B. Zelte und Abdeckungen befestigen"
       },
       {
-        "id": "2.49.0.0.276.0.DWD.PVW.1798807260000.f4cc4a89-3567-4765-914a-eb45bd099a90.DEU",
+        "id": "2.49.0.0.276.0.DWD.PVW.1798819620000.25e110bc-e5f5-4683-9f02-629184976959.DEU",
         "event": "GLÄTTE",
         "severity": "Minor",
         "level": 1,
@@ -32,14 +34,10 @@
         "description": "Es besteht Glättegefahr.",
         "instruction": "Hinweis auf: Rutschgefahr.\nHandlungsempfehlungen:\nVerhalten im Straßenverkehr anpassen"
       }
-    ],
-    "status": "error",
-    "checkedAt": "2027-01-01T14:56:29.603Z",
-    "failedAt": "2027-01-01T15:52:06.160Z",
-    "error": "fetch failed"
+    ]
   },
   "forecast": {
-    "checkedAt": "2027-01-01T15:51:55.446Z",
+    "checkedAt": "2027-01-01T16:47:28.866Z",
     "days": [
       {
         "date": "2027-01-01",
@@ -88,13 +86,13 @@
         "code": 80,
         "max": 11.6,
         "min": 5,
-        "rain": 76
+        "rain": 83
       }
     ]
   },
   "measured": {
-    "temperature": 2.6,
-    "observedAt": "2027-01-01T15:30:00.000Z",
+    "temperature": 1.9,
+    "observedAt": "2027-01-01T16:30:00.000Z",
     "station": "Bielefeld-Deppendorf",
     "distanceKm": 22
   }
